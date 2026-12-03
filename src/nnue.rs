@@ -221,7 +221,7 @@ impl AccPair {
     /// Like `update`, but writes into `out` (no temporary copy). When the
     /// mover's king changes bucket or side of the board, its accumulator is
     /// rebuilt instead, through `cache`.
-    #[inline(always)]
+    #[cfg(test)]
     pub fn update_into(
         &self,
         out: &mut AccPair,
@@ -231,62 +231,175 @@ impl AccPair {
         after: &Board,
         m: Move,
     ) {
+        let d = Delta::of_move(net, before, after, m);
+        for persp in [WHITE, BLACK] {
+            if d.rebuilt[persp] {
+                out.acc[persp] = cache.refresh(net, after, persp);
+            } else {
+                apply(&self.acc[persp], &mut out.acc[persp], net, persp, view(net, before, persp), &d);
+            }
+        }
+    }
+}
+
+/// What one move changes in the network's inputs: the pieces put down and
+/// taken off (at most two each), and for each side whether the move takes
+/// its king into another bucket or onto the other half of the board (that
+/// side's accumulator can then not be updated; it is rebuilt).
+#[derive(Clone, Copy)]
+pub struct Delta {
+    adds: [(Piece, Square); 2],
+    subs: [(Piece, Square); 2],
+    na: u8,
+    ns: u8,
+    rebuilt: [bool; 2],
+}
+
+impl Delta {
+    /// A null move: nothing on the board changes.
+    pub const NONE: Delta =
+        Delta { adds: [(NO_PIECE, 0); 2], subs: [(NO_PIECE, 0); 2], na: 0, ns: 0, rebuilt: [false; 2] };
+
+    /// The changes of `m`, played on `before` and giving `after`.
+    #[inline(always)]
+    pub fn of_move(net: &Network, before: &Board, after: &Board, m: Move) -> Delta {
         let us = before.stm;
         let moved = before.piece_at(m.from());
-        let mut adds: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
-        let mut subs: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
-        let (mut na, mut ns) = (0, 0);
-
-        subs[ns] = (moved, m.from());
-        ns += 1;
+        let mut d = Delta::NONE;
+        d.subs[0] = (moved, m.from());
+        d.ns = 1;
         let placed = if m.is_promotion() { make_piece(us, m.promo_piece()) } else { moved };
-        adds[na] = (placed, m.to());
-        na += 1;
+        d.adds[0] = (placed, m.to());
+        d.na = 1;
         if m.is_capture() {
             let cap_sq = if m.is_ep() { m.to() ^ 8 } else { m.to() };
-            subs[ns] = (before.piece_at(cap_sq), cap_sq);
-            ns += 1;
+            d.subs[1] = (before.piece_at(cap_sq), cap_sq);
+            d.ns = 2;
         } else if m.is_castle() {
             let (rf, rt) =
                 if m.flag() == FLAG_KING_CASTLE { (m.to() + 1, m.to() - 1) } else { (m.to() - 2, m.to() + 1) };
             let rook = make_piece(us, ROOK);
-            subs[ns] = (rook, rf);
-            ns += 1;
-            adds[na] = (rook, rt);
-            na += 1;
+            d.subs[1] = (rook, rf);
+            d.ns = 2;
+            d.adds[1] = (rook, rt);
+            d.na = 2;
         }
+        d.rebuilt[us] = piece_type(moved) == KING && view(net, after, us) != view(net, before, us);
+        d
+    }
+}
 
+/// `dst` = `src` with the pieces of `d` put down and taken off, for one
+/// perspective whose view of the board (`v`) the move does not change.
+/// One fused pass per case.
+#[inline(always)]
+fn apply(src: &Accumulator, dst: &mut Accumulator, net: &Network, persp: usize, v: (usize, usize), d: &Delta) {
+    let (src, dst) = (&src.vals, &mut dst.vals);
+    let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
+    match (d.na, d.ns) {
+        (0, _) => *dst = *src,
+        (1, 1) => {
+            let (a0, s0) = (col(d.adds[0]), col(d.subs[0]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + a0[i] - s0[i];
+            }
+        }
+        (1, 2) => {
+            let (a0, s0, s1) = (col(d.adds[0]), col(d.subs[0]), col(d.subs[1]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + a0[i] - s0[i] - s1[i];
+            }
+        }
+        _ => {
+            let (a0, a1, s0, s1) = (col(d.adds[0]), col(d.adds[1]), col(d.subs[0]), col(d.subs[1]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + a0[i] + a1[i] - s0[i] - s1[i];
+            }
+        }
+    }
+}
+
+/// The accumulators along the line being searched, worked out lazily.
+/// Idea: Chess Programming Wiki, NNUE, "Lazy Updates"
+/// (https://www.chessprogramming.org/NNUE), written from that description:
+/// making a move only notes what it changes; the accumulators are worked
+/// out when a position is really evaluated, forward from the nearest
+/// ancestor that has them. A position that is never evaluated (its
+/// evaluation comes from the hash table, or it is cut off at once) costs
+/// nothing. Where a king changed bucket on the way, the accumulator comes
+/// from the refresh cache instead, as the Wiki's "Accumulator Refresh
+/// Table" section describes. The values are exactly those of updating at
+/// every move, so the search is unchanged.
+pub struct AccStack {
+    accs: Box<[AccPair]>,
+    deltas: Box<[Delta]>,
+    ready: Box<[[bool; 2]]>,
+}
+
+impl AccStack {
+    pub fn new(plies: usize) -> AccStack {
+        let empty = AccPair { acc: [Accumulator { vals: [0; HIDDEN] }; 2] };
+        AccStack {
+            accs: vec![empty; plies].into_boxed_slice(),
+            deltas: vec![Delta::NONE; plies].into_boxed_slice(),
+            ready: vec![[false; 2]; plies].into_boxed_slice(),
+        }
+    }
+
+    /// Start a search: the root's accumulators are computed in full.
+    pub fn set_root(&mut self, net: &Network, root: &Board) {
+        self.accs[0] = AccPair::from_board(net, root);
+        self.ready[0] = [true; 2];
+    }
+
+    /// Note the move that leads from ply `ply` to `ply + 1`.
+    #[inline(always)]
+    pub fn push(&mut self, ply: usize, net: &Network, before: &Board, after: &Board, m: Move) {
+        self.deltas[ply + 1] = Delta::of_move(net, before, after, m);
+        self.ready[ply + 1] = [false; 2];
+    }
+
+    /// Note a null move from ply `ply` to `ply + 1`.
+    #[inline(always)]
+    pub fn push_null(&mut self, ply: usize) {
+        self.deltas[ply + 1] = Delta::NONE;
+        self.ready[ply + 1] = [false; 2];
+    }
+
+    /// The accumulators of the position `b` at ply `ply`, worked out now if
+    /// they are not there yet.
+    #[inline(always)]
+    pub fn get(&mut self, ply: usize, net: &Network, cache: &mut RefreshCache, b: &Board) -> &AccPair {
         for persp in [WHITE, BLACK] {
-            let v = view(net, before, persp);
-            if persp == us && piece_type(moved) == KING && view(net, after, persp) != v {
-                out.acc[persp] = cache.refresh(net, after, persp);
+            if self.ready[ply][persp] {
                 continue;
             }
-            let src = &self.acc[persp].vals;
-            let dst = &mut out.acc[persp].vals;
-            let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
-            // One fused pass per case: dst = src + adds - subs.
-            match (na, ns) {
-                (1, 1) => {
-                    let (a0, s0) = (col(adds[0]), col(subs[0]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i];
-                    }
+            // Back to the nearest ply that has this side's accumulator. The
+            // root always has it, so the walk ends.
+            let mut from = ply;
+            let mut rebuild = false;
+            while !self.ready[from][persp] {
+                if self.deltas[from].rebuilt[persp] {
+                    rebuild = true;
+                    break;
                 }
-                (1, 2) => {
-                    let (a0, s0, s1) = (col(adds[0]), col(subs[0]), col(subs[1]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i] - s1[i];
-                    }
-                }
-                _ => {
-                    let (a0, a1, s0, s1) = (col(adds[0]), col(adds[1]), col(subs[0]), col(subs[1]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] + a1[i] - s0[i] - s1[i];
-                    }
-                }
+                from -= 1;
+            }
+            if rebuild {
+                self.accs[ply].acc[persp] = cache.refresh(net, b, persp);
+                self.ready[ply][persp] = true;
+                continue;
+            }
+            // No king change on the way, so this side's view is the same at
+            // every ply in between: the current board's.
+            let v = view(net, b, persp);
+            for k in from + 1..=ply {
+                let (done, rest) = self.accs.split_at_mut(k);
+                apply(&done[k - 1].acc[persp], &mut rest[0].acc[persp], net, persp, v, &self.deltas[k]);
+                self.ready[k][persp] = true;
             }
         }
+        &self.accs[ply]
     }
 }
 
@@ -492,6 +605,63 @@ pub mod tests {
                 assert!((q - r).abs() <= 2.0 + r.abs() * 0.01, "quantised {q} vs reference {r}");
             }
         }
+    }
+
+    /// Lazy accumulators equal fresh ones: random lines from several
+    /// positions, evaluated only now and then (so several moves are
+    /// applied at once), with returns to earlier plies and null moves.
+    #[test]
+    fn lazy_stack_matches_fresh() {
+        let net = Network::from_bytes(&random_net_bytes(0x1a2b)).unwrap();
+        let mut cache = RefreshCache::new(&net);
+        let mut stack = AccStack::new(40);
+        let mut seed = 987654321u64;
+        let mut next = || {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (seed >> 33) as usize
+        };
+        let fens = [
+            "r3k2r/pppq1ppp/2npbn2/4p3/4P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1",
+            "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+            "8/2k5/8/3p4/3Pp3/8/5K2/7R w - - 0 1",
+        ];
+        let mut checked = 0;
+        for fen in fens {
+            let root = Board::from_fen(fen).unwrap();
+            stack.set_root(&net, &root);
+            for _ in 0..200 {
+                // A random line from the root; each walk reuses the lower plies of the stack.
+                let mut line = vec![root];
+                for ply in 0..30 {
+                    let b = *line.last().unwrap();
+                    let moves = legal_moves(&b);
+                    if moves.is_empty() {
+                        break;
+                    }
+                    let in_check = b.in_check();
+                    let child = if !in_check && next() % 7 == 0 {
+                        stack.push_null(ply);
+                        b.make_null()
+                    } else {
+                        let kings: Vec<Move> =
+                            moves.iter().copied().filter(|m| piece_type(b.piece_at(m.from())) == KING).collect();
+                        let pool: &[Move] = if !kings.is_empty() && next() % 3 == 0 { &kings } else { moves.as_slice() };
+                        let m = pool[next() % pool.len()];
+                        let child = b.make_move(m);
+                        stack.push(ply, &net, &b, &child, m);
+                        child
+                    };
+                    line.push(child);
+                    if next() % 3 == 0 {
+                        let got = *stack.get(ply + 1, &net, &mut cache, &child);
+                        let fresh = AccPair::from_board(&net, &child);
+                        assert!(got.acc[0].vals == fresh.acc[0].vals && got.acc[1].vals == fresh.acc[1].vals, "{fen} ply {ply}");
+                        checked += 1;
+                    }
+                }
+            }
+        }
+        assert!(checked > 2000);
     }
 
     /// One cache reused across a long random game stays exact.

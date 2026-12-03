@@ -19,7 +19,7 @@ use std::time::Instant;
 use crate::board::Board;
 use crate::eval;
 use crate::movegen;
-use crate::nnue::{self, AccPair, Network, RefreshCache};
+use crate::nnue::{self, AccStack, Network, RefreshCache};
 use crate::tt::*;
 use crate::tune;
 use crate::types::*;
@@ -230,8 +230,9 @@ pub struct Searcher {
     pv: Box<[[Move; MAX_PLY + 1]; MAX_PLY + 1]>,
     pv_len: [usize; MAX_PLY + 1],
     net: Option<&'static Network>,
-    /// Accumulators for each ply of the current search path.
-    acc: Box<[AccPair; MAX_PLY + 2]>,
+    /// Accumulators for each ply of the current search path, worked out
+    /// only when a position is evaluated (lazy updates).
+    acc: AccStack,
     /// Accumulators kept per king bucket, for cheap rebuilds.
     refresh_cache: Option<Box<RefreshCache>>,
     lmr: Box<[[[i32; 64]; 64]; 2]>,
@@ -269,7 +270,7 @@ impl Searcher {
             pv: zeroed_box(),
             pv_len: [0; MAX_PLY + 1],
             net,
-            acc: zeroed_box(),
+            acc: AccStack::new(MAX_PLY + 2),
             refresh_cache: net.map(RefreshCache::new),
             lmr,
             root_nodes: zeroed_box(),
@@ -346,12 +347,14 @@ impl Searcher {
         self.root_depth > 1 && self.shared.stop.load(Ordering::Relaxed)
     }
 
-    fn evaluate(&self, b: &Board, ply: usize) -> i32 {
-        let raw = match self.net {
+    fn evaluate(&mut self, b: &Board, ply: usize) -> i32 {
+        let raw = match (self.net, self.refresh_cache.as_deref_mut()) {
             // The network's output in hundredths (wdl25: its evals are about
             // 15% smaller than Control2's, so 120; tuned by SPSA).
-            Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
-            None => eval::evaluate(b),
+            (Some(net), Some(cache)) => {
+                nnue::evaluate(net, self.acc.get(ply, net, cache, b), b) * tune::EVAL_SCALE() / 100
+            }
+            _ => eval::evaluate(b),
         };
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
@@ -405,9 +408,8 @@ impl Searcher {
         self.frames[ply].mv = m;
         self.frames[ply].piece = b.piece_at(m.from());
         let child = b.make_move(m);
-        if let (Some(net), Some(cache)) = (self.net, self.refresh_cache.as_deref_mut()) {
-            let (done, rest) = self.acc.split_at_mut(ply + 1);
-            done[ply].update_into(&mut rest[0], net, cache, b, &child, m);
+        if let Some(net) = self.net {
+            self.acc.push(ply, net, b, &child, m);
         }
         child
     }
@@ -684,7 +686,7 @@ impl Searcher {
                 self.frames[ply].mv = Move::NONE;
                 self.frames[ply].piece = NO_PIECE;
                 if self.net.is_some() {
-                    self.acc[ply + 1] = self.acc[ply];
+                    self.acc.push_null(ply);
                 }
                 let score = -self.negamax(&nb, -beta, -beta + 1, depth - r, ply + 1, !cut_node, Move::NONE);
                 self.keys.pop();
@@ -1019,7 +1021,7 @@ impl Searcher {
         self.frames = [Frame::default(); MAX_PLY + 2];
         *self.root_nodes = [[0; 64]; 64];
         if let Some(net) = self.net {
-            self.acc[0] = AccPair::from_board(net, root);
+            self.acc.set_root(net, root);
         }
         // Control for branch tm-unsure: think 12% longer on every move, the
         // average extra time tm-unsure gives (measured: mean multiplier 1.12).
