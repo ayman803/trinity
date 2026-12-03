@@ -222,6 +222,13 @@ pub struct Searcher {
     /// Like `corr_hist`, keyed by each side's non-pawn pieces:
     /// [side to move][colour of the pieces][key].
     non_pawn_corr: Box<[[[i32; CORR_SIZE]; 2]; 2]>,
+    /// Like `corr_hist`, looked up by the last two moves played (the
+    /// opponent's and our own before it): [piece][to][piece][to]. The
+    /// "continuation correction history" of the Chess Programming Wiki's
+    /// list of correction-history types
+    /// (https://www.chessprogramming.org/Static_Evaluation_Correction_History),
+    /// written from that description.
+    cont_corr: Box<[[[[i32; 64]; 12]; 64]; 12]>,
     killers: [[Move; 2]; MAX_PLY + 2],
     counters: Box<[[Move; 64]; 12]>,
     frames: [Frame; MAX_PLY + 2],
@@ -262,6 +269,7 @@ impl Searcher {
             capt_hist: zeroed_box(),
             corr_hist: zeroed_box(),
             non_pawn_corr: zeroed_box(),
+            cont_corr: zeroed_box(),
             killers: [[Move::NONE; 2]; MAX_PLY + 2],
             counters: zeroed_box(),
             frames: [Frame::default(); MAX_PLY + 2],
@@ -283,6 +291,7 @@ impl Searcher {
         self.capt_hist = zeroed_box();
         self.corr_hist = zeroed_box();
         self.non_pawn_corr = zeroed_box();
+        self.cont_corr = zeroed_box();
         self.counters = zeroed_box();
         self.killers = [[Move::NONE; 2]; MAX_PLY + 2];
     }
@@ -360,19 +369,35 @@ impl Searcher {
 
     /// Static eval adjusted by the correction histories for this pawn
     /// structure and for each side's non-pawn pieces (re-test of 4 October).
+    /// Where the last two moves point in the continuation correction
+    /// table, if both were real moves (not the root, not a null move).
     #[inline(always)]
-    fn corrected_eval(&self, b: &Board, raw: i32) -> i32 {
+    fn cont_corr_index(&self, ply: usize) -> Option<(usize, usize, usize, usize)> {
+        if ply < 2 {
+            return None;
+        }
+        let (last, before) = (&self.frames[ply - 1], &self.frames[ply - 2]);
+        if last.piece == NO_PIECE || before.piece == NO_PIECE {
+            return None;
+        }
+        Some((last.piece as usize, last.mv.to(), before.piece as usize, before.mv.to()))
+    }
+
+    #[inline(always)]
+    fn corrected_eval(&self, b: &Board, ply: usize, raw: i32) -> i32 {
         let pawn = self.corr_hist[b.stm][b.pawn_key as usize & (CORR_SIZE - 1)];
         let non_pawn: i32 = [WHITE, BLACK]
             .into_iter()
             .map(|c| self.non_pawn_corr[b.stm][c][b.non_pawn_keys[c] as usize & (CORR_SIZE - 1)])
             .sum();
-        // The two non-pawn tables share the weight of the pawn table.
-        let c = pawn + non_pawn / 2;
+        let cont = self.cont_corr_index(ply).map_or(0, |(p1, t1, p2, t2)| self.cont_corr[p1][t1][p2][t2]);
+        // The two non-pawn tables share the weight of the pawn table; the
+        // table of the last two moves counts half.
+        let c = pawn + non_pawn / 2 + cont / 2;
         (raw + c / CORR_GRAIN).clamp(-TB_BOUND + 1, TB_BOUND - 1)
     }
 
-    fn update_correction(&mut self, b: &Board, depth: i32, diff: i32) {
+    fn update_correction(&mut self, b: &Board, ply: usize, depth: i32, diff: i32) {
         let weight = (depth + 1).min(16);
         let target = diff * CORR_GRAIN;
         let update = |entry: &mut i32| {
@@ -382,6 +407,9 @@ impl Searcher {
         update(&mut self.corr_hist[b.stm][b.pawn_key as usize & (CORR_SIZE - 1)]);
         for c in [WHITE, BLACK] {
             update(&mut self.non_pawn_corr[b.stm][c][b.non_pawn_keys[c] as usize & (CORR_SIZE - 1)]);
+        }
+        if let Some((p1, t1, p2, t2)) = self.cont_corr_index(ply) {
+            update(&mut self.cont_corr[p1][t1][p2][t2]);
         }
     }
 
@@ -641,7 +669,7 @@ impl Searcher {
                 Some(e) => i32::from(e.eval),
                 None => self.evaluate(b, ply),
             };
-            static_eval = self.corrected_eval(b, raw_eval);
+            static_eval = self.corrected_eval(b, ply, raw_eval);
             eval = static_eval;
             if let Some(e) = tt_entry {
                 let s = score_from_tt(i32::from(e.score), ply);
@@ -896,7 +924,7 @@ impl Searcher {
                 && !(bound == BOUND_LOWER && best_score <= static_eval)
                 && !(bound == BOUND_UPPER && best_score >= static_eval)
             {
-                self.update_correction(b, depth, best_score - static_eval);
+                self.update_correction(b, ply, depth, best_score - static_eval);
             }
             self.shared.tt.store(b.hash, best_move, score_to_tt(best_score, ply), raw_eval, depth, bound);
         }
@@ -936,7 +964,7 @@ impl Searcher {
                 Some(e) => i32::from(e.eval),
                 None => self.evaluate(b, ply),
             };
-            best = self.corrected_eval(b, raw_eval);
+            best = self.corrected_eval(b, ply, raw_eval);
             if let Some(e) = tt_entry {
                 let s = score_from_tt(i32::from(e.score), ply);
                 if (e.bound == BOUND_LOWER && s > best)
