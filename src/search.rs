@@ -230,6 +230,8 @@ pub struct Searcher {
     pv: Box<[[Move; MAX_PLY + 1]; MAX_PLY + 1]>,
     pv_len: [usize; MAX_PLY + 1],
     net: Option<&'static Network>,
+    /// Double extensions made on the line down to each ply.
+    double_exts: [u8; MAX_PLY + 2],
     /// Accumulators for each ply of the current search path.
     acc: Box<[AccPair; MAX_PLY + 2]>,
     /// Accumulators kept per king bucket, for cheap rebuilds.
@@ -269,6 +271,7 @@ impl Searcher {
             pv: zeroed_box(),
             pv_len: [0; MAX_PLY + 1],
             net,
+            double_exts: [0; MAX_PLY + 2],
             acc: zeroed_box(),
             refresh_cache: net.map(RefreshCache::new),
             lmr,
@@ -686,6 +689,7 @@ impl Searcher {
                 if self.net.is_some() {
                     self.acc[ply + 1] = self.acc[ply];
                 }
+                self.double_exts[ply + 1] = self.double_exts[ply];
                 let score = -self.negamax(&nb, -beta, -beta + 1, depth - r, ply + 1, !cut_node, Move::NONE);
                 self.keys.pop();
                 if self.stopped() {
@@ -785,6 +789,19 @@ impl Searcher {
                     }
                     if s_score < s_beta {
                         extension = 1;
+                        // Double extension. The idea is named, without a
+                        // mechanism, in the Chess Programming Wiki's list
+                        // of search features ("Double/triple/negative
+                        // extensions", https://www.chessprogramming.org/Search_Progression);
+                        // margin and limits here are Trinity's own: a move
+                        // that is singular by a wide margin is forced, and
+                        // what follows a forced move decides the line.
+                        if !pv_node
+                            && s_score < s_beta - tune::SE_DOUBLE()
+                            && i32::from(self.double_exts[ply]) < tune::SE_DOUBLE_MAX()
+                        {
+                            extension = 2;
+                        }
                     } else if s_beta >= beta {
                         // Multi-cut: several moves beat beta.
                         return s_beta;
@@ -797,6 +814,7 @@ impl Searcher {
             let child = self.make(b, m, ply);
             let nodes_before = self.nodes;
             moves_searched += 1;
+            self.double_exts[ply + 1] = self.double_exts[ply] + u8::from(extension == 2);
             let new_depth = depth - 1 + extension;
             let mut score;
             if moves_searched == 1 {
@@ -1017,6 +1035,7 @@ impl Searcher {
         self.keys.clear();
         self.keys.extend_from_slice(history);
         self.frames = [Frame::default(); MAX_PLY + 2];
+        self.double_exts[0] = 0;
         *self.root_nodes = [[0; 64]; 64];
         if let Some(net) = self.net {
             self.acc[0] = AccPair::from_board(net, root);

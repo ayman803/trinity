@@ -67,6 +67,12 @@ tunables! {
     SEE_NOISY = 89, 40, 180, 8;
     // Singular extension margin, in 16ths of a centipawn per ply.
     SE_MUL = 16, 8, 48, 2;
+    // Double extension (3 December 2026): a singular move that beats every
+    // alternative by this much more than the singular margin is searched
+    // two plies deeper instead of one, at most SE_DOUBLE_MAX times on one
+    // line and not at PV nodes.
+    SE_DOUBLE = 450, 20, 600, 20;
+    SE_DOUBLE_MAX = 3, 1, 16, 1;
     // Late move reductions: base and divisor (in hundredths) of the
     // ln(depth) * ln(moves) formula, and the history that cancels a ply.
     LMR_NOISY_BASE = 19, 0, 80, 5;
