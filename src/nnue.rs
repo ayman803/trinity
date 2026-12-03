@@ -326,14 +326,18 @@ fn apply(src: &Accumulator, dst: &mut Accumulator, net: &Network, persp: usize, 
 /// out when a position is really evaluated, forward from the nearest
 /// ancestor that has them. A position that is never evaluated (its
 /// evaluation comes from the hash table, or it is cut off at once) costs
-/// nothing. Where a king changed bucket on the way, the accumulator comes
-/// from the refresh cache instead, as the Wiki's "Accumulator Refresh
-/// Table" section describes. The values are exactly those of updating at
+/// nothing. Where a king changed bucket on the way, that side's
+/// accumulator is rebuilt through the refresh cache (the Wiki's
+/// "Accumulator Refresh Table" section) for the position right after the
+/// king move, once, and updated forward from there; the board of that
+/// position is kept for this. The values are exactly those of updating at
 /// every move, so the search is unchanged.
 pub struct AccStack {
     accs: Box<[AccPair]>,
     deltas: Box<[Delta]>,
     ready: Box<[[bool; 2]]>,
+    /// The position after a move that changed its mover's view (only then).
+    boards: Box<[Board]>,
 }
 
 impl AccStack {
@@ -343,6 +347,7 @@ impl AccStack {
             accs: vec![empty; plies].into_boxed_slice(),
             deltas: vec![Delta::NONE; plies].into_boxed_slice(),
             ready: vec![[false; 2]; plies].into_boxed_slice(),
+            boards: vec![Board::from_fen(crate::board::START_FEN).unwrap(); plies].into_boxed_slice(),
         }
     }
 
@@ -355,7 +360,11 @@ impl AccStack {
     /// Note the move that leads from ply `ply` to `ply + 1`.
     #[inline(always)]
     pub fn push(&mut self, ply: usize, net: &Network, before: &Board, after: &Board, m: Move) {
-        self.deltas[ply + 1] = Delta::of_move(net, before, after, m);
+        let d = Delta::of_move(net, before, after, m);
+        if d.rebuilt[before.stm] {
+            self.boards[ply + 1] = *after;
+        }
+        self.deltas[ply + 1] = d;
         self.ready[ply + 1] = [false; 2];
     }
 
@@ -374,24 +383,20 @@ impl AccStack {
             if self.ready[ply][persp] {
                 continue;
             }
-            // Back to the nearest ply that has this side's accumulator. The
-            // root always has it, so the walk ends.
+            // Back to the nearest ply that has this side's accumulator (the
+            // root always has it), or to the last move that changed this
+            // side's view: there it is rebuilt, for that position.
             let mut from = ply;
-            let mut rebuild = false;
             while !self.ready[from][persp] {
                 if self.deltas[from].rebuilt[persp] {
-                    rebuild = true;
+                    self.accs[from].acc[persp] = cache.refresh(net, &self.boards[from], persp);
+                    self.ready[from][persp] = true;
                     break;
                 }
                 from -= 1;
             }
-            if rebuild {
-                self.accs[ply].acc[persp] = cache.refresh(net, b, persp);
-                self.ready[ply][persp] = true;
-                continue;
-            }
-            // No king change on the way, so this side's view is the same at
-            // every ply in between: the current board's.
+            // No change of view after `from`, so this side's view is the
+            // same at every later ply: the current board's.
             let v = view(net, b, persp);
             for k in from + 1..=ply {
                 let (done, rest) = self.accs.split_at_mut(k);
