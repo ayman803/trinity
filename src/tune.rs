@@ -85,4 +85,11 @@ tunables! {
     // Network output scale in hundredths (Scout, 14 November: a network's
     // scale set by the tuner, not by each margin compensating).
     EVAL_SCALE = 120, 90, 150, 4;
+    // Ending scale (Scout, 3 December 2026): with few pieces left a SMALL
+    // evaluation is shrunk towards this share of itself (in hundredths);
+    // one value for each of the three smallest piece-count groups (2-5,
+    // 6-9, 10-13 pieces). 100 switches a group off.
+    END_K_5 = 25, 10, 100, 5;
+    END_K_9 = 25, 10, 100, 5;
+    END_K_13 = 35, 10, 100, 5;
 }

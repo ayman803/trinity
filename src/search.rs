@@ -107,6 +107,26 @@ const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
 const CORR_MAX: i32 = CORR_GRAIN * 32;
 
+/// With 13 pieces or fewer, shrink a SMALL evaluation and leave a large one
+/// alone: e' = e * (k + (1 - k) * min(|e|, W) / W). Shape and numbers are
+/// Scout's, fitted on Trinity's own games (scout/2026-12-03.md,
+/// scout/ending-scale-fit.py): with few pieces a plus under about +1.4 wins
+/// far less often than the same number in the middlegame, while a large
+/// plus wins as often. The published principle, an evaluation weighted by
+/// how much material is left: Chess Programming Wiki, Tapered Eval
+/// (https://www.chessprogramming.org/Tapered_Eval).
+#[inline(always)]
+pub fn ending_scale(e: i32, pieces: u32) -> i32 {
+    let (k, w) = match pieces {
+        0..=5 => (tune::END_K_5(), 600),
+        6..=9 => (tune::END_K_9(), 300),
+        10..=13 => (tune::END_K_13(), 200),
+        _ => return e,
+    };
+    let a = e.abs().min(w);
+    e * (k * w + (100 - k) * a) / (100 * w)
+}
+
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
 fn apply_bonus(entry: &mut i16, bonus: i32) {
@@ -353,6 +373,7 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        let raw = ending_scale(raw, b.occupied().count_ones());
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
