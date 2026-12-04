@@ -113,7 +113,14 @@ impl Engine {
                 println!("static eval (hand-crafted, side to move): {} cp", crate::eval::evaluate(&self.board));
                 if let Some(net) = crate::nnue::network() {
                     let acc = crate::nnue::AccPair::from_board(net, &self.board);
-                    println!("static eval (NNUE, side to move): {} cp", crate::nnue::evaluate(net, &acc, &self.board));
+                    let raw = crate::nnue::evaluate(net, &acc, &self.board);
+                    println!("static eval (NNUE, side to move): {} cp", raw);
+                    // As the search uses it: scaled, and shrunk when small with few pieces left.
+                    let used = crate::search::ending_scale(
+                        raw * crate::tune::EVAL_SCALE() / 100,
+                        self.board.occupied().count_ones(),
+                    );
+                    println!("eval as the search uses it (side to move): {} cp", used);
                 }
             }
             Some("bench") => {
