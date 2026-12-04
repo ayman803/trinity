@@ -23,7 +23,7 @@ use crate::movegen;
 use crate::nnue;
 use crate::types::*;
 
-const CHUNK: usize = 1 << 20;
+pub(crate) const CHUNK: usize = 1 << 20;
 /// Disagreements are bucketed in centipawns up to this value.
 const MAX_DIFF: usize = 4000;
 /// Marks a position that failed the filters.
@@ -33,7 +33,7 @@ const REJECTED: u16 = u16::MAX;
 /// move's point of view, so this is the position seen with that side as
 /// White: equivalent for evaluation (castling and en passant are unknown
 /// and irrelevant here).
-fn to_board(rec: &ChessBoard) -> Option<Board> {
+pub(crate) fn to_board(rec: &ChessBoard) -> Option<Board> {
     let mut grid = [b'.'; 64];
     for (piece, sq) in *rec {
         let rel_color = usize::from(piece >> 3);
@@ -91,7 +91,7 @@ fn score_record(net: &nnue::Network, rec: &ChessBoard) -> u16 {
     (ours - leela).unsigned_abs().min(MAX_DIFF as u32) as u16
 }
 
-fn read_chunk(file: &mut File, buf: &mut Vec<ChessBoard>) -> usize {
+pub(crate) fn read_chunk(file: &mut File, buf: &mut Vec<ChessBoard>) -> usize {
     buf.resize(CHUNK, ChessBoard::default());
     // SAFETY: ChessBoard is repr(C), 32 bytes, and valid for any bit pattern.
     let bytes = unsafe { std::slice::from_raw_parts_mut(buf.as_mut_ptr() as *mut u8, CHUNK * 32) };

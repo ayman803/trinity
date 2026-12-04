@@ -8,6 +8,7 @@ mod eval;
 mod forensics;
 mod movegen;
 mod nnue;
+mod rescore;
 mod search;
 mod select;
 mod similarity;
@@ -97,6 +98,23 @@ fn real_main() -> i32 {
                 .unwrap_or_else(|| std::thread::available_parallelism().map_or(4, |n| n.get()));
             if let Err(e) = select::run(&args[1], &args[2], fraction, threads) {
                 eprintln!("{e}");
+                return 1;
+            }
+        }
+        // `trinity rescore <in.data> <out.data> <blend 0-100> [threads]
+        // [max positions]` — teacher-student re-scoring (see rescore.rs).
+        Some("rescore") if args.len() >= 4 => {
+            let Ok(blend) = args[3].parse::<i32>() else {
+                eprintln!("the blend must be a number from 0 to 100");
+                return 1;
+            };
+            let threads = args
+                .get(4)
+                .and_then(|t| t.parse().ok())
+                .unwrap_or_else(|| std::thread::available_parallelism().map_or(4, |n| n.get()));
+            let max_positions = args.get(5).and_then(|t| t.parse().ok()).unwrap_or(0);
+            if let Err(e) = rescore::run(&args[1], &args[2], blend, threads, max_positions) {
+                eprintln!("RESCORE FAILED: {e}");
                 return 1;
             }
         }
