@@ -55,6 +55,9 @@ tunables! {
     RAZOR_MUL = 279, 100, 450, 20;
     // Null move: one more ply of reduction per this much eval above beta.
     NMP_EVAL_DIV = 199, 80, 400, 20;
+    // ProbCut: how far above beta a capture must stay in a search four
+    // plies less deep for the node to be cut.
+    PROBCUT_MARGIN = 150, 80, 400, 15;
     // Late move pruning: quiet moves allowed = (base + mul * depth^2) / 100,
     // halved when not improving.
     LMP_BASE = 359, 100, 800, 40;

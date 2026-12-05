@@ -99,6 +99,9 @@ fn zeroed_box<T>() -> Box<T> {
 
 const HISTORY_MAX: i32 = 16_384;
 
+/// ProbCut is tried from this depth on (its check search is 4 plies less deep).
+const PROBCUT_MIN_DEPTH: i32 = 5;
+
 /// Correction history: per side to move and pawn structure, a running
 /// average of how far the search result differed from the static eval.
 /// Values are stored in units of 1/CORR_GRAIN centipawns.
@@ -714,6 +717,44 @@ impl Searcher {
                 }
                 if score >= beta {
                     return if score >= TB_BOUND { beta } else { score };
+                }
+            }
+
+            // ProbCut (M. Buro, 1994): the result of a shallow search is a
+            // good estimate of a deep one. If a capture, searched four plies
+            // less deep, still beats beta by a wide margin, the full search
+            // would very likely fail high as well: cut here. Only captures
+            // that win the missing material by exchange are tried, and each
+            // must first hold in the quiescence search.
+            let pc_beta = beta + tune::PROBCUT_MARGIN();
+            if depth >= PROBCUT_MIN_DEPTH
+                && beta.abs() < TB_BOUND
+                && !tt_entry.is_some_and(|e| {
+                    i32::from(e.depth) >= depth - 3 && score_from_tt(i32::from(e.score), ply) < pc_beta
+                })
+            {
+                let mut caps = ScoredMoves::new(MoveList::new());
+                movegen::generate(b, &mut caps.list, true);
+                self.score_moves(b, &mut caps, tt_move, ply, false);
+                for i in 0..caps.len() {
+                    let m = caps.pick(i);
+                    if !b.see_ge(m, pc_beta - static_eval) {
+                        continue;
+                    }
+                    let child = self.make(b, m, ply);
+                    let mut score = -self.qsearch(&child, -pc_beta, -pc_beta + 1, ply + 1);
+                    if score >= pc_beta {
+                        score = -self.negamax(&child, -pc_beta, -pc_beta + 1, depth - 4, ply + 1, !cut_node, Move::NONE);
+                    }
+                    self.unmake();
+                    if self.stopped() {
+                        return 0;
+                    }
+                    if score >= pc_beta {
+                        // True of a search three plies less deep than this node.
+                        self.shared.tt.store(b.hash, m, score_to_tt(score, ply), raw_eval, depth - 3, BOUND_LOWER);
+                        return if score >= TB_BOUND { beta } else { score - (pc_beta - beta) };
+                    }
                 }
             }
         }
