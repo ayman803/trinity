@@ -217,6 +217,11 @@ pub struct Searcher {
 
     history: Box<History>,
     cont_hist: Box<ContHistory>,
+    /// The same kind of table looked up by the move four plies back (our
+    /// own move two moves ago). Kept apart from `cont_hist`: its two-ply
+    /// entries are also "our piece, then our piece", so one table would
+    /// mix the two.
+    cont_hist4: Box<ContHistory>,
     capt_hist: Box<CaptHistory>,
     corr_hist: Box<[[i32; CORR_SIZE]; 2]>,
     /// Like `corr_hist`, keyed by each side's non-pawn pieces:
@@ -259,6 +264,7 @@ impl Searcher {
             root_depth: 0,
             history: zeroed_box(),
             cont_hist: zeroed_box(),
+            cont_hist4: zeroed_box(),
             capt_hist: zeroed_box(),
             corr_hist: zeroed_box(),
             non_pawn_corr: zeroed_box(),
@@ -280,6 +286,7 @@ impl Searcher {
     pub fn clear(&mut self) {
         self.history = zeroed_box();
         self.cont_hist = zeroed_box();
+        self.cont_hist4 = zeroed_box();
         self.capt_hist = zeroed_box();
         self.corr_hist = zeroed_box();
         self.non_pawn_corr = zeroed_box();
@@ -428,11 +435,25 @@ impl Searcher {
         i32::from(self.cont_hist[f.piece as usize][f.mv.to()][piece as usize][to])
     }
 
+    /// History of `piece` going to `to` after our own move two moves ago
+    /// (four plies back); 0 near the root or after a null move there.
+    fn cont4_score(&self, ply: usize, piece: Piece, to: Square) -> i32 {
+        if ply < 4 {
+            return 0;
+        }
+        let f = &self.frames[ply - 4];
+        if f.piece == NO_PIECE {
+            return 0;
+        }
+        i32::from(self.cont_hist4[f.piece as usize][f.mv.to()][piece as usize][to])
+    }
+
     fn quiet_score(&self, b: &Board, m: Move, ply: usize) -> i32 {
         let piece = b.piece_at(m.from());
         i32::from(self.history[b.stm][m.from()][m.to()])
             + self.cont_score(ply, 1, piece, m.to())
             + self.cont_score(ply, 2, piece, m.to())
+            + self.cont4_score(ply, piece, m.to()) * tune::CONT4_WEIGHT() / 64
     }
 
     fn update_quiet_histories(&mut self, b: &Board, ply: usize, best: Move, tried: &[Move], depth: i32) {
@@ -447,6 +468,12 @@ impl Searcher {
                     if f.piece != NO_PIECE {
                         apply_bonus(&mut self.cont_hist[f.piece as usize][f.mv.to()][piece as usize][m.to()], delta);
                     }
+                }
+            }
+            if ply >= 4 {
+                let f = self.frames[ply - 4];
+                if f.piece != NO_PIECE {
+                    apply_bonus(&mut self.cont_hist4[f.piece as usize][f.mv.to()][piece as usize][m.to()], delta);
                 }
             }
         }
