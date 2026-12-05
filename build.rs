@@ -143,6 +143,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=EVALFILE");
     println!("cargo::rustc-check-cfg=cfg(trinity_net)");
     println!("cargo::rustc-check-cfg=cfg(trinity_hidden_1024)");
+    println!("cargo::rustc-check-cfg=cfg(trinity_hidden_2048)");
     println!("cargo::rustc-check-cfg=cfg(trinity_kb16)");
 
     let out_dir = env::var("OUT_DIR").unwrap();
@@ -176,12 +177,17 @@ fn main() {
         let wide = 2 * (8 * 768 * 1024 + 1024 + 8 * (2 * 1024 + 1));
         // The same with 16 king buckets (the finer layout in src/nnue.rs).
         let wide_kb16 = 2 * (16 * 768 * 1024 + 1024 + 8 * (2 * 1024 + 1));
+        // 2048 neurons with 8 king buckets: the teacher of teacher-student
+        // (4 December 2026; as on branch net-wide in October).
+        let wider = 2 * (8 * 768 * 2048 + 2048 + 8 * (2 * 2048 + 1));
         let len = fs::metadata(&net_path).unwrap().len() as usize;
         if (wide..wide + 64).contains(&len) {
             println!("cargo:rustc-cfg=trinity_hidden_1024");
         } else if (wide_kb16..wide_kb16 + 64).contains(&len) {
             println!("cargo:rustc-cfg=trinity_hidden_1024");
             println!("cargo:rustc-cfg=trinity_kb16");
+        } else if (wider..wider + 64).contains(&len) {
+            println!("cargo:rustc-cfg=trinity_hidden_2048");
         }
     }
 }
