@@ -711,6 +711,7 @@ impl Searcher {
         }
         self.score_moves(b, &mut moves, tt_move, ply, true);
 
+        let tt_capture = !tt_move.is_none() && tt_move.is_noisy();
         let orig_alpha = alpha;
         let mut best_score = -INF;
         let mut best_move = Move::NONE;
@@ -811,6 +812,12 @@ impl Searcher {
                     r += i32::from(!improving);
                     r -= i32::from(child.in_check());
                     r -= i32::from(unsure);
+                    // The stored best move is a capture: the quiet moves
+                    // after it seldom turn out better (reduce them more),
+                    // the other captures often do (reduce them less).
+                    if tt_capture {
+                        r += if quiet { 1 } else { -1 };
+                    }
                     if quiet {
                         r -= self.quiet_score(b, m, ply) / tune::LMR_HIST_DIV();
                         if m == self.killers[ply][0] || m == self.killers[ply][1] {
