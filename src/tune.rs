@@ -74,6 +74,12 @@ tunables! {
     LMR_QUIET_BASE = 80, 30, 150, 6;
     LMR_QUIET_DIV = 225, 150, 350, 10;
     LMR_HIST_DIV = 7860, 4000, 16000, 600;
+    // Second search after a reduced one came back above alpha: one ply
+    // deeper when it came back above by more than SECOND_DEEP, one ply
+    // short of full depth when above by SECOND_SHORT or less after a
+    // reduction of three plies or more (Scout's counts, 6 December).
+    SECOND_DEEP = 150, 60, 400, 15;
+    SECOND_SHORT = 20, 0, 60, 4;
     // Quiescence search futility margin.
     QS_FUTILITY = 171, 50, 300, 12;
     // First aspiration window half-width.

@@ -821,7 +821,19 @@ impl Searcher {
                 }
                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
                 if score > alpha && r > 0 {
-                    score = -self.negamax(&child, -alpha - 1, -alpha, new_depth, ply + 1, !cut_node, Move::NONE);
+                    // The second search's depth follows the margin: a move
+                    // that came back far above alpha gets one ply more, a
+                    // move that came back above by a hair after a deep
+                    // reduction one ply less than full depth.
+                    let margin = score - alpha;
+                    let second_depth = if margin > tune::SECOND_DEEP() {
+                        new_depth + 1
+                    } else if margin <= tune::SECOND_SHORT() && r >= 3 {
+                        new_depth - 1
+                    } else {
+                        new_depth
+                    };
+                    score = -self.negamax(&child, -alpha - 1, -alpha, second_depth, ply + 1, !cut_node, Move::NONE);
                 }
                 if score > alpha && pv_node {
                     score = -self.negamax(&child, -beta, -alpha, new_depth, ply + 1, false, Move::NONE);
