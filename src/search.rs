@@ -107,6 +107,66 @@ const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
 const CORR_MAX: i32 = CORR_GRAIN * 32;
 
+/// A plus of this size or more gets the HIGH factor of a drawish ending.
+const DRAWISH_FULL_AT: i32 = 400;
+const LIGHT_SQUARES: Bitboard = 0x55AA_55AA_55AA_55AA;
+
+/// Three kinds of ending are much harder to win than their score says
+/// (measured on Trinity's own games, 8 December 2026:
+/// measurements/2026-12-08-endings): bishops of opposite colour with
+/// nothing else but pawns; the side the score favours has no pawn; that
+/// side has one pawn and is ahead by one to three points of pieces (a
+/// minor piece up, the exchange up, two minors for a rook). In these, and
+/// only in these, the score is multiplied by a factor that rises from LOW
+/// for a tiny plus to HIGH at +4.00. Every other position is returned
+/// unchanged. A lower score for these endings is also what makes the
+/// search reluctant to trade into them. The published principles: Chess
+/// Programming Wiki, Draw Evaluation (divide the score when the side
+/// ahead has the wrong pieces; be consistent when the weaker side has a
+/// pawn), Material (without pawns a side needs much more to win) and
+/// Bishops of Opposite Colors (scale the pure ending down).
+#[inline(always)]
+pub fn ending_draws(e: i32, b: &Board) -> i32 {
+    let pieces = b.occupied().count_ones();
+    if pieces > 13 {
+        return e;
+    }
+    let few = pieces <= 9;
+    let bishops = b.pieces[BISHOP];
+    let opposite_bishops_alone = (b.pieces[KNIGHT] | b.pieces[ROOK] | b.pieces[QUEEN]) == 0
+        && (bishops & b.colors[WHITE]).count_ones() == 1
+        && (bishops & b.colors[BLACK]).count_ones() == 1
+        && (bishops & LIGHT_SQUARES).count_ones() == 1;
+    let (low, high) = if opposite_bishops_alone {
+        if few { (10, 75) } else { (10, 80) }
+    } else {
+        let favoured = if e >= 0 { b.stm } else { b.stm ^ 1 };
+        let own = b.colors[favoured];
+        match (b.pieces[PAWN] & own).count_ones() {
+            0 if few => (10, 60),
+            1 => {
+                let points = |side: Bitboard| {
+                    9 * (b.pieces[QUEEN] & side).count_ones() as i32
+                        + 5 * (b.pieces[ROOK] & side).count_ones() as i32
+                        + 3 * ((b.pieces[BISHOP] | b.pieces[KNIGHT]) & side).count_ones() as i32
+                };
+                let lead = points(own) - points(b.colors[favoured ^ 1]);
+                if !(1..=3).contains(&lead) {
+                    return e;
+                }
+                if few { (20, 75) } else { (55, 85) }
+            }
+            _ => return e,
+        }
+    };
+    let size = e.abs().min(DRAWISH_FULL_AT);
+    // The factor in 1/40000: low at 0, high at DRAWISH_FULL_AT.
+    let table = low * DRAWISH_FULL_AT + (high - low) * size;
+    let full = 100 * DRAWISH_FULL_AT;
+    let factor = full - tune::END_DRAWS() * (full - table) / 100;
+    (i64::from(e) * i64::from(factor) / i64::from(full)) as i32
+}
+
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
 fn apply_bonus(entry: &mut i16, bonus: i32) {
@@ -353,6 +413,7 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        let raw = ending_draws(raw, b);
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
@@ -1198,4 +1259,106 @@ pub fn search_parallel(searchers: &mut [Searcher], root: &Board, history: &[u64]
 pub fn search_once(searcher: &mut Searcher, root: &Board, history: &[u64], limits: &Limits) -> SearchResult {
     searcher.shared.stop.store(false, Ordering::Relaxed);
     search_parallel(std::slice::from_mut(searcher), root, history, limits)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn board(fen: &str) -> Board {
+        Board::from_fen(fen).unwrap()
+    }
+
+    // Rook and two pawns each, 8 pieces: not one of the three kinds.
+    const ROOKS_2_PAWNS: &str = "8/5pk1/6p1/3R4/5P2/6PK/r7/8 w - - 0 40";
+    // White: rook and three pawns; Black: rook, no pawn. 7 pieces.
+    const THREE_PAWNS_V_NONE: &str = "8/8/4k3/8/8/1PPP4/4K3/R6r w - - 0 1";
+    // Bishops of opposite colour and a pawn each, 6 pieces.
+    const OPPOSITE_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/6B1/8 w - - 0 50";
+    // The same with both bishops on dark squares: one pawn, no piece lead.
+    const SAME_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/5B2/8 w - - 0 50";
+    // Opposite bishops and pawns only, 12 pieces.
+    const OPPOSITE_BISHOPS_12: &str = "6k1/5ppp/3bp3/8/8/4PB2/5PPP/6K1 w - - 0 1";
+    // Opposite bishops and pawns only, 16 pieces: left alone.
+    const OPPOSITE_BISHOPS_16: &str = "6k1/pp3ppp/3bp3/8/8/4PB2/PP3PPP/6K1 w - - 0 1";
+    // The Mythos game after 66...Kxf4: bishop and two knights, no pawn,
+    // against rook and pawn. 8 pieces, Black is the side ahead.
+    const MINORS_V_ROOK: &str = "6R1/1K6/4n3/2b5/2Pn1k2/8/8/8 w - - 0 67";
+    // White: rook, knight and one pawn; Black: rook and two pawns. 8 pieces.
+    const PIECE_UP_ONE_PAWN: &str = "8/5pk1/6p1/8/8/5NPK/r7/3R4 w - - 0 40";
+    // The same kind with 10 pieces (a pair of bishops added).
+    const PIECE_UP_ONE_PAWN_10: &str = "8/3b1pk1/6p1/8/8/3B1NPK/r7/3R4 w - - 0 40";
+    // White: queen and one pawn against rook and pawn: a lead of four.
+    const QUEEN_V_ROOK: &str = "8/5pk1/8/8/8/6PK/r7/3Q4 w - - 0 40";
+
+    #[test]
+    fn ending_draws_leaves_other_positions_alone() {
+        for fen in [None, Some(ROOKS_2_PAWNS), Some(SAME_BISHOPS), Some(OPPOSITE_BISHOPS_16), Some(QUEEN_V_ROOK)] {
+            let b = fen.map_or_else(Board::startpos, board);
+            for e in [-2000, -400, -120, -1, 0, 1, 37, 400, 2000] {
+                assert_eq!(ending_draws(e, &b), e, "{fen:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn ending_draws_knows_opposite_bishops() {
+        // 9 pieces or fewer: 10 rising to 75.
+        let b = board(OPPOSITE_BISHOPS);
+        assert_eq!(ending_draws(400, &b), 300);
+        assert_eq!(ending_draws(-400, &b), -300);
+        assert_eq!(ending_draws(200, &b), 85);
+        assert_eq!(ending_draws(1000, &b), 750);
+        // 10 to 13 pieces: 10 rising to 80.
+        let b = board(OPPOSITE_BISHOPS_12);
+        assert_eq!(ending_draws(400, &b), 320);
+        assert_eq!(ending_draws(100, &b), 27);
+    }
+
+    #[test]
+    fn ending_draws_knows_the_side_without_pawns() {
+        // The score favours the side with three pawns: left alone.
+        let b = board(THREE_PAWNS_V_NONE);
+        assert_eq!(ending_draws(200, &b), 200);
+        // It favours the side without a pawn: 10 rising to 60.
+        assert_eq!(ending_draws(-200, &b), -70);
+        assert_eq!(ending_draws(-400, &b), -240);
+        // The Mythos ending, White to move, Black (the minors) ahead.
+        let b = board(MINORS_V_ROOK);
+        assert_eq!(ending_draws(-540, &b), -324);
+        // Seen from the rook's side it has one pawn and no lead: left alone.
+        assert_eq!(ending_draws(150, &b), 150);
+    }
+
+    #[test]
+    fn ending_draws_knows_one_pawn_with_a_piece_lead() {
+        // 8 pieces: 20 rising to 75.
+        let b = board(PIECE_UP_ONE_PAWN);
+        assert_eq!(ending_draws(400, &b), 300);
+        assert_eq!(ending_draws(200, &b), 95);
+        // The other side has two pawns: left alone when the score favours it.
+        assert_eq!(ending_draws(-200, &b), -200);
+        // 10 pieces: 55 rising to 85.
+        let b = board(PIECE_UP_ONE_PAWN_10);
+        assert_eq!(ending_draws(400, &b), 340);
+        assert_eq!(ending_draws(200, &b), 140);
+    }
+
+    #[test]
+    fn ending_draws_shrinks_but_keeps_sign_and_order() {
+        for fen in [OPPOSITE_BISHOPS, OPPOSITE_BISHOPS_12, MINORS_V_ROOK, PIECE_UP_ONE_PAWN, PIECE_UP_ONE_PAWN_10] {
+            let b = board(fen);
+            for sign in [1, -1] {
+                let mut last = 0;
+                for size in 0..=3000 {
+                    let e = sign * size;
+                    let s = ending_draws(e, &b);
+                    assert!(s.abs() <= e.abs(), "{fen}: {e} grew to {s}");
+                    assert!(s == 0 || s.signum() == e.signum(), "{fen}: {e} changed sign to {s}");
+                    assert!(s.abs() >= last, "{fen}: order broken at {e}");
+                    last = s.abs();
+                }
+            }
+        }
+    }
 }
