@@ -85,4 +85,7 @@ tunables! {
     // Network output scale in hundredths (Scout, 14 November: a network's
     // scale set by the tuner, not by each margin compensating).
     EVAL_SCALE = 120, 90, 150, 4;
+    // How much of the ending table (search.rs, ending_pawns) is applied,
+    // in hundredths: 100 = the table as fitted, 0 = no scaling.
+    END_PAWNS = 100, 0, 100, 10;
 }

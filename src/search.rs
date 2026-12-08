@@ -107,6 +107,57 @@ const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
 const CORR_MAX: i32 = CORR_GRAIN * 32;
 
+/// Ending table: (LOW, HIGH) factors in hundredths by the pawns of the side
+/// the score favours (none, 1, 2, 3, 4 or more).
+const END_UP_TO_9: [(i32, i32); 5] = [(15, 50), (20, 65), (25, 75), (30, 90), (35, 95)];
+const END_10_TO_13: [(i32, i32); 5] = [(40, 70), (50, 80), (55, 85), (55, 90), (45, 100)];
+/// A plus of this size or more gets the HIGH factor.
+const END_FULL_AT: i32 = 400;
+const LIGHT_SQUARES: Bitboard = 0x55AA_55AA_55AA_55AA;
+
+/// With few pieces left a plus is worth less than the same number in the
+/// middlegame, and the less so the fewer pawns the stronger side has
+/// (measured on Trinity's own games, 8 December 2026:
+/// measurements/2026-12-08-endings). The score is multiplied by a factor
+/// that rises from LOW for a tiny plus to HIGH at +4.00, read from a table
+/// by the pieces left and by the pawns of the side the score favours.
+/// Bishops of opposite colour with nothing but pawns have their own pair
+/// at any number of pieces. The published principles: Chess Programming
+/// Wiki, Material (no pawns left makes the ending harder to win), Draw
+/// Evaluation (divide the score when the side ahead has the wrong pieces)
+/// and Bishops of Opposite Colors (scale the pure ending down).
+#[inline(always)]
+pub fn ending_pawns(e: i32, b: &Board) -> i32 {
+    let pieces = b.occupied().count_ones();
+    if pieces > 20 {
+        return e;
+    }
+    let bishops = b.pieces[BISHOP];
+    let opposite_bishops_alone = (b.pieces[KNIGHT] | b.pieces[ROOK] | b.pieces[QUEEN]) == 0
+        && (bishops & b.colors[WHITE]).count_ones() == 1
+        && (bishops & b.colors[BLACK]).count_ones() == 1
+        && (bishops & LIGHT_SQUARES).count_ones() == 1;
+    let (low, high) = if opposite_bishops_alone {
+        match pieces {
+            0..=9 => (10, 55),
+            10..=13 => (10, 60),
+            _ => (25, 60),
+        }
+    } else if pieces <= 13 {
+        let favoured = if e >= 0 { b.stm } else { b.stm ^ 1 };
+        let pawns = (b.pieces[PAWN] & b.colors[favoured]).count_ones().min(4) as usize;
+        if pieces <= 9 { END_UP_TO_9[pawns] } else { END_10_TO_13[pawns] }
+    } else {
+        return e;
+    };
+    let size = e.abs().min(END_FULL_AT);
+    // The factor in 1/40000: low at 0, high at END_FULL_AT.
+    let table = low * END_FULL_AT + (high - low) * size;
+    let full = 100 * END_FULL_AT;
+    let factor = full - tune::END_PAWNS() * (full - table) / 100;
+    (i64::from(e) * i64::from(factor) / i64::from(full)) as i32
+}
+
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
 fn apply_bonus(entry: &mut i16, bonus: i32) {
@@ -353,6 +404,7 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        let raw = ending_pawns(raw, b);
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
@@ -1198,4 +1250,96 @@ pub fn search_parallel(searchers: &mut [Searcher], root: &Board, history: &[u64]
 pub fn search_once(searcher: &mut Searcher, root: &Board, history: &[u64], limits: &Limits) -> SearchResult {
     searcher.shared.stop.store(false, Ordering::Relaxed);
     search_parallel(std::slice::from_mut(searcher), root, history, limits)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn board(fen: &str) -> Board {
+        Board::from_fen(fen).unwrap()
+    }
+
+    // Rook and two pawns each: 8 pieces.
+    const ROOKS_2_PAWNS: &str = "8/5pk1/6p1/3R4/5P2/6PK/r7/8 w - - 0 40";
+    // White has three pawns, Black none: 7 pieces.
+    const THREE_PAWNS_V_NONE: &str = "8/8/4k3/8/8/1PPP4/4K3/R6r w - - 0 1";
+    // Bishops of opposite colour, nothing else but a pawn each: 6 pieces.
+    const OPPOSITE_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/6B1/8 w - - 0 50";
+    // The same with both bishops on dark squares.
+    const SAME_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/5B2/8 w - - 0 50";
+    // Rook, bishop and three pawns each: 12 pieces.
+    const TWELVE: &str = "4r1k1/5ppp/3b4/8/8/6B1/5PPP/4R1K1 w - - 0 1";
+    // Opposite bishops with rooks on, 14 pieces: no scaling.
+    const FOURTEEN_WITH_ROOKS: &str = "4r1k1/1p3ppp/3b4/8/8/5B2/1P3PPP/4R1K1 w - - 0 1";
+    // Opposite bishops and pawns only, 16 pieces.
+    const OPPOSITE_BISHOPS_16: &str = "6k1/pp3ppp/3bp3/8/8/4PB2/PP3PPP/6K1 w - - 0 1";
+
+    #[test]
+    fn ending_pawns_leaves_larger_positions_alone() {
+        for fen in [None, Some(FOURTEEN_WITH_ROOKS)] {
+            let b = fen.map_or_else(Board::startpos, board);
+            for e in [-2000, -400, -120, -1, 0, 1, 37, 400, 2000] {
+                assert_eq!(ending_pawns(e, &b), e);
+            }
+        }
+    }
+
+    #[test]
+    fn ending_pawns_reads_the_table() {
+        // 8 pieces, two pawns for the stronger side: 25 rising to 75.
+        let b = board(ROOKS_2_PAWNS);
+        assert_eq!(ending_pawns(400, &b), 300);
+        assert_eq!(ending_pawns(1000, &b), 750);
+        assert_eq!(ending_pawns(200, &b), 100);
+        assert_eq!(ending_pawns(-200, &b), -100);
+        assert_eq!(ending_pawns(0, &b), 0);
+        // 12 pieces, three pawns for the stronger side: 55 rising to 90.
+        let b = board(TWELVE);
+        assert_eq!(ending_pawns(400, &b), 360);
+        assert_eq!(ending_pawns(-400, &b), -360);
+    }
+
+    #[test]
+    fn ending_pawns_counts_the_stronger_sides_pawns() {
+        let b = board(THREE_PAWNS_V_NONE);
+        // White to move and better: White's three pawns, 30 rising to 90.
+        assert_eq!(ending_pawns(200, &b), 120);
+        // White to move and worse: Black's none, 15 rising to 50.
+        assert_eq!(ending_pawns(-200, &b), -65);
+        // The same position with Black to move: the sides swap.
+        let b = board(&THREE_PAWNS_V_NONE.replace(" w ", " b "));
+        assert_eq!(ending_pawns(200, &b), 65);
+        assert_eq!(ending_pawns(-200, &b), -120);
+    }
+
+    #[test]
+    fn ending_pawns_knows_opposite_bishops() {
+        // Pure opposite bishops, 6 pieces: 10 rising to 55.
+        let b = board(OPPOSITE_BISHOPS);
+        assert_eq!(ending_pawns(400, &b), 220);
+        assert_eq!(ending_pawns(200, &b), 65);
+        // Same-coloured bishops use the ordinary table (one pawn: 20 to 65).
+        let b = board(SAME_BISHOPS);
+        assert_eq!(ending_pawns(400, &b), 260);
+        // Pure opposite bishops with 16 pieces: 25 rising to 60.
+        let b = board(OPPOSITE_BISHOPS_16);
+        assert_eq!(ending_pawns(400, &b), 240);
+        assert_eq!(ending_pawns(100, &b), 33);
+    }
+
+    #[test]
+    fn ending_pawns_shrinks_but_keeps_sign_and_order() {
+        for fen in [ROOKS_2_PAWNS, THREE_PAWNS_V_NONE, OPPOSITE_BISHOPS, SAME_BISHOPS, TWELVE, OPPOSITE_BISHOPS_16] {
+            let b = board(fen);
+            let mut last = ending_pawns(-3001, &b);
+            for e in -3000..=3000 {
+                let s = ending_pawns(e, &b);
+                assert!(s.abs() <= e.abs(), "{fen}: {e} grew to {s}");
+                assert!(s == 0 || s.signum() == e.signum(), "{fen}: {e} changed sign to {s}");
+                assert!(s >= last, "{fen}: order broken at {e}");
+                last = s;
+            }
+        }
+    }
 }
