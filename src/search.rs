@@ -305,7 +305,10 @@ impl Searcher {
             let inc_part = if self.low_clock { l.inc / 2 } else { l.inc * 3 / 4 };
             let base = match l.movestogo {
                 Some(mtg) => t / (mtg.clamp(1, 50) + 1) + inc_part,
-                None => t / 25 + inc_part,
+                // A twentieth of the clock a move (25 until December 2026):
+                // her tournament games left time unused that her opponents
+                // spent between moves 16 and 80.
+                None => t / 20 + inc_part,
             };
             self.soft_ms = base.min(t / 2).max(1);
             self.hard_ms = (base * 3).min(t * 3 / 5).max(1);
