@@ -198,3 +198,13 @@ Trinity's score runs far above what the position is worth.
   Trinity 46% (7th of 12); GOOB 46%, Mythos 44%, Lucerna 38%, Rarog 34%,
   Stardust 30%. Heimdall (CCRL 3564) at 58% puts the top half of this
   field above the rank-50 line.
+- CCRL 40/15 list of 8 December (Ayman's screenshot, 9 December 10:14
+  am): Trinity 1.2.0's first entry, 3472 +113/-113 on 14 games (42.9%,
+  opponents averaging 39 higher, about 3511), next to akimbo 1.0.0 3473.
+  These are the tournament's first 14 games (6/14). 14 games: not
+  evidence against our estimate (about 3562) yet. Same list: 1.0.0 3512
+  (484 games, rank 83-84), JustBot 0.6.0 3601 (rank 38), Heimdall 3564
+  (rank 59). Stardust Quasar 1.1.0, Rarog 2.8.0, Lucerna 2.0, Mythos
+  2.0.0, GOOB 3.0, Luminex 6.7.0, Arasan 26.1, Igel 3.9.0 and Pacer-Zero
+  not seen in the list's first 552 ranks (new versions; older: Arasan
+  25.2 3584, Igel 3.7.0 3607, Mythos 1.0.0 3409, GOOB 2.1 3212).
