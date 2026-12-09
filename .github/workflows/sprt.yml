@@ -130,6 +130,15 @@ jobs:
             echo "illegal_moves=$(grep -c '^Finished game.*illegal move' play.log || true)"
             echo "crashes=$(grep -cE '^Finished game.*(disconnects|stalls)' play.log || true)"
             cat bench.txt
+            # How the games ended: stopped early on the engines' printed
+            # scores ("by adjudication") or played out, for each result.
+            awk '/^Finished game/ {
+                   dev_white = ($0 ~ /\(dev vs base\)/); stopped = ($0 ~ /by adjudication/)
+                   if ($0 ~ /: 1\/2-1\/2/) who = "draws"
+                   else who = ((($0 ~ /: 1-0/) == dev_white) ? "dev_wins" : "base_wins")
+                   n[who (stopped ? "_stopped" : "_played")]++ }
+                 END { split("dev_wins base_wins draws", w, " ")
+                       for (i = 1; i <= 3; i++) { print "ends_" w[i] "_stopped=" n[w[i] "_stopped"] + 0; print "ends_" w[i] "_played=" n[w[i] "_played"] + 0 } }' play.log
           } > "job-$JOB.txt"
           cat "job-$JOB.txt"
 
@@ -175,6 +184,12 @@ jobs:
         run: |
           read -r ELO0 ELO1 <<< "$BOUNDS"
           python3 -I scripts/sprt_combine.py results "$DEV" "$BASE" "$TC" "$ELO0" "$ELO1" "$JOBS"
+          # How this run's games ended (added up over its jobs; an earlier
+          # run's games are in that run's own result file).
+          ends() { cat results/games-*/job-*.txt 2>/dev/null | awk -F= -v k="ends_$1" '$1 == k { n += $2 } END { print n + 0 }'; }
+          if grep -qs '^ends_' results/games-*/job-*.txt; then
+            echo "How this run's games ended (stopped early on the printed scores / played out): $DEV won $(ends dev_wins_stopped) / $(ends dev_wins_played); $BASE won $(ends base_wins_stopped) / $(ends base_wins_played); draws $(ends draws_stopped) / $(ends draws_played)" >> result.txt
+          fi
           # Also as a notice: readable through GitHub's API, not only on the page.
           echo "::notice title=SPRT result::$(sed ':a;N;$!ba;s/\n/%0A/g' result.txt)"
           {
