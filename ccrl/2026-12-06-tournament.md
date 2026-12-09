@@ -183,3 +183,18 @@ Trinity's score runs far above what the position is worth.
   win was there.
 - Count check: every opponent met twice, Mythos three times (round 3 began
   at #135); no game missing.
+
+## Games 140, 145, 150 (9 December; live 141, 146, 151): draw, draw, WIN; 12/26
+- #140 Trinity - Rarog, draw at move 34: a sharp book line (Nimzo with
+  5.Qb3 ... g5) that both sides played into a perpetual check; referee
+  level from move 19.
+- #145 Trinity - JustBot, draw at move 80. One slip (31.Kh2, 0.40; White
+  -0.6 at worst), JustBot gave a little back (26...Ne8, 0.32); level from
+  move 43, a knight ending.
+- #150 Trinity - Stardust Quasar, WIN at move 56 (adjudicated). Ahead
+  from the book (referee +0.7), steady build-up, a-pawn to a7, +5.
+- Live standings (advisor's tally of the pasted list, 26 games each):
+  Pacer-Zero 69%; JustBot, Igel 60%; Luminex, Arasan, Heimdall 58%;
+  Trinity 46% (7th of 12); GOOB 46%, Mythos 44%, Lucerna 38%, Rarog 34%,
+  Stardust 30%. Heimdall (CCRL 3564) at 58% puts the top half of this
+  field above the rank-50 line.
