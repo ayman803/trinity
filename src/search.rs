@@ -48,6 +48,9 @@ pub struct Limits {
     pub movestogo: Option<u64>,
     pub infinite: bool,
     pub move_overhead: u64,
+    /// Print the score the search plays by, not the ending-corrected one
+    /// (UCI option RawScore).
+    pub raw_score: bool,
 }
 
 /// State shared by all search threads.
@@ -106,6 +109,72 @@ const CORR_SIZE: usize = 16_384;
 const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
 const CORR_MAX: i32 = CORR_GRAIN * 32;
+
+/// Table for the PRINTED score in endings: (LOW, HIGH) factors in
+/// hundredths by the pawns of the side the score favours (none, 1, 2, 3,
+/// 4 or more).
+const SHOWN_UP_TO_9: [(i32, i32); 5] = [(15, 50), (20, 65), (25, 75), (30, 90), (35, 95)];
+const SHOWN_10_TO_13: [(i32, i32); 5] = [(40, 70), (50, 80), (55, 85), (55, 90), (45, 100)];
+/// A plus of this size or more gets the HIGH factor.
+const SHOWN_FULL_AT: i32 = 400;
+const LIGHT_SQUARES: Bitboard = 0x55AA_55AA_55AA_55AA;
+
+/// The score Trinity shows for a position, given the score her search
+/// plays by. With few pieces left a plus wins less often than the same
+/// number in the middlegame, and the less so the fewer pawns the stronger
+/// side has (measured on her own games, 8 December 2026:
+/// measurements/2026-12-08-endings). So the number shown is multiplied by
+/// a factor that rises from LOW for a tiny plus to HIGH at +4.00, read
+/// from a table by the pieces on the board and the pawns of the side the
+/// score favours; bishops of opposite colour with nothing but pawns have
+/// their own pair. Only the printed number changes: the search, the hash
+/// table and every move use the score as it was (putting the same table
+/// inside the search was tested and did not make her play better). The
+/// published principles: Chess Programming Wiki, Material, Draw
+/// Evaluation and Bishops of Opposite Colors.
+pub fn shown_score(score: i32, root: &Board) -> i32 {
+    let pieces = root.occupied().count_ones();
+    if pieces > 20 {
+        return score;
+    }
+    let bishops = root.pieces[BISHOP];
+    let opposite_bishops_alone = (root.pieces[KNIGHT] | root.pieces[ROOK] | root.pieces[QUEEN]) == 0
+        && (bishops & root.colors[WHITE]).count_ones() == 1
+        && (bishops & root.colors[BLACK]).count_ones() == 1
+        && (bishops & LIGHT_SQUARES).count_ones() == 1;
+    let (low, high) = if opposite_bishops_alone {
+        match pieces {
+            0..=9 => (10, 55),
+            10..=13 => (10, 60),
+            _ => (25, 60),
+        }
+    } else if pieces <= 13 {
+        let favoured = if score >= 0 { root.stm } else { root.stm ^ 1 };
+        let pawns = (root.pieces[PAWN] & root.colors[favoured]).count_ones().min(4) as usize;
+        if pieces <= 9 { SHOWN_UP_TO_9[pawns] } else { SHOWN_10_TO_13[pawns] }
+    } else {
+        return score;
+    };
+    let size = score.abs().min(SHOWN_FULL_AT);
+    // The factor in 1/40000: low at 0, high at SHOWN_FULL_AT.
+    let factor = low * SHOWN_FULL_AT + (high - low) * size;
+    (i64::from(score) * i64::from(factor) / i64::from(100 * SHOWN_FULL_AT)) as i32
+}
+
+/// The `score` part of an info line. Mates and tablebase results are
+/// printed as they are; `raw` (UCI option RawScore) prints every score as
+/// the search has it.
+fn score_text(score: i32, root: &Board, raw: bool) -> String {
+    if score.abs() >= MATE_BOUND {
+        let plies = MATE - score.abs();
+        let moves = (plies + 1) / 2;
+        format!("mate {}", if score > 0 { moves } else { -moves })
+    } else if raw || score.abs() >= TB_BOUND {
+        format!("cp {score}")
+    } else {
+        format!("cp {}", shown_score(score, root))
+    }
+}
 
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
@@ -1070,7 +1139,7 @@ impl Searcher {
             if self.id == 0 {
                 self.flush_nodes();
                 if !self.silent {
-                    self.print_info(depth, score);
+                    self.print_info(root, depth, score);
                 }
                 // Soft limits: don't start an iteration we can't finish.
                 // Think longer when the best move keeps changing, when the
@@ -1109,16 +1178,10 @@ impl Searcher {
         result
     }
 
-    fn print_info(&self, depth: i32, score: i32) {
+    fn print_info(&self, root: &Board, depth: i32, score: i32) {
         let ms = self.elapsed_ms().max(1);
         let nodes = self.shared.nodes.load(Ordering::Relaxed);
-        let score_str = if score.abs() >= MATE_BOUND {
-            let plies = MATE - score.abs();
-            let moves = (plies + 1) / 2;
-            format!("mate {}", if score > 0 { moves } else { -moves })
-        } else {
-            format!("cp {score}")
-        };
+        let score_str = score_text(score, root, self.limits.raw_score);
         let pv: Vec<String> = self.pv[0][..self.pv_len[0]].iter().map(|m| m.to_uci()).collect();
         println!(
             "info depth {depth} seldepth {} score {score_str} nodes {nodes} nps {} hashfull {} time {ms} pv {}",
@@ -1198,4 +1261,117 @@ pub fn search_parallel(searchers: &mut [Searcher], root: &Board, history: &[u64]
 pub fn search_once(searcher: &mut Searcher, root: &Board, history: &[u64], limits: &Limits) -> SearchResult {
     searcher.shared.stop.store(false, Ordering::Relaxed);
     search_parallel(std::slice::from_mut(searcher), root, history, limits)
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn board(fen: &str) -> Board {
+        Board::from_fen(fen).unwrap()
+    }
+
+    // Rook and two pawns each: 8 pieces.
+    const ROOKS_2_PAWNS: &str = "8/5pk1/6p1/3R4/5P2/6PK/r7/8 w - - 0 40";
+    // White has three pawns, Black none: 7 pieces.
+    const THREE_PAWNS_V_NONE: &str = "8/8/4k3/8/8/1PPP4/4K3/R6r w - - 0 1";
+    // Bishops of opposite colour, nothing else but a pawn each: 6 pieces.
+    const OPPOSITE_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/6B1/8 w - - 0 50";
+    // The same with both bishops on dark squares.
+    const SAME_BISHOPS: &str = "8/4k3/3b4/2p5/2P5/4K3/5B2/8 w - - 0 50";
+    // Rook, bishop and three pawns each: 12 pieces.
+    const TWELVE: &str = "4r1k1/5ppp/3b4/8/8/6B1/5PPP/4R1K1 w - - 0 1";
+    // Opposite bishops with rooks on, 14 pieces: shown as it is.
+    const FOURTEEN_WITH_ROOKS: &str = "4r1k1/1p3ppp/3b4/8/8/5B2/1P3PPP/4R1K1 w - - 0 1";
+    // Opposite bishops and pawns only, 16 pieces.
+    const OPPOSITE_BISHOPS_16: &str = "6k1/pp3ppp/3bp3/8/8/4PB2/PP3PPP/6K1 w - - 0 1";
+
+    #[test]
+    fn shown_score_leaves_larger_positions_alone() {
+        for fen in [None, Some(FOURTEEN_WITH_ROOKS)] {
+            let b = fen.map_or_else(Board::startpos, board);
+            for e in [-2000, -400, -120, -1, 0, 1, 37, 400, 2000] {
+                assert_eq!(shown_score(e, &b), e);
+            }
+        }
+    }
+
+    #[test]
+    fn shown_score_reads_the_table() {
+        // 8 pieces, two pawns for the stronger side: 25 rising to 75.
+        let b = board(ROOKS_2_PAWNS);
+        assert_eq!(shown_score(400, &b), 300);
+        assert_eq!(shown_score(1000, &b), 750);
+        assert_eq!(shown_score(200, &b), 100);
+        assert_eq!(shown_score(-200, &b), -100);
+        assert_eq!(shown_score(0, &b), 0);
+        // 12 pieces, three pawns for the stronger side: 55 rising to 90.
+        let b = board(TWELVE);
+        assert_eq!(shown_score(400, &b), 360);
+        assert_eq!(shown_score(-400, &b), -360);
+    }
+
+    #[test]
+    fn shown_score_counts_the_stronger_sides_pawns() {
+        let b = board(THREE_PAWNS_V_NONE);
+        // White to move and better: White's three pawns, 30 rising to 90.
+        assert_eq!(shown_score(200, &b), 120);
+        // White to move and worse: Black's none, 15 rising to 50.
+        assert_eq!(shown_score(-200, &b), -65);
+        // The same position with Black to move: the sides swap.
+        let b = board(&THREE_PAWNS_V_NONE.replace(" w ", " b "));
+        assert_eq!(shown_score(200, &b), 65);
+        assert_eq!(shown_score(-200, &b), -120);
+    }
+
+    #[test]
+    fn shown_score_knows_opposite_bishops() {
+        // Pure opposite bishops, 6 pieces: 10 rising to 55.
+        let b = board(OPPOSITE_BISHOPS);
+        assert_eq!(shown_score(400, &b), 220);
+        assert_eq!(shown_score(200, &b), 65);
+        // Same-coloured bishops use the ordinary table (one pawn: 20 to 65).
+        let b = board(SAME_BISHOPS);
+        assert_eq!(shown_score(400, &b), 260);
+        // Pure opposite bishops with 16 pieces: 25 rising to 60.
+        let b = board(OPPOSITE_BISHOPS_16);
+        assert_eq!(shown_score(400, &b), 240);
+        assert_eq!(shown_score(100, &b), 33);
+    }
+
+    #[test]
+    fn shown_score_shrinks_but_keeps_sign_and_order() {
+        for fen in [ROOKS_2_PAWNS, THREE_PAWNS_V_NONE, OPPOSITE_BISHOPS, SAME_BISHOPS, TWELVE, OPPOSITE_BISHOPS_16] {
+            let b = board(fen);
+            let mut last = shown_score(-3001, &b);
+            for e in -3000..=3000 {
+                let s = shown_score(e, &b);
+                assert!(s.abs() <= e.abs(), "{fen}: {e} grew to {s}");
+                assert!(s == 0 || s.signum() == e.signum(), "{fen}: {e} changed sign to {s}");
+                assert!(s >= last, "{fen}: order broken at {e}");
+                last = s;
+            }
+        }
+    }
+
+    #[test]
+    fn score_text_changes_only_ordinary_ending_scores() {
+        let ending = board(ROOKS_2_PAWNS);
+        let start = Board::startpos();
+        // An ordinary score in an ending is shown lower; raw shows it as it is.
+        assert_eq!(score_text(400, &ending, false), "cp 300");
+        assert_eq!(score_text(400, &ending, true), "cp 400");
+        assert_eq!(score_text(-200, &ending, false), "cp -100");
+        // The middlegame is never changed.
+        assert_eq!(score_text(137, &start, false), "cp 137");
+        // Mates are printed as mates, with the same distance.
+        assert_eq!(score_text(MATE - 5, &ending, false), "mate 3");
+        assert_eq!(score_text(-(MATE - 4), &ending, false), "mate -2");
+        assert_eq!(score_text(MATE - 5, &ending, true), "mate 3");
+        // Tablebase results keep their number.
+        assert_eq!(score_text(TB_WIN - 12, &ending, false), format!("cp {}", TB_WIN - 12));
+        assert_eq!(score_text(-(TB_WIN - 12), &ending, false), format!("cp {}", -(TB_WIN - 12)));
+        assert_eq!(score_text(TB_BOUND, &ending, false), format!("cp {TB_BOUND}"));
+    }
 }

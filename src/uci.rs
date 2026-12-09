@@ -27,6 +27,7 @@ pub struct Engine {
     hash_mb: usize,
     threads: usize,
     move_overhead: u64,
+    raw_score: bool,
 }
 
 impl Engine {
@@ -42,6 +43,7 @@ impl Engine {
             hash_mb,
             threads: 1,
             move_overhead: 30,
+            raw_score: false,
         }
     }
 
@@ -81,6 +83,9 @@ impl Engine {
                 println!("option name Threads type spin default 1 min 1 max 1024");
                 println!("option name Move Overhead type spin default 30 min 0 max 5000");
                 println!("option name SyzygyPath type string default <empty>");
+                // Off: endings are shown with the corrected (lower) score.
+                // On: every score is printed as the search plays by it.
+                println!("option name RawScore type check default false");
                 #[cfg(feature = "tune")]
                 for (name, default, min, max, _) in crate::tune::LIST {
                     println!("option name {name} type spin default {default} min {min} max {max}");
@@ -162,6 +167,7 @@ impl Engine {
                     self.move_overhead = ms.min(5000);
                 }
             }
+            "rawscore" => self.raw_score = value.eq_ignore_ascii_case("true"),
             #[cfg(feature = "tune")]
             _ if value.parse::<i32>().is_ok_and(|v| crate::tune::set(&name, v)) => {}
             _ => println!("info string unknown option: {name}"),
@@ -193,7 +199,8 @@ impl Engine {
 
     fn go(&mut self, tokens: &[&str]) {
         self.wait();
-        let mut limits = Limits { move_overhead: self.move_overhead, ..Limits::default() };
+        let mut limits =
+            Limits { move_overhead: self.move_overhead, raw_score: self.raw_score, ..Limits::default() };
         let num = |i: usize| tokens.get(i + 1).and_then(|v| v.parse::<i64>().ok()).map(|v| v.max(0) as u64);
         let us = self.board.stm;
         for (i, &t) in tokens.iter().enumerate() {
