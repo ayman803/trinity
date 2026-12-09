@@ -486,8 +486,22 @@ repository; he pastes results to it. Two standing rules for every agent:
    or Elo with its +/- margin, the number of games or pairs, the time
    control, the bounds if it is a test, and what changed between the two
    builds. Ayman pastes that block to the referee as it is.
-2. `referee/trinity-facts.md` is a one-page sheet of rules and verified
-   facts only (no plans, forecasts or conclusions) for the referee's
-   project. Any agent updates it when a rule changes, a fact changes
-   (a new CCRL rating, a merge), or the referee is found to have a fact
-   wrong, with a dated line in its corrections log.
+2. The fact sheet lives in the private repository `ayman803/referee`
+   (`facts/trinity-facts.md`): rules and verified facts only (no plans,
+   forecasts or conclusions). Any agent updates it when a rule changes, a
+   fact changes (a new CCRL rating, a merge), or the referee is found to
+   have a fact wrong, with a dated line in its corrections log.
+3. The drop (Ayman, 9 December 2026, from the referee's setup note):
+   `ayman803/referee` holds `facts/`, `inbox/` and `verdicts/`; its
+   README.md is the format. For every test result the team acts on
+   (a merge, a close, a stop) and for every number before it goes public,
+   the agent that acts puts one item in `inbox/`
+   (`YYYY-MM-DD-trinity-short-name.md`: claim or question, raw numbers,
+   where it's headed; no reasoning). The Session does it for merges and
+   closes, the morning check-in for overnight calibrations, Scout for its
+   own measurements, the advisor for anything headed to Ayman's posts.
+   Attach the repository with add_repo (owner ayman803, repo referee,
+   access push) when needed. Never write in `verdicts/`: only the
+   referee does (commits starting "Referee:"); a check there flags
+   breaches. Verdicts are advice; read new ones before acting on the same
+   result, and nothing changes without Ayman's OK.
