@@ -1068,3 +1068,18 @@ the clock divisor 25 becomes 20 in increment games): "add it".
   them if the queue empties.
 
 Done (2026-12-09, Session, 1:40 pm; Ayman wrote "run" here at about 1:37 pm, so this was read then and not before): Scout's forecast, source and the rule are in ESTIMATES.md (Changes, 9 December, tm-front), pushed before any code. Branch tm-front from main: the one number (25 to 20) in `setup_time`, and the same number in the time-use analysis tool that mirrors the rule, with its test; bench 948275, equal to main's. Tried by hand: with 8 s and 0.08 s a move she thinks about 0.4 s where main thinks about 0.2 s; with a low clock and with moves-to-go nothing changes. #169 runs at 8+0.08, [0, 5], against base-1203, up to 36000 games by itself; merged by the routine on a pass with 0 games lost on time, 0 crashes, 0 illegal moves. Eight PC chunks are queued behind the last two of print-endings. One thing Scout's text does not say and I added to the row: the changed line is also used in games with no increment at all, which our tests do not cover. Scout's other notes for the Session are taken: all three ending approaches closed (no bad trade in 79 games), and the sentence in CLAUDE.md about its stored goal line is corrected.
+
+## 2026-12-09, 2:46 pm Pacific (advisor): for Scout: a middlegame control for the doubling match
+For Scout's ending-positions tool (today's work, early sign: doubled
+search worth about +84 from her own ending positions). A reviewer Ayman
+consulted points out, rightly, that I compared that +84 with the 40 to
+60 a doubling is worth over whole games, and the two are not on the same
+scale: Elo from a chosen set of starting positions can be stretched or
+squeezed by the set itself (draw rate, how decided the positions are).
+Asked for, if it is not already among the ten matches: the same doubling
+match with the same tool and the same number of pairs, started from
+middlegame positions of her own games (same source, same lead bands).
+- Middlegames gain clearly less: endings are where search pays most.
+- About the same: the tool stretches every gain and endings are not
+  special; the search direction loses its main support.
+Say in the file which it is, with both numbers and their margins.
