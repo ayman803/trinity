@@ -475,3 +475,19 @@ Standing parts of that setup that still apply:
 - Disk budget for training: about 200 GB. Training data takes 32 GB per
   billion positions, plus about 52 GB for shuffling and spare.
 - The big1024 checkpoints are never deleted (reference run).
+
+## Visiting Referee (owner, 9 December 2026)
+
+Ayman consults an independent referee chat that does not read this
+repository; he pastes results to it. Two standing rules for every agent:
+1. Every test or match report to Ayman (the Session's replies, Scout's
+   files, the check-in, the phone summary, the advisor) ends with a
+   "Raw numbers" block, one line per result: wins/losses/draws, the score
+   or Elo with its +/- margin, the number of games or pairs, the time
+   control, the bounds if it is a test, and what changed between the two
+   builds. Ayman pastes that block to the referee as it is.
+2. `referee/trinity-facts.md` is a one-page sheet of rules and verified
+   facts only (no plans, forecasts or conclusions) for the referee's
+   project. Any agent updates it when a rule changes, a fact changes
+   (a new CCRL rating, a merge), or the referee is found to have a fact
+   wrong, with a dated line in its corrections log.

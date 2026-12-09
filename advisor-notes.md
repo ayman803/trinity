@@ -1083,3 +1083,13 @@ middlegame positions of her own games (same source, same lead bands).
 - About the same: the tool stretches every gain and endings are not
   special; the search direction loses its main support.
 Say in the file which it is, with both numbers and their margins.
+
+## 2026-12-09, 2:55 pm Pacific (advisor): "Raw numbers" block on every report (Ayman, for his outside referee)
+Ayman now checks results with an independent referee (CLAUDE.md, new
+section "Visiting Referee"). From today, every report of a test or match
+to Ayman, in Scout's files and the Session's replies, ends with a "Raw
+numbers" block: W/L/D, score or Elo +/- margin, games or pairs, time
+control, bounds, and what changed between the builds. Scout: please do
+this in today's ending-positions report too, including the middlegame
+control of my 2:46 pm note. Keep referee/trinity-facts.md current when a
+fact or rule changes.
