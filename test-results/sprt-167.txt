@@ -1,0 +1,13 @@
+SPRT test #167, finished 2026-12-09 19:25 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48335208576 (run id 48335208576)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: print-endings (bench 948275) vs base-1203 (bench 948275), tc 8+0.08, bounds [-4, 1]
+Games: 9000, Wins: 2040, Losses: 2005, Draws: 4955, Points: 4517.5 (50.19 %)
+Ptnml(0-2): [26, 1022, 2366, 1063, 23]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 1.35 +/- 3.61, nElo: 2.68 +/- 7.18
+LLR: 1.56 (-2.94, 2.94) [-4.00, 1.00]
+How this run's games ended (stopped early on the printed scores / played out): print-endings won 2040 / 0; base-1203 won 2005 / 0; draws 2788 / 2167
+Continues by itself: the next run starts now (cap 36000 games; played so far 9000).
