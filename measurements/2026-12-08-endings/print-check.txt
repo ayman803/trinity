@@ -1,0 +1,41 @@
+Candidate print-endings (branch print-endings, commit 09fdcc6, bench 948275 = main's) checked before any game, 9 December 2026.
+
+(1) Moves unchanged: 100 endings and 100 middlegames from the held-out games, each searched to depth 14 by main and by the candidate:
+    positions: 100 endings (13 pieces or fewer), 100 middlegames; depth 14
+    RawScore on: positions whose whole output equals main's (clock fields apart): 200 of 200
+    default: same best move as main: 200 of 200
+    default: whole output equal to main's except the number after 'score cp': 200 of 200
+    default: positions where a printed score differs from main's: endings 98 of 100, middlegames 0 of 100
+
+(2) Printed numbers against results, unseen half of the held-out endings, the candidate's own printed score at 20,000 nodes ('before' = its error; the table given is 'no change'):
+yardstick: 42201 middlegame positions
+pieces  pawns       n  LOW / HIGH    too high on the unseen half: before -> after   (by size of plus: small / middle / large, after)
+6-9     0         541  100 / 100      +2.5 ->  +2.5    (+4 /   . / +1)
+6-9     1        2226  100 / 100      -0.7 ->  -0.7    (-1 / -1 / -0)
+6-9     2        3817  100 / 100      -0.4 ->  -0.4    (+0 / -2 / -1)
+6-9     3        1735  100 / 100      +1.1 ->  +1.1    (+3 / -1 / -1)
+6-9     ocb       370  100 / 100      +3.2 ->  +3.2    (+5 /   . /   .)
+10-13   1         376  100 / 100      +1.2 ->  +1.2    (+3 /   . / +1)
+10-13   2        2361  100 / 100      -0.1 ->  -0.1    (-1 / -2 / +1)
+10-13   3        5419  100 / 100      +0.3 ->  +0.3    (+1 / -1 / +0)
+10-13   4+       4953  100 / 100      +1.2 ->  +1.2    (+1 / +1 / +1)
+10-13   ocb       381  100 / 100      +0.8 ->  +0.8    (+1 /   . /   .)
+14-17   2         333  100 / 100      -0.6 ->  -0.6    (+3 / -5 / -1)
+14-17   3        2192  100 / 100      +0.6 ->  +0.6    (+2 / -1 / -0)
+14-17   4+      13044  100 / 100      +1.6 ->  +1.6    (+3 / +1 / -0)
+
+    The tournament endings (78 CCRL games), each engine at 300,000 nodes:
+positions with every score: 1412
+
+By the size of the score Trinity printed in the game (means, in pawns, from the side it favoured)
+                     n   scored   printed    main-300k print-ending      referee
++0.5 to +1.5       190      50%     +0.82        +1.07        +0.50        +0.15
++1.5 to +3.0       149      57%     +2.44        +2.29        +1.45        +0.57
++3.0 to +6.0       183      65%     +4.19        +3.75        +2.38        +0.88
++6.0 or more        70     100%    +11.62        +9.34        +8.51        +3.94
+
+Where she printed 1.5 or more for either side, by pieces left
+                     n   scored   printed    main-300k print-ending      referee
+6 to 9 pieces      245      59%     +4.79        +4.53        +3.10        +1.17
+10 to 13 pieces    157      83%     +4.90        +3.64        +3.11        +1.49
+
