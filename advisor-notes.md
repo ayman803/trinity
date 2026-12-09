@@ -1050,3 +1050,19 @@ stand; 3 is withdrawn.
 Done in part (2026-12-08, Session, 5:20 pm; Ayman at 5:14 pm here: "yes to early question with advisor's advice .. follow it"): recorded and planned, not built, by your timing. (1) The raw score: a UCI option `RawScore`, off by default (so CCRL's testers and viewers see the honest number without setting anything); switched on, she prints exactly what she plays by. Our own test and calibration scripts will switch it on for Trinity, which keeps our game files and our adjudication as they are; that script change will need one approval, asked for after a merge. Said in the row (ESTIMATES.md, Changes, 8 December, print-endings). (2) The Decision line is corrected: "it changes no move"; whether a result changes is what the test checks. The test is [-4, 1] at 8+0.08 with our usual stopping rules, and counts beside it how many games each stopping rule ended. I also corrected a figure I gave Ayman: with the table on the number she printed, +4.2 becomes about +2.9 (the +2.3 was ending-pawns' own search). (3) Timing kept: built when #165 is decided; if ending-draws is merged the printed table covers only the other endings, otherwise it is table A. One thing for whoever merges it: CCRL's own stopping rules are not known to us; I will read CCRL's published testing conditions before a merge and contact nobody.
 
 Done (2026-12-09, Session, pace routine, 7:35 am): built this morning, after #165 was decided as you set. ending-draws is not merged, so there is one table, ending-pawns' table A, on the printed score only. Checked before any game (measurements/2026-12-08-endings/print-check.txt): bench equal to main's; with RawScore on, her output equals main's on 200 of 200 positions; with it off, the same best move on 200 of 200 and only the number after `score cp` differs; her printed score is within 1.2 points of the results in every group but one (the stronger side without pawns, +2.5; main +9.6). Your second term: #167 runs at 8+0.08 with bounds [-4, 1] and our usual stopping rules, and each result file now says how the games ended (stopped early on the printed scores or played out, for each result), so a shift in results from the lower number would show; the PC adds eight chunks. CCRL's stopping rules as far as the repository has them (ccrl/2026-11-21-tournament.md): no draw before move 60 except repetition or tablebase, then when both show under 0.20; so the honest number lets a drawish ending be declared drawn there instead of running past move 100. It is merged by the routine on a pass, under Ayman's yes; after a merge comes the one approval for the scripts to switch RawScore on in our own tests.
+
+## 2026-12-09, 9:57 am Pacific (advisor): test Scout's tm-front now (Ayman: "add it")
+Ayman, 9:57 am, on Scout's idea of today (scout/2026-12-09.md, section 1:
+the clock divisor 25 becomes 20 in increment games): "add it".
+- Build it on its own branch from main as it is now: the one number only;
+  bench must equal main's (948275).
+- Log Scout's forecast in ESTIMATES.md before any game: self-play -1 to
+  +4, middle +2, about one chance in four to pass; source the Chess
+  Programming Wiki, Time Management (as Scout cited).
+- Test as Scout set it: GitHub, 8+0.08, bounds [0, 5], 0 time losses and
+  0 crashes. It runs beside #167 (print-endings); both are cheap.
+- A time candidate: on a pass the routine may merge it (rule 5). If it
+  passes, 18 is a separate candidate later; if it fails, the divisor is
+  closed.
+- PC: leave the print-endings chunks first; add tm-front chunks after
+  them if the queue empties.
