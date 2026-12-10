@@ -1,0 +1,28 @@
+games of Trinity with a result: 82
+
+How long both printed scores had been under 0.20 (from move 60 on) when each drawn game stopped, in plies:
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 4, 4, 4, 4, 4, 6, 8, 9, 10, 11, 11, 12, 14, 14, 14, 15, 17, 17, 18, 18, 20, 20, 20, 21, 22, 23, 24, 25, 25, 31, 33, 39, 39, 41, 42, 42, 44, 48
+
+rule length  2 plies: with the printed scores it contradicts 42 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (161 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length  4 plies: with the printed scores it contradicts 37 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (156 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length  6 plies: with the printed scores it contradicts 36 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (151 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length  8 plies: with the printed scores it contradicts 34 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (146 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length 10 plies: with the printed scores it contradicts 30 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (141 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length 12 plies: with the printed scores it contradicts 29 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (136 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length 16 plies: with the printed scores it contradicts 23 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (143 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
+
+rule length 20 plies: with the printed scores it contradicts 15 real games (stops them before they really ended);
+    with the corrected score: 5 games end sooner (133 moves saved in all); results changed: 0 (wins turned into draws: 0, losses turned into draws: 0)
