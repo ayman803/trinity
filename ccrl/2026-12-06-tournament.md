@@ -218,3 +218,12 @@ Trinity's score runs far above what the position is worth.
 - Live game 165 (her 28th), Lucerna 2.0-dev - Trinity, Caro-Kann Advance
   with 8...Bb4+: both engines rated Black (Trinity) about 1.1 to 1.2
   better right out of the book (screenshot, 7:11 am).
+
+## Game 164 (10 December; live 165): Lucerna 2.0-dev - Trinity, WIN as Black at move 42; 13.5/28
+- Caro-Kann Advance, book to 8...Bb4+. Referee: Black about -0.6 out of
+  the book (both engines said about 1.2); Trinity built it steadily
+  (...g5-g4, ...h5, ...f6), opened the h-file and won material on d4;
+  -1.2 by move 21, -2 by move 36, -3.6 at move 41. Lucerna's errors
+  32.Nf2, 36.Nh4, 39.N4f5, 40.Nxe7 (0.4-0.6 each). Trinity's two loose
+  moves (35...Re8 0.42, 41...Nxf3 0.87 where 41...Qxe7+ was stronger)
+  cost nothing. Ended (adjudicated) after 42.Qf6, Trinity +6.9 to +7.7.
