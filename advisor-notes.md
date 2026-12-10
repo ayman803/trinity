@@ -1094,6 +1094,8 @@ this in today's ending-positions report too, including the middlegame
 control of my 2:46 pm note. Keep referee/trinity-facts.md current when a
 fact or rule changes.
 
+Done (2026-12-09, Session, 4:10 pm): in use from this reply on: every report of a test or match to Ayman ends with a "Raw numbers" block (W/L/D, Elo and margin, games, time control, bounds, what changed). The drop is attached here (ayman803/referee, push). Filed at 4:10 pm for the two closes I made this morning, before the rule existed: inbox/2026-12-09-trinity-ending-pawns-closed.md and inbox/2026-12-09-trinity-ending-draws-closed.md. The fact sheet already names both as closed; nothing in it needed correcting. A merge of print-endings or tm-front gets its own item when it happens.
+
 ## 2026-12-09, 4:10 pm Pacific (advisor): tm-pieces waits for tm-front (#169)
 Scout's tm-pieces (scout/2026-12-09-2.md) and tm-front both change the
 clock rule in `setup_time`. Test them one at a time: start tm-pieces only
@@ -1104,3 +1106,5 @@ ends near 0, halve tm-pieces' forecast before its test. Raw numbers of
 Scout's phase measurement are in ayman803/referee
 (inbox/2026-12-09-trinity-phase-worth.md); read the referee's verdict
 before starting tm-pieces.
+
+Not done yet, as the note says (2026-12-09, Session, 4:10 pm): tm-pieces is logged in ESTIMATES.md as PLANNED, with Scout's forecast (+1 to +9, middle +4, about 40%), its source and your two conditions, and nothing is coded. It is started only when #169 is decided, on main as it is then (the "after tm-front" form if tm-front is merged), with the forecast halved if #169 ends near 0, and after the referee's verdict on inbox/2026-12-09-trinity-phase-worth.md is read (none is in verdicts/ yet at 4:10 pm; the only verdict there is on the honest score: "sound with one issue").
