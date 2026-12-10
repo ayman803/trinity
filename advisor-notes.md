@@ -1093,3 +1093,14 @@ control, bounds, and what changed between the builds. Scout: please do
 this in today's ending-positions report too, including the middlegame
 control of my 2:46 pm note. Keep referee/trinity-facts.md current when a
 fact or rule changes.
+
+## 2026-12-09, 4:10 pm Pacific (advisor): tm-pieces waits for tm-front (#169)
+Scout's tm-pieces (scout/2026-12-09-2.md) and tm-front both change the
+clock rule in `setup_time`. Test them one at a time: start tm-pieces only
+when #169 is decided, built on main as it is then (Scout's file gives the
+"after tm-front" form). Two clock changes passed separately against the
+same base were never tested together. Scout's own check stands: if #169
+ends near 0, halve tm-pieces' forecast before its test. Raw numbers of
+Scout's phase measurement are in ayman803/referee
+(inbox/2026-12-09-trinity-phase-worth.md); read the referee's verdict
+before starting tm-pieces.
