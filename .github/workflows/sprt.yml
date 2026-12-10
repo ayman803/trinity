@@ -13,8 +13,9 @@
 # With a cap (a total number of games, for example 36000) the test continues
 # by itself: after each run, while the result is undecided and one more run
 # still fits under the cap, it starts its own next run (6 December 2026).
-# It stops on a pass, a fail, the cap, an illegal move or crash, or a run
-# that played less than half its games. Without a cap nothing changes.
+# It stops on a pass, a fail, the cap, an illegal move or crash, a game
+# lost on time (since 10 December 2026), or a run that played less than
+# half its games. Without a cap nothing changes.
 
 name: SPRT test
 
@@ -116,8 +117,12 @@ jobs:
           start=$(( (JOB - 1) * rounds + 1 ))
           # Stop in time to report: a job that runs out of time still
           # counts the games it finished.
+          # RawScore: since 10 December 2026 Trinity shows a corrected
+          # (lower) score in endings by default. Our tests ask for the
+          # score she plays by, so games are stopped as they always were
+          # (a version without the option only prints a warning).
           timeout --signal=INT 320m ./fastchess-linux-x86-64/fastchess \
-            -engine cmd=./dev name=dev -engine cmd=./base name=base \
+            -engine cmd=./dev name=dev option.RawScore=true -engine cmd=./base name=base option.RawScore=true \
             -each proto=uci tc=$TC option.Hash=16 option.Threads=1 \
             -openings file=UHO_Lichess_4852_v1.epd format=epd order=random start=$start -srand ${{ github.run_id }} \
             -repeat -games 2 -rounds $rounds -concurrency 3 \
@@ -224,6 +229,7 @@ jobs:
           why=""
           grep -q "^SPRT RESULT: NOT DECIDED YET" result.txt || why="the test is decided"
           [ -z "$why" ] && ! grep -q "^Illegal moves: 0; crashes or hangs: 0" result.txt && why="an illegal move, a crash or a hang needs a look first"
+          [ -z "$why" ] && ! grep -q "^Games lost on time (either side): 0" result.txt && why="a game was lost on time, which needs a look first"
           [ -z "$why" ] && (( played * 2 < run_size )) && why="this run played only $played of its $run_size games"
           [ -z "$why" ] && (( total + run_size > CAP )) && why="one more run of $run_size games would pass the cap of $CAP (played so far: $total)"
           if [ -z "$why" ]; then

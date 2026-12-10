@@ -84,8 +84,9 @@ try {
     $pgn = Join-Path $results "$name.pgn"
 
     $fcArgs = @(
-        "-engine", "cmd=$devExe", "name=$Dev",
-        "-engine", "cmd=$baseExe", "name=$Base",
+        # RawScore: since 10 December 2026 Trinity shows a corrected (lower) score in endings by default; our own matches ask for the score she plays by, so games are stopped as they always were and the game files keep that number. A version without the option only prints a warning.
+        "-engine", "cmd=$devExe", "name=$Dev", "option.RawScore=true",
+        "-engine", "cmd=$baseExe", "name=$Base", "option.RawScore=true",
         "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
         "-openings", "file=$book", "format=epd", "order=random",
         "-repeat", "-games", "2", "-rounds", "$(if ($Rounds -gt 0) { $Rounds } else { $MaxRounds })",

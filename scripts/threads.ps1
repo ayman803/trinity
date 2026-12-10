@@ -63,8 +63,9 @@ try {
     $keepAwake = Start-KeepAwake
     $started = Get-Date
     $fcArgs = @(
-        "-engine", "cmd=$trinity", "name=Trinity-${Threads}T", "option.Threads=$Threads",
-        "-engine", "cmd=$trinity", "name=Trinity-1T", "option.Threads=1",
+        # RawScore: the score she plays by, as in every match of ours (see sprt.ps1).
+        "-engine", "cmd=$trinity", "name=Trinity-${Threads}T", "option.Threads=$Threads", "option.RawScore=true",
+        "-engine", "cmd=$trinity", "name=Trinity-1T", "option.Threads=1", "option.RawScore=true",
         "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash",
         "-openings", "file=$book", "format=pgn", "order=random",
         "-srand", "$seed",

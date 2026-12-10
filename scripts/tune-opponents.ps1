@@ -89,7 +89,8 @@ function Save-TuneState($State) {
 # One match of Trinity (with $Values) against one opponent. Returns
 # Trinity's wins, losses, games and the games lost on time.
 function Invoke-TuneMatch($Fastchess, $Engine, $Values, $Opp, $Common) {
-    $fcArgs = @("-engine", "cmd=$Engine", "name=Trinity")
+    # RawScore: the score she plays by, as in every match of ours (see sprt.ps1).
+    $fcArgs = @("-engine", "cmd=$Engine", "name=Trinity", "option.RawScore=true")
     foreach ($k in $Values.Keys) { $fcArgs += "option.$k=$($Values[$k])" }
     $fcArgs += @("-engine", "cmd=$($Opp.Exe)", "name=$($Opp.Name)") + $Common
     $old = $ErrorActionPreference

@@ -41,8 +41,9 @@ try {
     $pgn = Join-Path $results "$name.pgn"
     Write-Step "Playing $(2 * $Rounds) games: v2 build vs AVX2 build, $TC"
     $fcArgs = @(
-        "-engine", "cmd=$v2", "name=Trinity-v2",
-        "-engine", "cmd=$fast", "name=Trinity-AVX2",
+        # RawScore: the score she plays by, as in every match of ours (see sprt.ps1).
+        "-engine", "cmd=$v2", "name=Trinity-v2", "option.RawScore=true",
+        "-engine", "cmd=$fast", "name=Trinity-AVX2", "option.RawScore=true",
         "-each", "proto=uci", "tc=$TC", "option.Hash=16", "option.Threads=1",
         "-openings", "file=$book", "format=pgn", "order=random",
         "-srand", "$(Get-Random -Minimum 1 -Maximum 1000000)",

@@ -47,7 +47,8 @@ def play(args, plus, minus, seed):
     """Wins and losses of the "plus" engine, and games lost on time."""
 
     def engine(name, values):
-        return ["-engine", f"cmd={args.engine}", f"name={name}"] + [f"option.{k}={v}" for k, v in values.items()]
+        # RawScore: the score she plays by, as in every match of ours (see sprt.ps1).
+        return ["-engine", f"cmd={args.engine}", f"name={name}", "option.RawScore=true"] + [f"option.{k}={v}" for k, v in values.items()]
 
     cmd = (
         [args.fastchess]

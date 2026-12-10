@@ -204,7 +204,8 @@ try {
         $pgn = Join-Path $results "$name.pgn"
         $pgnFiles += , @($o.Name, $pgn)
         $fcArgs = @(
-            "-engine", "cmd=$trinity", "name=Trinity",
+            # RawScore: since 10 December 2026 Trinity shows a corrected (lower) score in endings by default; our own matches ask for the score she plays by, so games are stopped as they always were and the game files keep that number. A version without the option only prints a warning.
+            "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true",
             "-engine", "cmd=$oppExe", "name=$($o.Name)",
             "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
             $syzygyArg,
