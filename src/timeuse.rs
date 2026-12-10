@@ -33,7 +33,7 @@ fn limits(tc: TimeControl, clock: f64, moves_made_in_period: u32) -> (f64, f64) 
     let t = (clock - 0.010).max(0.001);
     let base = match tc.moves {
         Some(m) => t / (m.saturating_sub(moves_made_in_period).clamp(1, 50) as f64 + 1.0) + tc.inc * 0.75,
-        None => t / 25.0 + tc.inc * 0.75,
+        None => t / 20.0 + tc.inc * 0.75,
     };
     (base.min(t / 2.0), (base * 3.0).min(t * 0.6))
 }
@@ -312,10 +312,10 @@ mod tests {
 
     #[test]
     fn limits_match_search() {
-        // Sudden death 10+0.1 with 10 s left: base 0.4 + 0.075.
+        // Sudden death 10+0.1 with 10 s left: base 0.5 + 0.075.
         let (soft, hard) = limits(parse_tc("10+0.1").unwrap(), 10.0, 0);
-        assert!((soft - (9.99 / 25.0 + 0.075)).abs() < 1e-6);
-        assert!((hard - 3.0 * (9.99 / 25.0 + 0.075)).abs() < 1e-6);
+        assert!((soft - (9.99 / 20.0 + 0.075)).abs() < 1e-6);
+        assert!((hard - 3.0 * (9.99 / 20.0 + 0.075)).abs() < 1e-6);
         // 40/20 with 32 moves to go: base t/33.
         let (soft, _) = limits(parse_tc("40/20").unwrap(), 20.0, 8);
         assert!((soft - 19.99 / 33.0).abs() < 1e-6);
