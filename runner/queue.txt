@@ -213,3 +213,11 @@
 2026-12-09-14 | pc | scripts/sprt.ps1 | -Dev tm-front -Base base-1203 -Rounds 1000 -TestId tmfront
 2026-12-09-15 | pc | scripts/sprt.ps1 | -Dev tm-front -Base base-1203 -Rounds 1000 -TestId tmfront
 2026-12-09-16 | pc | scripts/sprt.ps1 | -Dev tm-front -Base base-1203 -Rounds 1000 -TestId tmfront
+2026-12-10-01 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-02 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-03 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-04 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-05 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-06 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-07 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-10-08 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
