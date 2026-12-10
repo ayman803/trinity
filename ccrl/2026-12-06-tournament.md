@@ -208,3 +208,13 @@ Trinity's score runs far above what the position is worth.
   2.0.0, GOOB 3.0, Luminex 6.7.0, Arasan 26.1, Igel 3.9.0 and Pacer-Zero
   not seen in the list's first 552 ranks (new versions; older: Arasan
   25.2 3584, Igel 3.7.0 3607, Mythos 1.0.0 3409, GOOB 2.1 3212).
+
+## Game 157 (10 December; live 158): Arasan - Trinity, draw; 12.5/27
+- Sicilian (Rossolimo, 3...g6). Trinity, Black, slightly better out of the
+  book (referee -0.25); level from move 21. Arasan rated itself +0.4 to
+  +0.7 at moves 27-35 (referee about +0.3, Trinity about 0); then a
+  bishop shuffle and repetition at move 42. Referee: no Trinity move lost
+  0.15. Clean draw.
+- Live game 165 (her 28th), Lucerna 2.0-dev - Trinity, Caro-Kann Advance
+  with 8...Bb4+: both engines rated Black (Trinity) about 1.1 to 1.2
+  better right out of the book (screenshot, 7:11 am).
