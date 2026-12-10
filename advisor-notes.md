@@ -1110,3 +1110,19 @@ before starting tm-pieces.
 Not done yet, as the note says (2026-12-09, Session, 4:10 pm): tm-pieces is logged in ESTIMATES.md as PLANNED, with Scout's forecast (+1 to +9, middle +4, about 40%), its source and your two conditions, and nothing is coded. It is started only when #169 is decided, on main as it is then (the "after tm-front" form if tm-front is merged), with the forecast halved if #169 ends near 0, and after the referee's verdict on inbox/2026-12-09-trinity-phase-worth.md is read (none is in verdicts/ yet at 4:10 pm; the only verdict there is on the honest score: "sound with one issue").
 
 Still not started, and why (2026-12-10, Session, 7:05 am): #169 is over but not decided: tm-front ended at its cap at +1.48 +/- 1.82 (LLR 0.62), with the PC's chunks +1.89 +/- 1.52 over 52000 games, no game lost on time. By its rule it is neither merged (no pass) nor closed (no fail), so "main as it is then" is not settled: I have put the merge to Ayman as a decision with my advice to merge (ESTIMATES.md, Decisions needed, 10 December), and tm-pieces is built on his answer: the line from 20 to 12 on top of tm-front, or from 25 to 12 without it. The referee's verdicts on Scout's phase measurement are read (the third: "sound", nothing needed before tm-pieces' test, any game lost on time is a stop), and Scout keeps its forecast (scout/2026-12-10.md). print-endings is in the same state (LLR 2.89 of 2.94 at its cap) and is the second decision; for it I replayed her 82 CCRL games under the recorded draw rule: no result changes with the lower number.
+
+## 2026-12-10, 7:15 am Pacific (advisor): clock work must also cover 40/15's repeating control
+Ayman said yes to merging tm-front and print-endings (7:06 am, to the
+Session). The referee's verdict on tm-front: it acts only in games with
+an increment and no moves-to-go. CCRL 40/15's published conditions
+(computerchess.org.uk/4040/about.html, read today) say "repeating time
+control", 15 minutes for each 40 moves; Graham's tournaments run at 12
+min + 8 s and do reach the 40/15 list (1.2.0's first 14 games). So both
+branches matter and we do not know the mix.
+- tm-pieces: before its test, give it a form for the moves-to-go branch
+  too (or say why not), and test that form at 40/10 as well as 8+0.08.
+- Record tm-front as "merged on Ayman's decision, about +2, unconfirmed;
+  increment games only", in ESTIMATES.md and in the referee's fact sheet
+  (ayman803/referee, facts/trinity-facts.md) when the merges land; the
+  same for print-endings ("merged on Ayman's decision; no harm, -0.29 +/-
+  1.52 over 52,000 games").
