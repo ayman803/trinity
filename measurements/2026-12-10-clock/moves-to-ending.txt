@@ -1,0 +1,28 @@
+games: 83; game length in moves: middle 65, mean 72
+the ending (13 pieces or fewer) is reached in 51 of them; at move: quarter 36, middle 43, three quarters 56
+pieces on the board at move 41 (74 games get there): middle 16, quarter 14, three quarters 20; already 13 or fewer in 17
+pieces on the board at move 81 (22 games get there): middle 11, quarter 7, three quarters 16; already 13 or fewer in 12
+
+own moves still to come before the ending, this one included:
+pieces   positions   mean   middle   quarter   three quarters
+  32        1117    49.2      42       34         59
+  31         119    39.8      34       25         47
+  30         673    42.2      37       27         50
+  29         153    40.7      35       22         49
+  28         617    37.8      31       24         46
+  27         150    32.4      25       20         37
+  26         639    31.4      25       17         43
+  25         204    31.2      25       15         36
+  24         572    29.4      26       15         40
+  23         178    29.1      26       18         32
+  22         433    32.0      26       16         43
+  21         235    19.3      13        8         22
+  20         673    31.4      25       15         43
+  19         254    20.1      14        9         23
+  18         418    19.1      16        8         25
+  17         442    16.0      12        7         22
+  16         874    19.9      14        7         29
+  15         220     5.3       4        2          7
+  14         600    41.6      16        3         78
+
+straight line through the means: 19.7 at 14 pieces, 43.9 at 32 pieces (1.34 a piece)
