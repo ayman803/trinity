@@ -2071,6 +2071,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-09 4:10 pm PST (Session): read up to "2026-12-09 15:20 STARTED 2026-12-09-09". All eight chunks of print-endings DONE by 3:19 pm, none disturbed: 16000 games, W 3678 / L 3744 / D 8578, -1.43 +/- 2.76, 0 lost on time, 0 crashes. The first of the eight tm-front chunks started at 3:20 pm; they end at about 11 pm if the PC stays unused.
 - 2026-12-10 6:21 am PST: read up to "2026-12-10 04:55 SLEEP". Since the Session's 4:10 pm line: tm-front's eight PC chunks (2026-12-09-09 to -16), -11 stopped once by PC use at 5:20 pm and played again at 11:02 pm, all DONE by 4:55 am: 16000 games, +2.82 +/- 2.78. GitHub, last 24 hours: print-endings #168, #170, #172 reached its cap of 36000 at +0.22 +/- 1.82, LLR 2.89 of 2.94 for [-4, 1], undecided; pooled with the PC -0.29 +/- 1.52 over 52000. tm-front #169, #171, #173, #174 reached its cap at +1.48 +/- 1.82, LLR 0.62, undecided; pooled with the PC +1.89 +/- 1.52 over 52000 (inside its prediction, -1 to +4). Both stopped at their caps; what follows is the pace routine's call. No approval pending (c39f035aff). 1.0.0 last ran 8 December. The queue is used up; nothing queued.
 - 2026-12-10 7:36 am PST (pace routine, Session): read up to "2026-12-10 06:45 SLEEP" (the check-in's line above covers the night). Queued: 2026-12-10-01 to -08, eight chunks `scripts/sprt.ps1 -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces` (the approved script, c39f035aff; base-1210 is main's engine after today's two merges). The PC is asleep; the chunks start when it is next awake and unused for 30 minutes (5 after Trinity Away), or at the 11 pm wake. Approval pending from now: six scripts under scripts/ changed today (the RawScore switch for our own matches; Decisions needed, 10 December). Until it is approved the PC plays with the approved scripts, in which both sides print the corrected score: fair for a test, since both sides are stopped alike.
+- 2026-12-10 7:54 am PST (Session): Ayman wrote at about 7:43 am: "approved trinity away". Trinity Away shows in the log: "2026-12-10 07:53 STARTED 2026-12-10-01: scripts/sprt.ps1 -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces". The approval does NOT show: that line still names "approved commit c39f035aff", the approval of 5 December, and by rule 10 an approval counts only when the log names it. So the approval for the six scripts is still pending; the chunks run correctly with the old approved scripts in the meantime. Asked him for a screenshot of the Approve-Scripts window the next time he is at the PC (not now: touching the PC stops the running chunk).
 
 ## Lessons so far
 
@@ -3442,6 +3443,10 @@ tools: measurements/2026-12-08-endings/README.md.
   If it shows exactly that, type the letter Y and press Enter; it
   answers "Approved." If it shows anything else, type nothing. Either
   way a screenshot to whichever of us you are talking to.
+  STILL OPEN (10 December, 7:54 am): Ayman wrote "approved" at about
+  7:43 am, but the runner's next line (7:53 am) names the old
+  approval, c39f035aff. Not counted until the log names a newer one;
+  a screenshot of the window will show what happened.
 - 2026-12-10, 7:05 am (Session, the clock): merge tm-front although it
   did not pass its formal test? It ended at its cap undecided: GitHub
   +1.48 +/- 1.82 after 36000 games, the PC +2.82 +/- 2.78 after 16000,
