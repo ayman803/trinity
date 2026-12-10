@@ -398,7 +398,7 @@ network, and the second week merged nothing):
   about tm-front, on main as it is then. No search test is running
   this morning for that reason, not for want of an idea. Scout's file
   of today: no new idea; it keeps tm-pieces' forecast.
-  2026-12-10, 7:20 am (Session): Ayman answered "yes to both". tm-front
+  2026-12-10, 7:14 am (Session): Ayman answered "yes to both". tm-front
   (85a6f3a) and print-endings (d3603df) are merged on his decision and
   pushed; base-1210 is the new base. Recorded as the advisor's note of
   7:15 am asks (tm-front: about +2, unconfirmed, increment games only;
@@ -1515,7 +1515,7 @@ network, and the second week merged nothing):
   candidates written; 4 tested to an end (ending-pawns and
   ending-draws failed; print-endings and tm-front undecided at their
   caps, both with Ayman as decisions); merged 0; tm-pieces waits.
-  Updated 10 December, 7:20 am: merged 2, both on Ayman's decision
+  Updated 10 December, 7:14 am: merged 2, both on Ayman's decision
   without a formal pass (tm-front, print-endings); tm-pieces coded,
   not started (it needs its moves-to-go form first).
 
@@ -3411,7 +3411,7 @@ tools: measurements/2026-12-08-endings/README.md.
   "yes to both"). Both merged at 7:06 and 7:07 am and pushed; bench
   948275, 25 tests, 18 of 18 UCI checks; main's new engine is pinned
   as branch base-1210 for the next tests.
-- 2026-12-10, 7:20 am (Session, the scripts): one approval, so that
+- 2026-12-10, 7:14 am (Session, the scripts): one approval, so that
   our own tests and calibrations on the PC keep using the score she
   plays by? print-endings is merged; six match scripts now pass the
   RawScore switch to Trinity (sprt, calibrate, threads,
