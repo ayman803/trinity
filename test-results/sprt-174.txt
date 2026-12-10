@@ -1,0 +1,14 @@
+SPRT test #174, finished 2026-12-10 14:07 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48520421069 (run id 48520421069)
+Continues run id 48483037017; the totals below include it.
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: tm-front (bench 948275) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 36000, Wins: 8315, Losses: 8162, Draws: 19523, Points: 18076.5 (50.21 %)
+Ptnml(0-2): [114, 4084, 9454, 4231, 117]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 1.48 +/- 1.82, nElo: 2.91 +/- 3.59
+LLR: 0.62 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): tm-front won 2155 / 1; base-1203 won 2053 / 1; draws 2567 / 2223
+Does not continue by itself: one more run of 9000 games would pass the cap of 36000 (played so far: 36000).
