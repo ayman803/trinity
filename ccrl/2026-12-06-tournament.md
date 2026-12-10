@@ -227,3 +227,9 @@ Trinity's score runs far above what the position is worth.
   32.Nf2, 36.Nh4, 39.N4f5, 40.Nxe7 (0.4-0.6 each). Trinity's two loose
   moves (35...Re8 0.42, 41...Nxf3 0.87 where 41...Qxe7+ was stronger)
   cost nothing. Ended (adjudicated) after 42.Qf6, Trinity +6.9 to +7.7.
+
+## Game 171 (10 December; live 172): GOOB 3 - Trinity, draw at move 73; 14/29
+- Nimzo-Larsen (1.Nf3 d5 2.b3). Referee: level from start to finish (no
+  move by either side lost more than 0.25). Trinity rated herself +0.5 to
+  +0.9 from move 24 to 45 while the referee had 0.00: her own score was
+  too optimistic, not a missed win. Rook-and-knight ending, drawn.
