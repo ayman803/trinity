@@ -192,6 +192,20 @@ pub fn clock_divisor(pieces: u32) -> u64 {
     if pieces <= 13 { 25 } else { 12 + 8 * (u64::from(pieces.min(32)) - 14) / 18 }
 }
 
+/// Her own moves still to come before the ending (13 pieces or fewer), by
+/// the pieces on the board: about 20 with 14 pieces, rising in a straight
+/// line to 44 with all 32 (the means of her 82 tournament games, counted
+/// with cloud/moves_to_ending.py on 10 December 2026). In a game with a
+/// moves-to-go counter the clock is divided over this number when it is
+/// smaller than the moves to the next control: a period that will run
+/// into the ending spends its time before the ending. That happens at the
+/// start of the second 40-move period (a middle value of 16 pieces at
+/// move 41, the ending from move 43); the first period is left as it was.
+/// With 13 pieces or fewer there is no such limit.
+pub fn moves_before_ending(pieces: u32) -> u64 {
+    if pieces <= 13 { u64::MAX } else { 20 + 4 * (u64::from(pieces.min(32)) - 14) / 3 }
+}
+
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
 fn apply_bonus(entry: &mut i16, bonus: i32) {
@@ -389,7 +403,7 @@ impl Searcher {
             self.low_clock = l.movestogo.is_none() && t < if l.inc > 0 { 10 * l.inc } else { 1000 };
             let inc_part = if self.low_clock { l.inc / 2 } else { l.inc * 3 / 4 };
             let base = match l.movestogo {
-                Some(mtg) => t / (mtg.clamp(1, 50) + 1) + inc_part,
+                Some(mtg) => t / (mtg.min(moves_before_ending(pieces)).clamp(1, 50) + 1) + inc_part,
                 // A twentieth of the clock a move with all the pieces on,
                 // more as they come off, a twenty-fifth in the ending.
                 None => t / clock_divisor(pieces) + inc_part,
@@ -1317,6 +1331,20 @@ mod tests {
         for pieces in 15..=32 {
             assert!(clock_divisor(pieces) >= clock_divisor(pieces - 1));
             assert!((12..=20).contains(&clock_divisor(pieces)));
+        }
+    }
+
+    #[test]
+    fn moves_before_ending_follows_the_pieces() {
+        assert_eq!(moves_before_ending(32), 44);
+        assert_eq!(moves_before_ending(20), 28);
+        assert_eq!(moves_before_ending(16), 22);
+        assert_eq!(moves_before_ending(14), 20);
+        // In the ending there is no limit: the moves to the control count.
+        assert_eq!(moves_before_ending(13), u64::MAX);
+        assert_eq!(40u64.min(moves_before_ending(13)), 40);
+        for pieces in 15..=32 {
+            assert!(moves_before_ending(pieces) >= moves_before_ending(pieces - 1));
         }
     }
 
