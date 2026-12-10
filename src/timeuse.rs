@@ -29,11 +29,11 @@ fn parse_tc(tag: &str) -> Option<TimeControl> {
 
 /// Trinity's own soft and hard limits (seconds) for a move, as search.rs
 /// computes them from the clock before the move.
-fn limits(tc: TimeControl, clock: f64, moves_made_in_period: u32) -> (f64, f64) {
+fn limits(tc: TimeControl, clock: f64, moves_made_in_period: u32, pieces: u32) -> (f64, f64) {
     let t = (clock - 0.010).max(0.001);
     let base = match tc.moves {
         Some(m) => t / (m.saturating_sub(moves_made_in_period).clamp(1, 50) as f64 + 1.0) + tc.inc * 0.75,
-        None => t / 20.0 + tc.inc * 0.75,
+        None => t / crate::search::clock_divisor(pieces) as f64 + tc.inc * 0.75,
     };
     (base.min(t / 2.0), (base * 3.0).min(t * 0.6))
 }
@@ -132,7 +132,7 @@ fn walk(game: &Game, side: usize, tc: TimeControl, s: &mut SideStats) {
     let mut made = 0u32;
     for (n, &i) in own.iter().enumerate() {
         let ply = &game.plies[i];
-        let (soft, hard) = limits(tc, clock, made);
+        let (soft, hard) = limits(tc, clock, made, ply.board.occupied().count_ones());
         let t = ply.secs;
         s.moves += 1;
         if clock < 0.3 {
@@ -312,12 +312,18 @@ mod tests {
 
     #[test]
     fn limits_match_search() {
-        // Sudden death 10+0.1 with 10 s left: base 0.5 + 0.075.
-        let (soft, hard) = limits(parse_tc("10+0.1").unwrap(), 10.0, 0);
+        // Sudden death 10+0.1 with 10 s left and all the pieces on: base
+        // 0.5 + 0.075.
+        let (soft, hard) = limits(parse_tc("10+0.1").unwrap(), 10.0, 0, 32);
         assert!((soft - (9.99 / 20.0 + 0.075)).abs() < 1e-6);
         assert!((hard - 3.0 * (9.99 / 20.0 + 0.075)).abs() < 1e-6);
-        // 40/20 with 32 moves to go: base t/33.
-        let (soft, _) = limits(parse_tc("40/20").unwrap(), 20.0, 8);
+        // The same with 14 pieces (a twelfth) and with 13 (a twenty-fifth).
+        let (soft, _) = limits(parse_tc("10+0.1").unwrap(), 10.0, 0, 14);
+        assert!((soft - (9.99 / 12.0 + 0.075)).abs() < 1e-6);
+        let (soft, _) = limits(parse_tc("10+0.1").unwrap(), 10.0, 0, 13);
+        assert!((soft - (9.99 / 25.0 + 0.075)).abs() < 1e-6);
+        // 40/20 with 32 moves to go: base t/33, whatever is on the board.
+        let (soft, _) = limits(parse_tc("40/20").unwrap(), 20.0, 8, 20);
         assert!((soft - 19.99 / 33.0).abs() < 1e-6);
     }
 }

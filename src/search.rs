@@ -176,6 +176,22 @@ fn score_text(score: i32, root: &Board, raw: bool) -> String {
     }
 }
 
+/// The share of the clock planned for one move, as a divisor, in games
+/// without moves-to-go. It follows the pieces on the board: a twentieth
+/// with all 32, falling in a straight line to a twelfth with 14, and a
+/// twenty-fifth with 13 or fewer. Measured on her own games (Scout, 9
+/// December 2026): a doubling of search is worth about three times as
+/// much per move before the ending as in it, while the flat rule gave an
+/// ending move more than half an early move's time. As pieces come off,
+/// fewer moves are left before the ending, so the clock is used up in the
+/// middle game instead of being carried into the phase where it is worth
+/// least. The published background: Chess Programming Wiki, Time
+/// Management (divide the clock by the moves the game is expected to
+/// last).
+pub fn clock_divisor(pieces: u32) -> u64 {
+    if pieces <= 13 { 25 } else { 12 + 8 * (u64::from(pieces.min(32)) - 14) / 18 }
+}
+
 /// Nudge a history value towards `bonus` while keeping it in range.
 #[inline(always)]
 fn apply_bonus(entry: &mut i16, bonus: i32) {
@@ -356,7 +372,7 @@ impl Searcher {
         self.killers = [[Move::NONE; 2]; MAX_PLY + 2];
     }
 
-    fn setup_time(&mut self, stm_time: Option<u64>) {
+    fn setup_time(&mut self, stm_time: Option<u64>, pieces: u32) {
         let l = &self.limits;
         self.soft_ms = u64::MAX;
         self.hard_ms = u64::MAX;
@@ -374,10 +390,9 @@ impl Searcher {
             let inc_part = if self.low_clock { l.inc / 2 } else { l.inc * 3 / 4 };
             let base = match l.movestogo {
                 Some(mtg) => t / (mtg.clamp(1, 50) + 1) + inc_part,
-                // A twentieth of the clock a move (25 until December 2026):
-                // her tournament games left time unused that her opponents
-                // spent between moves 16 and 80.
-                None => t / 20 + inc_part,
+                // A twentieth of the clock a move with all the pieces on,
+                // more as they come off, a twenty-fifth in the ending.
+                None => t / clock_divisor(pieces) + inc_part,
             };
             self.soft_ms = base.min(t / 2).max(1);
             self.hard_ms = (base * 3).min(t * 3 / 5).max(1);
@@ -1083,7 +1098,7 @@ impl Searcher {
         #[cfg(feature = "tune")]
         init_lmr(&mut self.lmr);
         let stm_time = limits.time;
-        self.setup_time(stm_time);
+        self.setup_time(stm_time, root.occupied().count_ones());
         self.nodes = 0;
         self.unflushed = 0;
         self.keys.clear();
@@ -1289,6 +1304,21 @@ mod tests {
     const FOURTEEN_WITH_ROOKS: &str = "4r1k1/1p3ppp/3b4/8/8/5B2/1P3PPP/4R1K1 w - - 0 1";
     // Opposite bishops and pawns only, 16 pieces.
     const OPPOSITE_BISHOPS_16: &str = "6k1/pp3ppp/3bp3/8/8/4PB2/PP3PPP/6K1 w - - 0 1";
+
+    #[test]
+    fn clock_divisor_follows_the_pieces() {
+        assert_eq!(clock_divisor(32), 20);
+        assert_eq!(clock_divisor(23), 16);
+        assert_eq!(clock_divisor(14), 12);
+        assert_eq!(clock_divisor(13), 25);
+        assert_eq!(clock_divisor(2), 25);
+        // Never below a twelfth, and the share only grows as pieces come
+        // off, down to 14.
+        for pieces in 15..=32 {
+            assert!(clock_divisor(pieces) >= clock_divisor(pieces - 1));
+            assert!((12..=20).contains(&clock_divisor(pieces)));
+        }
+    }
 
     #[test]
     fn shown_score_leaves_larger_positions_alone() {
