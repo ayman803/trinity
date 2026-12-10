@@ -283,6 +283,13 @@ Candidates are committed on their own branch. Code:
 `.claude/hooks/session-start.sh`. Never bypass it (no `--no-verify`), and
 never write engine code to `main` through the GitHub API tools, which skip
 git hooks.
+(Owner, 10 December 2026: tm-front and print-endings ended their tests
+undecided at the cap. The routine did not merge them. Ayman was asked
+"Shall I merge tm-front into Trinity?" and "Shall I merge print-endings
+into Trinity?" with the numbers and answered "yes to both"; the Session
+merged them. Such a merge is only ever made on Ayman's own yes to that
+question, never by the routine; its first line names the test, says
+plainly that it was not passed, and says it was merged on his decision.)
 
 ## Release checklist (before any CCRL submission)
 
