@@ -233,3 +233,16 @@ Trinity's score runs far above what the position is worth.
   move by either side lost more than 0.25). Trinity rated herself +0.5 to
   +0.9 from move 24 to 45 while the referee had 0.00: her own score was
   too optimistic, not a missed win. Rook-and-knight ending, drawn.
+
+## Game 178 (10 December; live 179): Clever Girl 2.0 - Trinity, LOSS at move 57; 14/30
+- Clever Girl 2.0: new in this tournament (first seen live game 161); not
+  on the CCRL 40/15 list (no version in ranks 1-552, 10 December).
+- Queen's Indian with 7.Qa4+ Bc6 8.Qc2 Nxc3 9.bxc3: White better from
+  the book (referee +0.6; Clever Girl +1.7, Trinity -1.0). Trinity held
+  +0.5 to +0.8 for 35 moves. Then a slow slide, no single blunder:
+  36...Be7 (0.42); moves 45-53 rook shuffle ...Rg5/...Rg6 losing 0.1-0.3
+  each (referee +0.8 to +2.5) while she printed 0.00/0.01 at depth 43-58,
+  expecting White to repeat; Clever Girl did not. 52...a6 (0.57). Lost
+  (adjudicated) at move 57, referee +3.0.
+- The shuffle is worth a look: a draw score from expected repetition
+  while the position worsens (repetition handling, or contempt).
