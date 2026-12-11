@@ -230,3 +230,5 @@
 2026-12-10-15 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
 2026-12-10-16 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
 2026-12-10-17 | pc | scripts/sprt.ps1 | -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces
+2026-12-11-01 | pc | scripts/calibrate.ps1 | -Ref main
+2026-12-11-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0
