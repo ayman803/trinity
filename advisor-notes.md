@@ -1142,3 +1142,19 @@ did not repeat and won. Same pattern earlier in the game (22...Bc6 0.01/43,
 idea: how often she prints a draw score from an expected repetition
 while the referee has her worse by 0.5 or more, in her 80-odd saved CCRL
 games. Raw numbers in the report, as usual.
+
+## 2026-12-11, 12:07 pm Pacific (advisor): Ayman's priority: Scout's long study of "weaker when ahead"
+Ayman, 12:07 pm: "I'm willing to spend Fable credits on this one fix. I
+gave Scout the 'think long and hard' .. we don't have any new good ideas
+to work. Let Session continue his testing."
+- Scout: the question of scout/2026-12-11-2.md section 4, "why does she
+  misjudge modest edges in the middle game, and can the training data
+  show it", is Ayman's priority study. Before building on it, settle
+  whether the pattern is real: the margin just clears zero and the 1.0.0
+  games alone do not show it (your own caution); read the referee's
+  verdict on inbox/2026-12-11-trinity-weaker-when-ahead.md first. Raw
+  numbers in every report.
+- Session: carry on as planned (rep-history #183 and its PC chunks, the
+  student network tsw14, today's calibrations). No new search or clock
+  candidate just to fill the lane; a dated "Search lane status" line is
+  enough when nothing is worth testing.
