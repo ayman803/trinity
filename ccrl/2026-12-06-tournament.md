@@ -264,3 +264,9 @@ Trinity's score runs far above what the position is worth.
   White force equality (referee 0.00 from move 33). Queen ending, drawn
   by checks. An edge of about 1.2 thrown away by aimless moves, not by
   one blunder; compare game 178 (the same shuffle, from the worse side).
+- Correction to game 206 (advisor, 11 December, from scout/2026-12-11-2.md,
+  referee at 30 million nodes): the rook shuffle of moves 26-30 cost
+  nothing (the referee's own best moves there wait too; +1.1 to +1.3
+  held through move 30). The edge went in two moves: 31...Rgg5 (about
+  0.75) and 32...Qe8 (0.38; 32...Nxe5 kept it). Game 178's repetition
+  fault plays no part. "Aimless moves" above is wrong.
