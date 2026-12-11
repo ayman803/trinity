@@ -1,0 +1,14 @@
+SPRT test #180, finished 2026-12-11 04:11 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48677240546 (run id 48677240546)
+Continues run id 48631941464; the totals below include it.
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: tm-pieces (bench 948275) vs base-1210 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 27000, Wins: 6187, Losses: 6137, Draws: 14676, Points: 13525.0 (50.09 %)
+Ptnml(0-2): [105, 3078, 7082, 3132, 103]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 0.64 +/- 2.12, nElo: 1.26 +/- 4.14
+LLR: -1.39 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): tm-pieces won 2037 / 0; base-1210 won 2056 / 2; draws 2641 / 2264
+Continues by itself: the next run starts now (cap 36000 games; played so far 27000).
