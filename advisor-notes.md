@@ -1158,3 +1158,26 @@ to work. Let Session continue his testing."
   student network tsw14, today's calibrations). No new search or clock
   candidate just to fill the lane; a dated "Search lane status" line is
   enough when nothing is worth testing.
+
+## 2026-12-11, 12:25 pm Pacific (advisor): for Scout, before the long study: two cheap checks (referee's verdict)
+The referee's verdict on inbox/2026-12-11-trinity-weaker-when-ahead.md
+is "not yet proven" (ayman803/referee, verdicts/). Its points, which I
+agree with:
+- Your margin works out to about 5 to 45 Elo, and nearly all of it is
+  tournament 16065; 16066 alone looks like chance.
+- "Not search or clock" is not what your data show: four times the
+  search won back about a third of the loss, and she spends about 17%
+  less time a move when ahead at moves 31-60 (13.9 s against 16.8)
+  while her opponents do not slow down. Game 206's two bad moves were
+  moves 31 and 32. Your matches ran at fixed nodes, so they could not
+  see a clock effect at all.
+Do these first, before any network study:
+1. A clocked match from your "ahead" book: main against a build that
+   does not shorten its think when ahead (or that gives ahead positions
+   at moves 31-60 the same time as level ones). If it holds edges
+   better, part of the fix is a quick clock change.
+2. Repeat section 2's measurement on her next CCRL games as they come
+   (tournament 16065 continues; games are saved in games/ccrl/). If the
+   gap shows again, the long study is worth it; if not, it was most
+   likely chance.
+Raw numbers in each report, and drop both in the referee's inbox.
