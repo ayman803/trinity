@@ -2073,6 +2073,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-10 7:36 am PST (pace routine, Session): read up to "2026-12-10 06:45 SLEEP" (the check-in's line above covers the night). Queued: 2026-12-10-01 to -08, eight chunks `scripts/sprt.ps1 -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces` (the approved script, c39f035aff; base-1210 is main's engine after today's two merges). The PC is asleep; the chunks start when it is next awake and unused for 30 minutes (5 after Trinity Away), or at the 11 pm wake. Approval pending from now: six scripts under scripts/ changed today (the RawScore switch for our own matches; Decisions needed, 10 December). Until it is approved the PC plays with the approved scripts, in which both sides print the corrected score: fair for a test, since both sides are stopped alike.
 - 2026-12-10 7:54 am PST (Session): Ayman wrote at about 7:43 am: "approved trinity away". Trinity Away shows in the log: "2026-12-10 07:53 STARTED 2026-12-10-01: scripts/sprt.ps1 -Dev tm-pieces -Base base-1210 -Rounds 1000 -TestId tmpieces". The approval does NOT show: that line still names "approved commit c39f035aff", the approval of 5 December, and by rule 10 an approval counts only when the log names it. So the approval for the six scripts is still pending; the chunks run correctly with the old approved scripts in the meantime. Asked him for a screenshot of the Approve-Scripts window the next time he is at the PC (not now: touching the PC stops the running chunk).
 - 2026-12-10 4:28 pm PST (Session): Ayman sent a screenshot taken at about 4:25 pm. (1) Trinity Power-History: the PC slept at 3:43 pm ("Application API", the runner's own sleep) after the eighth chunk, whose output file was last written at 3:42 pm; chunks -04 to -08 wrote last at 11:47 am, 12:46, 1:45, 2:43 and 3:42 pm. So all eight tm-pieces chunks ran undisturbed from 7:53 am: 16000 games, W 3729 / L 3706 / D 8565, +0.50 +/- 2.75, 0 lost on time. (2) The Approve-Scripts window, waiting at its question, not yet answered: "Scripts changed since your last approval (c39f035aff -> 6f25f3e9d5)", the six files under scripts/ (calibrate, sprt, spsa.py, threads, tune-opponents, v2check; 15 insertions, 9 deletions), and the green line "Risky changes: none found". That is exactly the change of this morning and main's head, so he was told to type Y. This morning's "approved" had not registered (the window still starts from c39f035aff). Queued so the log shows the new approval at once and the PC has work tonight: 2026-12-10-09 hello, then 2026-12-10-10 to -17, eight more chunks of tm-pieces at 8+0.08.
+- 2026-12-10 4:32 pm PST (Session): read up to "2026-12-10 16:31 STARTED 2026-12-10-09: runner/jobs/hello.ps1 (approved commit 6f25f3e9d5)". The approval of the six scripts is done by rule 10: the log names the new commit (Ayman typed Y at about 4:29 pm; his screenshot shows "Approved."). No approval is pending: nothing under scripts/, tools/ or runner/jobs/ changed after 6f25f3e9d5. The eight chunks 2026-12-10-10 to -17 follow, now with RawScore on for both sides.
 
 ## Lessons so far
 
@@ -3448,6 +3449,12 @@ tools: measurements/2026-12-08-endings/README.md.
   7:43 am, but the runner's next line (7:53 am) names the old
   approval, c39f035aff. Not counted until the log names a newer one;
   a screenshot of the window will show what happened.
+  CLOSED 10 December, 4:31 pm: Ayman approved at about 4:29 pm (his
+  two screenshots to the Session: the window with the six scripts and
+  "Risky changes: none found", then "Approved."); the log shows it:
+  "16:31 STARTED 2026-12-10-09: runner/jobs/hello.ps1 (approved
+  commit 6f25f3e9d5)". From now the PC's matches ask Trinity for the
+  raw score.
 - 2026-12-10, 7:05 am (Session, the clock): merge tm-front although it
   did not pass its formal test? It ended at its cap undecided: GitHub
   +1.48 +/- 1.82 after 36000 games, the PC +2.82 +/- 2.78 after 16000,
