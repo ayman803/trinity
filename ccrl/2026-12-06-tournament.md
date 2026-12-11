@@ -277,3 +277,11 @@ Trinity's score runs far above what the position is worth.
   (referee about -0.1, i.e. slightly better for her). Rook ending a pawn
   down for White, a dead draw. Against the strongest rated engine in the
   field (CCRL 3601).
+
+## Game 216 (11 December; live 217): Stardust Quasar - Trinity, draw at move 81; 16/34
+- Semi-Slav with 5...f5 6...Nh6 (the same book as game 150, colours
+  reversed). White +0.5 from the book (referee); level from move 24, no
+  move flagged on either side. Trinity printed +0.4 to +1.0 at moves
+  42-56 while the referee had -0.2 to 0 (her score too high again, as in
+  games 171 and 206). Rook ending, drawn.
+- (Live games 207 and 212 arrived again: already saved as 206 and 211.)
