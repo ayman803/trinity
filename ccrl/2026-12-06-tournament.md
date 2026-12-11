@@ -270,3 +270,10 @@ Trinity's score runs far above what the position is worth.
   held through move 30). The edge went in two moves: 31...Rgg5 (about
   0.75) and 32...Qe8 (0.38; 32...Nxe5 kept it). Game 178's repetition
   fault plays no part. "Aimless moves" above is wrong.
+
+## Game 211 (11 December; live 212): JustBot 0.6.0 - Trinity, draw at move 61; 15.5/33
+- Sicilian (2.Ne2 ...a6 ...b5). Referee within 0.2 of level all game; no
+  move by either side flagged. Trinity printed +0.2 to +0.35 to move 30
+  (referee about -0.1, i.e. slightly better for her). Rook ending a pawn
+  down for White, a dead draw. Against the strongest rated engine in the
+  field (CCRL 3601).
