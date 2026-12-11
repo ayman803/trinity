@@ -254,3 +254,13 @@ Trinity's score runs far above what the position is worth.
   (0.56). From move 44, opposite-coloured bishops: referee 0.00 for 90
   moves while Mythos printed +0.5 to +1.8 and Trinity -0.01; drawn after
   135.Bxe2 (bishop against a rook pawn of the wrong colour).
+
+## Game 206 (11 December; live 207): Rarog 2.8.0 - Trinity, draw at move 79; 15/32
+- Nimzo with 5.Qb3 ... g5 (as game 140, colours reversed). Rarog's
+  11.d5 (0.41) gave Black the edge; referee -0.9 to -1.3 for Black
+  (Trinity) from move 18 to 31; she printed +2.0 to +2.6 (too high).
+- Then a rook shuffle without a plan (26...Rg8, 28...Rb8, 29...Rd8,
+  30...Rg8) and 31...Rgg5 (0.48), after which 32.Rd2 and 33.Bxc6 let
+  White force equality (referee 0.00 from move 33). Queen ending, drawn
+  by checks. An edge of about 1.2 thrown away by aimless moves, not by
+  one blunder; compare game 178 (the same shuffle, from the worse side).
