@@ -457,13 +457,27 @@ impl Searcher {
         }
     }
 
-    fn is_repetition(&self, b: &Board) -> bool {
+    /// Has this position occurred before, so that it counts as a draw?
+    /// Inside the line being searched (`i <= ply` plies back, the root
+    /// included) one earlier occurrence is enough: the side that could
+    /// repeat can do so again. A position that was on the board only
+    /// before the search began counts when it has been there twice: the
+    /// next time is the real threefold. Once is not enough there, because
+    /// stepping back into it forces nothing: the opponent is free to play
+    /// another move (she used to show 0.00 for such a move with no search
+    /// behind it; Scout, 11 December 2026). The published description:
+    /// Chess Programming Wiki, Repetitions, "Assigning Draw Score".
+    fn is_repetition(&self, b: &Board, ply: usize) -> bool {
         let n = self.keys.len();
         let limit = (b.halfmove as usize).min(n);
+        let mut seen_before_search = false;
         let mut i = 2;
         while i <= limit {
             if self.keys[n - i] == b.hash {
-                return true;
+                if i <= ply || seen_before_search {
+                    return true;
+                }
+                seen_before_search = true;
             }
             i += 2;
         }
@@ -653,7 +667,7 @@ impl Searcher {
         self.seldepth = self.seldepth.max(ply);
 
         if !root {
-            if b.halfmove >= 100 || b.insufficient_material() || self.is_repetition(b) {
+            if b.halfmove >= 100 || b.insufficient_material() || self.is_repetition(b, ply) {
                 // Tiny randomisation helps avoid repetition blindness.
                 return 1 - (self.nodes & 2) as i32;
             }
@@ -1289,6 +1303,31 @@ mod tests {
     const FOURTEEN_WITH_ROOKS: &str = "4r1k1/1p3ppp/3b4/8/8/5B2/1P3PPP/4R1K1 w - - 0 1";
     // Opposite bishops and pawns only, 16 pieces.
     const OPPOSITE_BISHOPS_16: &str = "6k1/pp3ppp/3bp3/8/8/4PB2/PP3PPP/6K1 w - - 0 1";
+
+    #[test]
+    fn repetition_before_the_search_needs_two() {
+        let mut s = Searcher::new(Shared::new(1), 0);
+        let b = board("8/5pk1/6p1/3R4/5P2/6PK/r7/8 w - - 10 40");
+        let h = b.hash;
+        // The position once before, four plies back.
+        s.keys = vec![h, 1, 2, 3];
+        // Inside the line being searched: a draw at once.
+        assert!(s.is_repetition(&b, 4));
+        assert!(s.is_repetition(&b, 5));
+        // Before the search began: once is not yet a draw.
+        assert!(!s.is_repetition(&b, 3));
+        assert!(!s.is_repetition(&b, 0));
+        // Twice before the search: the next time is the real threefold.
+        s.keys = vec![h, 1, 2, 3, h, 5, 6, 7];
+        assert!(s.is_repetition(&b, 0));
+        assert!(s.is_repetition(&b, 2));
+        // Once before the search and once inside it.
+        assert!(s.is_repetition(&b, 4));
+        // The fifty-move counter still bounds how far back it looks.
+        let fresh = board("8/5pk1/6p1/3R4/5P2/6PK/r7/8 w - - 2 40");
+        s.keys = vec![fresh.hash, 1, 2, 3];
+        assert!(!s.is_repetition(&fresh, 4));
+    }
 
     #[test]
     fn shown_score_leaves_larger_positions_alone() {
