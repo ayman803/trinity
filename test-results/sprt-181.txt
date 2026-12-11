@@ -1,0 +1,14 @@
+SPRT test #181, finished 2026-12-11 06:31 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48700496136 (run id 48700496136)
+Continues run id 48668003809; the totals below include it.
+SPRT RESULT: PASSED - 'tm-pieces' is stronger than 'base-1210'
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: tm-pieces (bench 948275) vs base-1210 (bench 948275), tc 40/10, bounds [-4, 1]
+Games: 24000, Wins: 5413, Losses: 5356, Draws: 13231, Points: 12028.5 (50.12 %)
+Ptnml(0-2): [68, 2733, 6339, 2794, 66]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 0.83 +/- 2.21, nElo: 1.64 +/- 4.40
+LLR: 3.12 (-2.94, 2.94) [-4.00, 1.00]
+How this run's games ended (stopped early on the printed scores / played out): tm-pieces won 1346 / 0; base-1210 won 1324 / 0; draws 1920 / 1410
+Does not continue by itself: the test is decided.
