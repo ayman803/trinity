@@ -1582,6 +1582,8 @@ network, and the second week merged nothing):
   5 candidates written, 5 tested to an end: 3 failed (ending-pawns,
   ending-draws, tm-pieces), 2 undecided at their caps and merged on
   Ayman's decision (tm-front, print-endings); passed 0.
+  Updated 11 December, 7:15 am: a sixth candidate of the week
+  written and running: rep-history (#183, a no-worse test).
   Updated 11 December, 6:21 am (check-in): tm-pieces form A FAILED
   at 8+0.08 (-0.22 +/- 1.34 over 68000 pooled games); form B passed
   its no-worse test at 40/10 (+0.83). Week so far: 6 candidates
