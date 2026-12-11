@@ -246,3 +246,11 @@ Trinity's score runs far above what the position is worth.
   (adjudicated) at move 57, referee +3.0.
 - The shuffle is worth a look: a draw score from expected repetition
   while the position worsens (repetition handling, or contempt).
+
+## Game 201 (11 December; live 202): Mythos 2.0.0 - Trinity, draw at move 135; 14.5/31
+- Sicilian with 3.b3 (the same line as game 135, colours reversed).
+  Referee: White +0.2 to +0.4 out of the book; Trinity's 21...Red8 (0.44)
+  and 22...Rf8 (0.46) gave White +0.9; Mythos gave it back with 25.fxe6
+  (0.56). From move 44, opposite-coloured bishops: referee 0.00 for 90
+  moves while Mythos printed +0.5 to +1.8 and Trinity -0.01; drawn after
+  135.Bxe2 (bishop against a rook pawn of the wrong colour).
