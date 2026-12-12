@@ -94,7 +94,8 @@ fn real_main() -> i32 {
             let count = args.get(1).and_then(|c| c.parse().ok()).unwrap_or(1_000_000);
             if args.len() < 3 {
                 eprintln!(
-                    "usage: trinity netloss <positions> <checkpoint dirs...> [--games=<pgn file>]... [--train=<data file>]"
+                    "usage: trinity netloss <positions> <checkpoint dirs...> [--games=<pgn file>]... [--train=<data file>] \
+                     [--export=<file>] [--positions=<file>]... [--sides=<file> [--pieces=<low>-<high>]]"
                 );
                 return 1;
             }
