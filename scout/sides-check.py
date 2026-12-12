@@ -303,6 +303,25 @@ def report(args):
                     tag, form, tot, lo95, hi95, sum(v < 0 for v in vals), len(vals), "; ".join(txt)))
         print("Reading fixed beforehand: 3 or more below, outside the margin under both forms, at least three opponents below = the rule")
         print("missed something real; a margin that rules out 3 below under both forms = nothing of that size.")
+        # Drawn rather than won? The draw term of form (a) where she is ahead against where the opponent is ahead (lead 0.5 to 1.5).
+        # A weaker player when ahead shows as fewer wins and more losses (the number above); a lead that fizzles out shows as
+        # fewer wins and fewer losses: a larger draw term in her "ahead" group than in her opponents'. (Added 12 December at noon,
+        # before any number; a description, not part of the rule.)
+        num, den, bn, bd = 0.0, 0.0, np.zeros(REPS), np.zeros(REPS)
+        txt = []
+        for o in opps:
+            S, B = per[o]
+            n = sum(wdl(S, 1 + 2 * JUDGED)) + sum(wdl(S, 2 + 2 * JUDGED))
+            if min(sum(wdl(S, 1 + 2 * JUDGED)), sum(wdl(S, 2 + 2 * JUDGED))) < 20:
+                continue
+            dt = standing(*wdl(S, 1 + 2 * JUDGED), "a")[1] - standing(*wdl(S, 2 + 2 * JUDGED), "a")[1]
+            db = np.array([standing(*wdl(s, 1 + 2 * JUDGED), "a")[1] - standing(*wdl(s, 2 + 2 * JUDGED), "a")[1] for s in B])
+            num += dt * n; den += n; bn += db * n; bd += n
+            txt.append("%s %+.2f" % (o, dt))
+        if den:
+            lo95, hi95 = pct(bn / bd)
+            print("Draw term where she is ahead minus where the opponent is ahead (lead 0.5 to 1.5; above 0 = her leads end drawn more often")
+            print("than strength alone explains): %+.3f (95%%: %+.3f to %+.3f) | %s" % (num / den, lo95, hi95, "; ".join(txt)))
 
 
 if __name__ == "__main__":
