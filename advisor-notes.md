@@ -1216,3 +1216,11 @@ Same text as given to Ayman to paste; recorded here so the Session sees
 it. Part 2 may need a script change (publish full calibration PGNs, not
 only lost games): the Session prepares it if Scout asks; it needs Ayman's
 approval like any script change.
+- 10:00 am addendum (referee's corrections plus the conversion reframing),
+  pasted by Ayman to Scout: focus on converting lasting leads (Trinity won
+  8 of 30 such games, opponents 14 of 34); "too high -> gives edge back"
+  already not supported (Scout, 12 Dec); measure "too low" against her own
+  usual ratio to the referee; RawScore on or 1.2.0 games only for score
+  comparisons; step 1 uses the pass rule of scout/2026-12-11-3.md section 4
+  unchanged; games 231/245/186/206 are examples, not evidence; a time limit
+  of a few days before Ayman decides again.
