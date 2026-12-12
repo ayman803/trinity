@@ -297,3 +297,19 @@ Trinity's score runs far above what the position is worth.
 - Not yet saved (live numbers): 139 Clever Girl - Trinity 1-0; 150
   Trinity - Clever Girl draw; 186 Igel - Trinity draw; 192 Trinity -
   Heimdall draw; 197 Trinity - Luminex draw.
+
+## Missing games filled in (11 December; live numbers of the renumbered list)
+- live 186, Igel - Trinity, draw at move 52: Igel's 14.Bd2 (0.61) gave
+  Black about -0.85; Trinity's 20...Rxc4 (0.47; 20...Rb8 kept it) gave
+  most of it back; level from move 39, bishop checks. Another modest edge
+  given away (as Scout's "weaker when ahead").
+- live 192, Trinity - Heimdall, draw at move 124: book left White worse
+  (referee -0.5 to -0.6; Trinity printed -1.2 to -1.7, too pessimistic
+  this time); she held without a flagged move; level from about move 65.
+- live 197, Trinity - Luminex, draw at move 85: referee -0.4 out of the
+  book, level from move 30, no move flagged.
+- live 150, Trinity - Clever Girl, draw: the file Ayman got starts from a
+  set-up endgame position (rook and knight against rook and pawn) and
+  runs 10 moves; the opening and middlegame are not in it.
+- live 139: the download was the wrong game (JustBot - Stardust); the
+  Clever Girl - Trinity loss is still to be saved.
