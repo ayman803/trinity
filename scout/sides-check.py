@@ -203,12 +203,15 @@ def predicted(x, term, form):
     return (1 + pw - pl) / 2
 
 
-def adjusted(S, b, form):
-    """Points of a hundred she scored when ahead (band b) above (+) or below (-) what her level standing and her standing when behind predict."""
+def adjusted(S, b, form, draws="own"):
+    """Points of a hundred she scored when ahead (band b) above (+) or below (-) what her level standing and her standing when behind predict.
+    draws="own": the prediction keeps the draw term of her own "ahead" group, so only wins against losses count (the number written
+    down on 12 December). draws="theirs": the prediction takes the draw term of the group where the opponent is ahead, so a lead that
+    ends drawn more often than the opponents' leads counts as well (added at noon, before any number; see the plan)."""
     x0, _, _ = standing(*wdl(S, 0), form)
     xa, ta, sa = standing(*wdl(S, 1 + 2 * b), form)
-    xb, _, _ = standing(*wdl(S, 2 + 2 * b), form)
-    return 100 * (sa - predicted(2 * x0 - xb, ta, form))
+    xb, tb, _ = standing(*wdl(S, 2 + 2 * b), form)
+    return 100 * (sa - predicted(2 * x0 - xb, ta if draws == "own" else tb, form))
 
 
 def report(args):
@@ -278,8 +281,11 @@ def report(args):
         print("\nThe same with her overall standing against each opponent taken out (written down on 12 December, before any number):")
         print("points of a hundred she scored when ahead above (+) or below (-) what her standing from level positions and from")
         print("positions where the opponent is ahead predicts. Form (a): wins and losses as log-odds; form (b): wins over losses.")
-        for b, (lo, hi) in enumerate(ALLB):
-            tag = "lead %.1f to %.1f" % (lo, hi) + (" (judged)" if b == JUDGED else "")
+        for b, (lo, hi), draws in [(b, band, "own") for b, band in enumerate(ALLB)] + [(JUDGED, ALLB[JUDGED], "theirs")]:
+            tag = "lead %.1f to %.1f" % (lo, hi) + (" (judged)" if b == JUDGED and draws == "own" else "") + (" WITH draws" if draws == "theirs" else "")
+            if draws == "theirs":
+                print("  The same at 0.5 to 1.5 with the draw term taken from the group where the opponent is ahead (a lead that ends drawn counts too;")
+                print("  on made-up games with nothing wrong this number is 0 to 1 point below zero, depending on the draw model):")
             for form in "ab":
                 vals, w, boots = [], [], np.zeros(REPS)
                 wsum = np.zeros(REPS)
@@ -289,8 +295,8 @@ def report(args):
                     n = sum(wdl(S, 1 + 2 * b)) + sum(wdl(S, 2 + 2 * b))
                     if min(sum(wdl(S, 1 + 2 * b)), sum(wdl(S, 2 + 2 * b)), sum(wdl(S, 0))) < 20:
                         continue
-                    g = adjusted(S, b, form)
-                    gb = np.array([adjusted(s, b, form) for s in B])
+                    g = adjusted(S, b, form, draws)
+                    gb = np.array([adjusted(s, b, form, draws) for s in B])
                     nb = np.array([sum(wdl(s, 1 + 2 * b)) + sum(wdl(s, 2 + 2 * b)) for s in B])
                     vals.append(g); w.append(n); boots += gb * nb; wsum += nb
                     lo95, hi95 = pct(gb)
