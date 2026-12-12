@@ -313,3 +313,14 @@ Trinity's score runs far above what the position is worth.
   runs 10 moves; the opening and middlegame are not in it.
 - live 139: the download was the wrong game (JustBot - Stardust); the
   Clever Girl - Trinity loss is still to be saved.
+
+## CCRL 40/15 list (all versions), seen 12 December 9:06 am (Ayman's screenshot)
+- Trinity 1.0.0: 3513 +19/-19, 492 games, 47.9%, opponents +12.4, rank 83.
+- Trinity 1.2.0: 3512 +81/-81, 29 games, 48.3%, opponents +11.3 (about
+  3523), 69.0% draws; unranked so far (next to Tcheran 11.0 and Boot 7.2).
+- Skeptic: our calibrations put 1.2.0 +78 +/- 35 (40/300) to +109 (10+0.1)
+  above 1.0.0; on CCRL so far it is level with 1.0.0. At 3590 it would
+  be expected to score about 59% against these opponents; it scored
+  48.3% on 29 games (about 1.9 standard errors low). Not a verdict yet
+  (+/- 81), but the first sign that our calibration gap may not carry
+  over in full.
