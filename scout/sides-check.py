@@ -14,6 +14,9 @@ opponent and the game.
 
            REFEREE=<referee> python3 scout/sides-check.py score <nodes> <sides.txt> <out.jsonl> [how many] [seed]
 
+           DROP=11 in front of either mode leaves out game file 11 (a run
+           that was cut short).
+
   report   for each size of lead by the referee: what Trinity scored when
            she had it and what her opponents scored when they had it, all
            opponents together and each alone, with margins from resampling
@@ -30,6 +33,8 @@ It is a measuring tool only.
 import collections, json, os, random, subprocess, sys, threading
 
 BANDS = ((0.5, 1.0), (1.0, 1.5), (1.5, 2.5))
+# game files to leave out, by their number in the "# file N:" lines (DROP=11: a run that was cut short, Session's note of 12 December)
+DROP = set(int(x) for x in os.environ.get("DROP", "").split(",") if x.strip())
 
 
 def read_sides(path):
@@ -50,6 +55,8 @@ def read_sides(path):
         if len(p) < 5:
             continue
         fnum = int(p[4].split(".")[0])
+        if fnum in DROP:
+            continue
         rows.append(dict(fen=p[0], white=float(p[1]), colour=p[2], opp=p[3], game=p[4], file=fnum))
     return files, rows
 
