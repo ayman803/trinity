@@ -538,6 +538,51 @@ network, and the second week merged nothing):
   pair and the 40/300 pair both ran on 11 December; rule 13's once or
   twice a week is met), no candidate for test chunks, no network to
   train: the PC sleeps.
+  RESULT of that measurement (Session, 12 December, 1:17 pm; job
+  2026-12-12-01 ran 11:43 to 11:45 am, PC idle, DONE; reports in
+  trinity-results, test-results/timeuse-<night>.txt). Main at 40/300,
+  the five nights of 29 November, 1, 2, 3 and 11 December (160 games
+  each; I wrote "four nights" above, there are five):
+  - clock carried over a 40-move control, median: Trinity 15.1, 13.8,
+    12.9, 14.1 and 13.7 seconds; her opponents 38.1, 38.0, 38.4, 38.2
+    and 35.9. She carries about 24 seconds LESS than they do, every
+    night.
+  - seconds a move, median, Trinity against opponents (the five nights
+    lie within 0.6 s of each other; these are 11 December's): moves
+    1-10 5.6 against 7.8; 11-20 5.5 against 6.9; 21-30 5.6 against
+    6.1; 31-40 6.0 against 5.0; 41-60 6.2 against 7.3; 61 on 5.9
+    against 6.0.
+  - move time as a share of the planned time, median: 0.71 to 0.73
+    (opponents, measured by her rule, 0.85 to 0.88).
+  - release 1.0.0 on its three nights, for comparison: carried over
+    30.1, 34.3 and 28.3 seconds; 3.9 to 4.2 seconds on moves 1-10;
+    share of the plan 0.53 to 0.54. Main already spends more and
+    sooner than 1.0.0 did.
+  AGAINST THE FORECAST: carry-over "15 to 40 seconds" for her: at its
+  bottom edge and just under it on four nights; "5 to 25" for her
+  opponents: WRONG (36 to 38); so the direction was WRONG: there is no
+  unused clock at the control to win back. "Her first 20 moves get
+  less time than theirs": RIGHT (about 28% less on moves 1-10, 20%
+  less on 11-20; she gives more than they do on moves 31-40).
+  BY THE RULE fixed before the numbers: the condition (she carries 10
+  seconds or more above her opponents on at least three nights) is not
+  met on any night, so no clock candidate is written for the
+  moves-to-go branch and this line of clock work is CLOSED. What the
+  numbers do show, for Scout and the advisor and not as a candidate:
+  within a period she spreads her time almost evenly where engines of
+  her strength spend it early. That is the shape tm-front moved in
+  increment games (about +2, unconfirmed); a like shift here would be
+  forecast at +2 or less, which the tests cannot confirm, so it
+  belongs, with tm-ahead, in a bundle of small clock pluses if one is
+  ever made. Referee inbox: 2026-12-12-trinity-clock-at-the-control.md.
+  The referee's verdict on last night's slow-clock pair is read
+  (verdicts/2026-12-12-trinity-slow-clock-pair.md: "sound as one
+  reading, but +78 should not replace the earlier figure"; pooled
+  +58 +/- 16; another pair can wait for the next scheduled
+  calibration): the goal tracking of this morning already uses the
+  pooled figure (+59 +/- about 18), and no further pair is queued.
+  1:17 pm: Ayman wrote "trinity away"; nothing is queued, so the PC
+  goes back to sleep. Nothing waits on the PC.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2259,6 +2304,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-12 6:21 am PST: read up to "2026-12-12 06:07 SLEEP". The 40/300 pair queued by the Session ran with Trinity Away: main (2026-12-11-11) 4:57-8:46 pm DONE, about 3575; 1.0.0 (2026-12-11-12) 8:46 pm-0:37 am DONE, about 3497; same-night gap +78 +/- about 23 (forecast +30 to +70: above it; main inside 3545-3575, 1.0.0 3 below 3500-3525); 0 games lost on time; no stop in the evening. Referee inbox item dropped (ayman803/referee, inbox/2026-12-12-trinity-slow-clock-pair.md). GitHub, last 24 hours: #183/#184 rep-history, already logged and merged by the Session. Approval pending by rule 10: tools/net/exportsides.ps1, Export-Sides.bat and tools/net/README.md changed on 11 December after the approved commit 6f25f3e9d5; Export-Sides is run by Ayman by hand (the Session's 5:07 pm line), not by the runner, so no queued job waits on it. 1.0.0 last ran last night. The queue is used up; nothing queued.
 - 2026-12-12 7:17 am PST (pace routine, Session): read up to "2026-12-12 06:07 SLEEP"; nothing ran since the 40/300 pair. Queued 2026-12-12-01, scripts/timeuse.ps1 (no games; about a minute; the approved version 6f25f3e9d5 has it): time use in the calibration games in the runner's results folder, wanted for the 40/300 nights (29 November to 3 December and 11 December); forecast and rule in Search lane status, 12 December. Nothing else is queued for tonight: no candidate, both calibration pairs of the week are done. The check-in's "approval pending by rule 10" is as it says: only the hand-run Export-Sides files changed under tools/, no queued job waits on an approval, so Ayman is not asked for one; it rides with the next real script change. Weekly CCRL check done (ccrl/2026-12-12.md; Calibrations): 1.0.0 3513 +/- 19 (492 games, rank 83); 1.2.0 3512 +/- 81 (29 games); rank 50 at 3577. Referee fact sheet updated.
 - 2026-12-12 9:36 am PST (Session): Ayman ran Export-Sides.bat (his screenshot: "Done: 60000 positions (4.9 MB) committed to main", commit 741886a, 9:33 am). The file is in: tools/net/data/calibration-sides.txt, 60,000 positions of 627,684 with 18 to 25 pieces, from 20,826 games in 46 game files of main (all from the runner's folder; C:\Trinity's own 46 files of main are older than 27 November and were left out by date). Checked here: the four 10+0.1 nights are complete (27 November, 4, 8 and 11 December, 5 files of 1,000 games each: 20,000 games, 57,348 positions); the 40/300 nights give 826 games and 2,652 positions; colours 29,502 White and 30,498 Black; opponents 11,374 to 12,962 positions each; 20,361 different games have a position (about 3 a game). FOR SCOUT, one thing to leave out: file 11 (2026-11-30_19-07_calibration_main_vs_akimbo.pgn, 26 games, 78 positions, 40/300) is from a run that was cut short when the PC went down (runner log: "2026-12-01 06:52 INTERRUPTED"); its games are complete games, but by runner rule 13 a run that did not finish in an idle PC does not count. Drop the lines whose last field starts with "11."; the 10+0.1 part, where the measurement is decided, is not touched. Why it was there: the runner moves a calibration's game files to "incomplete" when it stops the job itself, not when the runner is stopped under it; a small fix for the next reinstall, noted, not urgent. Also: the time-use job (2026-12-12-01) started at 8:55 am and was stopped at 8:56 by Ayman's own use of the PC (DISTURBED, not counted); it runs again when the PC has been idle for 30 minutes.
+- 2026-12-12 1:17 pm PST (Session; Ayman: "trinity away"): read up to "2026-12-12 12:06 SLEEP (nothing queued can start now)". The time-use job ran at its second start: 2026-12-12-01, 11:43 to 11:45 am, DONE after 2 minutes (approved commit 6f25f3e9d5); its reports for every calibration night are in trinity-results (test-results/timeuse-<night>.txt, 65 files). Result against the forecast and the rule: Search lane status, 12 December (she carries less clock over a control than her opponents, 13 to 15 seconds against 36 to 38; no candidate; that line of clock work is closed). Nothing is queued, so Trinity Away starts nothing and the PC sleeps again; nothing waits on the PC.
 
 ## Lessons so far
 
