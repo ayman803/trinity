@@ -1908,6 +1908,42 @@ small: it ends with KB16-Seed2 unless Seed2 passes against main.
 
 ## Calibrations
 
+CCRL, weekly check of 12 December (ccrl/2026-12-12.md; list of 11
+December; read by a separate session at 7:13 am, recorded by the pace
+routine): "Trinity 1.0.0 64-bit" 3513 +/- 19 after 492 games (44 wins,
+65 losses, 383 draws, 47.9%), rank 83 on the best-versions list (a week
+ago 3513 +/- 20, 480 games, rank 82): unchanged for two weeks.
+"Trinity 1.2.0 64-bit" is on the complete list for the first full
+week: 3512 +/- 81 after 29 games (4 wins, 5 losses, 20 draws, 48.3%;
+average opponent 11 above it), no rank yet; the best-versions list
+still shows 1.0.0, the higher of the two by 1 point. All 29 games are
+against the eleven engines of the tournament "Heimdall and the Rarog"
+(an increment clock). Rank 50: 3577 (Minke 7.0.0, one core, tied 50-51
+with Velvet 8.1.1 4CPU; last week 3577); rank 45: 3584; rank 55: 3569;
+16 of the 21 entries at ranks 40-60 are 4CPU entries. 1.0.0 is 64
+below rank 50, 1.2.0 65 below (+/- 81). Calibration opponents on this
+list: akimbo 3473, Patricia 3489, Bread 3519, Prune 3543, Hobbes 3610
+(the script has 3474, 3488, 3522, 3543, 3612: differences of 0 to 3,
+left as they are).
+GOAL TRACKING (rule 1), two readings that do not yet agree:
+(a) Our own estimate: 1.0.0's CCRL rating plus main's gap over 1.0.0 at
+the slowest clock measured here. All 40/300 runs (160 games each):
+main 3574, 3559, 3566, 3558 and 3575 (29 November to 11 December; the
+last with the three merges of 10 and 11 December), 1.0.0 3508, 3517
+and 3497: gap of the means +59 +/- about 18 (the three same-night or
+next-day pairs: +66, +42, +78). 3513 + 59 = about 3572, which is 5
+below rank 50, +/- about 26 (a week ago 3562, 15 below).
+(b) CCRL's own number for 1.2.0: 3512 +/- 81, level with 1.0.0 and 65
+below rank 50. On 29 games it cannot tell +0 from +59: the two
+readings are 60 apart and the margins together are about 85.
+Skeptic: (b) is the one that counts, and it narrows by itself (about
++/- 45 at 100 games, +/- 31 at 200). If it stays near 3512 as games
+come in, our gap of +59 does not carry over to CCRL's list and the
+true distance to rank 50 is nearer 60 than 5; her 17.5 of 37 in the
+tournament (opponents averaging about 3525) points that way more than
+the other. Nothing to decide on it today; it is the number to watch
+each Saturday.
+
 CCRL, weekly check of 5 December (ccrl/2026-12-05.md; list of 4
 December): "Trinity 1.0.0 64-bit" 3513 +/- 20 after 480 games (45 wins,
 60 losses, 375 draws, 48.4%), rank 82 on the best-versions list (a week
@@ -2221,6 +2257,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-11 4:58 pm PST (Session): Ayman wrote "trinity away" at about 4:48 pm, earlier than planned. The log shows it: "2026-12-11 16:57 STARTED 2026-12-11-11: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 (approved commit 6f25f3e9d5)". By the earlier runs (247 to 295 minutes) main should end at about 9:45 pm and 1.0.0 at about 2:30 am.
 - 2026-12-11 5:07 pm PST (Session): Scout's request of today (scout/2026-12-11-3.md, "For the Session", item 1) is prepared; it waits for one double-click by Ayman. The game files published in trinity-results hold only her losses, so the export is extended (Scout's first form) instead. (a) Analysis branch net-quantcheck, commit 6e351f3: `netloss --sides=<file> [--pieces=<low>-<high>]` writes `<FEN> ; <White's result> ; <w or b: the colour Trinity played> ; <opponent> ; <file>.<game>`, with the game files (name, number of games, time control) listed in `#` lines at the top; `--positions` reads old and new files alike (it takes the first two fields). Checks: main's network on the published 150,000 positions gives 0.082831, the number on record; 23 tests pass (one new). (b) New, run by Ayman by hand: tools/net/Export-Sides.bat (exportsides.ps1). It takes main's calibration game files since 27 November (the 1.2.0 engine: the 10+0.1 nights of 27 November, 4, 8 and 11 December, about 20,000 games, plus the small 40/300 nights; the header names each file's clock) from C:\Trinity\sprt\results and from the runner's clone, samples 60,000 positions of 18 to 25 pieces spread evenly (about 3 a game), and publishes them as tools/net/data/calibration-sides.txt (about 5 MB). A separate file on purpose: heldout-positions.txt is NOT replaced (a new sample would change the held-out set again; NETWORK.md, 1 November). The game number is on every line so that the positions of one game can be resampled together. Tested in the cloud on stand-in game files (an older night, another version, a stopped run, a duplicate and a file still being written among them: it kept the right 5 of 9); with no game files it stops with a PROBLEM line; Check-Scripts clean. Not yet run on the PC: Ayman is asked to double-click it on the morning of 12 December, after tonight's two jobs (his keyboard or mouse would stop a running job). For the check-in: the two new files are under tools/ but are not runner jobs, so no approval is needed for them and this is not "approval pending"; the approved commit 6f25f3e9d5 still accepts every queued job.
 - 2026-12-12 6:21 am PST: read up to "2026-12-12 06:07 SLEEP". The 40/300 pair queued by the Session ran with Trinity Away: main (2026-12-11-11) 4:57-8:46 pm DONE, about 3575; 1.0.0 (2026-12-11-12) 8:46 pm-0:37 am DONE, about 3497; same-night gap +78 +/- about 23 (forecast +30 to +70: above it; main inside 3545-3575, 1.0.0 3 below 3500-3525); 0 games lost on time; no stop in the evening. Referee inbox item dropped (ayman803/referee, inbox/2026-12-12-trinity-slow-clock-pair.md). GitHub, last 24 hours: #183/#184 rep-history, already logged and merged by the Session. Approval pending by rule 10: tools/net/exportsides.ps1, Export-Sides.bat and tools/net/README.md changed on 11 December after the approved commit 6f25f3e9d5; Export-Sides is run by Ayman by hand (the Session's 5:07 pm line), not by the runner, so no queued job waits on it. 1.0.0 last ran last night. The queue is used up; nothing queued.
+- 2026-12-12 7:17 am PST (pace routine, Session): read up to "2026-12-12 06:07 SLEEP"; nothing ran since the 40/300 pair. Queued 2026-12-12-01, scripts/timeuse.ps1 (no games; about a minute; the approved version 6f25f3e9d5 has it): time use in the calibration games in the runner's results folder, wanted for the 40/300 nights (29 November to 3 December and 11 December); forecast and rule in Search lane status, 12 December. Nothing else is queued for tonight: no candidate, both calibration pairs of the week are done. The check-in's "approval pending by rule 10" is as it says: only the hand-run Export-Sides files changed under tools/, no queued job waits on an approval, so Ayman is not asked for one; it rides with the next real script change. Weekly CCRL check done (ccrl/2026-12-12.md; Calibrations): 1.0.0 3513 +/- 19 (492 games, rank 83); 1.2.0 3512 +/- 81 (29 games); rank 50 at 3577. Referee fact sheet updated.
 
 ## Lessons so far
 
