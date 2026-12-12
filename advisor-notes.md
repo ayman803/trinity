@@ -1198,3 +1198,15 @@ later gave the edge away (your "weaker when ahead" moves). If an
 overrated edge is what leads her into the losing "active" tries, that
 links the two findings and points at what a fix must change. Raw numbers
 in the report; drop it in the referee's inbox.
+
+## 2026-12-12, 9:25 am Pacific (advisor): for Scout: a won game drawn (CCRL live 231, Trinity - Lucerna)
+games/ccrl/16065-live231-trinity-vs-lucerna.pgn. Referee (Stockfish 18,
+1 s a move) had her +2.6 to +3.0 at moves 62-69 and +1.4 to +2.4 for most
+of moves 45-86; she printed a flat +1.17 to +1.53 for 40 moves and
+shuffled king and queen (64.Kg4 0.98, 65.Kg3 0.72, 69.Qd2 1.28, 82.Qd1
+0.98, 86.Qf2 1.48); draw at move 92. Two things to measure, raw numbers as
+always: (1) with a deeper referee, does the edge hold (is it a real win)?
+(2) In queen-and-minor endings with a clear lead, how often does she
+print a flat score for 20+ moves while the referee's rises, i.e. no plan
+because the score does not reward progress? This is the opposite sign to
+games 171/206/216 (her score too high), so both belong in the score study.

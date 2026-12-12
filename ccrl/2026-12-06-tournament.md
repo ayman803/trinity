@@ -324,3 +324,27 @@ Trinity's score runs far above what the position is worth.
   48.3% on 29 games (about 1.9 standard errors low). Not a verdict yet
   (+/- 81), but the first sign that our calibration gap may not carry
   over in full.
+
+## Recount of 12 December (Ayman's paste, live list to game 244) and four new games
+- The list changed again: the 124-move Heimdall game (live 192 of the 11
+  December list) is gone and Trinity - Heimdall is now live 221, a new
+  game (Graham in the live chat: "it was an unfair line"; the removed game
+  left Trinity about -0.5 from the book). Official now: 40 games, 19.0
+  points (47.5%). Still not saved: live 139 (Clever Girl - Trinity 1-0;
+  the download under that number gives an old JustBot - Stardust game)
+  and the full live 150 (only a 10-move fragment).
+- Referee rebuilt on 12 December (Stockfish 18, 1.0 s a move; the earlier
+  scripts were lost with the container).
+- live 221 Trinity - Heimdall, draw at 61: White +0.4 from the book, level
+  from move 27; no flagged move.
+- live 224 Trinity - Arasan, draw at 33 by repetition; level throughout.
+- live 238 Trinity - GOOB, draw at 85; -0.6 for her around moves 31-35
+  (31.e6, 32.Ng2), recovered; no flagged move by her after that.
+- live 231 Trinity - Lucerna, draw at 92: a WON game drawn. Referee +1.0
+  at move 39, +1.4 to +1.7 at moves 45-57, +2.6 to +3.0 at moves 62-69
+  (queen and knight against queen and bishop, Black's pawns weak). She
+  printed +1.17 to +1.53 for 40 moves (too LOW here) and shuffled king and
+  queen: 64.Kg4 (0.98), 65.Kg3 (0.72), 69.Qd2 (1.28), 82.Qd1 (0.98),
+  86.Qf2 (1.48), 90.Qe2 (0.40); Lucerna's own errors (24...Qb6, 62...Kf8,
+  68...Kc8) kept handing it back. The clearest "weaker when ahead" game so
+  far, and her printed score was under, not over, the referee's.
