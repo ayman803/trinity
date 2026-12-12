@@ -1183,3 +1183,18 @@ Do these first, before any network study:
    gap shows again, the long study is worth it; if not, it was most
    likely chance.
 Raw numbers in each report, and drop both in the referee's inbox.
+
+## 2026-12-11, 4:20 pm Pacific (advisor): standing: game patterns go to Scout as measurements (Ayman)
+Ayman, 4:16 pm: patterns the advisor sees in CCRL games "should always go
+to Scout for analysis"; Scout does best with something to measure. From
+now on every pattern I log in ccrl/*-tournament.md gets a dated note here
+for Scout, phrased as a measurement.
+First one: her printed score runs high. Games 171, 206 and 216 this week:
+she printed +0.4 to +2.6 while the referee had 0 to +1.2 (your 206 file:
+about twice the referee in the middle game). Measure over all saved CCRL
+games: her printed score against the referee's, by phase and by lead
+size; and whether the overrating is larger in the positions where she
+later gave the edge away (your "weaker when ahead" moves). If an
+overrated edge is what leads her into the losing "active" tries, that
+links the two findings and points at what a fix must change. Raw numbers
+in the report; drop it in the referee's inbox.

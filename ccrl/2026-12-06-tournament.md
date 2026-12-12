@@ -285,3 +285,15 @@ Trinity's score runs far above what the position is worth.
   42-56 while the referee had -0.2 to 0 (her score too high again, as in
   games 171 and 206). Rook ending, drawn.
 - (Live games 207 and 212 arrived again: already saved as 206 and 211.)
+
+## Roster change and recount (11 December, 4:16 pm; Ayman's paste of the live list, games 1-221)
+- Pacer-Zero is gone from the live list: its games are removed, and
+  Clever Girl 2.0 took its place (catch-up block, live games 132-157).
+  Our saved Pacer-Zero games (47 and 112, both losses) no longer count.
+- The live list is renumbered (Trinity-Mythos is now game 3, not 4).
+  Official count for Trinity: 37 games, 17.5 points (47.3%): 4 wins
+  (Rarog, Stardust, Stardust, Lucerna), 27 draws, 6 losses (Igel,
+  Heimdall, JustBot, GOOB, Clever Girl twice).
+- Not yet saved (live numbers): 139 Clever Girl - Trinity 1-0; 150
+  Trinity - Clever Girl draw; 186 Igel - Trinity draw; 192 Trinity -
+  Heimdall draw; 197 Trinity - Luminex draw.
