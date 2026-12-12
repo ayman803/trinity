@@ -1,0 +1,18 @@
+[SetUp "1"]
+[FEN "6k1/8/r7/8/p2N4/K7/7R/8 b - - 0 1"]
+[Site "Heimdall And The Rarog"]
+[Date "2026.12.10"]
+[White "Trinity 1.2.0"]
+[Black "Clever Girl 2.0"]
+[Result "1/2-1/2"]
+
+1. ... Kf7 {(Book)} 2. Kb4 {(Book)} Ra8 {(Ra8) 0.00/38 10}3. Nb5 {(Nb5 Kg7 Rg2+
+Kf7 Rf2+ Kg7 Nc3 Rb8+ Kc5 Rh8 Kc4 Rh3 Rf4 a3 Rf1 Rh8 Rg1+ Kf7 Ra1 Rh4+ Kb3 Rh8
+Rf1+ Kg8 Re1) 0.24/19 8} Kg6 {(Kg6) 0.00/38 10}4. Nc3 {(Nc3) 0.24/20 9} Rc8
+{(Rc8) 0.00/41 9} 5. Rh1 {(Rh1) 0.23/22 33} Ra8 {(Ra8) 0.00/42 11}6. Ka3 {(Ka3
+Rb8 Nd5 Rb3+ Ka2 Rb8 Nf4+ Kf5 Nd3 a3 Nc5 Rb2+ Ka1 Rb8 Nd7 Rc8 Ka2 Rc2+ Kb1 Rc8
+Rf1+ Ke6 Nf8+ Kd5 Rd1+) 0.15/19 8} Kf6 {(Kf6) 0.00/46 8}7. Nb5 {(Nb5) 0.14/22
+15} Kg7 {(Kg7 Nc3 Ra6 Nxa4) 0.00/40 8}8. Rg1+ {(Rg1+) 0.11/25 7} Kh8 {(Kh8 Nc7
+Rb8 Rh1+ Kg8 Kxa4) 0.00/37 11}9. Nd4 {(Nd4 Rg8 Rf1 Rg3+ Ka2 Rg2+ Ka1 a3 Ne6 Rb2
+Nc5 Rb8 Nd3 Kg7 Ka2 Rh8 Rf2 Rh3 Ne5 Rh1 Nc6 Kg6 Rd2 Kf5) 0.11/22 16} Kh7 {(Kh7
+Rh1+ Kg7 Ne6+ Kf7 Rh7+ Kxe6) 0.00/35 9} 10. Nf5 {(Nf5) 0.11/23 12} 1/2-1/2
