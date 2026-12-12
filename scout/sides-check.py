@@ -24,13 +24,18 @@ opponent and the game.
            same opponent (her overall standing against it). Then the rule
            written down before any number (scout/2026-12-11-3.md, section 4).
 
-           python3 scout/sides-check.py report <sides.txt> <out.jsonl>
+           python3 scout/sides-check.py report <sides.txt> <out.jsonl> [first N positions of the fixed order] [seed]
+
+           Since 12 December (written down before any number, scout/2026-12-12-2.md)
+           it also shows the same comparison with her overall standing
+           against each opponent taken out, and the wins, draws and losses
+           of every group.
 
 Nothing here uses an engine's opinion of a move: only the referee's score of
 a position and the result of the game it came from.
 It is a measuring tool only.
 """
-import collections, json, os, random, subprocess, sys, threading
+import collections, json, math, os, random, subprocess, sys, threading
 
 BANDS = ((0.5, 1.0), (1.0, 1.5), (1.5, 2.5))
 # game files to leave out, by their number in the "# file N:" lines (DROP=11: a run that was cut short, Session's note of 12 December)
@@ -121,7 +126,9 @@ def score(args):
     print("done", flush=True)
 
 
-def report(args):
+def load(args):
+    """The positions that have a referee score, as arrays."""
+    import numpy as np
     files, rows = read_sides(args[0])
     ref = {}
     for l in open(args[1]):
@@ -131,87 +138,171 @@ def report(args):
                 ref[d["fen"]] = d["cp"]
         except Exception:
             pass
-    data = []
+    only = None
+    if len(args) > 2:                                   # judge on the first N positions of the fixed order only
+        fens = sorted(set(r["fen"] for r in rows))
+        random.Random(int(args[3]) if len(args) > 3 else 1).shuffle(fens)
+        only = set(fens[:int(args[2])])
+    lead, res, opp, game, clock, fen = [], [], [], [], [], []
     for r in rows:
-        if r["fen"] not in ref:
+        if r["fen"] not in ref or (only is not None and r["fen"] not in only):
             continue
         stm_white = r["fen"].split()[1] == "w"
         tri_white = r["colour"] == "w"
-        lead = ref[r["fen"]] / 100.0 * (1 if stm_white == tri_white else -1)     # the referee's score from Trinity's side, pawns
-        res = r["white"] if tri_white else 1 - r["white"]                        # the game's result for Trinity
-        data.append(dict(lead=lead, res=res, opp=r["opp"], game=r["game"], clock=files.get(r["file"], ("", ""))[1]))
-    print("%d positions with a referee score, from %d games" % (len(data), len(set(d["game"] for d in data))))
-    clocks = collections.Counter(d["clock"] for d in data)
+        lead.append(ref[r["fen"]] / 100.0 * (1 if stm_white == tri_white else -1))   # the referee's score from Trinity's side, pawns
+        res.append(r["white"] if tri_white else 1 - r["white"])                      # the game's result for Trinity
+        opp.append(r["opp"]); game.append(r["game"]); clock.append(files.get(r["file"], ("", ""))[1]); fen.append(r["fen"])
+    return dict(lead=np.array(lead), res=np.array(res), opp=np.array(opp), game=np.array(game), clock=np.array(clock), fen=fen)
+
+
+ALLB = BANDS + ((0.5, 1.5),)
+JUDGED = len(ALLB) - 1                                  # the band the rule is about: 0.5 to 1.5
+
+
+def game_table(d, mask):
+    """One row a game: wins, draws, losses (Trinity's) of its positions in each group: level, then for each band 'she is ahead' and 'the opponent is ahead'."""
+    import numpy as np
+    names, inv = np.unique(d["game"][mask], return_inverse=True)
+    lead, res = d["lead"][mask], d["res"][mask]
+    groups = [np.abs(lead) < 0.3]
+    for lo, hi in ALLB:
+        groups.append((lead >= lo) & (lead < hi))
+        groups.append((-lead >= lo) & (-lead < hi))
+    M = np.zeros((len(names), 3 * len(groups)))
+    for k, g in enumerate(groups):
+        for j, r in enumerate((1.0, 0.5, 0.0)):
+            np.add.at(M[:, 3 * k + j], inv[g & (res == r)], 1)
+    return M
+
+
+def wdl(S, k):
+    return S[3 * k], S[3 * k + 1], S[3 * k + 2]
+
+
+def score_of(w, d, l):
+    n = w + d + l
+    return (w + d / 2) / n if n else float("nan")
+
+
+def standing(w, d, l, form):
+    """Her standing in a group of positions on a scale for games with draws, and that group's draw term. Half a game is added to each count."""
+    n = w + d + l + 1.5
+    pw, pd, pl = (w + .5) / n, (d + .5) / n, (l + .5) / n
+    if form == "a":                                     # win and loss each as log-odds
+        lw, ll = math.log(pw / (1 - pw)), math.log(pl / (1 - pl))
+        return (lw - ll) / 2, -(lw + ll) / 2, pw + pd / 2
+    return math.log(pw / pl) / 2, pd / math.sqrt(pw * pl), pw + pd / 2      # wins over losses
+
+
+def predicted(x, term, form):
+    if form == "a":
+        pw, pl = 1 / (1 + math.exp(-(x - term))), 1 / (1 + math.exp(-(-x - term)))
+    else:
+        z = math.exp(x) + math.exp(-x) + term
+        pw, pl = math.exp(x) / z, math.exp(-x) / z
+    return (1 + pw - pl) / 2
+
+
+def adjusted(S, b, form):
+    """Points of a hundred she scored when ahead (band b) above (+) or below (-) what her level standing and her standing when behind predict."""
+    x0, _, _ = standing(*wdl(S, 0), form)
+    xa, ta, sa = standing(*wdl(S, 1 + 2 * b), form)
+    xb, _, _ = standing(*wdl(S, 2 + 2 * b), form)
+    return 100 * (sa - predicted(2 * x0 - xb, ta, form))
+
+
+def report(args):
+    import numpy as np
+    d = load(args)
+    rng = np.random.default_rng(12)
+    print("%d positions with a referee score, from %d games" % (len(d["lead"]), len(set(d["game"]))))
+    clocks = collections.Counter(d["clock"])
     print("time controls:", dict(clocks))
-    rnd = random.Random(12)
+    REPS = 1000
 
-    def cell(sub):
-        return (100 * sum(sub) / len(sub)) if sub else float("nan")
+    def pct(v):
+        v = np.sort(np.array(v))
+        return v[int(0.025 * len(v))], v[int(0.975 * len(v)) - 1]
 
-    def compare(pool, lo, hi):
-        """Trinity's score with a lead of lo..hi, her opponents' score with the same lead, the difference and its margin (games resampled)."""
-        bygame = collections.defaultdict(list)
-        for d in pool:
-            bygame[d["game"]].append(d)
-        games = list(bygame)
-
-        def val(gs):
-            t = [d["res"] for g in gs for d in bygame[g] if lo <= d["lead"] < hi]
-            o = [1 - d["res"] for g in gs for d in bygame[g] if lo <= -d["lead"] < hi]
-            return cell(t), len(t), cell(o), len(o)
-        v = val(games)
-        if v[1] < 20 or v[3] < 20:
-            return v, None
-        bs = []
-        for _ in range(1000):
-            w = val([rnd.choice(games) for _ in games])
-            if w[1] and w[3]:
-                bs.append(w[0] - w[2])
-        bs.sort()
-        return v, (bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1])
-
-    def block(title, pool):
-        level = [d["res"] for d in pool if abs(d["lead"]) < 0.3]
-        print("%s: %d positions; from level positions (referee within 0.30) Trinity scored %.1f%% (%d positions)" % (title, len(pool), cell(level), len(level)))
+    def lines(title, M):
+        S = M.sum(axis=0)
+        lw, ld, ll = wdl(S, 0)
+        print("%s: from level positions (referee within 0.30) Trinity scored %.1f%% (%d positions: W %d / D %d / L %d)" % (
+            title, 100 * score_of(lw, ld, ll), lw + ld + ll, lw, ld, ll))
+        idx = rng.integers(0, len(M), size=(REPS, len(M)))
+        B = np.array([M[i].sum(axis=0) for i in idx])
         out = {}
-        for lo, hi in BANDS + ((0.5, 1.5),):
-            v, ci = compare(pool, lo, hi)
-            tag = "lead %.1f to %.1f" % (lo, hi) + (" (the two smaller bands together)" if (lo, hi) == (0.5, 1.5) else "")
-            if ci is None:
-                print("    %-48s too few positions (%d and %d)" % (tag, v[1], v[3]))
-            else:
-                print("    %-48s Trinity ahead: %.1f%% (%d) | opponent ahead: %.1f%% (%d) | Trinity minus opponent %+.1f (95%%: %+.1f to %+.1f)" % (
-                    tag, v[0], v[1], v[2], v[3], v[0] - v[2], ci[0], ci[1]))
-            out[(lo, hi)] = (v, ci)
-        return out
+        for b, (lo, hi) in enumerate(ALLB):
+            tw, td, tl = wdl(S, 1 + 2 * b)
+            ow, od, ol = wdl(S, 2 + 2 * b)              # Trinity's wins, draws, losses where the opponent is ahead
+            nt, no = tw + td + tl, ow + od + ol
+            tag = "lead %.1f to %.1f" % (lo, hi) + (" (the two smaller bands together)" if b == JUDGED else "")
+            if nt < 20 or no < 20:
+                print("    %-48s too few positions (%d and %d)" % (tag, nt, no))
+                out[b] = None
+                continue
+            ts, os_ = 100 * score_of(tw, td, tl), 100 * score_of(ol, od, ow)
+            bs = [100 * (score_of(*wdl(s, 1 + 2 * b)) - score_of(wdl(s, 2 + 2 * b)[2], wdl(s, 2 + 2 * b)[1], wdl(s, 2 + 2 * b)[0])) for s in B]
+            lo95, hi95 = pct(bs)
+            print("    %-48s Trinity ahead: %.1f%% (%d: won %.0f%%, drew %.0f%%, lost %.0f%%) | opponent ahead: %.1f%% (%d: won %.0f%%, drew %.0f%%, lost %.0f%%) | Trinity minus opponent %+.1f (95%%: %+.1f to %+.1f)" % (
+                tag, ts, nt, 100 * tw / nt, 100 * td / nt, 100 * tl / nt, os_, no, 100 * ol / no, 100 * od / no, 100 * ow / no, ts - os_, lo95, hi95))
+            out[b] = (ts - os_, lo95, hi95)
+        return out, B
 
     for clock in sorted(clocks, key=lambda c: -clocks[c]):
-        pool = [d for d in data if d["clock"] == clock]
-        if len(pool) < 500:
-            print("\ntime control %s: only %d positions, not reported" % (clock or "?", len(pool)))
+        cm = d["clock"] == clock
+        if cm.sum() < 500:
+            print("\ntime control %s: only %d positions, not reported" % (clock or "?", cm.sum()))
             continue
         print("\n=== time control %s ===" % (clock or "?"))
-        allv = block("all opponents", pool)
-        same = 0
-        named = 0
-        for opp in sorted(set(d["opp"] for d in pool)):
-            o = block("against " + opp, [d for d in pool if d["opp"] == opp])
-            v, ci = o[(0.5, 1.5)]
-            if ci is not None:
+        allv, _ = lines("all opponents", game_table(d, cm))
+        opps = sorted(set(d["opp"][cm]))
+        below, named, per = 0, 0, {}
+        for o in opps:
+            M = game_table(d, cm & (d["opp"] == o))
+            v, B = lines("against " + o, M)
+            per[o] = (M.sum(axis=0), B)
+            if v[JUDGED] is not None:
                 named += 1
-                same += (v[0] - v[2]) < 0
-        v, ci = allv[(0.5, 1.5)]
+                below += v[JUDGED][0] < 0
         print("\nThe rule written down on 11 December, before any number: real if, at a lead of 0.5 to 1.5, she scores 3 points or more")
         print("below her opponents at the same lead, outside the margin, with at least three of the five opponents in the same direction.")
-        if ci is None:
+        if allv[JUDGED] is None:
             print("  -> cannot be judged: too few positions")
         else:
-            diff = v[0] - v[2]
-            ok = diff <= -3 and ci[1] < 0 and same >= 3
+            diff, lo95, hi95 = allv[JUDGED]
+            ok = diff <= -3 and hi95 < 0 and below >= 3
             print("  -> difference %+.1f (95%%: %+.1f to %+.1f); opponents with Trinity below: %d of %d  =>  %s" % (
-                diff, ci[0], ci[1], same, named, "REAL by the rule" if ok else "NOT shown: by the rule this line of work is closed as chance"))
-        print("Read each opponent's line next to her score from level positions against it: against a weaker engine she should make")
-        print("more of a lead than it does, against a stronger one less. (Added 12 December, also before any number.)")
+                diff, lo95, hi95, below, named, "REAL by the rule" if ok else "NOT shown by the rule"))
+
+        print("\nThe same with her overall standing against each opponent taken out (written down on 12 December, before any number):")
+        print("points of a hundred she scored when ahead above (+) or below (-) what her standing from level positions and from")
+        print("positions where the opponent is ahead predicts. Form (a): wins and losses as log-odds; form (b): wins over losses.")
+        for b, (lo, hi) in enumerate(ALLB):
+            tag = "lead %.1f to %.1f" % (lo, hi) + (" (judged)" if b == JUDGED else "")
+            for form in "ab":
+                vals, w, boots = [], [], np.zeros(REPS)
+                wsum = np.zeros(REPS)
+                txt = []
+                for o in opps:
+                    S, B = per[o]
+                    n = sum(wdl(S, 1 + 2 * b)) + sum(wdl(S, 2 + 2 * b))
+                    if min(sum(wdl(S, 1 + 2 * b)), sum(wdl(S, 2 + 2 * b)), sum(wdl(S, 0))) < 20:
+                        continue
+                    g = adjusted(S, b, form)
+                    gb = np.array([adjusted(s, b, form) for s in B])
+                    nb = np.array([sum(wdl(s, 1 + 2 * b)) + sum(wdl(s, 2 + 2 * b)) for s in B])
+                    vals.append(g); w.append(n); boots += gb * nb; wsum += nb
+                    lo95, hi95 = pct(gb)
+                    txt.append("%s %+.1f (%+.1f to %+.1f)" % (o, g, lo95, hi95))
+                if not vals:
+                    continue
+                tot = sum(v * x for v, x in zip(vals, w)) / sum(w)
+                lo95, hi95 = pct(boots / wsum)
+                print("    %-28s form (%s): all opponents %+.2f (95%%: %+.2f to %+.2f); below in %d of %d | %s" % (
+                    tag, form, tot, lo95, hi95, sum(v < 0 for v in vals), len(vals), "; ".join(txt)))
+        print("Reading fixed beforehand: 3 or more below, outside the margin under both forms, at least three opponents below = the rule")
+        print("missed something real; a margin that rules out 3 below under both forms = nothing of that size.")
 
 
 if __name__ == "__main__":
