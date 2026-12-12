@@ -1210,3 +1210,9 @@ always: (1) with a deeper referee, does the edge hold (is it a real win)?
 print a flat score for 20+ moves while the referee's rises, i.e. no plan
 because the score does not reward progress? This is the opposite sign to
 games 171/206/216 (her score too high), so both belong in the score study.
+
+## 2026-12-12, 9:50 am Pacific (advisor): Ayman's brief to Scout: continue "weaker when ahead" (text he pasted to Scout)
+Same text as given to Ayman to paste; recorded here so the Session sees
+it. Part 2 may need a script change (publish full calibration PGNs, not
+only lost games): the Session prepares it if Scout asks; it needs Ayman's
+approval like any script change.
