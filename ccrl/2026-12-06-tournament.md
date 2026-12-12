@@ -348,3 +348,7 @@ Trinity's score runs far above what the position is worth.
   86.Qf2 (1.48), 90.Qe2 (0.40); Lucerna's own errors (24...Qb6, 62...Kf8,
   68...Kc8) kept handing it back. The clearest "weaker when ahead" game so
   far, and her printed score was under, not over, the referee's.
+- live 245 Trinity - Clever Girl, draw at move 36 (perpetual check):
+  Sicilian Keres Attack; White +0.7 to +0.8 from the book (referee);
+  12.Qd3 (0.54; 12.g5 kept it) let it go, level from move 14. 19.5/41.
+  Again a modest edge given away early, then a clean draw.

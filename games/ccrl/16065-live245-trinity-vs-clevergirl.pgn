@@ -1,0 +1,43 @@
+[Site "Heimdall And The Rarog"]
+[Date "2026.12.12"]
+[White "Trinity 1.2.0"]
+[Black "Clever Girl 2.0"]
+[Result "1/2-1/2"]
+
+1. e4 {(Book)} c5 {(Book)} 2. Nf3 {(Book)} d6 {(Book)}3. d4 {(Book)} Nf6
+{(Book)} 4. Nc3 {(Book)} cxd4 {(Book)} 5. Nxd4 {(Book)} e6 {(Book)}6. g4
+{(Book)} h6 {(Book)} 7. Bg2 {(Book)} Nc6 {(Book)} 8. h3 {(Book)} Qc7 {(Book)}9.
+f4 {(f4) 0.87/26 32} Be7 {(Be7) -1.46/23 23}10. Ndb5 {(Ndb5) 0.74/29 29} Qb8
+{(Qb8) -1.59/25 21}11. Be3 {(Be3) 0.91/29 17} O-O {(O-O Qf3 a6 Nd4 e5 Nxc6 bxc6
+O-O-O exf4 Bxf4 Nd7 h4 Qb4 g5 Rb8 b3 h5 Bh3 a5 Bf5 Ne5 Bxe5 dxe5 Bxc8 Rbxc8)
+-1.08/24 22} 12. Qd3 {(Qd3) 0.74/30 90} a6 {(a6) -0.32/27 26}13. Nd4 {(Nd4 e5
+Nxc6 bxc6 O-O-O a5 g5 hxg5 fxg5 Nh5 h4 Ba6 Qd2 Qb4 a3 Qb7 Bf3 Rab8 Na4 Nf4 Bxf4
+exf4 Qxa5 Bb5 Nc3) 0.16/27 14} e5 {(e5) -0.39/25 20}14. Nxc6 {(Nxc6 bxc6 O-O-O
+a5 g5 hxg5 fxg5 Nh5 Bf3 Nf4 Bxf4 Ba6 Qd2 exf4 h4 Qb6 Kb1 Rfb8 b3 Qc5 Bg4 Rb4 Rh3
+Bc4 Be2) 0.73/27 15} bxc6 {(bxc6) 0.00/27 17}15. O-O-O {(O-O-O a5 g5 hxg5 fxg5
+Nh5 Bf3 Nf4 Bxf4 Ba6 Qd2 exf4 h4 Qb6 Rde1 Rab8 Nd1 d5 Qxf4 d4 e5 Ba3 bxa3 d3
+Be4) 0.24/26 19} a5 {(a5) 0.00/27 17}16. g5 {(g5) 0.01/27 17} hxg5 {(hxg5)
+0.00/29 22} 17. fxg5 {(fxg5) -0.11/27 19} Nh5 {(Nh5) 0.00/32 24}18. Bf3 {(Bf3)
+0.01/29 19} Nf4 {(Nf4 Bxf4 exf4 h4 Ra7 Ne2 Ba6 Qc3 d5 Nd4 Bb4 Nxc6 Bxc3 Nxb8
+Bxb2+ Kxb2 Rxb8+ Kc1 dxe4 Bxe4 Re7 Rd4 Bb7 Bxb7 Rexb7) 0.00/28 19}19. Bxf4
+{(Bxf4) -0.01/29 32} exf4 {(exf4) 0.00/30 16}20. h4 {(h4 Ba6 Qd4 Qb4 Rhe1 Bd8
+Qxd6 Be7 Qxb4 axb4 Ne2 Bxe2 Bxe2 Rxa2 Bc4 Ra1+ Kd2 Rd8+ Bd3 Rxd1+ Kxd1 b3 Ke2
+Bb4 Rd1) 0.29/27 16} Ra7 {(Ra7 Ne2 Ba6 Qc3 d5 Nd4 Bb4 Nxc6 Bxc3 Nxb8 Bxb2+ Kxb2
+Rxb8+ Kc1 dxe4 Bxe4 Re7 Rd4 Bb7 Bxb7 Rexb7 Kd2 Rb2 Ra4 Rc8) 0.00/29 22}21. Qd2
+{(Qd2) 0.01/26 26} Rb7 {(Rb7) 0.00/31 117}22. b3 {(b3) -0.20/26 19} Qa7 {(Qa7
+Qxf4 a4 Nxa4 Rb4 Rd3 d5 Rhd1 Re8 a3 Rb5 exd5 Bxa3+ Nb2 Ra5 dxc6 Bf5 c7 Bxd3 Rxd3
+Bxb2+ Kxb2 Ra2+ Kb1 Ra1+) 0.00/28 23}23. Qxf4 {(Qxf4 a4 Nxa4 Rb4 c3 Rxa4 bxa4
+Qxa4 Rh2 Be6 Kd2 Qa7 Rg2 Bd8 h5 Qxa2+ Ke1 Qa3 Qd2 Ba5 Kf2 d5 Kg3 Bc7+ Kh4)
+0.01/27 20} a4 {(a4) 0.00/28 18}24. Nxa4 {(Nxa4) 0.01/25 12} Rb4 {(Rb4) 0.00/29
+15} 25. Rd3 {(Rd3) 0.84/25 13} d5 {(d5) 0.00/28 18}26. Rhd1 {(Rhd1) -0.01/25 10}
+Re8 {(Re8) 0.00/27 17} 27. Qe3 {(Qe3) 0.01/31 23} Rxa4 {(Rxa4) 0.00/29 17}28.
+bxa4 {(bxa4) 0.01/30 12} Bc5 {(Bc5) 0.00/28 17}29. Qf4 {(Qf4 Qxa4 Qb8 Qxa2 Qb2
+Qa4 h5 d4 g6 Be6 gxf7+ Bxf7 h6 gxh6 Rg1+ Kh8 Rh1 Bc4 Rxh6+ Kg7 Rh5 Bxd3 Rxc5
+Bxe4 Bxe4) -0.01/28 31} Qxa4 {(Qxa4 g6 fxg6 h5 g5 Qxg5 Qxa2 h6 Re7 hxg7 Ba3+ Kd2
+Bb4+ Ke3 Bc5+ Kd2) 0.00/29 15}30. Qb8 {(Qb8 Qxa2 exd5 Qa1+ Qb1 Qa4 Qb3 Qa1+ Qb1)
+-0.01/28 13} Qxa2 {(Qxa2) 0.00/29 18}31. exd5 {(exd5) -0.01/28 13} Qa1+ {(Qa1+
+Qb1 Qa4 Qb3 Qf4+ Kb1 Ba6 d6 Bxd3 Rxd3 Bxd6 g6 Kh8 gxf7 Ra8 Qe6 Bf8 Qg4 Ra1+ Kxa1
+Qc1+ Ka2 Qxc2+ Ka1 Qc1+) 0.00/27 18}32. Qb1 {(Qb1) 0.01/29 11} Qa4 {(Qa4)
+0.00/32 20} 33. Qb3 {(Qb3 Qa1+ Qb1) -0.01/30 28} Qa1+ {(Qa1+) 0.00/32 23}34. Qb1
+{(Qb1) 0.01/37 62} Qa4 {(Qa4) 0.00/35 45}35. Qb3 {(Qb3) -0.01/34 52} Qa1+
+{(Qa1+) 0.00/36 42} 36. Qb1 {(Qb1) -0.01/38 31} 1/2-1/2
