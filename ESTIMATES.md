@@ -500,6 +500,44 @@ network, and the second week merged nothing):
   about +60 over three pairs; this one's main is not the same engine
   (three merges since). Referee inbox:
   2026-12-12-trinity-slow-clock-pair.md.
+  2026-12-12, 7:15 am (pace routine): nothing running and nothing
+  starts: there is no candidate. Scout's file of today has no new idea
+  (its measurement for the advisor: her printed score runs 1.5 to 2.6
+  times the referee's, more with fewer pieces and more when ahead, but
+  an overrated edge does NOT come before her give-aways, so a
+  printed-score change is no fix for them); its clocked checks of
+  yesterday gave tm-ahead +2.7 +/- 3.1 and the referee's own clock
+  variant -1.9 +/- 5.1 (1,000 pairs), neither proposed for a test.
+  Considered and not started, as on 11 December: plan rows 7 and 10
+  (forecast +1 or less each), the low-clock cap (about 0), the clock
+  divisor 18 (closed with tm-pieces). No advisor note is open for the
+  Session. Network lane: no experiment (teacher-student closed on 8
+  December; nothing else planned).
+  The one open study is Scout's "weaker when ahead": its decisive
+  check needs tools/net/data/calibration-sides.txt, which appears when
+  Ayman double-clicks C:\Trinity\tools\net\Export-Sides.bat (asked 11
+  December, about 5:08 pm; not yet there at 7:15 am). Scout's tool for it is
+  ready (scout/sides-check.py), rule fixed before any number.
+  ONE MEASUREMENT QUEUED (PC, about a minute when idle, an approved
+  script: 2026-12-12-01, scripts/timeuse.ps1): how she spends the
+  clock in her 40/300 calibration games, against the same opponents'
+  use, from the game files of last night and of 29 November to 3
+  December. Why: all December clock work used her CCRL tournament
+  games, which have an increment; CCRL 40/15's own games count moves
+  to a control, and for that branch of her clock nothing has been
+  measured since October. FORECAST, before any number: she carries a
+  median of 15 to 40 seconds over each 40-move control (5% to 13% of
+  the 300), her opponents 5 to 25; her first 20 moves get less time
+  than theirs. RULE, fixed now: only if she carries at least 10
+  seconds more than her opponents over the first control, on at
+  least three of the four nights of main, is a clock candidate for
+  that branch written (forecast then: +0.5 to +2 at 40/10; it would
+  face the same small-gain problem as tm-front). Otherwise the branch
+  is left alone and this line of clock work is closed.
+  PC tonight: nothing else. No more calibrations this week (the 10+0.1
+  pair and the 40/300 pair both ran on 11 December; rule 13's once or
+  twice a week is met), no candidate for test chunks, no network to
+  train: the PC sleeps.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1623,6 +1661,10 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 12 December, 7:15 am (pace routine): no change. Week of 7
+  December, final unless something starts today: 6 candidates written,
+  6 tested to an end: passed 1, merged 3, failed 3. Nothing is running
+  and no candidate waits (Search lane status).
   Updated 11 December, 6:21 am (check-in): tm-pieces form A FAILED
   at 8+0.08 (-0.22 +/- 1.34 over 68000 pooled games); form B passed
   its no-worse test at 40/10 (+0.83). Week so far: 6 candidates
