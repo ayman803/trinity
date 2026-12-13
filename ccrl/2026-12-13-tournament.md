@@ -36,3 +36,8 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   -0.5 to -1.1) and the game ends with White to move after 20...Rxd1+ at
   +0.26. A forfeit (crash, time or connection on SimpleChess's side) is
   the likeliest reading; CCRL may keep or replay it.
+- Standings, 13 December 11:29 am (Ayman's paste): FunComp, GOOB,
+  Trinity, Mythos, Erebus 2.5/4; SimpleChess 2.5/5; Mittens, Farzin,
+  Kestrel 2/4; Scazzatron, Ember 1.5/4; Cadence 1/5. Live game 25
+  SimpleChess - Cadence 1-0 was adjudicated in a won position (White +5,
+  Cadence itself -22), unlike game 20.
