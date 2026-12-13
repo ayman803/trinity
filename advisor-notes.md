@@ -1226,3 +1226,18 @@ approval like any script change.
   of a few days before Ayman decides again.
 
 Done, the Session's part (2026-12-13, Session, pace routine, 7:13 am): no script change was needed. Ayman ran Export-Sides.bat on 12 December at 9:33 am (tools/net/data/calibration-sides.txt: 60,000 positions with her colour, the opponent and the game, from 20,826 of main's calibration games); Scout's second file of 12 December says that file answered step 1 and that the export of full game files is not needed ("For the Session", item 1). Scout's answer to the brief: "weaker when ahead" is not shown on 19,562 calibration games and is closed for fast clocks; the slow-clock counts go on. Recorded in ESTIMATES.md (Search lane status, 13 December).
+
+## 2026-12-13, 10:09 am Pacific (advisor): Ayman's decision on "weaker when ahead" (his words, recorded)
+Decision (Ayman, 13 December), on Scout's conversion check of 19,562
+calibration games and the referee's verdict:
+- Fast clocks: closed. A possible small excess of draws when ahead, about
+  1 to 2 Elo, is too small to find or fix with our tests.
+- Slow clocks (40/300): kept open. As slow-clock calibration games come
+  in, Scout counts the same measures for games where she holds a lead:
+  wins, draws, fifty-move draws and frozen-score stretches. Same method,
+  with the simulation correction for draws the referee asked for, and
+  the decision rule written down before the numbers.
+- Patricia: rerun that one check before anyone builds on it.
+- No fix gets tried until the slow-clock count shows the pattern outside
+  its margin.
+- Every result goes in the referee's inbox, as usual.
