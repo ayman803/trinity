@@ -628,6 +628,44 @@ network, and the second week merged nothing):
   PC: nothing queued and nothing to queue (no candidate for chunks; the
   week's calibrations are done). If the wide-network question goes to
   Ayman and he says yes, the PC's idle nights are what it needs.
+  2026-12-13, 9:36 am (pace routine again, on Ayman's "run"): still
+  nothing running and nothing starts. New since 7:13 am:
+  - The referee's verdict on Scout's study, read (ayman803/referee,
+    verdicts/2026-12-12-trinity-converting-leads.md, 9:32 am): "sound
+    with one issue". Solid: the arithmetic, the plan fixed beforehand,
+    the Prune control (she converts as Prune does: 68.0% against 67.7%
+    by positions, 69.2% against 67.1% in lasting-lead games). The
+    issue: of Scout's four headline numbers one is outside its margin
+    ("with draws", form (a): -2.82, -5.02 to -0.54), so the fair
+    wording is "probably a small excess of draws when she is ahead,
+    about 1 to 2 points of a hundred, between 0 and about 3; about 1
+    to 2 Elo, under 5", not "nothing shown". It also says closing is
+    Ayman's call (his brief made it depend on the result staying
+    inside its margin), that Patricia's row needs a rerun before it is
+    trusted, and that the slow clock, where it matters most, stays
+    open (40/300: -10.1 and -11.5, margins just reaching zero, on 564
+    positions). Put to Ayman as a decision line today.
+  - CORRECTION to this morning's line and to the Session's reply of
+    7:14 am: "she won 1,152 of 2,222 games with a lasting lead (52%),
+    her opponents 566 of 1,276 (44%)" is true as counted but flatters
+    her, because her opponents are on average weaker than she is
+    (referee). The fair row is Prune, her equal: 154 wins of 378
+    (40.7%) against 104 of 281 (37.0%). And "not shown" should have
+    carried the referee's "one number of four is outside its margin".
+  - The referee's bookkeeping point (59,885 scored against 57,348 +
+    2,574 = 59,922), checked by the Session: nothing is missing. The
+    file has 60,000 lines, 59,922 without file 11, and 37 of those
+    positions occur twice, in two different games (59,885 different
+    positions); Scout's score file holds one line a position.
+  - Ayman ran Export-Sides.bat again at 9:33 am: the file is unchanged
+    (Runner check-ins, 9:35 am). Nothing to redo.
+  - Scout's wide-network measurement: no result yet (about ten hours
+    from 7 am).
+  No candidate from the verdict: an excess of draws worth 1 to 2 Elo
+  at a fast clock is below what [0, 5] can confirm, and at 40/300 the
+  PC plays 160 games in 3.8 hours. Scout's two builds for it stay
+  unrun (a draw counted as slightly bad when ahead; the repair of the
+  stored score: -4.6 +/- 9.9).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -3716,6 +3754,23 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+
+- 2026-12-13, 9:36 am (Session, pace routine; the referee's verdict on
+  Scout's study says this is Ayman's call): "Weaker when ahead" at
+  fast clocks: shall we treat it as closed? What was found on 19,562
+  calibration games at 10+0.1: she does not lose leads more than her
+  strength predicts (wins against losses: -0.5 and -1.1, zero inside
+  both margins); she probably draws a little more often from a lead
+  than she should (with draws counted: -2.8, margin -5.0 to -0.5, and
+  -1.8, margin -4.2 to +0.9; this number reads up to 1.2 below zero
+  when nothing is wrong). Worth about 1 to 2 Elo if all of it is real,
+  under 5. YES means: no fix is tried now; Scout keeps counting her
+  slow-clock games (CCRL's and the PC's 40/300 games), and the
+  question comes back only if those show the same thing outside the
+  margin. NO means: Scout's build that counts a draw as slightly bad
+  when she is ahead gets a test, knowing that a gain of 1 to 2 Elo is
+  too small for our tests to confirm either way. The Session's advice,
+  and the referee's reading ("closing still looks reasonable"): YES.
 
 - BOTH LINES BELOW ANSWERED: YES (Ayman, 10 December, about 7:05 am:
   "yes to both"). Both merged at 7:06 and 7:07 am and pushed; bench
