@@ -688,8 +688,11 @@ network, and the second week merged nothing):
     from 11 December").
     FORECAST, before any game: each run 3545 to 3590 (the five runs so
     far: 3574, 3559, 3566, 3558, 3575; a run is +/- 25); the mean of
-    the first four 3555 to 3580; against Hobbes 38% to 46% in each;
-    0 or 1 game lost on time in all four together. About Scout's
+    the first four 3555 to 3580; against Hobbes 39% to 45% over the
+    four runs together (128 games; corrected at 10:21 am, before any
+    game: "38% to 46% in each" was too narrow for 32 games, where one
+    run moves by about 9 either way); 0 or 1 game lost on time in all
+    four together. About Scout's
     count nothing is forecast here: its rule and forecast are Scout's
     to write before it looks.
   - THE FULL SLOW GAMES FOR SCOUT (fifty-move draws and frozen-score
@@ -700,6 +703,13 @@ network, and the second week merged nothing):
     game file's name in a Source tag). No runner script changes, so
     no approval is needed. Ayman is asked for the double-click when
     the first new runs are in, not before.
+    Built and tested in the cloud (10:21 am) against a stand-in copy of
+    the repository and stand-in game files: both files published; a
+    second run publishes nothing ("unchanged since the last run", so
+    no more empty commits like this morning's c4a143e); 16 of 16
+    stand-in slow games came through with their Source tags and are
+    read by the engine's own games reader; Check-Scripts clean. Not
+    yet run on the PC.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
