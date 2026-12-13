@@ -663,9 +663,10 @@ network, and the second week merged nothing):
     from 7 am).
   No candidate from the verdict: an excess of draws worth 1 to 2 Elo
   at a fast clock is below what [0, 5] can confirm, and at 40/300 the
-  PC plays 160 games in 3.8 hours. Scout's two builds for it stay
-  unrun (a draw counted as slightly bad when ahead; the repair of the
-  stored score: -4.6 +/- 9.9).
+  PC plays 160 games in 3.8 hours. Scout's build for it (a draw
+  counted as slightly bad when she is ahead) stays unrun; its repair
+  of the stored score was tried in a cheap match (-4.6 +/- 9.9 over
+  600 pairs) and is not proposed.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
