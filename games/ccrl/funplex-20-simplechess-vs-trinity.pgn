@@ -1,0 +1,35 @@
+[Site "Trouble At The Funplex"]
+[Date "2026.12.13"]
+[White "SimpleChess 3.7.0"]
+[Black "Trinity 1.2.0"]
+[Result "0-1"]
+
+1. e4 {(Book)} c6 {(Book)} 2. d4 {(Book)} d5 {(Book)} 3. e5 {(Book)} Bf5 {(Book)}
+4. Nf3 {(Book)} e6 {(Book)} 5. Be2 {(Book)} Ne7 {(Book)}6. O-O {(Book)} c5
+{(Book)} 7. c4 {(Book)} Nbc6 {(Book)} 8. Na3 {(Book)} dxc4 {(Book)}9. Nxc4 {()
+0.49/25 17} Nd5 {(Nd5) -0.57/25 19}10. a3 {(a3 h6 Be3 Nxe3 fxe3 a6 Rc1 Be7 dxc5
+Bxc5 b4 Be7 Nd6+ Bxd6 Qxd6 Qxd6 exd6 O-O Rfd1 Rfd8 Nd4 Rxd6 Nxc6 Rxc6 Bf3)
+0.90/27 38} Bg4 {(Bg4) -0.63/28 28}11. dxc5 {(dxc5 Bxc5 Bg5 Qd7 b4 b5 bxc5 bxc4
+Bxc4 Bxf3 Qxf3 Nxe5 Qe4 Nxc4 Qxc4 Rc8 Rfd1 O-O Bf4 Qc6 Rac1 Nxf4 Qxf4 Qb7 Qd6)
+0.55/28 33} Bxc5 {(Bxc5 Bg5 Qd7 b4 b5 bxc5 bxc4 Bxc4 h6 Bh4 Bxf3 Qxf3 Nxe5 Qe4
+Nxc4 Qxc4 Rc8 Bg3 O-O Rfd1 Rc6 Rac1 Rfc8 Qa4 Qb7) -0.75/27 17}12. Bg5 {(Bg5 Qd7
+b4 b5 bxc5 bxc4 Bxc4 Bxf3 Qxf3 Nxe5 Qe4 Nxc4 Qxc4 Rc8 Rac1 Rc6 Qd4 f6 Bh4 Ne7
+Qc4 Kf7 Rfd1 Qc8 Bg3) 0.60/30 44} Qd7 {(Qd7) -0.58/27 26}13. h3 {(h3 Bxf3 Bxf3
+O-O Rc1 Rac8 Be4 b5 Be3 Bxe3 Nxe3 Rfd8 Nxd5 exd5 Bb1 g6 f4 d4 Qd3 Ne7 g4 Rxc1
+Rxc1 Qd5 Rc7) 0.59/32 36} Bxf3 {(Bxf3) -0.47/27 22}14. Bxf3 {(Bxf3 O-O Rc1 Rac8
+Be4 b5 Be3 Bxe3 Nxe3 Nce7 Nxd5 Nxd5 Qd4 Rfd8 Bxd5 Rc7 Rfd1 h6 b4 Rxc1 Rxc1 Qxd5
+Qxd5 Rxd5 Rc7) 0.45/31 21} O-O {(O-O) -0.66/26 24}15. Rc1 {(Rc1 Rac8 Be4 b5 Be3
+Be7 Bxd5 exd5 Nd6 Rcd8 f4 Bxd6 exd6 d4 Bxd4 Nxd4 Qxd4 Qxd6 Qxa7 b4 a4 Ra8 Qc5
+Qxc5+ Rxc5) 0.41/34 56} Be7 {(Be7) -0.98/29 40}16. Bxd5 {(Bxd5 exd5 Bxe7 Nxe7
+Nd6 f6 exf6 Rxf6 Ne4 Rg6 Qd3 Rf8 Rcd1 Qe6 Nd2 Qf7 Nf3 Nc6 Rde1 Rd6 Re3 Qf5 Qb3
+Qf7 Re2) 0.38/31 29} Bxg5 {(Bxg5) -1.11/29 21}17. Be4 {(Be4 Rad8 Qxd7 Rxd7 Bxc6
+bxc6 Rc3 c5 g3 Be7 Kg2 Rfd8 Rfc1 g5 Nd6 Bxd6 exd6 h6 Rxc5 Rxd6 b4 Ra6 R1c3 Rd7
+Rc6) 0.55/30 38} Rad8 {(Rad8 Qxd7 Rxd7 f4 Bd8 Rfd1 Rxd1+ Rxd1 b5 Nd6 Bb6+ Kf1
+Nd4 Rc1 a5 Bd3 Rd8 b4 axb4 axb4 h6 Rc3 Ra8 Nc8 Ra1+) -0.91/27 19}18. Qxd7 {(Qxd7
+Rxd7 f4 Bd8 Rfd1 Nd4 Kh2 g5 Bxb7 Be7 Na5 Rfd8 Be4 gxf4 Nb7 Rb8 b4 Bh4 Bc6 Bg3+
+Kh1 Rc7 Rxd4 Rbxb7 a4) 0.54/32 28} Rxd7 {(Rxd7) -0.92/28 24}19. f4 {(f4 Bd8 Rfd1
+Rxd1+ Rxd1 b5 Nd6 Bb6+ Kf1 Nd4 Rc1 a5 b4 h5 h4 axb4 axb4 f6 exf6 gxf6 Bd3 f5
+Nxb5 Rd8 Bc4) 0.43/34 31} Bd8 {(Bd8) -0.95/28 14}20. Rfd1 {(Rfd1 Rxd1+ Rxd1 b5
+Nd6 Bb6+ Kf1 Nd4 Rc1 a5 b4 axb4 axb4 f6 exf6 gxf6 Bd3 Rb8 f5 exf5 Nxb5 Nxb5 Bxb5
+Be3 Bc4+) 0.39/34 31} Rxd1+ {(Rxd1+ Rxd1 b5 Nd6 Bb6+ Kf1 Nd4 Rc1 a5 b4 f6 exf6
+gxf6 f5 exf5 Nxf5 axb4 axb4 Rd8 g4 Kf8 h4 Nxf5 Bxf5 h6) -0.84/27 17} 0-1

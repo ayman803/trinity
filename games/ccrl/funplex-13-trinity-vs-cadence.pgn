@@ -1,0 +1,35 @@
+[Site "Trouble At The Funplex"]
+[Date "2026.12.13"]
+[White "Trinity 1.2.0"]
+[Black "Cadence 0.7.1"]
+[Result "1/2-1/2"]
+
+1. d4 {(Book)} Nf6 {(Book)} 2. c4 {(Book)} e6 {(Book)}3. Nf3 {(Book)} b6
+{(Book)} 4. g3 {(Book)} Ba6 {(Book)} 5. b3 {(Book)} Bb4+ {(Book)}6. Bd2 {(Book)}
+Be7 {(Book)} 7. Nc3 {(Book)} d5 {(Book)} 8. cxd5 {(Book)} exd5 {(Book)}9. Bg2
+{(Bg2) 0.38/28 17} O-O {(O-O) -0.55/25 32}10. O-O {(O-O) 0.29/28 26} Nbd7
+{(Nbd7) -0.54/24 10}11. Ne5 {(Ne5 Bb7 a4 c6 a5 Nxe5 dxe5 Nd7 f4 Bc5+ e3 bxa5 Ne2
+Qb6 Bxa5 Bxe3+ Kh1 Qb5 Nc3 Qc5 Re1 Qd4 Na4 Qxd1 Raxd1) 0.26/26 24} Bb7 {(Bb7)
+-0.33/28 25} 12. Rc1 {(a4) 0.40/29 53} Re8 {(Re8) -0.20/28 25}13. Rc2 {(Rc2 Nf8
+Bc1 c6 Bb2 Ne6 h4 Rc8 e3 Bd6 Ng4 Nxg4 Qxg4 Bf8 Rfc1 Qd7 Qd1 Rcd8 a3 f5 b4 g6)
+0.36/27 25} h6 {(h6) -0.27/27 26}14. Bf4 {(Bf4) 0.25/28 37} Nf8 {(Nf8 Nd3 Ne6 e3
+c6 Re1 Nxf4 exf4 Rc8 b4 Rc7 a3 Bf8 Ne5 Bc8 Rc1 Bf5 Qb3 Qc8 a4 a6 a5 bxa5 bxa5)
+0.00/26 28} 15. Nd3 {(Nd3) 0.00/29 83} Ne6 {(Ne6) 0.00/27 24}16. Be5 {(Be5 Ne4
+Nxe4 dxe4 Nf4 Bd6 Nxe6 Rxe6 Bh3 Re7 Bxd6 Qxd6 e3 a5 Qg4 Bd5 Rfc1 a4 bxa4 g6 Bf1
+Rxa4 Bc4 Bxc4 Rxc4) 0.24/26 25} Nh7 {(Nh7) -0.16/28 26}17. b4 {(b4) 0.22/25 16}
+c6 {(c6) -0.29/29 72} 18. Rd2 {(Rd2) 0.20/25 17} Rc8 {(Rc8) -0.06/30 78}19. Qb1
+{(Qb1) 0.73/25 13} Bf8 {(Bf8 Rfd1 Qd7 h4 f6 Bf4 g5 hxg5 hxg5 Be3 Ng7 b5 Nh5 bxc6
+Bxc6 Qb3 Rcd8 Ne5 fxe5 dxe5 Rxe5 Nxd5 Qf7 Nf6+ N5xf6) -0.33/27 53}20. h4 {(h4)
+0.34/25 24} g5 {(g5) 0.00/27 30}21. hxg5 {(hxg5) 0.51/28 24} hxg5 {(hxg5)
+0.00/29 17}22. g4 {(g4 Nf6 e3 Nxg4 Bh3 Nxe5 Nxe5 Ba6 b5 cxb5 Nxb5 Bg7 a4 Bxe5
+dxe5 Qe7 Bg2 g4 Bxd5 Qg5 Qe4 Nd8 Rfd1 Bxb5 axb5) 0.01/26 15} Nf6 {(Nf6) 0.00/30
+17} 23. e3 {(e3) -0.01/28 13} Nxg4 {(Nxg4) 0.00/30 18}24. Bh3 {(Bh3) -0.01/29
+23} Nxe5 {(Nxe5) -0.61/31 52}25. Nxe5 {(Nxe5 Ba6 b5 cxb5 Nxb5 Bg7 a4 Bxb5 axb5
+Bxe5 dxe5 Qe7 Bg2 Nf8 Rxd5 Red8 Rxd8 Rxd8 Qf5 Kg7 Ra1 Rd7 Bc6 Rc7 Ra4) 0.01/28
+24} Ba6 {(Ba6) -0.61/28 14} 26. b5 {(b5) -0.01/30 20} cxb5 {(cxb5) -0.61/27 15}
+27. Qf5 {(Qf5 Rc7 Ng4 Rxc3 Nf6+ Kg7 Nh5+ Kh6 Nf6 Kg7) -0.01/32 24} Rc7 {(Rc7)
+0.00/30 15}28. Ng4 {(Ng4 Rxc3 Nf6+ Kg7 Nh5+ Kh6 Nf6 Kg7) -0.01/32 15} Rxc3
+{(Rxc3) 0.00/34 15}29. Nf6+ {(Nf6+ Kg7 Nh5+ Kh8 Nf6 Kg7) -0.01/35 15} Kg7 {(Kg7)
+0.00/37 18} 30. Nh5+ {(Nh5+ Kh6 Nf6 Kg7) 0.01/37 12} Kg8 {(Kg8) 0.00/39 20}31.
+Nf6+ {(Nf6+) 0.01/43 58} Kg7 {(Kg7) 0.00/39 6}32. Nh5+ {(Nh5+) 0.01/45 54} Kg8
+{(Kg8) 0.00/40 5} 33. Nf6+ {(Nf6+) -0.01/41 32} 1/2-1/2
