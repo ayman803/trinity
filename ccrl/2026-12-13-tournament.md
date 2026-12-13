@@ -41,3 +41,25 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   Kestrel 2/4; Scazzatron, Ember 1.5/4; Cadence 1/5. Live game 25
   SimpleChess - Cadence 1-0 was adjudicated in a won position (White +5,
   Cadence itself -22), unlike game 20.
+
+## Game 29 and the table after 5 rounds (13 December, 3:45 pm; Ayman's paste)
+- Standings: FunComp 3.5/5; SimpleChess, Kestrel, Erebus 3.5/6; Mythos,
+  Farzin 3/5; GOOB, Mittens, Trinity 2.5/5; Scazzatron 2/5; Ember
+  1.5/5; Cadence 1/6. Trinity 9th of 12 at 50% after 5 games.
+- 29 SimpleChess 3.7.0 - Trinity, draw at 47 by repetition. The same
+  pairing as game 20 and the same moves to 20...Rxd1+ (both engines
+  play the line the same way), so game 29 reads as the REPLAY of game
+  20, the apparent forfeit. Her 2.5/5 fits that: game 20 struck out,
+  game 29 a draw, and one more drawn game not pasted here (CCRL's page
+  will show which). Referee (Stockfish 18, 1 s a move, both sides' moves
+  scored; scratch run): White +0.7 after the book, +0.2 to +0.4 from
+  move 13 to 33, level from move 36; no move of hers lost 0.2 or more.
+  HER PRINTED SCORE RAN LOW: from move 15 to 35 she showed -0.8 to -1.6
+  (worst -1.64 at 23...Bb6) where the referee had her -0.3 to -0.1; three
+  to six times the referee's number, the opposite sign of games 171, 206
+  and 216 (too high). 1.2.0 prints the raw score (print-endings came
+  later), so this is the number she plays by. She held it without a
+  wrong move. Time: 12 to 23 s a move at moves 18-35 against
+  SimpleChess's 20-33 s.
+- Game 26 Kestrel - Mythos (draw, 72) was pasted with it: not hers; two
+  of her opponents, not saved.

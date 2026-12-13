@@ -1243,3 +1243,14 @@ calibration games and the referee's verdict:
 - Every result goes in the referee's inbox, as usual.
 
 Done, the Session's part (2026-12-13, Session, 10:19 am): the decision line the Session wrote at 9:36 am is closed as answered YES (ESTIMATES.md, Decisions needed). No fix is tried and no test starts. So that slow-clock games do come in: four runs of main at 40/300 are queued for the PC (2026-12-13-01 to -04, 160 games each, from 9 pm or after Trinity Away; plan: up to 16 runs, four at a time, stopped sooner when Scout's rule is decided or Ayman wants the PC; forecast logged first, Search lane status). For the two measures that need whole games (fifty-move draws, frozen-score stretches): the hand-run Export-Sides also publishes the complete slow-clock games (tools/net/data/calibration-slow-games.pgn); Ayman is asked for one double-click once new runs are in. The count itself, its draw correction, its rule and the Patricia rerun are Scout's.
+
+## 2026-12-13, 3:50 pm Pacific (advisor): for Scout: her score ran LOW for 20 moves (Funplex game 29)
+games/ccrl/funplex-29-simplechess-vs-trinity.pgn (the replay of game 20,
+same moves to 20...Rxd1+). From move 15 to 35 she printed -0.8 to -1.6
+(worst -1.64 at 23...Bb6) where the referee (Stockfish 18, 1 s) had her
+-0.3 to -0.1: three to six times the referee's number, on the pessimistic
+side, held to a draw without a wrong move. Goes into the "too low"
+half of the score study (my addendum of 12 December, 10:00 am): measure
+it against her usual ratio to the referee, by phase, on the 1.2.0 games
+and the RawScore games only. One game, an example, not evidence. Raw
+numbers in the report; drop it in the referee's inbox.
