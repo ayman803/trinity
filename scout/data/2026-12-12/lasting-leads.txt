@@ -1,0 +1,40 @@
+19562 games at 10+0.1 with two or more scored positions: 16844
+any lead of 0.5 or more
+   Trinity with the lead         3860 games, mean lead 1.66: won 2704 (70.1%), drew 1113 (28.8%), lost 43 (1.1%); score 84.5%
+   opponents with the lead       2419 games, mean lead 1.74: won 1627 (67.3%), drew 746 (30.8%), lost 46 (1.9%); score 82.7%
+      she against Bread              849 games, mean lead 1.54: won 639 (75.3%), drew 205 (24.1%), lost 5 (0.6%); score 87.3%
+      Bread against her              260 games, mean lead 1.35: won 110 (42.3%), drew 145 (55.8%), lost 5 (1.9%); score 70.2%
+      she against Hobbes             154 games, mean lead 1.07: won 36 (23.4%), drew 109 (70.8%), lost 9 (5.8%); score 58.8%
+      Hobbes against her            1130 games, mean lead 2.01: won 961 (85.0%), drew 163 (14.4%), lost 6 (0.5%); score 92.3%
+      she against Patricia          1208 games, mean lead 1.49: won 819 (67.8%), drew 376 (31.1%), lost 13 (1.1%); score 83.4%
+      Patricia against her           274 games, mean lead 1.84: won 173 (63.1%), drew 88 (32.1%), lost 13 (4.7%); score 79.2%
+      she against Prune              655 games, mean lead 1.84: won 416 (63.5%), drew 230 (35.1%), lost 9 (1.4%); score 81.1%
+      Prune against her              470 games, mean lead 1.52: won 273 (58.1%), drew 186 (39.6%), lost 11 (2.3%); score 77.9%
+      she against akimbo             994 games, mean lead 1.94: won 794 (79.9%), drew 193 (19.4%), lost 7 (0.7%); score 89.6%
+      akimbo against her             285 games, mean lead 1.28: won 110 (38.6%), drew 164 (57.5%), lost 11 (3.9%); score 67.4%
+mean lead 0.5 to 1.5
+   Trinity with the lead         2222 games, mean lead 0.97: won 1152 (51.8%), drew 1035 (46.6%), lost 35 (1.6%); score 75.1%
+   opponents with the lead       1276 games, mean lead 0.95: won 566 (44.4%), drew 669 (52.4%), lost 41 (3.2%); score 70.6%
+      she against Bread              475 games, mean lead 0.97: won 283 (59.6%), drew 188 (39.6%), lost 4 (0.8%); score 79.4%
+      Bread against her              174 games, mean lead 0.94: won 42 (24.1%), drew 127 (73.0%), lost 5 (2.9%); score 60.6%
+      she against Hobbes             129 games, mean lead 0.85: won 21 (16.3%), drew 102 (79.1%), lost 6 (4.7%); score 55.8%
+      Hobbes against her             485 games, mean lead 0.99: won 331 (68.2%), drew 148 (30.5%), lost 6 (1.2%); score 83.5%
+      she against Patricia           768 games, mean lead 1.00: won 407 (53.0%), drew 350 (45.6%), lost 11 (1.4%); score 75.8%
+      Patricia against her           139 games, mean lead 0.94: won 51 (36.7%), drew 76 (54.7%), lost 12 (8.6%); score 64.0%
+      she against Prune              378 games, mean lead 0.96: won 154 (40.7%), drew 215 (56.9%), lost 9 (2.4%); score 69.2%
+      Prune against her              281 games, mean lead 0.93: won 104 (37.0%), drew 169 (60.1%), lost 8 (2.8%); score 67.1%
+      she against akimbo             472 games, mean lead 0.97: won 287 (60.8%), drew 180 (38.1%), lost 5 (1.1%); score 79.9%
+      akimbo against her             197 games, mean lead 0.89: won 38 (19.3%), drew 149 (75.6%), lost 10 (5.1%); score 57.1%
+mean lead 1.5 to 3.0
+   Trinity with the lead         1350 games, mean lead 2.08: won 1265 (93.7%), drew 77 (5.7%), lost 8 (0.6%); score 96.6%
+   opponents with the lead        875 games, mean lead 2.09: won 793 (90.6%), drew 77 (8.8%), lost 5 (0.6%); score 95.0%
+      she against Bread              321 games, mean lead 2.05: won 303 (94.4%), drew 17 (5.3%), lost 1 (0.3%); score 97.0%
+      Bread against her               79 games, mean lead 2.07: won 61 (77.2%), drew 18 (22.8%), lost 0 (0.0%); score 88.6%
+      she against Hobbes              22 games, mean lead 1.88: won 12 (54.5%), drew 7 (31.8%), lost 3 (13.6%); score 70.5%
+      Hobbes against her             481 games, mean lead 2.13: won 466 (96.9%), drew 15 (3.1%), lost 0 (0.0%); score 98.4%
+      she against Patricia           386 games, mean lead 2.00: won 359 (93.0%), drew 25 (6.5%), lost 2 (0.5%); score 96.2%
+      Patricia against her            85 games, mean lead 2.01: won 72 (84.7%), drew 12 (14.1%), lost 1 (1.2%); score 91.8%
+      she against Prune              199 games, mean lead 2.15: won 184 (92.5%), drew 15 (7.5%), lost 0 (0.0%); score 96.2%
+      Prune against her              150 games, mean lead 2.07: won 130 (86.7%), drew 17 (11.3%), lost 3 (2.0%); score 92.3%
+      she against akimbo             422 games, mean lead 2.15: won 407 (96.4%), drew 13 (3.1%), lost 2 (0.5%); score 98.0%
+      akimbo against her              80 games, mean lead 2.01: won 64 (80.0%), drew 15 (18.8%), lost 1 (1.2%); score 89.4%

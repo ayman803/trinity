@@ -1,0 +1,14 @@
+6989 positions with a lead of 0.5 to 1.5 (10+0.1) and her own score; she is ahead in 4374, the opponent in 2615
+SHE is ahead (her score of the lead; the referee's; how the side ahead scored)
+   she reads it low    1463 positions: her score +1.13, referee +0.82 (x1.4) | side ahead scored 74.9%, won 51.5%
+   she in the middle   1459 positions: her score +1.72, referee +0.83 (x2.1) | side ahead scored 74.3%, won 51.1%
+   she reads it high   1452 positions: her score +2.30, referee +0.87 (x2.6) | side ahead scored 75.5%, won 53.2%
+the OPPONENT is ahead (her score of the lead; the referee's; how the side ahead scored)
+   she reads it low     879 positions: her score +0.69, referee +0.81 (x0.9) | side ahead scored 69.7%, won 45.5%
+   she in the middle    871 positions: her score +1.35, referee +0.82 (x1.6) | side ahead scored 70.6%, won 46.2%
+   she reads it high    865 positions: her score +1.94, referee +0.84 (x2.3) | side ahead scored 72.6%, won 48.7%
+extra fall of the result when she reads her OWN lead low (middle minus low, she ahead, minus the same when the opponent is ahead): -1.5 points (95%: -5.0 to +2.0)
+extra fall when she reads her own lead high (middle minus high, she ahead, minus the same when the opponent is ahead): +0.7 points (95%: -2.8 to +4.1)
+whole slope, high minus low: she ahead minus opponent ahead: -2.2 points (95%: -5.9 to +1.5)
+she ahead: her score is x2.03 the referee's (median); under 1.0 times in 7.2% of positions (side ahead scored 72.6% there, 75.1% elsewhere)
+opponent ahead: her score is x1.64 the referee's (median); under 1.0 times in 20.3% of positions (side ahead scored 68.7% there, 71.6% elsewhere)

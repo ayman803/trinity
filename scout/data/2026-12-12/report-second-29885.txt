@@ -1,0 +1,102 @@
+29903 positions with a referee score, from 16370 games
+time controls: {np.str_('10+0.1'): 28633, np.str_('40/300'): 1270}
+
+=== time control 10+0.1 ===
+all opponents: from level positions (referee within 0.30) Trinity scored 52.1% (14004 positions: W 1438 / D 11722 / L 844)
+    lead 0.5 to 1.0                                  Trinity ahead: 70.3% (2758: won 44%, drew 54%, lost 3%) | opponent ahead: 66.1% (1784: won 38%, drew 57%, lost 5%) | Trinity minus opponent +4.2 (95%: +2.2 to +6.2)
+    lead 1.0 to 1.5                                  Trinity ahead: 81.6% (1443: won 65%, drew 34%, lost 1%) | opponent ahead: 81.0% (901: won 65%, drew 33%, lost 3%) | Trinity minus opponent +0.6 (95%: -1.7 to +3.1)
+    lead 1.5 to 2.5                                  Trinity ahead: 93.0% (1469: won 87%, drew 12%, lost 1%) | opponent ahead: 91.3% (914: won 84%, drew 14%, lost 2%) | Trinity minus opponent +1.7 (95%: -0.3 to +3.8)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 74.2% (4201: won 51%, drew 47%, lost 2%) | opponent ahead: 71.1% (2685: won 47%, drew 49%, lost 5%) | Trinity minus opponent +3.1 (95%: +1.4 to +4.8)
+against Bread: from level positions (referee within 0.30) Trinity scored 54.3% (2833 positions: W 348 / D 2381 / L 104)
+    lead 0.5 to 1.0                                  Trinity ahead: 74.1% (620: won 49%, drew 50%, lost 1%) | opponent ahead: 55.5% (262: won 18%, drew 74%, lost 7%) | Trinity minus opponent +18.6 (95%: +14.1 to +23.1)
+    lead 1.0 to 1.5                                  Trinity ahead: 85.1% (295: won 71%, drew 28%, lost 1%) | opponent ahead: 67.3% (107: won 40%, drew 54%, lost 6%) | Trinity minus opponent +17.8 (95%: +9.8 to +24.5)
+    lead 1.5 to 2.5                                  Trinity ahead: 94.0% (356: won 88%, drew 11%, lost 1%) | opponent ahead: 79.3% (94: won 63%, drew 33%, lost 4%) | Trinity minus opponent +14.7 (95%: +8.3 to +21.6)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 77.7% (915: won 56%, drew 43%, lost 1%) | opponent ahead: 58.9% (369: won 25%, drew 69%, lost 7%) | Trinity minus opponent +18.7 (95%: +14.4 to +23.0)
+against Hobbes: from level positions (referee within 0.30) Trinity scored 44.2% (2753 positions: W 51 / D 2329 / L 373)
+    lead 0.5 to 1.0                                  Trinity ahead: 48.9% (227: won 6%, drew 85%, lost 8%) | opponent ahead: 80.6% (633: won 62%, drew 36%, lost 1%) | Trinity minus opponent -31.7 (95%: -35.4 to -28.1)
+    lead 1.0 to 1.5                                  Trinity ahead: 62.3% (53: won 26%, drew 72%, lost 2%) | opponent ahead: 90.9% (392: won 84%, drew 15%, lost 2%) | Trinity minus opponent -28.7 (95%: -36.8 to -20.8)
+    lead 1.5 to 2.5                                  Trinity ahead: 79.5% (39: won 62%, drew 36%, lost 3%) | opponent ahead: 96.8% (459: won 94%, drew 5%, lost 1%) | Trinity minus opponent -17.4 (95%: -27.3 to -8.5)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 51.4% (280: won 10%, drew 83%, lost 7%) | opponent ahead: 84.6% (1025: won 71%, drew 28%, lost 1%) | Trinity minus opponent -33.2 (95%: -36.8 to -29.4)
+against Patricia: from level positions (referee within 0.30) Trinity scored 55.3% (2720 positions: W 428 / D 2153 / L 139)
+    lead 0.5 to 1.0                                  Trinity ahead: 72.7% (893: won 49%, drew 48%, lost 3%) | opponent ahead: 58.5% (206: won 27%, drew 63%, lost 10%) | Trinity minus opponent +14.2 (95%: +8.7 to +19.4)
+    lead 1.0 to 1.5                                  Trinity ahead: 80.6% (527: won 63%, drew 35%, lost 2%) | opponent ahead: 78.6% (110: won 62%, drew 34%, lost 5%) | Trinity minus opponent +2.0 (95%: -4.1 to +8.6)
+    lead 1.5 to 2.5                                  Trinity ahead: 92.5% (485: won 86%, drew 12%, lost 1%) | opponent ahead: 87.8% (98: won 79%, drew 18%, lost 3%) | Trinity minus opponent +4.7 (95%: -1.3 to +11.8)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 75.7% (1420: won 54%, drew 43%, lost 3%) | opponent ahead: 65.5% (316: won 39%, drew 53%, lost 8%) | Trinity minus opponent +10.2 (95%: +5.6 to +14.7)
+against Prune: from level positions (referee within 0.30) Trinity scored 50.0% (2868 positions: W 156 / D 2556 / L 156)
+    lead 0.5 to 1.0                                  Trinity ahead: 63.0% (479: won 30%, drew 66%, lost 4%) | opponent ahead: 62.9% (385: won 31%, drew 63%, lost 5%) | Trinity minus opponent +0.2 (95%: -4.2 to +4.1)
+    lead 1.0 to 1.5                                  Trinity ahead: 76.4% (242: won 55%, drew 43%, lost 2%) | opponent ahead: 77.4% (179: won 55%, drew 44%, lost 1%) | Trinity minus opponent -0.9 (95%: -7.3 to +5.2)
+    lead 1.5 to 2.5                                  Trinity ahead: 91.5% (230: won 84%, drew 14%, lost 1%) | opponent ahead: 89.1% (174: won 80%, drew 18%, lost 2%) | Trinity minus opponent +2.4 (95%: -3.9 to +8.7)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 67.5% (721: won 38%, drew 59%, lost 3%) | opponent ahead: 67.5% (564: won 39%, drew 57%, lost 4%) | Trinity minus opponent +0.1 (95%: -3.8 to +3.7)
+against akimbo: from level positions (referee within 0.30) Trinity scored 56.8% (2830 positions: W 455 / D 2303 / L 72)
+    lead 0.5 to 1.0                                  Trinity ahead: 77.5% (539: won 56%, drew 42%, lost 1%) | opponent ahead: 54.2% (298: won 18%, drew 73%, lost 9%) | Trinity minus opponent +23.3 (95%: +18.8 to +27.5)
+    lead 1.0 to 1.5                                  Trinity ahead: 87.0% (326: won 75%, drew 24%, lost 1%) | opponent ahead: 67.3% (113: won 40%, drew 55%, lost 5%) | Trinity minus opponent +19.7 (95%: +12.7 to +26.2)
+    lead 1.5 to 2.5                                  Trinity ahead: 95.3% (359: won 91%, drew 8%, lost 1%) | opponent ahead: 83.7% (89: won 71%, drew 26%, lost 3%) | Trinity minus opponent +11.6 (95%: +6.0 to +18.3)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 81.0% (865: won 63%, drew 35%, lost 1%) | opponent ahead: 57.8% (411: won 24%, drew 68%, lost 8%) | Trinity minus opponent +23.3 (95%: +18.9 to +27.1)
+
+The rule written down on 11 December, before any number: real if, at a lead of 0.5 to 1.5, she scores 3 points or more
+below her opponents at the same lead, outside the margin, with at least three of the five opponents in the same direction.
+  -> difference +3.1 (95%: +1.4 to +4.8); opponents with Trinity below: 1 of 5  =>  NOT shown by the rule
+
+The same with her overall standing against each opponent taken out (written down on 12 December, before any number):
+points of a hundred she scored when ahead above (+) or below (-) what her standing from level positions and from
+positions where the opponent is ahead predicts. Form (a): wins and losses as log-odds; form (b): wins over losses.
+    lead 0.5 to 1.0              form (a): all opponents -0.23 (95%: -3.25 to +2.79); below in 3 of 5 | Bread +4.9 (-3.0 to +12.4); Hobbes -3.6 (-10.0 to +0.8); Patricia -2.1 (-8.1 to +4.4); Prune +2.0 (-4.4 to +7.5); akimbo -2.0 (-8.4 to +5.9)
+    lead 0.5 to 1.0              form (b): all opponents -1.05 (95%: -3.93 to +1.98); below in 3 of 5 | Bread +2.7 (-5.2 to +10.8); Hobbes -1.1 (-7.1 to +3.3); Patricia -3.7 (-9.2 to +2.6); Prune +2.2 (-4.2 to +7.7); akimbo -4.8 (-10.9 to +2.8)
+    lead 1.0 to 1.5              form (a): all opponents -2.34 (95%: -6.18 to +2.32); below in 3 of 5 | Bread +2.1 (-7.0 to +14.8); Hobbes +6.1 (-5.5 to +14.8); Patricia -7.6 (-13.8 to +1.1); Prune -6.5 (-17.3 to +9.5); akimbo -3.4 (-9.1 to +5.8)
+    lead 1.0 to 1.5              form (b): all opponents -2.04 (95%: -5.67 to +2.56); below in 4 of 5 | Bread -1.2 (-8.8 to +10.9); Hobbes +12.8 (+2.0 to +21.5); Patricia -7.2 (-13.3 to +1.2); Prune -6.8 (-17.5 to +9.3); akimbo -5.9 (-10.4 to +2.0)
+    lead 1.5 to 2.5              form (a): all opponents +0.32 (95%: -3.67 to +5.19); below in 2 of 5 | Bread +2.8 (-3.0 to +12.3); Hobbes +1.8 (-14.5 to +18.5); Patricia -2.9 (-7.2 to +7.2); Prune +2.4 (-5.5 to +15.2); akimbo -1.5 (-4.4 to +3.8)
+    lead 1.5 to 2.5              form (b): all opponents +2.63 (95%: -2.39 to +7.12); below in 3 of 5 | Bread -0.5 (-4.6 to +6.5); Hobbes +18.8 (-4.1 to +35.6); Patricia -3.8 (-7.6 to +4.8); Prune +1.6 (-5.9 to +13.9); akimbo -2.9 (-5.0 to +0.8)
+    lead 0.5 to 1.5 (judged)     form (a): all opponents -0.93 (95%: -3.59 to +1.86); below in 3 of 5 | Bread +4.1 (-3.1 to +12.1); Hobbes -2.2 (-8.6 to +2.6); Patricia -4.5 (-10.0 to +1.2); Prune +1.2 (-5.6 to +7.4); akimbo -2.1 (-7.5 to +3.9)
+    lead 0.5 to 1.5 (judged)     form (b): all opponents -1.50 (95%: -4.10 to +1.32); below in 2 of 5 | Bread +1.4 (-5.5 to +9.4); Hobbes +1.6 (-4.4 to +6.6); Patricia -5.5 (-10.7 to -0.1); Prune +1.4 (-5.4 to +7.7); akimbo -5.1 (-9.7 to +0.4)
+  The same at 0.5 to 1.5 with the draw term taken from the group where the opponent is ahead (a lead that ends drawn counts too;
+  on made-up games with nothing wrong this number is 0 to 1 point below zero, depending on the draw model):
+    lead 0.5 to 1.5 WITH draws   form (a): all opponents -3.11 (95%: -5.57 to -0.65); below in 3 of 5 | Bread +1.3 (-4.9 to +7.6); Hobbes -4.5 (-11.4 to +2.6); Patricia -7.6 (-11.9 to -3.0); Prune +0.1 (-5.8 to +5.7); akimbo -3.2 (-8.6 to +2.2)
+    lead 0.5 to 1.5 WITH draws   form (b): all opponents -1.89 (95%: -4.69 to +1.07); below in 2 of 5 | Bread +1.3 (-5.1 to +7.5); Hobbes +2.0 (-8.0 to +13.0); Patricia -7.9 (-12.3 to -3.3); Prune +0.1 (-6.0 to +6.0); akimbo -2.9 (-8.3 to +2.5)
+Reading fixed beforehand: 3 or more below, outside the margin under both forms, at least three opponents below = the rule
+missed something real; a margin that rules out 3 below under both forms = nothing of that size.
+Draw term where she is ahead minus where the opponent is ahead (lead 0.5 to 1.5; above 0 = her leads end drawn more often
+than strength alone explains): +0.292 (95%: +0.124 to +0.476) | Bread +0.24; Hobbes +0.68; Patricia +0.31; Prune +0.12; akimbo +0.11
+
+=== time control 40/300 ===
+all opponents: from level positions (referee within 0.30) Trinity scored 52.6% (719 positions: W 44 / D 669 / L 6)
+    lead 0.5 to 1.0                                  Trinity ahead: 69.9% (118: won 40%, drew 60%, lost 0%) | opponent ahead: 58.0% (69: won 16%, drew 84%, lost 0%) | Trinity minus opponent +11.9 (95%: +3.4 to +20.3)
+    lead 1.0 to 1.5                                  Trinity ahead: 90.9% (66: won 82%, drew 18%, lost 0%) | opponent ahead: 81.2% (24: won 62%, drew 38%, lost 0%) | Trinity minus opponent +9.7 (95%: -2.9 to +22.2)
+    lead 1.5 to 2.5                                  Trinity ahead: 100.0% (53: won 100%, drew 0%, lost 0%) | opponent ahead: 97.1% (34: won 94%, drew 6%, lost 0%) | Trinity minus opponent +2.9 (95%: +0.0 to +9.7)
+    lead 0.5 to 1.5 (the two smaller bands together) Trinity ahead: 77.4% (184: won 55%, drew 45%, lost 0%) | opponent ahead: 64.0% (93: won 28%, drew 72%, lost 0%) | Trinity minus opponent +13.5 (95%: +5.0 to +21.5)
+against Bread: from level positions (referee within 0.30) Trinity scored 53.7% (121 positions: W 11 / D 108 / L 2)
+    lead 0.5 to 1.0                                  too few positions (33 and 8)
+    lead 1.0 to 1.5                                  too few positions (12 and 2)
+    lead 1.5 to 2.5                                  too few positions (22 and 11)
+    lead 0.5 to 1.5 (the two smaller bands together) too few positions (45 and 10)
+against Hobbes: from level positions (referee within 0.30) Trinity scored 49.3% (146 positions: W 0 / D 144 / L 2)
+    lead 0.5 to 1.0                                  too few positions (8 and 35)
+    lead 1.0 to 1.5                                  too few positions (0 and 10)
+    lead 1.5 to 2.5                                  too few positions (0 and 10)
+    lead 0.5 to 1.5 (the two smaller bands together) too few positions (8 and 45)
+against Patricia: from level positions (referee within 0.30) Trinity scored 54.1% (159 positions: W 14 / D 144 / L 1)
+    lead 0.5 to 1.0                                  too few positions (36 and 6)
+    lead 1.0 to 1.5                                  too few positions (30 and 2)
+    lead 1.5 to 2.5                                  too few positions (12 and 0)
+    lead 0.5 to 1.5 (the two smaller bands together) too few positions (66 and 8)
+against Prune: from level positions (referee within 0.30) Trinity scored 50.0% (141 positions: W 0 / D 141 / L 0)
+    lead 0.5 to 1.0                                  too few positions (15 and 10)
+    lead 1.0 to 1.5                                  too few positions (6 and 8)
+    lead 1.5 to 2.5                                  too few positions (11 and 9)
+    lead 0.5 to 1.5 (the two smaller bands together) too few positions (21 and 18)
+against akimbo: from level positions (referee within 0.30) Trinity scored 55.9% (152 positions: W 19 / D 132 / L 1)
+    lead 0.5 to 1.0                                  too few positions (26 and 10)
+    lead 1.0 to 1.5                                  too few positions (18 and 2)
+    lead 1.5 to 2.5                                  too few positions (8 and 4)
+    lead 0.5 to 1.5 (the two smaller bands together) too few positions (44 and 12)
+
+The rule written down on 11 December, before any number: real if, at a lead of 0.5 to 1.5, she scores 3 points or more
+below her opponents at the same lead, outside the margin, with at least three of the five opponents in the same direction.
+  -> difference +13.5 (95%: +5.0 to +21.5); opponents with Trinity below: 0 of 0  =>  NOT shown by the rule
+
+The same with her overall standing against each opponent taken out (written down on 12 December, before any number):
+points of a hundred she scored when ahead above (+) or below (-) what her standing from level positions and from
+positions where the opponent is ahead predicts. Form (a): wins and losses as log-odds; form (b): wins over losses.
+  The same at 0.5 to 1.5 with the draw term taken from the group where the opponent is ahead (a lead that ends drawn counts too;
+  on made-up games with nothing wrong this number is 0 to 1 point below zero, depending on the draw model):
+Reading fixed beforehand: 3 or more below, outside the margin under both forms, at least three opponents below = the rule
+missed something real; a margin that rules out 3 below under both forms = nothing of that size.
