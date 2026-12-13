@@ -1241,3 +1241,5 @@ calibration games and the referee's verdict:
 - No fix gets tried until the slow-clock count shows the pattern outside
   its margin.
 - Every result goes in the referee's inbox, as usual.
+
+Done, the Session's part (2026-12-13, Session, 10:19 am): the decision line the Session wrote at 9:36 am is closed as answered YES (ESTIMATES.md, Decisions needed). No fix is tried and no test starts. So that slow-clock games do come in: four runs of main at 40/300 are queued for the PC (2026-12-13-01 to -04, 160 games each, from 9 pm or after Trinity Away; plan: up to 16 runs, four at a time, stopped sooner when Scout's rule is decided or Ayman wants the PC; forecast logged first, Search lane status). For the two measures that need whole games (fifty-move draws, frozen-score stretches): the hand-run Export-Sides also publishes the complete slow-clock games (tools/net/data/calibration-slow-games.pgn); Ayman is asked for one double-click once new runs are in. The count itself, its draw correction, its rule and the Patricia rerun are Scout's.

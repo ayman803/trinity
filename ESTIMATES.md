@@ -667,6 +667,39 @@ network, and the second week merged nothing):
   counted as slightly bad when she is ahead) stays unrun; its repair
   of the stored score was tried in a cheap match (-4.6 +/- 9.9 over
   600 pairs) and is not proposed.
+  2026-12-13, 10:19 am (Session; Ayman: "new from advisor at github"):
+  the advisor's note of 10:09 am records Ayman's decision: "weaker
+  when ahead" is closed at fast clocks and kept open at slow clocks
+  (the decision line is closed: YES). No test starts from it. What the
+  Session does for the open half:
+  - PC, SLOW-CLOCK GAMES FOR SCOUT'S COUNT (queued: 2026-12-13-01 to
+    -04, main at 40/300, 16 rounds, 160 games each, about 3.8 hours
+    each; long jobs, so from 9 pm, two a night, or 5 minutes after
+    Trinity Away). Why: the count has 826 slow games and 564 positions
+    in its groups, "too thin to judge" (referee); its two numbers,
+    -10.1 and -11.5, have margins that just reach zero. No new slow
+    games come in unless the PC plays them, and the PC has nothing
+    else to do. PLAN, fixed now: up to 16 runs (2,560 games, which
+    with the 826 halves the margins), four queued at a time by the
+    routine; stopped sooner when Scout's own rule is decided either
+    way, or when Ayman wants the PC for something else. Main only;
+    1.0.0 is not replayed for this (rule 13's reference run of the
+    week is done; these runs' ratings are a by-product, "reference
+    from 11 December").
+    FORECAST, before any game: each run 3545 to 3590 (the five runs so
+    far: 3574, 3559, 3566, 3558, 3575; a run is +/- 25); the mean of
+    the first four 3555 to 3580; against Hobbes 38% to 46% in each;
+    0 or 1 game lost on time in all four together. About Scout's
+    count nothing is forecast here: its rule and forecast are Scout's
+    to write before it looks.
+  - THE FULL SLOW GAMES FOR SCOUT (fifty-move draws and frozen-score
+    stretches cannot be counted from sampled positions): the hand-run
+    Export-Sides is extended to publish, in the same double-click, the
+    complete games main played at a moves-to-go clock
+    (tools/net/data/calibration-slow-games.pgn; each game carries its
+    game file's name in a Source tag). No runner script changes, so
+    no approval is needed. Ayman is asked for the double-click when
+    the first new runs are in, not before.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -3756,6 +3789,14 @@ tools: measurements/2026-12-08-endings/README.md.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- THE LINE BELOW IS ANSWERED: YES (Ayman, 13 December; his decision as
+  recorded by the advisor at 10:09 am, advisor-notes.md): fast clocks
+  closed; slow clocks (40/300) kept open, Scout counts wins, draws,
+  fifty-move draws and frozen-score stretches in games where she holds
+  a lead, with the draw correction the referee asked for and its rule
+  written before the numbers; Patricia's row is rerun before anyone
+  builds on it; no fix is tried until the slow-clock count shows the
+  pattern outside its margin.
 - 2026-12-13, 9:36 am (Session, pace routine; the referee's verdict on
   Scout's study says this is Ayman's call): "Weaker when ahead" at
   fast clocks: shall we treat it as closed? What was found on 19,562
