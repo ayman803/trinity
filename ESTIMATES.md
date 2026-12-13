@@ -583,6 +583,51 @@ network, and the second week merged nothing):
   pooled figure (+59 +/- about 18), and no further pair is queued.
   1:17 pm: Ayman wrote "trinity away"; nothing is queued, so the PC
   goes back to sleep. Nothing waits on the PC.
+  2026-12-13, 7:13 am (pace routine): nothing running and nothing
+  starts: there is no candidate in either lane.
+  - Scout closed "weaker when ahead" last night (scout/2026-12-12-2.md):
+    on 19,562 calibration games at 10+0.1 it is NOT shown. From a lead
+    of 0.5 to 1.5 she scores 3.5 points above her opponents, not 3
+    below; she won 1,152 of 2,222 games with a lasting lead (52%), her
+    opponents 566 of 1,276 (44%). What is left (she draws a little more
+    from leads than her standing predicts) is worth about 2 Elo if all
+    of it is real. Not settled at slow clocks, where the games are too
+    few; Scout keeps counting. Her score standing still in a shuffle is
+    explained (stored results) and its repair gained nothing (-4.6 +/-
+    9.9 over 600 pairs): not proposed.
+  - Scout's file of today: nothing for the search lane. One network
+    measurement, run by Scout in the cloud (no PC, no test of ours):
+    the wide network at equal time with the clock taken out, at four
+    search sizes; forecast -38, -26, -17, -10; "closed" at -10 or
+    worse on the largest, "the question goes to Ayman" at 0 or better.
+    Scout also measured where the points are made: against a stronger
+    engine the leads are there with 24 or 25 pieces still on.
+  - Considered and not started: an earlier use of the clock in games
+    with a moves-to-go counter (yesterday's time-use numbers: 5.6
+    seconds against her opponents' 7.8 on moves 1-10). It is the shape
+    tm-front moved in increment games, where the calibration score
+    did not move with it (55.2% on 8 December, 54.9% on 11 December);
+    forecast +2 or less, which [0, 5] cannot confirm; closed yesterday
+    with the carry-over rule, and the referee's verdict on that item
+    ("sound") says to leave it unless a later finding points there.
+    Scout's "leads are made early" is about who plays the full board
+    better, not about time. Plan rows 7 and 10: as before.
+  - No advisor note is open for the Session.
+  PLAINLY, for Ayman and the advisor (rule 8): the last candidate to
+  pass a test for a gain was the network of 19 November, 24 days ago.
+  Since 1.2.0 was frozen on 1 December: sixteen candidates (the
+  fifteen counted on 11 December, and rep-history) and one long study;
+  merged: tm-front (about +2, unconfirmed), print-endings (no
+  strength), rep-history (+1.7 +/- 2.6, a no-worse pass). If Scout's wide-network measurement
+  ends "closed", both lanes are empty with no idea forecast above +2,
+  and the choice rule 8 names (park, or a next line of work) is
+  Ayman's to make; it is then written as a decision line. Two facts
+  still come in by themselves: 1.2.0's own CCRL rating (3512 +/- 81
+  after 29 games; a new 44-game tournament has started) and Scout's
+  slow-clock counts.
+  PC: nothing queued and nothing to queue (no candidate for chunks; the
+  week's calibrations are done). If the wide-network question goes to
+  Ayman and he says yes, the PC's idle nights are what it needs.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1706,6 +1751,11 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 13 December, 7:13 am (pace routine): week of 7 December,
+  FINAL: 6 candidates written, 6 tested to an end: passed 1
+  (rep-history, a no-worse test), merged 3 (rep-history by its rule;
+  tm-front and print-endings on Ayman's decision), failed 3. One
+  measurement besides (clock at the 40-moves control: no candidate).
   Updated 12 December, 7:15 am (pace routine): no change. Week of 7
   December, final unless something starts today: 6 candidates written,
   6 tested to an end: passed 1, merged 3, failed 3. Nothing is running
@@ -2356,6 +2406,14 @@ was read in trinity-results (last runner log line covered), what was queued.
   memory is nearly free, so saving 29% of it made the engine 3% to 10%
   slower. Counting first (how often is the work really unneeded? 19%)
   would have set the forecast right before any code.
+- Read the time-use report before forecasting her clock (12 December;
+  the referee's note on that item): the Session forecast that she
+  leaves more clock unused at a 40-move control than her opponents; she
+  leaves less (about 14 seconds against 38). The report costs the PC
+  two minutes and no games. Of December's forecasts in this area
+  tm-front's was right; tm-pieces' (with the phase sum behind it) and
+  the carry-over were wrong in size or direction: measure her time use
+  first, forecast second.
 
 
 ## Time management design (Fable, 13 October 2026)

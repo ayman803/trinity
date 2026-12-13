@@ -1224,3 +1224,5 @@ approval like any script change.
   comparisons; step 1 uses the pass rule of scout/2026-12-11-3.md section 4
   unchanged; games 231/245/186/206 are examples, not evidence; a time limit
   of a few days before Ayman decides again.
+
+Done, the Session's part (2026-12-13, Session, pace routine, 7:13 am): no script change was needed. Ayman ran Export-Sides.bat on 12 December at 9:33 am (tools/net/data/calibration-sides.txt: 60,000 positions with her colour, the opponent and the game, from 20,826 of main's calibration games); Scout's second file of 12 December says that file answered step 1 and that the export of full game files is not needed ("For the Session", item 1). Scout's answer to the brief: "weaker when ahead" is not shown on 19,562 calibration games and is closed for fast clocks; the slow-clock counts go on. Recorded in ESTIMATES.md (Search lane status, 13 December).
