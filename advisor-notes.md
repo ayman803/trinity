@@ -1285,3 +1285,51 @@ calibration games, how her printed score compares with a referee score by
 sign and size: is the scale simply stretched both ways (too high when
 ahead, too low when behind), and does it cost points (draw offers, wrong
 trades) or only look odd? Files: games/ccrl/funplex-29-*, funplex-34-*.
+
+## 2026-12-14, 1:30 pm Pacific (advisor): challenge for Scout from Ayman: "she doesn't create winning chances"
+Ayman, 14 December, 1:22 pm: "think of a challenge for Scout to strengthen
+her .. he does best when he has something to measure". Order: AFTER the
+wide-network check (the park hangs on it). Measurement only: no engine
+change without the Session's test and Ayman's OK. The park decision of 13
+December stands; this work ends at the park unless it has found a lever,
+which then goes to Ayman as a "Decision needed".
+
+The observation: Funplex, 12 games, 12 draws. Referee pass
+(ccrl/2026-12-13-tournament.md): she reached +0.9 or more twice (games 13
+and 69) and let both go in one move; her opponents never passed +0.84; no
+other move of hers lost 0.30. The sceptic's side: CCRL draw rates around
+her are similar (Trinity 1.2.0 77.6% on 49 games; clrsrc 1.4.0 72.0%,
+Eleanor 4.1 76.0%, Elixir 3.0 83.0%), and at 77.6% twelve draws in a row
+happens about 1 time in 20 by chance. So job one is to find out whether
+there is anything to fix.
+
+Stage 1: is there a gap? (forecast first; exact rule fixed before counting)
+- Measure: "chance rate" = share of games in which the referee (Stockfish,
+  fixed nodes, every move from the first move out of book) gives an engine
+  +1.00 or more at some point; "conversion" = share of those games it won.
+- Compare: (a) Trinity against her opponents in the same games; (b)
+  Trinity against the other 11 engines over all Funplex games
+  (ccrl.live/16065; same book, clock and machines; about 66 games per
+  engine by the end); (c) if needed, CCRL 40/15 games of Trinity 1.0.0
+  (496 games, published as game files) against the same opponents' games.
+- Rule: her chance rate within the margin of the field's = closed (the
+  draws are her level, not a flaw). Lower by more than the margin = stage 2.
+
+Stage 2: where are the chances lost? (only on a gap; forecast each first)
+- Missed chances: positions where the referee has a move worth at least
+  +0.30 more for her than the one she played, per 100 moves, by phase
+  (book exit to move 20, 21-40, 41 on), against her opponents.
+- Trades: pieces left at moves 30 and 40, against the other engines'
+  games (does she simplify early?).
+- Draws by repetition or adjudication while the referee had her +0.30 or
+  better.
+- Whether her stretched score (about 2x too high when ahead, too low when
+  behind; note of 13 December, 4:55 pm) lines up with the missed chances.
+
+Stage 3: one public idea aimed at the cause found (only then)
+- Named source, description only (originality rule); for example, if she
+  settles for draws, the Chess Programming Wiki's "Contempt Factor" page.
+- Forecast in Elo against rated engines. Contempt-type changes do not show
+  in self-play, so the measure is calibration against the rated pool on
+  the PC, not SPRT against main. Handed to the Session as a candidate; any
+  merge only on Ayman's OK.
