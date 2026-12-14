@@ -13,3 +13,6 @@
 {"i": 13, "a1": 0.5, "a2": 0.5, "why": ["repetition", "repetition"]}
 {"i": 12, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 14, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 15, "a1": 1.0, "a2": 0.0, "why": ["resign", "resign"]}
+{"i": 16, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 18, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
