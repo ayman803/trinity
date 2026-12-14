@@ -6,3 +6,15 @@
 {"i": 5, "a1": 0.5, "a2": 0.5, "why": ["repetition", "repetition"]}
 {"i": 7, "a1": 1.0, "a2": 0.0, "why": ["resign", "resign"]}
 {"i": 8, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
+{"i": 6, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
+{"i": 10, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
+{"i": 9, "a1": 0.5, "a2": 0.5, "why": ["fifty", "draw-adj"]}
+{"i": 12, "a1": 0.5, "a2": 0.0, "why": ["draw-adj", "resign"]}
+{"i": 13, "a1": 0.5, "a2": 1.0, "why": ["repetition", "resign"]}
+{"i": 11, "a1": 1.0, "a2": 0.5, "why": ["resign", "fifty"]}
+{"i": 15, "a1": 0.0, "a2": 0.5, "why": ["resign", "repetition"]}
+{"i": 14, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 16, "a1": 0.0, "a2": 1.0, "why": ["resign", "resign"]}
+{"i": 17, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 19, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 18, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
