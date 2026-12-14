@@ -1272,3 +1272,14 @@ the park waits until the current CCRL tournament (Trouble at the Funplex,
   training starts; the park is not undone by default.
 - Merges, releases and CCRL matters stay Ayman's as always. The CCRL
   rating of 1.2.0 keeps being watched while parked (no work needed).
+
+## 2026-12-13, 4:55 pm Pacific (advisor): for Scout: score ran LOW again (Funplex game 34)
+Second game in a row where her printed score is about twice as gloomy as
+the referee's while she plays well: game 34 (Ember - Trinity), moves 9-22,
+she printed -1.3 to -1.8, referee (1 s a move) -0.5 to -0.8; no move lost
+0.15. Game 29 the same (-0.8 to -1.6 against -0.1 to -0.3). Earlier games
+(171, 206, 216) ran too HIGH. Measurement asked (standing rule): over
+calibration games, how her printed score compares with a referee score by
+sign and size: is the scale simply stretched both ways (too high when
+ahead, too low when behind), and does it cost points (draw offers, wrong
+trades) or only look odd? Files: games/ccrl/funplex-29-*, funplex-34-*.

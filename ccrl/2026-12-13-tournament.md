@@ -63,3 +63,19 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   SimpleChess's 20-33 s.
 - Game 26 Kestrel - Mythos (draw, 72) was pasted with it: not hers; two
   of her opponents, not saved.
+
+## Game 34 (13 December, 4:48 pm; Ayman's file)
+- 34 Ember 1.4.1 - Trinity, draw at 65. Out of book after 8...Ne7 (Kan).
+  Referee (Stockfish 18, 1 s a move, both sides scored): White +0.7 from
+  the book exit to move 21, +0.5 to 26, level from move 28; no move of
+  hers lost 0.15 or more in the whole game; she played the referee's
+  first choice on most moves. HER PRINTED SCORE RAN LOW AGAIN: -1.3 to
+  -1.8 from move 9 to 22 (worst -1.80 at 19...g6) against the referee's
+  -0.5 to -0.8; second game in a row (game 29). Ember's own score was
+  too high the same way (+1.4 to +2.1).
+- Advisor's error, corrected: from the live screenshot at move 12 the
+  advisor told Ayman "a pawn down, about +1.8". The d7 pawn was misread;
+  material was equal and the referee at 10 s with the right position
+  gives +0.62 (12...Bc5), the game's move.
+- Trinity after 6 rounds: 3.0/6, six draws (assuming no other result;
+  CCRL's table will confirm).
