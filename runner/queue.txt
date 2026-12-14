@@ -238,4 +238,5 @@
 2026-12-13-01 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-13-02 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-13-03 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
-2026-12-13-04 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-14-01 | pc | scripts/calibrate.ps1 | -Ref main
+2026-12-14-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0

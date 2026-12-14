@@ -720,6 +720,24 @@ network, and the second week merged nothing):
     Funplex" has ended, if Scout's wide-network check has failed or
     is not positive; until then the queued PC runs go on. So these
     runs stop at the park at the latest, whatever their number then.
+    STOPPED AFTER THREE RUNS (pace routine, 14 December, 7:12 am):
+    run 4 (2026-12-13-04) is taken out of the queue and no more are
+    queued for the count. Scout's file of today (section 3) tested
+    what the count can decide on made-up slow games: with all 16 runs
+    (2,560 games) a real fault of 6 points of a hundred moves its
+    number by about 2.5 while chance moves it by about 5.5 either way;
+    to see 6 points would take more than 20,000 slow games. And the
+    "lean" that made the runs worth playing is withdrawn: -10.1 and
+    -11.5 read -7.4 to -10.4 when nothing is wrong (about -1 to -3
+    left, margin about 11). The plan said "stopped sooner when Scout's
+    own rule is decided either way"; it cannot be decided, so playing
+    on would be games for their own sake. As slow readings of main the
+    runs add little now: eight runs of main (3574, 3559, 3566, 3558,
+    3575, 3560, 3566, 3559; mean 3565) against three of 1.0.0.
+    THE FOUR-RUN FORECASTS, scored on the three runs played: mean
+    3562 ("3555 to 3580": RIGHT); Hobbes 38.5 of 96, 40.1% ("39% to
+    45%": RIGHT); 0 games lost on time ("0 or 1": RIGHT).
+    Referee inbox: 2026-12-14-trinity-slow-runs-stopped.md.
   - THE FULL SLOW GAMES FOR SCOUT (fifty-move draws and frozen-score
     stretches cannot be counted from sampled positions): the hand-run
     Export-Sides is extended to publish, in the same double-click, the
@@ -735,6 +753,37 @@ network, and the second week merged nothing):
     stand-in slow games came through with their Source tags and are
     read by the engine's own games reader; Check-Scripts clean. Not
     yet run on the PC.
+  2026-12-14, 7:12 am (pace routine): nothing running and nothing
+  starts: there is no candidate in either lane, and by Ayman's
+  decision of 13 December Trinity is parked when the Funplex
+  tournament has ended unless Scout's wide-network check is positive.
+  - Scout's file of today: no new idea. Its wide-network check was cut
+    off by a restart of its machine and started again at 6:47 am; the
+    result comes tonight. It is OPEN, not failed and not passed (the
+    one size seen before the restart: -48.4 +/- 15.0 at 20,000 nodes,
+    forecast -38).
+  - Fast clocks, the correction the referee asked for: every "with
+    draws" number now has zero inside its margin; "no difference
+    shown" is the wording.
+  - Slow clocks: the lean is withdrawn and the count cannot decide at
+    any number of games the PC can play (above, "STOPPED AFTER THREE
+    RUNS"). Ayman's decision stands as it is: Scout keeps reporting on
+    slow games that are played anyway; none are played for the count.
+  - No advisor note is open for the Session. No new verdict on a
+    Trinity item.
+  PC TONIGHT (queued: 2026-12-14-01 main, then 2026-12-14-02
+  release-1.0.0, 10+0.1, about 3 hours each, from 9 pm or after
+  Trinity Away): this week's pair of rule 16, played on Monday instead
+  of Friday. Same cost, and two uses besides the weekly reference: it
+  is the first 10+0.1 night of main with rep-history, and its 1,000
+  games against Patricia are the unseen games Scout needs for the
+  rerun Ayman's decision asked for (scout/2026-12-14.md, section 6).
+  Friday's check-in then finds the week's pair done. FORECAST, before
+  any game: main 3545 to 3575 (3561 and 3560 on 8 and 11 December),
+  1.0.0 3440 to 3465 (3450, 3451), same-night gap +100 to +120,
+  middle +110; 4 to 12 games lost on time by each (6, 8 and 11 on the
+  last three days). About Patricia nothing is forecast here: that
+  number and its rule are Scout's.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1858,6 +1907,10 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 14 December, 7:12 am (pace routine): week of 14 December so
+  far: 0 candidates written, 0 tested; nothing running. Park pending
+  (Ayman, 13 December): after the Funplex tournament unless Scout's
+  wide-network check is positive.
   Updated 13 December, 7:13 am (pace routine): week of 7 December,
   FINAL: 6 candidates written, 6 tested to an end: passed 1
   (rep-history, a no-worse test), merged 3 (rep-history by its rule;
@@ -2469,6 +2522,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-13 5:15 pm PST (Session; Ayman: "trinity away" at about 5:14 pm): read up to "2026-12-13 15:39 DISTURBED ... 2026-12-13-02 after 7 min". Run 1 of the slow runs (2026-12-13-01) DONE, 11:42 am to 3:32 pm, 229 minutes: main about 3560 (W 26 / L 9 / D 125; forecast 3545 to 3590: right). Run 2 started at 3:32 pm and was stopped at 3:39 pm by Ayman's use of the PC; with Trinity Away clicked again it starts again 5 minutes after his last key press, then runs 3 and 4 follow (about 3.8 hours each). The advisor's note of 4:19 pm (rule 8: park after the Funplex tournament unless the wide-network check is positive) is marked and recorded under Decisions needed as decided.
 - 2026-12-13 5:21 pm PST (Session): the log shows the restart: "2026-12-13 17:20 STARTED 2026-12-13-02: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 6f25f3e9d5)". If the PC is left alone, run 2 ends at about 9:10 pm, run 3 at about 1 am and run 4 at about 4:50 am.
 - 2026-12-14 6:21 am PST: read up to "2026-12-14 02:07 SLEEP (... wake timer set for 21:00)". Slow runs of main for Scout's count: run 2 (2026-12-13-02) restarted 5:20 pm after the 3:39 pm stop, DONE 9:49 pm, about 3566; run 3 (2026-12-13-03) 9:50 pm to 2:06 am DONE, about 3559; both inside the forecast 3545 to 3590; 0 games lost on time; gap over 1.0.0 +69 and +62, reference from 11 December. Run 4 (2026-12-13-04) waits for 9 pm or Trinity Away. Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). Approval pending by rule 10 only for the hand-run Export-Sides files (tools/net; the runner does not use them). Nothing new queued.
+- 2026-12-14 7:13 am PST (pace routine, Session): read up to "2026-12-14 02:07 SLEEP". Queue changed: 2026-12-13-04 (the fourth slow run) is taken out, and no more slow runs are queued for Scout's count (it cannot decide at any number of games the PC can play; Search lane status, "STOPPED AFTER THREE RUNS"). Queued instead for tonight: 2026-12-14-01 main, then 2026-12-14-02 release-1.0.0, 10+0.1, the week's pair of rule 16 played on Monday (forecast in Search lane status, 14 December); Friday's check-in finds the week's pair done. After it Ayman is asked for one double-click on Export-Sides.bat, which brings Scout the three new slow runs' games and the new 10+0.1 games (Patricia's among them) together.
 
 ## Lessons so far
 
