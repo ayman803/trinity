@@ -102,3 +102,31 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   Trinity), 48 (GOOB - Trinity), 54 (Trinity - Mythos), all draws; 59 and
   64 replaced by the site's own files. The folder still holds game 20
   (0-1, the dropped forfeit). All 11 counted games now saved.
+
+## All 12 of her games, referee pass (14 December, 1:20 pm; advisor)
+Referee Stockfish 18, 1 s a move, both sides' moves scored; her view.
+Standings at 1:18 pm (Ayman's paste): FunComp 7.5/12; GOOB, Mittens
+6.5/12; Mythos 6.5/11; Trinity 6/12 (5th, twelve draws); Scazzatron 6/12;
+Kestrel 6/11; SimpleChess, Farzin, Erebus 5.5/11; Ember 4/11; Cadence
+3.5/12.
+| game | opponent | her colour | her best | her worst | her moves losing >= 0.30 |
+|---|---|---|---|---|---|
+| 3 | Scazzatron | W | +0.43 | -0.07 | none |
+| 8 | FunComp | W | +0.51 | 0.00 | none |
+| 13 | Cadence | W | +1.06 | 0.00 | 22.g4 (0.98) |
+| 27 | Erebus | B | +0.30 | 0.00 | none (188 moves) |
+| 29 | SimpleChess | B | +0.02 | -0.70 | none |
+| 34 | Ember | B | +0.05 | -0.84 | none |
+| 41 | Mittens | B | +0.48 | -0.44 | none |
+| 48 | GOOB | B | 0.00 | -0.74 | none |
+| 54 | Mythos | W | +0.31 | -0.02 | none |
+| 59 | Kestrel | W | +0.25 | 0.00 | none |
+| 64 | Farzin | W | +0.07 | -0.63 | none |
+| 69 | Scazzatron | B | +0.92 | -0.41 | 35...Rf8 (0.52; 35...Bxe3) |
+- Two real chances in twelve games (13 and 69), both let go in one move;
+  no opponent ever reached +0.9 against her. Twelve level games.
+- Her printed score against the referee's (moves where the referee had
+  at least 0.3 either way): ahead, Mittens +1.22 vs +0.34, Scazzatron (69)
+  +1.18 vs +0.57; behind, Ember -1.29 vs -0.62, GOOB -0.96 vs -0.49,
+  Farzin -0.79 vs -0.46, SimpleChess -0.71 vs -0.46. Stretched both ways,
+  about 1.5 to 3 times. For Scout (note of 13 December, 4:55 pm).
