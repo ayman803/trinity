@@ -80,3 +80,18 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
 - Trinity after 6 rounds: 3.0/6, six draws (assuming no other result;
   CCRL's table will confirm).
 - Standings after 6 rounds (13 December, 4:53 pm; Ayman's paste): FunComp 3.5/5; Mythos, SimpleChess, Farzin, Kestrel, Erebus 3.5/6; Trinity 3/6 (7th, six draws); GOOB, Mittens 2.5/5; Scazzatron 2/5; Ember 2/6; Cadence 1/6.
+
+## Status 14 December, about 12:50 pm (Ayman's screenshot of ccrl.live/16065, Games tab)
+- NOT ended: game 69 (Scazzatron - Trinity) is LIVE, about round 12 of 44
+  (264 games in all). The park under rule 8 waits for the real end.
+- Game 20 (SimpleChess - Trinity, the apparent forfeit win) is no longer in
+  the list; the live list's game 20 is now Kestrel - GOOB. So the forfeit
+  was dropped and game 29 is its replay (as noted above).
+- Trinity's finished games: 3, 8, 13, 26, 29, 34, 41, 48, 54, 59, 64: 11
+  games, 11 draws, 5.5/11 (the earlier "2.5/4" counted game 20).
+- Saved today (Ayman's paste): funplex-59-trinity-vs-kestrel.pgn and
+  funplex-64-trinity-vs-farzin.pgn, both draws.
+- Not yet saved: 26 (Erebus - Trinity), 41 (Mittens - Trinity), 48 (GOOB -
+  Trinity), 54 (Trinity - Mythos), and 69 when it ends.
+- Game files: the live page's Games tab has a download button beside each
+  finished game; folders of whole events are at ccrl.live/pgns/.
