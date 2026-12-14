@@ -49,6 +49,16 @@ rule governs how fully each one works.)
    records it (and ranks 45 and 55) every week. Report progress as the
    gap between our CCRL-scale estimate and that number. The same stop
    rule applies to the new goal.
+   (Owner, 14 December 2026, answering the advisor's questions after the
+   referee's review:) A 4-core Trinity entry on the CCRL 40/15 list counts
+   toward the top-50 goal ("Yes, it counts"); the team measures Trinity on
+   4 cores against the rated engines on the PC before anyone asks CCRL.
+   Review on Monday 4 January 2027: Trinity goes on only if a change not
+   in today's main measures at least +10 over main against the rated
+   engines (same-night pairs on the PC) with its margin clear of zero
+   (+10 +/- 9 passes, +10 +/- 11 does not); otherwise she is parked under
+   rule 8 until a smarter Claude model (owner, 13-14 December: park, not
+   end). A 4-core result is judged against 1-core main the same way.
 2. After every new network, calibrate against rated engines
    (`5-Calibrate.bat`). Keep at least two opponents where Trinity scores
    between 25% and 75%; replace any opponent outside that range.

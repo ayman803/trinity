@@ -1348,3 +1348,33 @@ decision of 13 December (park after the Funplex tournament if the
 wide-network check fails); whichever comes first applies. Every agent:
 spend the time on the two open questions that could change it (the
 wide-network check, the winning-chances challenge), nothing else new.
+
+## 2026-12-14, 1:45 pm Pacific (advisor): Ayman's three answers after the referee's review; 4-core measurement; the CCRL lesson
+The Visiting Referee's review (pasted by Ayman, 1:33 pm) raised three
+points; Ayman answered the advisor's questions at about 1:40 pm:
+- Pass line for 4 January: "+10, margin clear of zero". Written into
+  CLAUDE.md, rule 1. A change not in today's main must measure at least
+  +10 over main against the rated engines, same-night pairs on the PC,
+  with the margin clear of zero; otherwise park (rule 8).
+- 4-core entry: "Yes, it counts" toward the top-50 goal (CLAUDE.md, rule 1).
+- 4-core measurement: "Yes, measure it". FOR THE SESSION: add a -Threads
+  option to scripts/calibrate.ps1 (today "option.Threads=1" is fixed),
+  with -Concurrency set so that all games together never use more than the
+  PC's 10 physical cores; Ayman approves it with Approve-Scripts (one
+  approval a day). Design, forecast first, before any game: Trinity
+  (main) at 4 threads and at 1 thread against the same rated opponents,
+  same clock, same night, so the result is the 4-core gain against this
+  pool, not a single rating. Check on CCRL's own pages how its 4CPU games
+  are played (both engines on 4 cores?) and match it; if the opponents
+  also get 4 threads, they do here too. The size is a guess today ("about
+  +20 to +30 over the 1CPU entry", from other engines' paired entries);
+  her own self-play 4 vs 1 thread was +99.6 at 10+0.1 in October. Nobody
+  contacts Graham: if the number is good, it goes to Ayman as a
+  "Decision needed" and he writes to CCRL himself.
+- The CCRL lesson (referee's point 1), FOR THE PARK NOTE in ESTIMATES.md:
+  our home calibration put 1.2.0 at about +51 +/- 18 over 1.0.0; CCRL's
+  first 49 games put it at -17 +/- 61 against 1.0.0's 3513. The two are
+  about two standard errors apart, more than luck usually explains; so
+  the home calibration probably overstates gains against CCRL's
+  conditions, at least in part. Record it plainly next to the prediction
+  (rule 4) and update it when 1.2.0's CCRL rating settles.
