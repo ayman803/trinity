@@ -1254,3 +1254,21 @@ half of the score study (my addendum of 12 December, 10:00 am): measure
 it against her usual ratio to the referee, by phase, on the 1.2.0 games
 and the RawScore games only. One game, an example, not evidence. Raw
 numbers in the report; drop it in the referee's inbox.
+
+## 2026-12-13, 4:19 pm Pacific (advisor): Ayman's decision on rule 8 (park)
+Ayman's words, 13 December, 4:19 pm, answering the advisor's choice
+"1. park after Scout's wide-network check if it fails / 2. keep going one
+more round on the network idea if it is positive": "agree opton but wait
+till this current tournament is over". Recorded as: option 1 (park), and
+the park waits until the current CCRL tournament (Trouble at the Funplex,
+16065, 44 rounds) has ended.
+- Until the tournament ends, nothing changes: tests, Scout's work (the
+  wide-network check, the slow-clock count) and the queued PC runs go on.
+- When it has ended: if Scout's wide-network check has failed (or is not
+  positive), Trinity is parked under rule 8: no new candidates, tests or
+  PC jobs; ESTIMATES.md gets the park note (where things stand, parked
+  ideas, what a revived session reads first). If the check is positive,
+  that is brought to Ayman as a "Decision needed" before any network
+  training starts; the park is not undone by default.
+- Merges, releases and CCRL matters stay Ayman's as always. The CCRL
+  rating of 1.2.0 keeps being watched while parked (no work needed).
