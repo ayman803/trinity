@@ -703,6 +703,18 @@ network, and the second week merged nothing):
     and was stopped at 3:39 pm by Ayman's own use of the PC (not
     counted, plays again); he clicked Trinity Away again at about
     5:14 pm.
+    RESULT, runs 2 and 3 (check-in, 14 December; both idle
+    throughout, DONE, 0 games lost on time): run 2 (2026-12-13-02,
+    5:20 to 9:49 pm, 269 minutes) about 3566 +/- 19 (W 31 / L 10 /
+    D 119; akimbo 60.9%, Patricia 71.9%, Bread 57.8%, Prune 53.1%,
+    Hobbes 39.1%, 0 wins 7 losses); run 3 (2026-12-13-03, 9:50 pm to
+    2:06 am, 257 minutes) about 3559 +/- 20 (W 25 / L 11 / D 124;
+    62.5%, 60.9%, 56.3%, 53.1%, Hobbes 39.1%, 0 wins 7 losses). Each
+    inside "3545 to 3590": RIGHT. So far (three runs): mean 3562,
+    Hobbes 38.5 of 96 = 40.1%, 0 time losses, all on track for the
+    four-run forecasts. Gap over 1.0.0: +69 and +62, reference from
+    11 December (3497 at 40/300). Run 4 (2026-12-13-04) is queued.
+    Referee inbox: 2026-12-14-trinity-slow-runs-2-3.md.
     THE PLAN AND RULE 8 (advisor's note of 4:19 pm, Ayman's words):
     Trinity is parked when the CCRL tournament "Trouble at the
     Funplex" has ended, if Scout's wide-network check has failed or
@@ -2456,6 +2468,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-13 11:43 am PST (Session; Ayman: "trinity away"): the log shows it: "2026-12-13 11:42 STARTED 2026-12-13-01: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 6f25f3e9d5)". The first of the four slow runs for Scout's count; at about 3.8 hours each they end at about 3:30 pm, 7:20 pm, 11:10 pm and 3 am if the PC is left alone (a key press stops the running one; it then plays again later). Forecast: Search lane status, 13 December.
 - 2026-12-13 5:15 pm PST (Session; Ayman: "trinity away" at about 5:14 pm): read up to "2026-12-13 15:39 DISTURBED ... 2026-12-13-02 after 7 min". Run 1 of the slow runs (2026-12-13-01) DONE, 11:42 am to 3:32 pm, 229 minutes: main about 3560 (W 26 / L 9 / D 125; forecast 3545 to 3590: right). Run 2 started at 3:32 pm and was stopped at 3:39 pm by Ayman's use of the PC; with Trinity Away clicked again it starts again 5 minutes after his last key press, then runs 3 and 4 follow (about 3.8 hours each). The advisor's note of 4:19 pm (rule 8: park after the Funplex tournament unless the wide-network check is positive) is marked and recorded under Decisions needed as decided.
 - 2026-12-13 5:21 pm PST (Session): the log shows the restart: "2026-12-13 17:20 STARTED 2026-12-13-02: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 6f25f3e9d5)". If the PC is left alone, run 2 ends at about 9:10 pm, run 3 at about 1 am and run 4 at about 4:50 am.
+- 2026-12-14 6:21 am PST: read up to "2026-12-14 02:07 SLEEP (... wake timer set for 21:00)". Slow runs of main for Scout's count: run 2 (2026-12-13-02) restarted 5:20 pm after the 3:39 pm stop, DONE 9:49 pm, about 3566; run 3 (2026-12-13-03) 9:50 pm to 2:06 am DONE, about 3559; both inside the forecast 3545 to 3590; 0 games lost on time; gap over 1.0.0 +69 and +62, reference from 11 December. Run 4 (2026-12-13-04) waits for 9 pm or Trinity Away. Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). Approval pending by rule 10 only for the hand-run Export-Sides files (tools/net; the runner does not use them). Nothing new queued.
 
 ## Lessons so far
 
