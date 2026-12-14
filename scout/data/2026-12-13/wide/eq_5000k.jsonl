@@ -17,3 +17,5 @@
 {"i": 16, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 18, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 17, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 20, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
+{"i": 19, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
