@@ -1333,3 +1333,15 @@ Stage 3: one public idea aimed at the cause found (only then)
   in self-play, so the measure is calibration against the rated pool on
   the PC, not SPRT against main. Handed to the Session as a candidate; any
   merge only on Ayman's OK.
+
+## 2026-12-14, 1:30 pm Pacific (advisor): Ayman's deadline, early January
+Ayman, 14 December, 1:26 pm, after the advisor said 1.2.0 will likely end
+level with 1.0.0 or a little above it on CCRL: "that is pathetic .. we are
+close to the end if nothing early january". Recorded as: unless something
+real shows by early January (a measured gain against rated engines, not
+self-play alone), Trinity ends (park under rule 8). Review date set by the
+advisor, Ayman may move it: Monday 4 January 2027. This sits with the park
+decision of 13 December (park after the Funplex tournament if the
+wide-network check fails); whichever comes first applies. Every agent:
+spend the time on the two open questions that could change it (the
+wide-network check, the winning-chances challenge), nothing else new.
