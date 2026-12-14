@@ -79,3 +79,4 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   gives +0.62 (12...Bc5), the game's move.
 - Trinity after 6 rounds: 3.0/6, six draws (assuming no other result;
   CCRL's table will confirm).
+- Standings after 6 rounds (13 December, 4:53 pm; Ayman's paste): FunComp 3.5/5; Mythos, SimpleChess, Farzin, Kestrel, Erebus 3.5/6; Trinity 3/6 (7th, six draws); GOOB, Mittens 2.5/5; Scazzatron 2/5; Ember 2/6; Cadence 1/6.
