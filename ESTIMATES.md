@@ -695,6 +695,19 @@ network, and the second week merged nothing):
     four together. About Scout's
     count nothing is forecast here: its rule and forecast are Scout's
     to write before it looks.
+    RESULT, run 1 (2026-12-13-01, 11:42 am to 3:32 pm, PC idle, DONE
+    after 229 minutes; recorded 5:15 pm): main about 3560 +/- 16 by
+    the script (W 26 / L 9 / D 125, 55.3%; akimbo 64.1%, Patricia
+    59.4%, Bread 59.4%, Prune 51.6%, Hobbes 42.2% with 1 win and 6
+    losses). Inside "3545 to 3590": RIGHT. Run 2 started at 3:32 pm
+    and was stopped at 3:39 pm by Ayman's own use of the PC (not
+    counted, plays again); he clicked Trinity Away again at about
+    5:14 pm.
+    THE PLAN AND RULE 8 (advisor's note of 4:19 pm, Ayman's words):
+    Trinity is parked when the CCRL tournament "Trouble at the
+    Funplex" has ended, if Scout's wide-network check has failed or
+    is not positive; until then the queued PC runs go on. So these
+    runs stop at the park at the latest, whatever their number then.
   - THE FULL SLOW GAMES FOR SCOUT (fifty-move draws and frozen-score
     stretches cannot be counted from sampled positions): the hand-run
     Export-Sides is extended to publish, in the same double-click, the
@@ -2441,6 +2454,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-13 9:35 am PST (check-in session, on Ayman's screenshot): Ayman ran Export-Sides.bat a second time at about 9:33 am: 46 game files of main since 27 November, 60,000 positions from 20,826 games, commit c4a143e. The commit changes no file: tools/net/data/calibration-sides.txt is byte-for-byte the one of 12 December (741886a), as expected, since no calibration of main ran after 12 December 0:37 am and the sample is fixed. Nothing to redo; Scout's measurement already used that file.
 - 2026-12-13 10:28 am PST (Session): Ayman ran the extended Export-Sides.bat at 10:27 am, its first run on the PC (his screenshot: "Done: 60000 positions (4.9 MB), tools/net/data/calibration-sides.txt: unchanged since the last run, not published again." and "Done: slow-clock games, tools/net/data/calibration-slow-games.pgn: 826 games (3 MB) committed to main (commit a94b115e60)."). Checked here: 826 games, every one with a Source tag, 25 game files of 32 games and one of 26; all at 40/300; the engine's own games reader reads all 826. Results by White: 139 wins, 59 losses, 628 draws. FOR SCOUT: (1) leave out the games whose Source is 2026-11-30_19-07_calibration_main_vs_akimbo.pgn (26 games): that run was cut short when the PC went down, the same file as "file 11" of the positions file. (2) How these games end: 266 draws by the rules of chess (repetition, fifty moves, stalemate, material; Termination "normal"), 362 draws stopped by the match program (from move 40, after 8 moves with both printed scores within 0.10), and all 198 decisive games stopped by it (3 moves with both sides agreeing on 6.00 or more). So a game in which she holds a frozen +1.2 is NOT stopped as a draw and runs to its real end: fifty-move draws and frozen stretches can be counted among the 266. (3) Her printed scores in all of these games are the raw ones (no slow run fell between the print-endings merge and the RawScore approval of 10 December). Four new runs of main at 40/300 are queued (2026-12-13-01 to -04); the same double-click brings their games in when they are done.
 - 2026-12-13 11:43 am PST (Session; Ayman: "trinity away"): the log shows it: "2026-12-13 11:42 STARTED 2026-12-13-01: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 6f25f3e9d5)". The first of the four slow runs for Scout's count; at about 3.8 hours each they end at about 3:30 pm, 7:20 pm, 11:10 pm and 3 am if the PC is left alone (a key press stops the running one; it then plays again later). Forecast: Search lane status, 13 December.
+- 2026-12-13 5:15 pm PST (Session; Ayman: "trinity away" at about 5:14 pm): read up to "2026-12-13 15:39 DISTURBED ... 2026-12-13-02 after 7 min". Run 1 of the slow runs (2026-12-13-01) DONE, 11:42 am to 3:32 pm, 229 minutes: main about 3560 (W 26 / L 9 / D 125; forecast 3545 to 3590: right). Run 2 started at 3:32 pm and was stopped at 3:39 pm by Ayman's use of the PC; with Trinity Away clicked again it starts again 5 minutes after his last key press, then runs 3 and 4 follow (about 3.8 hours each). The advisor's note of 4:19 pm (rule 8: park after the Funplex tournament unless the wide-network check is positive) is marked and recorded under Decisions needed as decided.
 
 ## Lessons so far
 
@@ -3800,6 +3814,18 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+
+- DECIDED, not open (recorded here so the phone summary and a later
+  session see it): RULE 8, Ayman, 13 December, 4:19 pm (his words in
+  advisor-notes.md): Trinity is PARKED when the CCRL tournament
+  "Trouble at the Funplex" (44 rounds) has ended, if Scout's
+  wide-network check has failed or is not positive. Until then nothing
+  changes: tests, Scout's work and the queued PC runs go on. If the
+  check is positive, it comes to Ayman as a "Decision needed" before
+  any network training; the park is not undone by default. When
+  parked: no new candidates, tests or PC jobs; ESTIMATES.md gets the
+  park note (where things stand, parked ideas, what a revived session
+  reads first); 1.2.0's CCRL rating keeps being watched.
 
 - THE LINE BELOW IS ANSWERED: YES (Ayman, 13 December; his decision as
   recorded by the advisor at 10:09 am, advisor-notes.md): fast clocks

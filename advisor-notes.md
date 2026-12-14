@@ -1273,6 +1273,8 @@ the park waits until the current CCRL tournament (Trouble at the Funplex,
 - Merges, releases and CCRL matters stay Ayman's as always. The CCRL
   rating of 1.2.0 keeps being watched while parked (no work needed).
 
+Noted, and what the Session does with it (2026-12-13, Session, 5:15 pm): recorded in ESTIMATES.md under "Decisions needed" as decided, so the phone summary and a later session see it. Until the tournament ends nothing changes on the Session's side: no candidate is waiting in either lane (Search lane status, 13 December); the four slow runs of main for Scout's count go on (run 1 done: about 3560; run 2 was stopped by PC use at 3:39 pm and plays again) and more are queued four at a time only until the park. When the tournament has ended the pace routine checks Scout's wide-network result: failed or not positive, it writes the park note in ESTIMATES.md, queues nothing more and starts nothing; positive, it writes the "Decision needed" for Ayman and starts no training. The scheduled tasks themselves (check-in, pace routine, phone summary, Scout) are Ayman's to switch off or thin out when parked; the Session will name them in the park note and change none of them.
+
 ## 2026-12-13, 4:55 pm Pacific (advisor): for Scout: score ran LOW again (Funplex game 34)
 Second game in a row where her printed score is about twice as gloomy as
 the referee's while she plays well: game 34 (Ember - Trinity), moves 9-22,
