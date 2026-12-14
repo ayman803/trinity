@@ -95,3 +95,10 @@ Referee: Stockfish 18 at 1 s a move (scripts rebuilt 12 December).
   Trinity), 54 (Trinity - Mythos), and 69 when it ends.
 - Game files: the live page's Games tab has a download button beside each
   finished game; folders of whole events are at ccrl.live/pgns/.
+- 14 December, about 1:30 pm: ccrl.live added to this environment's allowed
+  sites by Ayman. Game files are fetched directly from
+  https://ccrl.live/pgns/Trouble_At_The_Funplex/ (one .pgn per game). Saved:
+  27 (Erebus - Trinity; numbered 26 in the live list), 41 (Mittens -
+  Trinity), 48 (GOOB - Trinity), 54 (Trinity - Mythos), all draws; 59 and
+  64 replaced by the site's own files. The folder still holds game 20
+  (0-1, the dropped forfeit). All 11 counted games now saved.
