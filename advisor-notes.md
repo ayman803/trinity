@@ -1339,7 +1339,10 @@ Ayman, 14 December, 1:26 pm, after the advisor said 1.2.0 will likely end
 level with 1.0.0 or a little above it on CCRL: "that is pathetic .. we are
 close to the end if nothing early january". Recorded as: unless something
 real shows by early January (a measured gain against rated engines, not
-self-play alone), Trinity ends (park under rule 8). Review date set by the
+self-play alone), Trinity is PARKED under rule 8, not ended. Ayman, 1:27 pm:
+"it doesn't end permanetly .. we wait for a new Claude model that is
+smarter .. we park it". Revived when a smarter Claude model arrives; the
+revived session starts from ESTIMATES.md (lessons, parked ideas). Review date set by the
 advisor, Ayman may move it: Monday 4 January 2027. This sits with the park
 decision of 13 December (park after the Funplex tournament if the
 wide-network check fails); whichever comes first applies. Every agent:
