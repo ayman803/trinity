@@ -1,0 +1,37 @@
+57348 positions at 10+0.1
+
+all: all her positions scored 54.5%; share level 49%, she ahead by 0.5+ 24%, opponent ahead by 0.5+ 15%
+   24-25 pieces: level   46% | she ahead 0.5+ 22.2% | opp ahead 0.5+ 14.8% | from LEVEL positions:  6819  won 14.7%  lost  8.0%  score 53.4% (52.6 to 54.0)
+   22-23 pieces: level   48% | she ahead 0.5+ 23.5% | opp ahead 0.5+ 15.9% | from LEVEL positions:  6870  won 11.1%  lost  6.4%  score 52.3% (51.7 to 52.9)
+   20-21 pieces: level   50% | she ahead 0.5+ 25.0% | opp ahead 0.5+ 15.0% | from LEVEL positions:  7056  won  9.4%  lost  5.6%  score 51.9% (51.2 to 52.5)
+   18-19 pieces: level   51% | she ahead 0.5+ 24.0% | opp ahead 0.5+ 15.9% | from LEVEL positions:  7235  won  6.3%  lost  4.0%  score 51.1% (50.7 to 51.6)
+
+Bread: all her positions scored 61.1%; share level 51%, she ahead by 0.5+ 27%, opponent ahead by 0.5+ 10%
+   24-25 pieces: level   47% | she ahead 0.5+ 25.0% | opp ahead 0.5+ 10.6% | from LEVEL positions:  1368  won 18.1%  lost  4.5%  score 56.8% (55.2 to 58.2)
+   22-23 pieces: level   49% | she ahead 0.5+ 27.3% | opp ahead 0.5+ 10.2% | from LEVEL positions:  1341  won 13.2%  lost  2.8%  score 55.2% (54.0 to 56.5)
+   20-21 pieces: level   52% | she ahead 0.5+ 28.2% | opp ahead 0.5+  8.8% | from LEVEL positions:  1365  won 11.2%  lost  3.7%  score 53.7% (52.3 to 54.9)
+   18-19 pieces: level   54% | she ahead 0.5+ 27.8% | opp ahead 0.5+  9.1% | from LEVEL positions:  1441  won  7.4%  lost  2.5%  score 52.4% (51.5 to 53.3)
+
+Hobbes: all her positions scored 31.6%; share level 48%, she ahead by 0.5+ 6%, opponent ahead by 0.5+ 34%
+   24-25 pieces: level   46% | she ahead 0.5+  7.1% | opp ahead 0.5+ 30.3% | from LEVEL positions:  1345  won  2.9%  lost 18.1%  score 42.4% (41.0 to 44.0)
+   22-23 pieces: level   47% | she ahead 0.5+  5.8% | opp ahead 0.5+ 34.6% | from LEVEL positions:  1311  won  1.8%  lost 14.6%  score 43.6% (42.3 to 44.8)
+   20-21 pieces: level   50% | she ahead 0.5+  4.7% | opp ahead 0.5+ 36.1% | from LEVEL positions:  1398  won  1.9%  lost 12.6%  score 44.6% (43.5 to 45.9)
+   18-19 pieces: level   51% | she ahead 0.5+  4.3% | opp ahead 0.5+ 36.3% | from LEVEL positions:  1425  won  1.5%  lost  8.6%  score 46.5% (45.3 to 47.5)
+
+Patricia: all her positions scored 62.5%; share level 44%, she ahead by 0.5+ 35%, opponent ahead by 0.5+ 9%
+   24-25 pieces: level   44% | she ahead 0.5+ 30.6% | opp ahead 0.5+  8.4% | from LEVEL positions:  1305  won 22.3%  lost  6.4%  score 57.9% (56.5 to 59.4)
+   22-23 pieces: level   42% | she ahead 0.5+ 34.6% | opp ahead 0.5+  9.4% | from LEVEL positions:  1292  won 17.6%  lost  6.1%  score 55.8% (54.5 to 57.3)
+   20-21 pieces: level   45% | she ahead 0.5+ 36.8% | opp ahead 0.5+  7.4% | from LEVEL positions:  1449  won 13.8%  lost  4.8%  score 54.5% (53.1 to 56.0)
+   18-19 pieces: level   45% | she ahead 0.5+ 36.1% | opp ahead 0.5+  8.9% | from LEVEL positions:  1418  won 10.0%  lost  4.0%  score 53.0% (51.7 to 54.5)
+
+Prune: all her positions scored 51.9%; share level 51%, she ahead by 0.5+ 21%, opponent ahead by 0.5+ 16%
+   24-25 pieces: level   48% | she ahead 0.5+ 20.2% | opp ahead 0.5+ 15.5% | from LEVEL positions:  1389  won  8.3%  lost  7.5%  score 50.4% (49.0 to 51.7)
+   22-23 pieces: level   50% | she ahead 0.5+ 20.8% | opp ahead 0.5+ 16.1% | from LEVEL positions:  1441  won  6.2%  lost  6.7%  score 49.8% (48.3 to 50.9)
+   20-21 pieces: level   54% | she ahead 0.5+ 21.4% | opp ahead 0.5+ 14.2% | from LEVEL positions:  1487  won  6.3%  lost  4.4%  score 51.0% (49.7 to 52.2)
+   18-19 pieces: level   55% | she ahead 0.5+ 20.1% | opp ahead 0.5+ 17.0% | from LEVEL positions:  1544  won  3.0%  lost  3.2%  score 49.9% (49.1 to 50.6)
+
+akimbo: all her positions scored 64.7%; share level 50%, she ahead by 0.5+ 30%, opponent ahead by 0.5+ 9%
+   24-25 pieces: level   47% | she ahead 0.5+ 27.8% | opp ahead 0.5+  9.5% | from LEVEL positions:  1412  won 22.0%  lost  3.5%  score 59.2% (57.2 to 61.0)
+   22-23 pieces: level   51% | she ahead 0.5+ 27.6% | opp ahead 0.5+ 10.3% | from LEVEL positions:  1485  won 16.5%  lost  2.4%  score 57.0% (55.7 to 58.4)
+   20-21 pieces: level   49% | she ahead 0.5+ 32.3% | opp ahead 0.5+  9.0% | from LEVEL positions:  1357  won 13.9%  lost  2.7%  score 55.6% (54.2 to 57.0)
+   18-19 pieces: level   53% | she ahead 0.5+ 30.7% | opp ahead 0.5+  8.5% | from LEVEL positions:  1407  won  9.7%  lost  1.7%  score 54.0% (53.0 to 55.2)

@@ -1,0 +1,8 @@
+{"i": 3, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 0, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
+{"i": 2, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "material"]}
+{"i": 1, "a1": 0.0, "a2": 0.0, "why": ["resign", "resign"]}
+{"i": 4, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 5, "a1": 0.5, "a2": 0.5, "why": ["repetition", "repetition"]}
+{"i": 7, "a1": 1.0, "a2": 0.0, "why": ["resign", "resign"]}
+{"i": 8, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
