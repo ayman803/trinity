@@ -24,6 +24,15 @@ when nothing was wrong. This tool measures that on games made up from HER OWN da
 
           python3 scout/sides-null.py power <sides.txt> <referee scores.jsonl> <time control> <games> [made-up sets, default 200]
 
+  recover does the correction give back a fault that is really there? (the Visiting Referee's
+          question of 14 December: the nothing-wrong model is fitted to her own games, so a real
+          fault could be soaked up by the fit and the correction would then hide it.) Games are
+          made up with a planted fault; each made-up set is then treated exactly like the real
+          games (model fitted to it, made-up games from that fit, their average taken off). The
+          corrected number is set against what the fault really moves the number by.
+
+          python3 scout/sides-null.py recover <sides.txt> <referee scores.jsonl> <time control> [planted sets, default 20] [made-up sets for each, default 60]
+
 DROP=11 in front leaves out game file 11, as in sides-check.py. A measuring tool only.
 """
 import importlib.util, math, os, sys
@@ -279,8 +288,53 @@ def power(args):
             print("   %-44s (true size %+.1f points): %s" % (label, size, " | ".join(txt)))
 
 
+def recover(args):
+    d = load(args)
+    n_plant = int(args[3]) if len(args) > 3 else 20
+    n_made = int(args[4]) if len(args) > 4 else 60
+    rng = np.random.default_rng(16)
+    opps, oi, b, games, gi, last = structure(d)
+    K = len(opps)
+    gen = Null("a", K).fit(cells_of(oi, b, d["res"], K))          # the world the planted sets are made in
+    sel = (b >= 2) & (b <= 3)
+
+    def worth(dx, dc):
+        x, c = gen.xc(gen.theta, oi[sel], b[sel], dx, dc)
+        pw, pd, pl = probs("a", x, c)
+        return 100 * float(np.mean(pw + pd / 2))
+
+    def made(mod, dx=0.0, dc=0.0):
+        dd = dict(d)
+        dd["res"] = replay(mod, rng, oi, b, gi, last, dx, dc)
+        return dd
+
+    print("time control %s: %d positions of %d games; draw model (a); %d planted sets a fault, %d made-up sets for each" % (
+        args[2], len(d["lead"]), len(games), n_plant, n_made), flush=True)
+    base_sets = [numbers(made(gen), opps) for _ in range(200)]
+    base = {k: float(np.nanmean([v[k] for v in base_sets])) for k in base_sets[0]}
+    for label, dx, dc in (("nothing wrong", 0.0, 0.0), ("her leads end drawn more often", 0.0, 0.35), ("her leads end drawn more often, twice that", 0.0, 0.7),
+                          ("she plays a lead worse", -0.35, 0.0), ("she plays a lead worse, twice that", -0.7, 0.0)):
+        raw, cor = [], []
+        for _ in range(n_plant):
+            di = made(gen, dx, dc)
+            mod = Null("a", K)
+            mod.theta = gen.theta.copy()
+            mod.fit(cells_of(oi, b, di["res"], K))
+            sims = [numbers(made(mod), opps) for _ in range(n_made)]
+            r = numbers(di, opps)
+            raw.append(r)
+            cor.append({k: r[k] - float(np.nanmean([v[k] for v in sims])) for k in r})
+        print("%s (true size %+.1f points of a hundred where she is ahead by 0.5 to 1.5)" % (label, worth(dx, dc) - worth(0, 0)), flush=True)
+        for k in base:
+            moved = np.array([v[k] for v in raw]) - base[k]
+            c = np.array([v[k] for v in cor])
+            se = lambda v: float(np.nanstd(v, ddof=1) / math.sqrt(len(v)))
+            print("   %-48s the fault moves it by %+6.2f (+/- %.2f)   the correction gives back %+6.2f (+/- %.2f)" % (
+                k, float(np.nanmean(moved)), 1.96 * se(moved), float(np.nanmean(c)), 1.96 * se(c)), flush=True)
+
+
 if __name__ == "__main__":
-    modes = {"null": null, "power": power}
+    modes = {"null": null, "power": power, "recover": recover}
     if len(sys.argv) < 5 or sys.argv[1] not in modes:
         print(__doc__)
         sys.exit(1)

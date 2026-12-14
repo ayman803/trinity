@@ -273,6 +273,32 @@ def report(args):
     med = lambda v: (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2 if v else float("nan")
     print("median of the best score an engine reached in a game: Trinity %+.2f (%d games), the others %+.2f (%d engine-games)" % (
         med(tb) / 100, len(tb), med(fb) / 100, len(fb)))
+    # not part of the test: colour, and what her own opponents and colours would give an average engine
+    recs = []
+    for g, l in use:
+        for name, opp, sign, win, col in ((g["white"], g["black"], 1, "1-0", "White"), (g["black"], g["white"], -1, "0-1", "Black")):
+            pts = 1.0 if g["result"] == win else 0.5 if g["result"] == "1/2-1/2" else 0.0
+            recs.append(dict(e=short(name), o=short(opp), col=col, ch=run_of(l, sign, 100, 1), pts=pts, game=g["file"].split("_")[0], best=best(l, sign)))
+    field = [r for r in recs if not r["e"].lower().startswith("trinity")]
+    hers = [r for r in recs if r["e"].lower().startswith("trinity")]
+    print("\nNot part of the test. Chances (+1.00) by colour, the other engines: " + "; ".join(
+        "%s %d of %d games (%.0f%%)" % (c, sum(r["ch"] for r in field if r["col"] == c), sum(1 for r in field if r["col"] == c),
+                                      100 * sum(r["ch"] for r in field if r["col"] == c) / max(1, sum(1 for r in field if r["col"] == c))) for c in ("White", "Black")))
+    exp, none = 0.0, 1.0
+    for r in sorted(hers, key=lambda r: int(r["game"])):
+        same = [x for x in field if x["o"] == r["o"] and x["col"] == r["col"]]
+        k = sum(x["ch"] for x in same)
+        q = k / len(same) if same else 0.0
+        exp, none = exp + q, none * (1 - q)
+        print("  game %-3s %s vs %-12s the other engines with that colour against that opponent: %d chances in %d games; her best %+.2f" % (
+            r["game"], r["col"], r["o"], k, len(same), r["best"] / 100))
+    print("an average engine with her opponents and colours: %.1f chances in %d games; none at all: probability %.2f (she: %d)" % (
+        exp, len(hers), none, sum(r["ch"] for r in hers)))
+    print("the other engines' chances, game by game:")
+    for r in sorted(field, key=lambda r: int(r["game"])):
+        if r["ch"]:
+            print("   game %-3s %-12s %s vs %-12s best %+6.2f  %s" % (r["game"], r["e"], r["col"], r["o"], min(r["best"], 9999) / 100,
+                                                                 {1.0: "won", 0.5: "draw", 0.0: "lost"}[r["pts"]]))
     no_tri = [g for g, l in use if "trinity" not in (g["white"] + g["black"]).lower()]
     d = sum(1 for g in no_tri if g["result"] == "1/2-1/2")
     print("draws in the games without her: %d of %d (%.0f%%)" % (d, len(no_tri), 100 * d / max(1, len(no_tri))))
