@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Winning chances: in how many games does the referee put an engine clearly ahead?
+(Scout, 14 December 2026; used for scout/2026-12-14-3.md, the advisor's challenge
+"she doesn't create winning chances", stage 1)
+
+Reads a tester's game files of one event (each move's comment carries the
+engine's own score; book moves are marked "(Book)"); every engine of the
+event is treated alike. A game file may start from a set-up position (a
+game the tester resumed); it is then read and scored from that position.
+
+  score   the referee's score of every position from the first move out of
+          the book to the last, kept in a file; a stopped run continues.
+          Same record as scout/ccrl-games.py score, so one file can be
+          filled by either. The referee is Stockfish as fetched by
+          release/get_referee.sh (the program only), used purely to score
+          positions (CLAUDE.md, Originality rule, the referee exception).
+
+          REFEREE=<referee program> python3 scout/chances.py score \
+              <a Trinity build> <referee nodes> <out.jsonl> <game.pgn> [...]
+
+  report  from that file: for every engine, the games in which the referee
+          had it at +1.00 or better at some position (a "chance"), how many
+          of those it won, and the same against it; then Trinity against
+          the rest of the field (Fisher's exact test, one side).
+
+          python3 scout/chances.py report <a Trinity build> <out.jsonl> <game.pgn> [...]
+
+The Trinity build is used only to list the legal moves of a position.
+It is a measuring tool only: it changes nothing in the engine or the tests.
+"""
+import collections, importlib.util, json, math, os, re, subprocess, sys, threading
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("tp", os.path.join(HERE, "table-pressure.py"))
+tp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tp)
+MATE = 90000
+
+
+class Board(tp.Board):
+    def __init__(s, fen):
+        s.sq = {}
+        for ri, row in enumerate(fen.split()[0].split("/")):
+            f = 0
+            for c in row:
+                if c.isdigit():
+                    f += int(c)
+                else:
+                    s.sq["abcdefgh"[f] + str(8 - ri)] = c
+                    f += 1
+        s.white = fen.split()[1] == "w"
+
+
+def where(fen, moves):
+    return ("position fen %s" % fen if fen else "position startpos") + (" moves " + " ".join(moves) if moves else "")
+
+
+def legal(helper, fen, moves):
+    helper.send(where(fen, moves))
+    helper.send("go perft 1")
+    out = []
+    while True:
+        l = helper.p.stdout.readline().strip()
+        if l.startswith("Nodes searched"):
+            return out
+        m = re.match(r"^([a-h][1-8][a-h][1-8][qrbn]?):", l)
+        if m:
+            out.append(m.group(1))
+
+
+def read(path, helper):
+    text = open(path, encoding="utf-8", errors="replace").read()
+    tag = lambda k: (re.search(r'\[%s "([^"]*)"' % k, text) or [None, ""])[1]
+    fen = tag("FEN") or None
+    body = text.split("\n\n", 1)[1]
+    bd, moves, coms = Board(fen or tp.START), [], []
+    white_first = bd.white
+    for tok in re.findall(r"\{[^}]*\}|[^\s{}]+", body):
+        if tok.startswith("{"):
+            if moves and len(coms) == len(moves) - 1:
+                coms.append(tok)
+            continue
+        tok = re.sub(r"^\d+\.+", "", tok)
+        if not tok or set(tok) == {"."} or tok in ("1-0", "0-1", "1/2-1/2", "*"):
+            continue
+        while len(coms) < len(moves):
+            coms.append("")
+        u = tp.to_uci(tok, bd, legal(helper, fen, moves))
+        bd.push(u)
+        moves.append(u)
+    while len(coms) < len(moves):
+        coms.append("")
+    first = next((i for i, c in enumerate(coms) if "(Book)" not in c), len(moves))
+    return dict(file=os.path.basename(path), white=tag("White"), black=tag("Black"), result=tag("Result"),
+                fen=fen, white_first=white_first, moves=moves, first=first)
+
+
+def read_all(engine, paths):
+    helper = tp.Engine(engine)
+    helper.send("uci")
+    helper.ready()
+    games = []
+    for p in paths:
+        try:
+            games.append(read(p, helper))
+        except Exception as ex:
+            print("left out %s: %s" % (p, ex), file=sys.stderr)
+    helper.send("quit")
+    return games
+
+
+def score(args):
+    engine, nodes, out = args[0], int(args[1]), args[2]
+    referee = os.environ.get("REFEREE")
+    if not referee:
+        sys.exit("set REFEREE to the referee program (bash release/get_referee.sh <empty folder>)")
+    games = read_all(engine, args[3:])
+    done = set()
+    if os.path.exists(out):
+        done = {(r["file"], r["ply"]) for r in map(json.loads, open(out))}
+    todo = []
+    for g in games:
+        todo += [(g, ply) for ply in range(g["first"], len(g["moves"]) + 1) if (g["file"], ply) not in done]
+    print("%d games, %d positions to score" % (len(games), len(todo)), flush=True)
+    lock = threading.Lock()
+
+    def worker():
+        p = subprocess.Popen([referee], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        p.stdin.write("uci\nsetoption name Hash value 64\nsetoption name Threads value 1\nisready\n")
+        p.stdin.flush()
+        while p.stdout.readline().strip() != "readyok":
+            pass
+        while True:
+            with lock:
+                if not todo:
+                    break
+                g, ply = todo.pop(0)
+            p.stdin.write("ucinewgame\n%s\ngo nodes %d\n" % (where(g["fen"], g["moves"][:ply]), nodes))
+            p.stdin.flush()
+            sc = None
+            while True:
+                l = p.stdout.readline()
+                if l.startswith("info") and " score " in l:
+                    t = l.split()
+                    k = t.index("score")
+                    v = int(t[k + 2])
+                    sc = v if t[k + 1] == "cp" else (-100000 if v == 0 else (100000 - abs(v)) * (1 if v > 0 else -1))
+                elif l.startswith("bestmove"):
+                    break
+            with lock:
+                with open(out, "a") as f:
+                    f.write(json.dumps({"file": g["file"], "ply": ply, "cp": sc}) + "\n")
+        p.stdin.write("quit\n")
+        p.stdin.flush()
+
+    ts = [threading.Thread(target=worker) for _ in range(int(os.environ.get("WORKERS", "4")))]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    print("done", flush=True)
+
+
+def lower_tail(k, n1, K, N):
+    """Fisher's exact test, one side: the chance of k or fewer marked games among n1 drawn from N of which K are marked."""
+    return sum(math.comb(K, i) * math.comb(N - K, n1 - i) for i in range(0, k + 1) if n1 - i <= N - K) / math.comb(N, n1)
+
+
+def view(games, ref):
+    """For each game: the referee's scores from White's view, first scored position to the last (None if a score is missing)."""
+    rows = []
+    for g in games:
+        line = []
+        for ply in range(g["first"], len(g["moves"]) + 1):
+            cp = ref.get((g["file"], ply))
+            if cp is None:
+                line = None
+                break
+            white_to_move = g["white_first"] == (ply % 2 == 0)
+            line.append(cp if white_to_move else -cp)
+        rows.append(line)
+    return rows
+
+
+def best(line, sign):
+    return max(sign * v for v in line) if line else None
+
+
+def run_of(line, sign, bar, need):
+    n = 0
+    for v in line:
+        n = n + 1 if sign * v >= bar else 0
+        if n >= need:
+            return True
+    return False
+
+
+def short(name):
+    return name.split()[0]
+
+
+def report(args):
+    engine, out = args[0], args[1]
+    games = read_all(engine, args[2:])
+    ref = {(r["file"], r["ply"]): r["cp"] for r in map(json.loads, open(out)) if r["cp"] is not None}
+    lines = view(games, ref)
+    missing = [g["file"] for g, l in zip(games, lines) if l is None]
+    if missing:
+        print("NOT COMPLETE: %d games still without all their scores; they are left out below" % len(missing))
+    use = [(g, l) for g, l in zip(games, lines) if l is not None]
+    print("%d games, %d positions scored; %d of the games start from a set-up position (%s)" % (
+        len(use), sum(len(l) for _, l in use), sum(1 for g, _ in use if g["fen"]),
+        ", ".join(g["file"].split("_")[0] for g, _ in use if g["fen"]) or "none"))
+    res = collections.Counter(g["result"] for g, _ in use)
+    print("results: White wins %d, draws %d, Black wins %d, other %d" % (
+        res["1-0"], res["1/2-1/2"], res["0-1"], len(use) - res["1-0"] - res["1/2-1/2"] - res["0-1"]))
+
+    def table(bar, need, title, show=True, pool=None):
+        # one record per engine and game: (engine, opponent, chance for, chance against, points)
+        recs = []
+        for g, l in (use if pool is None else pool):
+            for name, opp, sign, win in ((g["white"], g["black"], 1, "1-0"), (g["black"], g["white"], -1, "0-1")):
+                pts = 1.0 if g["result"] == win else 0.5 if g["result"] == "1/2-1/2" else 0.0
+                recs.append((short(name), short(opp), run_of(l, sign, bar, need), run_of(l, -sign, bar, need), pts, g["file"]))
+        names = sorted({r[0] for r in recs})
+        stat = {}
+        for n in names:
+            mine = [r for r in recs if r[0] == n]
+            stat[n] = dict(games=len(mine), pts=sum(r[4] for r in mine), cf=sum(r[2] for r in mine),
+                           won=sum(1 for r in mine if r[2] and r[4] == 1.0), ca=sum(r[3] for r in mine),
+                           lost=sum(1 for r in mine if r[3] and r[4] == 0.0),
+                           wins=sum(1 for r in mine if r[4] == 1.0), losses=sum(1 for r in mine if r[4] == 0.0))
+        if show:
+            print("\n" + title)
+            print("%-13s %5s %6s  %-12s %-9s %-13s %-7s %s" % ("engine", "games", "points", "chances for", "won", "chances agst", "lost", "for+agst"))
+            for n in sorted(names, key=lambda n: (-stat[n]["cf"] / stat[n]["games"], n)):
+                s = stat[n]
+                print("%-13s %5d %6.1f  %2d (%3.0f%%)    %2d        %2d (%3.0f%%)     %2d      %2d" % (
+                    n, s["games"], s["pts"], s["cf"], 100 * s["cf"] / s["games"], s["won"], s["ca"], 100 * s["ca"] / s["games"], s["lost"], s["cf"] + s["ca"]))
+        tri = next((n for n in names if n.lower().startswith("trinity")), None)
+        if not tri:
+            return
+        t = stat[tri]
+        field = [r for r in recs if r[0] != tri]
+        fk, fn = sum(r[2] for r in field), len(field)
+        fwon = sum(1 for r in field if r[2] and r[4] == 1.0)
+        p = lower_tail(t["cf"], t["games"], t["cf"] + fk, t["games"] + fn)
+        rank = 1 + sum(1 for n in names if stat[n]["cf"] / stat[n]["games"] > t["cf"] / t["games"])
+        ties = sum(1 for n in names if n != tri and stat[n]["cf"] / stat[n]["games"] == t["cf"] / t["games"])
+        both = 1 + sum(1 for n in names if (stat[n]["cf"] + stat[n]["ca"]) / stat[n]["games"] > (t["cf"] + t["ca"]) / t["games"])
+        print("%s: Trinity %d of %d games (%.0f%%), won %d of them; against her %d of %d; the other %d engines %d of %d (%.0f%%), won %d of them (%.0f%%)" % (
+            "  at this bar" if show else title, t["cf"], t["games"], 100 * t["cf"] / t["games"], t["won"], t["ca"], t["games"],
+            len(names) - 1, fk, fn, 100 * fk / fn, fwon, 100 * fwon / max(1, fk)))
+        print("    Fisher, one side: %.3f  (gap if below 0.025). Her place by chance rate: %d of %d%s; by chances for plus against: %d of %d" % (
+            p, rank, len(names), " (level with %d more)" % ties if ties else "", both, len(names)))
+        return stat
+
+    table(100, 1, "A chance = the referee has the engine at +1.00 or better at one position or more (the test)")
+    table(70, 1, "bar +0.70", show=False)
+    table(150, 1, "bar +1.50", show=False)
+    table(100, 4, "bar +1.00 at four positions in a row (a chance that lasts)", show=False)
+    table(100, 1, "bar +1.00, without the games that start from a set-up position", show=False, pool=[x for x in use if not x[0]["fen"]])
+    tri_games = [(g, l) for g, l in use if "trinity" in (g["white"] + g["black"]).lower()]
+    print("\nTrinity's own games (referee's best and worst for her, in pawns):")
+    for g, l in sorted(tri_games, key=lambda x: int(x[0]["file"].split("_")[0])):
+        sign = 1 if g["white"].lower().startswith("trinity") else -1
+        print("  game %-3s %-5s vs %-12s %-7s best %+5.2f  worst %+5.2f" % (
+            g["file"].split("_")[0], "White" if sign == 1 else "Black", short(g["black"] if sign == 1 else g["white"]), g["result"],
+            best(l, sign) / 100, -best(l, -sign) / 100))
+    tb = sorted(best(l, 1 if g["white"].lower().startswith("trinity") else -1) for g, l in tri_games)
+    fb = sorted(best(l, s) for g, l in use for s, n in ((1, g["white"]), (-1, g["black"])) if not n.lower().startswith("trinity") and l)
+    med = lambda v: (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2 if v else float("nan")
+    print("median of the best score an engine reached in a game: Trinity %+.2f (%d games), the others %+.2f (%d engine-games)" % (
+        med(tb) / 100, len(tb), med(fb) / 100, len(fb)))
+    no_tri = [g for g, l in use if "trinity" not in (g["white"] + g["black"]).lower()]
+    d = sum(1 for g in no_tri if g["result"] == "1/2-1/2")
+    print("draws in the games without her: %d of %d (%.0f%%)" % (d, len(no_tri), 100 * d / max(1, len(no_tri))))
+
+
+if __name__ == "__main__":
+    modes = {"score": score, "report": report}
+    if len(sys.argv) < 5 or sys.argv[1] not in modes:
+        sys.exit(__doc__)
+    modes[sys.argv[1]](sys.argv[2:])
