@@ -874,6 +874,42 @@ network, and the second week merged nothing):
   (+44 near her rating), not something this match can show as "+10
   over main". Played against 1-thread opponents it would pass easily
   and prove nothing about CCRL.
+  2026-12-15, 7:12 am (pace routine): nothing running and nothing
+  starts: no candidate in either lane (every agent keeps to the two
+  open questions and the 4-core measurement; advisor's note of 14
+  December, 1:30 pm).
+  - The week's pair is played (check-in): main about 3566, 1.0.0 about
+    3455, same-night gap +111 +/- 8; all four forecasts right.
+  - The 4-core measurement waits for Ayman's Approve-Scripts (asked
+    14 December, 5:40 pm; the log still names 6f25f3e9d5). Nothing is
+    queued for it before the approval shows in the log (a hello job
+    first), because the approved script would fail on the new options.
+  - Scout: no file for today yet at 7:12 am; the last size of its
+    wide-network check (5 million nodes) was still playing at 7:05 am.
+    Last night's files: the correction the referee asked for holds;
+    the first report of the slow-clock count on the 800 published
+    games is "not shown".
+  - THE REFEREE'S VERDICT ON THE SESSION'S STOP OF THE SLOW RUNS, read
+    this morning (verdicts/2026-12-14-trinity-slow-runs-stopped.md,
+    posted 14 December, 9:33 am; the Session should have read it
+    before last evening's work): "sound with one issue". The numbers
+    support stopping; but Ayman's decision of 13 December said the
+    queued PC runs go on until the tournament ends, so taking run 4
+    out needed HIS yes, not the Session's alone. And the record must
+    give the real reason: the plan's own condition ("stopped sooner
+    when Scout's own rule is decided either way") was NOT met; the
+    count was shown unable to decide, which is a different reason.
+    Both are right. The stop is now put to Ayman as a decision line;
+    if he says no, the thirteen runs go back in the queue and Scout
+    is asked to base the count's rule on the rule difference (the
+    referee's stronger number).
+  - The referee's other point (slow runs 2 and 3): Hobbes's line was
+    the same in both (0 wins, 7 losses, 25 draws), "worth one glance".
+    Checked: the seven lost games of run 2 (9:01 to 9:30 pm, Semi-Slav,
+    Zukertort, Bogo-Indian and so on) and of run 3 (1:22 to 1:45 am,
+    Levitsky, Nimzo-Indian, English and so on) are fourteen different
+    games; no copy slip.
+  PC tonight: nothing queued. With the approval, the 4-core jobs.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1997,6 +2033,9 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 15 December, 7:12 am (pace routine): week of 14 December so
+  far: 0 candidates written, 0 tested; nothing running. One
+  measurement prepared (4 cores; waits for the approval).
   Updated 14 December, 7:12 am (pace routine): week of 14 December so
   far: 0 candidates written, 0 tested; nothing running. Park pending
   (Ayman, 13 December): after the Funplex tournament unless Scout's
@@ -3973,6 +4012,22 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+
+- 2026-12-15, 7:12 am (Session, pace routine; the referee's verdict says
+  this needs Ayman's yes): the slow runs for the "holds a lead"
+  count: do they stay stopped? On 14 December the Session took the
+  fourth run out of the queue and queued no more, after three runs
+  (about 3560, 3566, 3559). Your decision of 13 December had said the
+  queued PC runs go on until the tournament ends, so this was yours
+  to decide. The reason: Scout showed the count cannot decide at any
+  number of games the PC can play (with all 16 runs a real fault of 6
+  points of a hundred would be caught about 3 to 5 times in 10; a
+  reliable answer would take about 120 runs). YES: they stay stopped,
+  and the slow-clock half of "weaker when ahead" is closed as "not
+  measurable with our hardware" (Scout still reports on slow games
+  that are played for other reasons). NO: the thirteen remaining runs
+  go back in the queue, about 4.5 hours each. The Session's advice,
+  Scout's and the referee's reading of the numbers: YES.
 
 - 2026-12-14, 5:35 pm (Session, for Ayman, through the advisor if he
   prefers): how shall the 4-core result be judged on 4 January?
