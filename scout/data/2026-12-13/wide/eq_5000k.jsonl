@@ -150,3 +150,6 @@
 {"i": 150, "a1": 0.5, "a2": 0.0, "why": ["draw-adj", "resign"]}
 {"i": 151, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 153, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
+{"i": 149, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 154, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 156, "a1": 0.5, "a2": 0.0, "why": ["draw-adj", "resign"]}
