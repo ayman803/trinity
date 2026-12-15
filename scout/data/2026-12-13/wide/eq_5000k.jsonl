@@ -89,3 +89,7 @@
 {"i": 87, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
 {"i": 89, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
 {"i": 90, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 92, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 91, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 93, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 94, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
