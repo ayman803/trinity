@@ -910,6 +910,56 @@ network, and the second week merged nothing):
     Levitsky, Nimzo-Indian, English and so on) are fourteen different
     games; no copy slip.
   PC tonight: nothing queued. With the approval, the 4-core jobs.
+  2026-12-15, 12:33 pm (Session; Ayman: "Queue them again"): the slow
+  runs for the count are QUEUED AGAIN, on Ayman's decision: thirteen
+  runs of main at 40/300 (2026-12-15-01 to -13; 160 games each, about
+  4.4 hours each; from 9 pm, two a night, or sooner after Trinity
+  Away), which with the three played makes the sixteen of the plan of
+  13 December. The Session's stop of 14 December is undone: it was
+  not the Session's to make (referee's verdict), and Ayman chose to
+  play them.
+  FORECAST, before any game of the thirteen: each run 3545 to 3590
+  (eight runs of main so far: mean 3565); the mean of the thirteen
+  3555 to 3575; against Hobbes 38% to 44% over the thirteen together
+  (416 games; 40.6% over the last five runs); 0 to 2 games lost on
+  time in all. What Scout's count will show from them: Scout's own
+  forecast stands, written before the games ("not shown" at every
+  stage, whether or not a fault of up to 6 points is there).
+  FOR SCOUT (the referee's advice in its verdict on the stop, to be
+  used now that the runs are played): base the slow-clock count's
+  rule on the rule difference, the stronger of the two numbers in the
+  referee's reading (it catches a 6-point fault about 5 times in 10
+  on 2,560 games, the "with draws" number about 3 in 10), with the
+  rule fixed before the new games are looked at. Your file of 14
+  December (fourth) found that the plain rule difference reads -1.6
+  with nothing wrong and gives back only half of a planted fault:
+  say in the rule how that is allowed for.
+  These same runs are the 1-thread reference for the 4-core
+  measurement (main on one thread at 40/300, the same nights), so
+  when the scripts are approved the 4-core jobs are placed between
+  them in the queue, not after all thirteen.
+  2026-12-15, 12:34 pm (Session): Scout's file of today read (it came
+  at 8:06 am, after the routine): the wide-network check is finished
+  and POSITIVE by its rule (+10.4 +/- 11.0 at 5 million nodes; the
+  five sizes rise by about 14 for every fourfold search). Put to
+  Ayman as a decision line today, in the Session's words, as Scout
+  asks. If he says yes the Session owes: a build of today's main with
+  the 4 December teacher network, its bench and its speed on the PC
+  against main's (Scout's node budgets assumed 70%), the head-to-head
+  at 40/300 (the approved sprt.ps1 already takes -TC and -Hash; a
+  2-hour chunk holds about 35 rounds), and its own forecast before any
+  game.
+  PC TIME UNTIL 4 JANUARY (twenty nights), all three jobs together:
+  the thirteen slow runs of main 57 hours; the 4-core jobs 27 hours;
+  the wide network, if yes, about 10 hours for the gate and about 35
+  for its eight runs. About 130 hours: thirteen nights of ten hours,
+  fewer with Trinity Away by day. It fits, because the slow runs of
+  main are at the same time Scout's count, the 1-thread reference of
+  the 4-core measurement and main's half of the wide network's
+  same-night pairs. Order in the queue, the Session's proposal: the
+  gate first once the build exists (it decides whether eight more
+  nights are spent), a slow run of main every night, the 4-core jobs
+  as soon as the scripts are approved.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2653,6 +2703,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-14 6:21 am PST: read up to "2026-12-14 02:07 SLEEP (... wake timer set for 21:00)". Slow runs of main for Scout's count: run 2 (2026-12-13-02) restarted 5:20 pm after the 3:39 pm stop, DONE 9:49 pm, about 3566; run 3 (2026-12-13-03) 9:50 pm to 2:06 am DONE, about 3559; both inside the forecast 3545 to 3590; 0 games lost on time; gap over 1.0.0 +69 and +62, reference from 11 December. Run 4 (2026-12-13-04) waits for 9 pm or Trinity Away. Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). Approval pending by rule 10 only for the hand-run Export-Sides files (tools/net; the runner does not use them). Nothing new queued.
 - 2026-12-14 7:13 am PST (pace routine, Session): read up to "2026-12-14 02:07 SLEEP". Queue changed: 2026-12-13-04 (the fourth slow run) is taken out, and no more slow runs are queued for Scout's count (it cannot decide at any number of games the PC can play; Search lane status, "STOPPED AFTER THREE RUNS"). Queued instead for tonight: 2026-12-14-01 main, then 2026-12-14-02 release-1.0.0, 10+0.1, the week's pair of rule 16 played on Monday (forecast in Search lane status, 14 December); Friday's check-in finds the week's pair done. After it Ayman is asked for one double-click on Export-Sides.bat, which brings Scout the three new slow runs' games and the new 10+0.1 games (Patricia's among them) together.
 - 2026-12-15 6:21 am PST: read up to "2026-12-14 23:27 SLEEP". The week's 10+0.1 pair (rule 16, played Monday), same night: main (2026-12-14-01) 5:30-8:32 pm DONE, about 3566; 1.0.0 (2026-12-14-02) 8:32-11:27 pm DONE, about 3455; gap +111 +/- 8 (forecast +100 to +120: right; both ratings inside their ranges); games lost on time 4 and 7 (forecast 4 to 12). Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). APPROVAL PENDING (rule 10): scripts/calibrate.ps1 changed after 6f25f3e9d5 (the Session's request of 14 December, 5:35 pm, for the 4-core measurement), plus the hand-run Export-Sides files. Nothing queued; the queue is used up.
+- 2026-12-15 12:33 pm PST (Session; Ayman: "Queue them again"): queued 2026-12-15-01 to 2026-12-15-13, scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 (the approved version 6f25f3e9d5 accepts these parameters): the thirteen remaining slow runs for Scout's count, back on Ayman's decision. Two fit a night from 9 pm (the kind's longest recent run is 269 minutes); by day they start 5 minutes after Trinity Away. Forecast: Search lane status, 15 December. When the scripts are approved (Approve-Scripts still pending), the 4-core jobs are placed between these runs.
 
 ## Lessons so far
 
@@ -4013,6 +4064,36 @@ tools: measurements/2026-12-08-endings/README.md.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-15, 12:34 pm (Session, from Scout's file of today, section 1;
+  by Ayman's decision of 13 December a positive check comes to him
+  first): Scout's wide-network check is POSITIVE by its rule, by a
+  small margin. Shall the PC test the wide network at the slow clock?
+  What was measured (the two networks at equal thinking time, clock
+  taken out, October's search in both): the wide network loses in
+  short searches and the loss shrinks steadily as the search grows:
+  -48, -30, -5, -3, and at 5 million nodes a move +10.4 +/- 11.0
+  (rule: +5 or better is positive; its margin just includes zero).
+  Self-play only; such gains shrink against other engines. YES: the
+  Session builds today's main with that network, measures its speed
+  on the PC, and plays (1) a gate of 200 pairs against main at 40/300
+  (go on only at +10 or better), then (2) same-night runs against the
+  five rated engines until the difference is known to under 10; the
+  4 January line (+10, margin clear of zero) decides. Scout gives it
+  about 1 chance in 3 of clearing that line. Cost: about ten PC hours
+  for the gate, then one extra run of about 4.4 hours a night for
+  about eight nights (main's half of each pair is a slow run that is
+  queued anyway). No training; no script approval needed for it. NO:
+  it is recorded as "level at 1 to 5 million nodes, never tested
+  against other engines", and the park goes ahead as decided. If it
+  were to pass, one more question would be Ayman's: may a network
+  that is worse in fast games and better in slow ones be merged (the
+  standing rule asks for tests at 8+0.08 and 30+0.3, which it loses
+  by construction)?
+
+- THE LINE BELOW IS ANSWERED: NO (Ayman, 15 December, about 12:33 pm:
+  "Queue them again"). The thirteen remaining slow runs are back in
+  the queue (2026-12-15-01 to -13); the slow-clock half of "weaker
+  when ahead" stays open and is NOT closed as "not measurable".
 - 2026-12-15, 7:12 am (Session, pace routine; the referee's verdict says
   this needs Ayman's yes): the slow runs for the "holds a lead"
   count: do they stay stopped? On 14 December the Session took the
