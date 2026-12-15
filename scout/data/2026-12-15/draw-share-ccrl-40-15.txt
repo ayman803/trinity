@@ -1,0 +1,35 @@
+engine                             games  draws  draw number a (95%)      draw share against an equal opponent
+Halogen 13 64-bit                    780  78.1%   2.93 (2.68 to 3.25)       89.8%
+Caipora 3.8 64-bit                   714  76.8%   2.87 (2.62 to 3.19)       89.3%
+Trinity 1.0.0 64-bit                 496  77.8%   2.77 (2.51 to 3.12)       88.2%   <-- her
+Alexandria 5.1.0 64-bit             1187  79.7%   2.73 (2.56 to 2.92)       87.8%
+Quanticade Chimera 1.2 64-bit        648  80.2%   2.72 (2.51 to 3.01)       87.6%
+Caissa 1.12 64-bit                  1348  82.8%   2.71 (2.57 to 2.87)       87.5%
+Revenge 3.0 64-bit                  5665  79.7%   2.70 (2.62 to 2.79)       87.4%
+Starzix 5.0 64-bit                  1462  80.5%   2.67 (2.53 to 2.85)       87.1%
+Ruthorin 1.9.9 64-bit                808  75.6%   2.67 (2.45 to 2.92)       87.1%
+Tcheran 11.0 64-bit                  798  76.2%   2.63 (2.43 to 2.87)       86.6%
+Shredder 14 64-bit                   984  77.1%   2.62 (2.45 to 2.84)       86.5%
+Minic 3.30 64-bit 4CPU              1114  76.8%   2.60 (2.44 to 2.80)       86.2%
+pawnocchio 1.6.1 64-bit              732  81.0%   2.60 (2.39 to 2.85)       86.1%
+Uralochka 3.39d 64-bit 4CPU         1330  77.7%   2.57 (2.43 to 2.72)       85.8%
+Ethereal 13.25 64-bit 4CPU          1100  74.8%   2.56 (2.39 to 2.76)       85.6%
+Ginkgo Valencia 1.01 64-bit 4CPU    1070  76.2%   2.55 (2.38 to 2.75)       85.5%
+Halogen 12 64-bit 4CPU               701  72.3%   2.53 (2.31 to 2.81)       85.2%
+Superultra 2.0 64-bit 4CPU           876  71.1%   2.46 (2.28 to 2.70)       84.3%
+ShashChess 8.0 64-bit 4CPU          1384  65.7%   2.44 (2.28 to 2.61)       83.9%
+Heimdall 1.4.1 64-bit               1453  72.1%   2.41 (2.26 to 2.56)       83.5%
+Caissa 1.8 64-bit 4CPU               740  76.8%   2.27 (2.10 to 2.48)       81.3%
+
+all 20 neighbours: average a 2.612 (draw share against an equal 86.3%), standard deviation 0.153
+   her a 2.770 (2.514 to 3.116), draw share against an equal 88.2% (85.0% to 91.5%); her place 3 of 21 (1 = most draws); rule: not shown: her range includes their average
+
+the 12 one-CPU neighbours: average a 2.689 (draw share against an equal 87.3%), standard deviation 0.131
+   her a 2.770 (2.514 to 3.116), draw share against an equal 88.2% (85.0% to 91.5%); her place 3 of 13 (1 = most draws); rule: not shown: her range includes their average
+
+her games by opponent rating; expected = the one-CPU neighbours' average curve and draw number (2.69), her own offset refitted (-1)
+opponents rated                  games  her W / D / L    expected W / D / L    
+50 or more above her               188    0 / 143 /  45     2.5 / 135.0 /  50.4
+within 50                          176   12 / 147 /  17    11.9 / 150.3 /  13.8
+50 or more below her               132   32 /  96 /   4    31.2 /  98.5 /   2.3
+all                                496   44 / 386 /  66    45.6 / 383.8 /  66.5

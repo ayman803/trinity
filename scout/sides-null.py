@@ -295,12 +295,13 @@ def recover(args):
     rng = np.random.default_rng(16)
     opps, oi, b, games, gi, last = structure(d)
     K = len(opps)
-    gen = Null("a", K).fit(cells_of(oi, b, d["res"], K))          # the world the planted sets are made in
+    gm = os.environ.get("PLANT", "a")                             # PLANT=b in front: the faults are planted with draw model (b), corrected with (a)
+    gen = Null(gm, K).fit(cells_of(oi, b, d["res"], K))           # the world the planted sets are made in
     sel = (b >= 2) & (b <= 3)
 
     def worth(dx, dc):
         x, c = gen.xc(gen.theta, oi[sel], b[sel], dx, dc)
-        pw, pd, pl = probs("a", x, c)
+        pw, pd, pl = probs(gm, x, c)
         return 100 * float(np.mean(pw + pd / 2))
 
     def made(mod, dx=0.0, dc=0.0):
@@ -308,8 +309,8 @@ def recover(args):
         dd["res"] = replay(mod, rng, oi, b, gi, last, dx, dc)
         return dd
 
-    print("time control %s: %d positions of %d games; draw model (a); %d planted sets a fault, %d made-up sets for each" % (
-        args[2], len(d["lead"]), len(games), n_plant, n_made), flush=True)
+    print("time control %s: %d positions of %d games; faults planted with draw model (%s), corrected with (a); %d planted sets a fault, %d made-up sets for each" % (
+        args[2], len(d["lead"]), len(games), gm, n_plant, n_made), flush=True)
     base_sets = [numbers(made(gen), opps) for _ in range(200)]
     base = {k: float(np.nanmean([v[k] for v in base_sets])) for k in base_sets[0]}
     for label, dx, dc in (("nothing wrong", 0.0, 0.0), ("her leads end drawn more often", 0.0, 0.35), ("her leads end drawn more often, twice that", 0.0, 0.7),
@@ -318,7 +319,8 @@ def recover(args):
         for _ in range(n_plant):
             di = made(gen, dx, dc)
             mod = Null("a", K)
-            mod.theta = gen.theta.copy()
+            if gm == "a":
+                mod.theta = gen.theta.copy()
             mod.fit(cells_of(oi, b, di["res"], K))
             sims = [numbers(made(mod), opps) for _ in range(n_made)]
             r = numbers(di, opps)
