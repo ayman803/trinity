@@ -185,3 +185,7 @@
 {"i": 186, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 187, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
 {"i": 185, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 183, "a1": 0.5, "a2": 0.5, "why": ["length", "repetition"]}
+{"i": 188, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 191, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 189, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
