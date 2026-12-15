@@ -1,0 +1,41 @@
+800 games read; 772 with two or more scored positions; 290 with a lasting lead
+any lasting lead of 0.5 or more
+   Trinity with the lead       186 games: won 123 (66%), lost 0, drawn  63 [fifty moves 2, repetition 6, material or stalemate 3, stopped as drawn 52] ; frozen moves 1352 of 9192 (14.7%), games with a frozen stretch 44
+   opponents with the lead     104 games: won  44 (42%), lost 0, drawn  60 [fifty moves 3, repetition 22, material or stalemate 5, stopped as drawn 30] ; frozen moves 369 of 5500 (6.7%), games with a frozen stretch 11
+      she against Bread            45 games: won  35 (78%), lost 0, drawn  10 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 10] ; frozen moves 239 of 1716 (13.9%), games with a frozen stretch 12
+      Bread against her            16 games: won   4 (25%), lost 0, drawn  12 [fifty moves 2, repetition 3, material or stalemate 0, stopped as drawn 7] ; frozen moves 152 of 940 (16.2%), games with a frozen stretch 6
+      she against Hobbes            6 games: won   1 (17%), lost 0, drawn   5 [fifty moves 0, repetition 1, material or stalemate 0, stopped as drawn 4] ; frozen moves 77 of 316 (24.4%), games with a frozen stretch 2
+      Hobbes against her           46 games: won  26 (57%), lost 0, drawn  20 [fifty moves 0, repetition 4, material or stalemate 2, stopped as drawn 14] ; frozen moves 8 of 2434 (0.3%), games with a frozen stretch 1
+      she against Patricia         57 games: won  36 (63%), lost 0, drawn  21 [fifty moves 0, repetition 3, material or stalemate 1, stopped as drawn 17] ; frozen moves 624 of 3657 (17.1%), games with a frozen stretch 13
+      Patricia against her          8 games: won   2 (25%), lost 0, drawn   6 [fifty moves 0, repetition 3, material or stalemate 1, stopped as drawn 2] ; frozen moves 64 of 414 (15.5%), games with a frozen stretch 1
+      she against Prune            27 games: won  12 (44%), lost 0, drawn  15 [fifty moves 0, repetition 2, material or stalemate 2, stopped as drawn 11] ; frozen moves 267 of 1599 (16.7%), games with a frozen stretch 8
+      Prune against her            20 games: won   6 (30%), lost 0, drawn  14 [fifty moves 0, repetition 8, material or stalemate 2, stopped as drawn 4] ; frozen moves 0 of 1011 (0.0%), games with a frozen stretch 0
+      she against akimbo           51 games: won  39 (76%), lost 0, drawn  12 [fifty moves 2, repetition 0, material or stalemate 0, stopped as drawn 10] ; frozen moves 145 of 1904 (7.6%), games with a frozen stretch 9
+      akimbo against her           14 games: won   6 (43%), lost 0, drawn   8 [fifty moves 1, repetition 4, material or stalemate 0, stopped as drawn 3] ; frozen moves 145 of 701 (20.7%), games with a frozen stretch 3
+mean lead 0.5 to 1.5
+   Trinity with the lead       131 games: won  68 (52%), lost 0, drawn  63 [fifty moves 2, repetition 6, material or stalemate 3, stopped as drawn 52] ; frozen moves 1302 of 7612 (17.1%), games with a frozen stretch 40
+   opponents with the lead      75 games: won  15 (20%), lost 0, drawn  60 [fifty moves 3, repetition 22, material or stalemate 5, stopped as drawn 30] ; frozen moves 362 of 4472 (8.1%), games with a frozen stretch 10
+      she against Bread            26 games: won  16 (62%), lost 0, drawn  10 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 10] ; frozen moves 233 of 1266 (18.4%), games with a frozen stretch 11
+      Bread against her            12 games: won   0 (0%), lost 0, drawn  12 [fifty moves 2, repetition 3, material or stalemate 0, stopped as drawn 7] ; frozen moves 152 of 825 (18.4%), games with a frozen stretch 6
+      she against Hobbes            6 games: won   1 (17%), lost 0, drawn   5 [fifty moves 0, repetition 1, material or stalemate 0, stopped as drawn 4] ; frozen moves 77 of 316 (24.4%), games with a frozen stretch 2
+      Hobbes against her           29 games: won   9 (31%), lost 0, drawn  20 [fifty moves 0, repetition 4, material or stalemate 2, stopped as drawn 14] ; frozen moves 8 of 1791 (0.4%), games with a frozen stretch 1
+      she against Patricia         47 games: won  26 (55%), lost 0, drawn  21 [fifty moves 0, repetition 3, material or stalemate 1, stopped as drawn 17] ; frozen moves 624 of 3217 (19.4%), games with a frozen stretch 13
+      Patricia against her          8 games: won   2 (25%), lost 0, drawn   6 [fifty moves 0, repetition 3, material or stalemate 1, stopped as drawn 2] ; frozen moves 64 of 414 (15.5%), games with a frozen stretch 1
+      she against Prune            20 games: won   5 (25%), lost 0, drawn  15 [fifty moves 0, repetition 2, material or stalemate 2, stopped as drawn 11] ; frozen moves 252 of 1297 (19.4%), games with a frozen stretch 7
+      Prune against her            17 games: won   3 (18%), lost 0, drawn  14 [fifty moves 0, repetition 8, material or stalemate 2, stopped as drawn 4] ; frozen moves 0 of 892 (0.0%), games with a frozen stretch 0
+      she against akimbo           32 games: won  20 (62%), lost 0, drawn  12 [fifty moves 2, repetition 0, material or stalemate 0, stopped as drawn 10] ; frozen moves 116 of 1516 (7.7%), games with a frozen stretch 7
+      akimbo against her            9 games: won   1 (11%), lost 0, drawn   8 [fifty moves 1, repetition 4, material or stalemate 0, stopped as drawn 3] ; frozen moves 138 of 550 (25.1%), games with a frozen stretch 2
+mean lead 1.5 or more
+   Trinity with the lead        55 games: won  55 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 50 of 1580 (3.2%), games with a frozen stretch 4
+   opponents with the lead      29 games: won  29 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 7 of 1028 (0.7%), games with a frozen stretch 1
+      she against Bread            19 games: won  19 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 6 of 450 (1.3%), games with a frozen stretch 1
+      Bread against her             4 games: won   4 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 0 of 115 (0.0%), games with a frozen stretch 0
+      she against Hobbes         none
+      Hobbes against her           17 games: won  17 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 0 of 643 (0.0%), games with a frozen stretch 0
+      she against Patricia         10 games: won  10 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 0 of 440 (0.0%), games with a frozen stretch 0
+      Patricia against her       none
+      she against Prune             7 games: won   7 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 15 of 302 (5.0%), games with a frozen stretch 1
+      Prune against her             3 games: won   3 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 0 of 119 (0.0%), games with a frozen stretch 0
+      she against akimbo           19 games: won  19 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 29 of 388 (7.5%), games with a frozen stretch 2
+      akimbo against her            5 games: won   5 (100%), lost 0, drawn   0 [fifty moves 0, repetition 0, material or stalemate 0, stopped as drawn 0] ; frozen moves 7 of 151 (4.6%), games with a frozen stretch 1
+all 800 games ended: {'repetition': 215, 'decisive': 187, 'stopped as drawn': 355, 'fifty moves': 12, 'material or stalemate': 31}

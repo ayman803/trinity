@@ -1,0 +1,12 @@
+time control 40/300: 4663 positions of 778 games; opponents Bread, Hobbes, Patricia, Prune, akimbo
+  draw model (a) wins and losses as log-odds: fitted, log-likelihood -1431.2; her standing by opponent +1.05 -0.48 +1.23 -0.04 +1.41
+  draw model (b) wins over losses: fitted, log-likelihood -1430.6; her standing by opponent +1.04 -0.48 +1.21 -0.04 +1.38
+  draw model (c) normal curve: fitted, log-likelihood -1421.2; her standing by opponent +0.47 -0.20 +0.58 -0.01 +0.72
+
+lead 0.5 to 1.5                                   measured  95% (games resampled) | when nothing is wrong (mean; 95% of made-up sets), by draw model, and the measured value with that mean taken off
+rule: she minus her opponents at the same lead      +12.33   ( +5.50 to +18.68)   |  (a) +14.06 (+9.75 to +18.62) -> -1.73 (-8.56 to +4.62) |  (b) +14.02 (+9.64 to +18.32) -> -1.69 (-8.51 to +4.66) |  (c) +13.70 (+9.39 to +18.04) -> -1.38 (-8.20 to +4.97) |
+wins against losses only, form (a)                   -6.41   (-16.74 to  +0.59)   |  (a) -6.43 (-13.52 to +2.81) -> +0.01 (-10.31 to +7.02) |  (b) -6.55 (-13.78 to +1.43) -> +0.13 (-10.19 to +7.14) |  (c) -7.18 (-13.60 to +0.16) -> +0.76 (-9.56 to +7.77) |
+wins against losses only, form (b)                   -7.53   (-17.37 to  -0.71)   |  (a) -7.22 (-13.88 to +1.14) -> -0.31 (-10.15 to +6.51) |  (b) -7.33 (-13.92 to -0.01) -> -0.20 (-10.04 to +6.62) |  (c) -7.81 (-13.96 to -1.33) -> +0.28 (-9.56 to +7.10) |
+with draws, form (a)                                 -5.04   (-17.56 to  +3.12)   |  (a) -7.03 (-14.84 to +0.93) -> +1.98 (-10.53 to +10.15) |  (b) -7.12 (-13.65 to +0.79) -> +2.07 (-10.44 to +10.24) |  (c) -7.93 (-14.38 to -1.47) -> +2.89 (-9.62 to +11.05) |
+with draws, form (b)                                 -4.78   (-17.44 to  +3.48)   |  (a) -6.57 (-14.51 to +1.57) -> +1.79 (-10.87 to +10.06) |  (b) -6.65 (-13.32 to +1.25) -> +1.86 (-10.79 to +10.13) |  (c) -7.51 (-14.21 to -1.00) -> +2.72 (-9.94 to +10.99) |
+draw term, she ahead minus opponent ahead            -0.07   ( -0.66 to  +0.39)   |  (a) +0.12 (-0.40 to +0.67) -> -0.19 (-0.78 to +0.27) |  (b) +0.12 (-0.36 to +0.69) -> -0.19 (-0.78 to +0.27) |  (c) +0.16 (-0.35 to +0.68) -> -0.23 (-0.81 to +0.24) |
