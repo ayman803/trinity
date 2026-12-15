@@ -130,3 +130,5 @@ Kestrel 6/11; SimpleChess, Farzin, Erebus 5.5/11; Ember 4/11; Cadence
   +1.18 vs +0.57; behind, Ember -1.29 vs -0.62, GOOB -0.96 vs -0.49,
   Farzin -0.79 vs -0.46, SimpleChess -0.71 vs -0.46. Stretched both ways,
   about 1.5 to 3 times. For Scout (note of 13 December, 4:55 pm).
+
+- Game 73 Cadence - GOOB (draw, 63; not hers; Ayman's file, 14 December 4:58 pm): referee (1 s a move) never above +0.22 for White, yet Cadence printed +1.0 to +1.27 from move 25 to 37. A stretched score is not hers alone: worth counting for the other engines too in Scout's winning-chances challenge (advisor note of 14 December, 1:30 pm).
