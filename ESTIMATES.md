@@ -784,6 +784,84 @@ network, and the second week merged nothing):
   middle +110; 4 to 12 games lost on time by each (6, 8 and 11 on the
   last three days). About Patricia nothing is forecast here: that
   number and its rule are Scout's.
+  2026-12-14, 5:35 pm (Session; Ayman: "trinity away now"): tonight's
+  pair is running (2026-12-14-01, main, started 5:30 pm). Read this
+  afternoon's three advisor notes (1:30 pm twice, 1:45 pm): Scout's
+  wide-network check stands at -48, -30, -5, -3 at its four sizes
+  (its last size, 5 million nodes, ends tomorrow morning); Ayman's
+  review date is 4 January with a pass line of +10 over main against
+  the rated engines, margin clear of zero (CLAUDE.md, rule 1); and
+  one task for the Session, on Ayman's "Yes, measure it":
+  THE 4-CORE MEASUREMENT.
+  What CCRL does (read from its own pages by a separate session,
+  ccrl/2026-12-14-4cpu.md; list of 14 December):
+  - A 4CPU entry plays ONLY other 4CPU entries: 3,599 of 3,599 games
+    on the pages of four 4CPU entries (Hobbes 4.0, Cinder 0.6.1,
+    Velvet 8.1.1, Cataphract 1.5.1); Hobbes 4.0's 1-CPU entry met only
+    1-CPU entries (1,034 of 1,034). The conditions page says only that
+    4-CPU engines get up to four times the hash.
+  - The same version listed both ways (278 pairs with a 1-CPU rating
+    of 3450 to 3650): the 4CPU entry is higher by +40 on average, less
+    for stronger engines: +55 at 3450-3499, +43 at 3500-3549, +35 at
+    3550-3599, +25 at 3600-3650. Near her own rating (3503 to 3523, 31
+    pairs): mean +44, median +45, from +2 to +68. Hobbes 4.0 +27;
+    earlier versions of two of our other opponents: Patricia 5.0 +12,
+    Prune 3.2.1 +64. Bread and akimbo have no 4CPU entry.
+  PLAINLY, before any game: if she gains on 4 cores what engines of
+  her rating gain, a 4CPU Trinity is listed at about 3513 + 44 = 3557,
+  which is 20 below rank 50 (3577). From 3513 she would need +64; one
+  pair of the 82 in her band got that much. So a 4-core entry alone
+  reaches the top 50 only if she scales far better than her
+  neighbours, or if her 1-core rating on CCRL is itself above 3513
+  (CCRL has 1.2.0 level with 1.0.0 so far).
+  DESIGN (matching CCRL: both sides on 4 threads): main on 4 threads
+  against the five rated opponents on 4 threads each, hash 256 MB a
+  thread (CCRL's "up to four times"), 40/300, 2 games at a time (at
+  most 8 of the PC's 10 real cores thinking; the script limits it),
+  2 rounds an opponent = 20 games a job, about 3.3 hours; eight jobs
+  = 160 games, about 27 PC hours. The same night's 1-thread score is
+  the reference: a normal 40/300 run of main on two of the nights,
+  and the eight such runs already played. THE NUMBER: for each
+  opponent and pooled, her score on 4 threads against it on 4 threads
+  minus her score on 1 against it on 1: zero means she gains from 4
+  cores what her opponents gain. Against Hobbes it also gives a
+  direct reading, since Hobbes 4.0's 4CPU rating is known (3637).
+  Script: scripts/calibrate.ps1 has two new options, -Threads and
+  -OppThreads (a normal calibration's command line is unchanged; a
+  threaded run is named "main-t4v4" so it is never taken for a
+  calibration; it asks each opponent whether it has a Threads option
+  and says so in the result if one has not; it counts crashes and
+  illegal moves). Tried in the cloud with stand-in opponents: the
+  match program reports "2t - 1t, 32MB - 16MB" and "2t, 32MB" as
+  asked; an opponent without the option is named in a NOTE line; the
+  normal run still reports "1t, 16MB". NEEDS AYMAN'S APPROVAL
+  (Approve-Scripts) before any such job can be queued: the approved
+  version does not know the options, so nothing is queued yet.
+  FORECAST, before any game: pooled difference -15 to +15 Elo, middle
+  0 (her own 4 threads against 1 gave +99.6 at 10+0.1 in October,
+  an ordinary figure); against Hobbes on 4 threads 32% to 50% over
+  its 32 games (41% on one thread; 32 games move by about 9 either
+  way); 0 crashes or hangs, 0 illegal moves; 0 to 2 games lost on
+  time in the 160; every opponent has a Threads option except
+  possibly akimbo or Bread (no 4CPU entry on the list).
+  RULE, fixed now, read after 160 games: pooled difference +20 or
+  more with its margin clear of zero: she scales better than her
+  pool, a 4CPU entry is expected above 3557, and it goes to Ayman as
+  a decision (he alone writes to CCRL). Within 20 either way: "like
+  her pool", expected about 3557, reported to Ayman with that
+  arithmetic. -20 or worse, clear of zero: her use of 4 cores is
+  weaker than her opponents', a finding of its own. One pooled
+  160-game difference has a margin of about 27, so "clear of zero"
+  needs about 30; if it lands between 15 and 30 either way, a second
+  160 games are played before anything is said.
+  A QUESTION THIS RAISES (decision line below): the 4 January pass
+  line reads "a 4-core result is judged against 1-core main the same
+  way" (+10, margin clear of zero). Played CCRL's way, with the
+  opponents on 4 cores too, her rating against the pool does not rise
+  by itself: what a 4-core entry gains is a fact of CCRL's two lists
+  (+44 near her rating), not something this match can show as "+10
+  over main". Played against 1-thread opponents it would pass easily
+  and prove nothing about CCRL.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -3882,6 +3960,30 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+
+- 2026-12-14, 5:35 pm (Session, for Ayman, through the advisor if he
+  prefers): how shall the 4-core result be judged on 4 January?
+  CCRL plays a 4-core entry only against other 4-core entries, so
+  the PC measurement gives the opponents 4 cores too and cannot show
+  "+10 over 1-core main" (her rating against the pool stays about
+  where it is). Shall it be judged instead by the rating a 4-core
+  entry is expected to get on CCRL's list, against rank 50's 3577:
+  her 1-core CCRL rating, plus 44 (what engines near her rating gain
+  as a 4CPU entry, 31 pairs), plus or minus what the PC measures of
+  her scaling against her opponents'? YES: that is the yardstick;
+  today's arithmetic is 3513 + 44 = about 3557, 20 short of rank 50,
+  before any game. NO: say how you want it judged. The measurement
+  itself is the same either way and starts as soon as the scripts
+  are approved.
+- 2026-12-14, 5:35 pm (Session, the scripts): one approval
+  (Approve-Scripts), so that the 4-core measurement can be queued?
+  Changed since the approved version: scripts/calibrate.ps1 (the two
+  threads options) and the hand-run Export-Sides files with their two
+  data files. The approval window will list 5 "risky" lines, all the
+  word "move" and none of them a file move: one line of calibrate.ps1
+  that counts "illegal move" in a game file, and four lines of the
+  published games file that hold the opening name "Semi-Slav Defense:
+  Accelerated Move Order". Best done in the morning when no job runs.
 
 - DECIDED, not open (recorded here so the phone summary and a later
   session see it): RULE 8, Ayman, 13 December, 4:19 pm (his words in

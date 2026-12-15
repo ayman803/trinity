@@ -25,7 +25,17 @@ param(
     # SPSA chain (A or B) against the same rated opponents, for -Minutes.
     [switch]$Tune,
     [ValidateSet("A", "B", "C", "D")][string]$Chain = "A",
-    [int]$Minutes = 270
+    [int]$Minutes = 270,
+    # Threads for Trinity and for the opponents (the 4-core measurement:
+    # advisor's note of 14 December 2026, on Ayman's "Yes, measure it").
+    # With either above 1: an engine on N threads gets N times -Hash (CCRL
+    # allows its 4CPU engines up to four times the hash); the games played
+    # at once are limited so that the thinking engines together never use
+    # more than the processor's real cores; and the result and the game
+    # files are named "<ref>-t<N>v<M>", so they are never taken for a
+    # normal calibration. With both at 1 nothing changes.
+    [ValidateRange(1, 16)][int]$Threads = 1,
+    [ValidateRange(1, 16)][int]$OppThreads = 1
 )
 
 . (Join-Path $PSScriptRoot "common.ps1")
@@ -47,6 +57,35 @@ $opponents = @(
 if ($Vs) { $opponents = @(@{ Name = $Vs; Version = ""; Rating = $null; Download = $true }) }
 # The goal line: #100 on the same list (Houdini 6, 4 CPUs).
 $top100 = 3455
+
+# Asks an engine (UCI) whether it has a given option. $true or $false; $null
+# if the engine could not be asked. Used for threaded runs only: an
+# opponent without a Threads option would silently play on one thread.
+function Test-EngineOption([string]$Exe, [string]$OptionName) {
+    try {
+        $psi = New-Object Diagnostics.ProcessStartInfo
+        $psi.FileName = $Exe
+        $psi.WorkingDirectory = (Split-Path $Exe -Parent)
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardInput = $true
+        $psi.RedirectStandardOutput = $true
+        $psi.CreateNoWindow = $true
+        $proc = [Diagnostics.Process]::Start($psi)
+        $proc.StandardInput.WriteLine("uci")
+        $proc.StandardInput.WriteLine("quit")
+        $proc.StandardInput.Close()
+        $reading = $proc.StandardOutput.ReadToEndAsync()
+        if (-not $reading.Wait(15000)) {
+            try { $proc.Kill() } catch { }
+            return $null
+        }
+        try { if (-not $proc.WaitForExit(5000)) { $proc.Kill() } } catch { }
+        if ($reading.Result -notmatch "uciok") { return $null }
+        return [bool]($reading.Result -match "(?im)^\s*option\s+name\s+$([regex]::Escape($OptionName))\s+type\b")
+    } catch {
+        return $null
+    }
+}
 
 function Build-Opponent($Opp) {
     $dir = Join-Path $script:Work "opponents"
@@ -163,6 +202,24 @@ try {
     }
 
     if ($Concurrency -le 0) { $Concurrency = Get-DefaultConcurrency }
+    $threaded = ($Threads -gt 1 -or $OppThreads -gt 1)
+    $runLabel = $Ref
+    if ($threaded) {
+        if ($Tune) { Stop-WithMessage "-Threads and -OppThreads are for calibration matches, not for -Tune." }
+        if ($Affinity) { Stop-WithMessage "-Threads and -OppThreads cannot be combined with -Affinity." }
+        # Only the side to move thinks, so one game uses at most the larger
+        # of the two thread counts; all games together stay within the
+        # processor's real cores.
+        $realCores = $null
+        try {
+            $realCores = (Get-CimInstance Win32_Processor -ErrorAction Stop | Measure-Object -Property NumberOfCores -Sum).Sum
+        } catch { }
+        if (-not $realCores) { $realCores = [Math]::Max(1, [int]([Environment]::ProcessorCount / 2)) }
+        $gamesLimit = [Math]::Max(1, [int][Math]::Floor($realCores / [Math]::Max($Threads, $OppThreads)))
+        if ($Concurrency -gt $gamesLimit) { $Concurrency = $gamesLimit }
+        $runLabel = "$Ref-t${Threads}v${OppThreads}"
+        Write-Host "Trinity on $Threads thread(s), opponents on $OppThreads thread(s): $Concurrency game(s) at a time on $realCores real cores."
+    }
     if ($Affinity) {
         # Programs started from here (fastchess and the engines) inherit it.
         $mask = [Convert]::ToInt64(($Affinity -replace '^0x', ''), 16)
@@ -199,16 +256,40 @@ try {
     $sumW = 0.0; $sumWR = 0.0
     foreach ($pair in $built) {
         $o = $pair[0]; $oppExe = $pair[1]
-        $name = "${stamp}_calibration_$($Ref -replace '[^A-Za-z0-9._-]', '_')_vs_$($o.Name)"
+        $name = "${stamp}_calibration_$($runLabel -replace '[^A-Za-z0-9._-]', '_')_vs_$($o.Name)"
         $log = Join-Path $results "$name.log"
         $pgn = Join-Path $results "$name.pgn"
         $pgnFiles += , @($o.Name, $pgn)
-        $fcArgs = @(
             # RawScore: since 10 December 2026 Trinity shows a corrected (lower) score in endings by default; our own matches ask for the score she plays by, so games are stopped as they always were and the game files keep that number. A version without the option only prints a warning.
-            "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true",
-            "-engine", "cmd=$oppExe", "name=$($o.Name)",
-            "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
-            $syzygyArg,
+        $oppNote = ""
+        if ($threaded) {
+            # An opponent that has no Threads option plays on one thread; say so.
+            $oppThreadsHere = $OppThreads
+            $oppEngine = @("-engine", "cmd=$oppExe", "name=$($o.Name)")
+            if ($OppThreads -gt 1) {
+                $hasThreads = Test-EngineOption $oppExe "Threads"
+                if ($hasThreads -eq $false) {
+                    $oppThreadsHere = 1
+                    $oppNote = "$($o.Name) has no Threads option: it played on 1 thread"
+                } elseif ($null -eq $hasThreads) {
+                    $oppNote = "$($o.Name) could not be asked whether it has a Threads option"
+                }
+            }
+            if ($oppThreadsHere -gt 1 -or $OppThreads -eq 1) { $oppEngine += "option.Threads=$oppThreadsHere" }
+            $oppEngine += "option.Hash=$($Hash * $oppThreadsHere)"
+            $fcHead = @(
+                "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true", "option.Threads=$Threads", "option.Hash=$($Hash * $Threads)"
+            ) + $oppEngine + @("-each", "proto=uci", "tc=$TC")
+            if (Test-Path -LiteralPath $syzygy) { $fcHead += $syzygyArg }
+        } else {
+            $fcHead = @(
+                "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true",
+                "-engine", "cmd=$oppExe", "name=$($o.Name)",
+                "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
+                $syzygyArg
+            )
+        }
+        $fcArgs = $fcHead + @(
             "-openings", "file=$book", "format=pgn", "order=random",
             "-repeat", "-games", "2", "-rounds", "$Rounds",
             "-concurrency", "$Concurrency",
@@ -239,6 +320,7 @@ try {
                 $lines += ("vs {0}: Elo difference {1:+0;-0;0} +/- {2:0} (Trinity's point of view)" -f
                     $o.Name, [Math]::Round($diff), $margin)
                 if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
+                if ($oppNote) { $lines += "   NOTE: $oppNote" }
                 continue
             }
             $est = $o.Rating + $diff
@@ -254,6 +336,12 @@ try {
         }
         if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
         if ($timeLosses -gt 0) { $lines += "   Games lost on time (either side): $timeLosses" }
+        if ($threaded -and (Test-Path $pgn)) {
+            $illegal = @(Select-String -Path $pgn -Pattern "illegal move" -SimpleMatch).Count
+            $crashes = @(Select-String -Path $pgn -Pattern "disconnect" -SimpleMatch).Count + @(Select-String -Path $pgn -Pattern "stall" -SimpleMatch).Count
+            $lines += "   Crashes or hangs (either side): $crashes; illegal moves: $illegal"
+        }
+        if ($oppNote) { $lines += "   NOTE: $oppNote" }
         # fastchess lists each player's own timeouts at the end of the match.
         if ($text -match "Player: Trinity\s+Timeouts: (\d+)" -and [int]$Matches[1] -gt 0) {
             $lines += "   ...of which Trinity lost on time: $($Matches[1])"
@@ -262,13 +350,18 @@ try {
 
     $hours = [Math]::Round(((Get-Date) - $started).TotalHours, 1)
     $title = if ($Vs) { "MATCH RESULT" } else { "CALIBRATION RESULT" }
-    $summary = @("$title for '$Ref' (bench $bench)",
-        "Machine: $(Get-MachineLabel) ($Concurrency games at a time$(if ($Affinity) { ", processors $Affinity" })), tc $TC, 1 thread each") + $lines
+    $threadText = if ($threaded) { "Trinity on $Threads thread(s), opponents on $OppThreads thread(s), hash $Hash MB a thread" } else { "1 thread each" }
+    $summary = @("$title for '$runLabel' (bench $bench)",
+        "Machine: $(Get-MachineLabel) ($Concurrency games at a time$(if ($Affinity) { ", processors $Affinity" })), tc $TC, $threadText") + $lines
     if ($sumW -gt 0) {
         $estimate = $sumWR / $sumW
         $error95 = 1.0 / [Math]::Sqrt($sumW)
-        $summary += ("ESTIMATED CCRL RATING (1 CPU): about {0:0} (statistical +/- {1:0}; real uncertainty about +/- 50-100)" -f $estimate, $error95)
-        $summary += ("Top-100 line: {0} (#100 on the CCRL 40/15 list of 9 October 2026). Difference: {1:+0;-0;0} Elo" -f $top100, ($estimate - $top100))
+        if ($threaded) {
+            $summary += ("RATING AGAINST THIS POOL (Trinity on {2} thread(s), opponents on {3}): about {0:0} (statistical +/- {1:0}). Not a CCRL figure: compare it with a 1-thread run of the same night." -f $estimate, $error95, $Threads, $OppThreads)
+        } else {
+            $summary += ("ESTIMATED CCRL RATING (1 CPU): about {0:0} (statistical +/- {1:0}; real uncertainty about +/- 50-100)" -f $estimate, $error95)
+            $summary += ("Top-100 line: {0} (#100 on the CCRL 40/15 list of 9 October 2026). Difference: {1:+0;-0;0} Elo" -f $top100, ($estimate - $top100))
+        }
     }
     $summary += "Duration: $hours hours. Logs: sprt\results\${stamp}_calibration_*"
     $summaryText = $summary -join "`r`n"
@@ -279,7 +372,7 @@ try {
     # Publish the summary and Trinity's lost games in the repository
     # (test-results/ and games/), so the advisor and Scout can study them.
     try {
-        Publish-CalibrationRecord $stamp $Ref $summaryText $pgnFiles
+        Publish-CalibrationRecord $stamp $runLabel $summaryText $pgnFiles
     } catch {
         Write-Warn "Could not save the games and summary on GitHub: $($_.Exception.Message)"
     }

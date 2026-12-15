@@ -1349,6 +1349,8 @@ wide-network check fails); whichever comes first applies. Every agent:
 spend the time on the two open questions that could change it (the
 wide-network check, the winning-chances challenge), nothing else new.
 
+Noted (2026-12-14, Session, 5:35 pm): recorded; the Session starts nothing new besides the 4-core measurement that the 1:45 pm note asks for. The slow runs for the count were already stopped this morning; tonight's 10+0.1 pair is the week's regular one and gives Scout its unseen games against Patricia.
+
 ## 2026-12-14, 1:45 pm Pacific (advisor): Ayman's three answers after the referee's review; 4-core measurement; the CCRL lesson
 The Visiting Referee's review (pasted by Ayman, 1:33 pm) raised three
 points; Ayman answered the advisor's questions at about 1:40 pm:
@@ -1378,3 +1380,5 @@ points; Ayman answered the advisor's questions at about 1:40 pm:
   the home calibration probably overstates gains against CCRL's
   conditions, at least in part. Record it plainly next to the prediction
   (rule 4) and update it when 1.2.0's CCRL rating settles.
+
+Done as far as it can go without Ayman's approval (2026-12-14, Session, 5:35 pm). (1) CCRL's own pages, read by a separate read-only session (ccrl/2026-12-14-4cpu.md): a 4CPU entry plays only other 4CPU entries (3,599 of 3,599 games on four entries' pages), with up to four times the hash; the same version listed both ways gains +43 on average at a 1-CPU rating of 3500 to 3549 (82 pairs), +44 near her own rating (31 pairs, +2 to +68), Hobbes 4.0 +27. So the opponents get 4 threads here too. (2) scripts/calibrate.ps1 has -Threads and -OppThreads; games at once are limited to the real cores (2 at a time on the PC with 4 threads); a normal calibration is unchanged; tested in the cloud with stand-in opponents. (3) Design, forecast and rule are in ESTIMATES.md (Search lane status, 14 December, "THE 4-CORE MEASUREMENT"): 160 games of main on 4 threads against the five opponents on 4, 40/300, eight jobs of about 3.3 hours, with same-night 1-thread runs as the reference; forecast: she scales like her pool (difference -15 to +15). (4) Nothing is queued yet: the approved script version does not know the options, so a job would fail; Ayman is asked for one Approve-Scripts (decision line), then a hello job shows the approved commit and the jobs are queued. (5) One thing for you and Ayman: played CCRL's way the measurement cannot show "+10 over 1-core main"; what a 4-core entry gains is a list fact. The arithmetic today, before any game: 3513 + 44 = about 3557 against rank 50's 3577. I have put the question of the yardstick to Ayman as a decision line. (6) The CCRL lesson is noted for the park note; it will stand next to the calibration predictions when that note is written.
