@@ -163,3 +163,4 @@ Erebus 8.5/19; Mittens 7.5/18; Cadence 7/19.
   and 68...Qc1 (+2.01) let it go; she converted (one slip, 54.Qb6, 0.38 at
   +0.9). Printed ahead +2.06 vs referee +0.91 (65 moves). Her second
   win: 19 games, 2 wins, 17 draws, 0 losses, 10.5/19.
+- Standings at 3:28 pm, 15 December (Ayman's screenshot): FunComp 12/19; Trinity 10.5/19 (2nd, tied on points with Scazzatron 10.5/20, Mythos, SimpleChess, Kestrel 10.5/19).
