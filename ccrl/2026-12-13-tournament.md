@@ -134,3 +134,4 @@ Kestrel 6/11; SimpleChess, Farzin, Erebus 5.5/11; Ember 4/11; Cadence
 - Game 73 Cadence - GOOB (draw, 63; not hers; Ayman's file, 14 December 4:58 pm): referee (1 s a move) never above +0.22 for White, yet Cadence printed +1.0 to +1.27 from move 25 to 37. A stretched score is not hers alone: worth counting for the other engines too in Scout's winning-chances challenge (advisor note of 14 December, 1:30 pm).
 
 - 74 FunComp - Trinity (Berlin), draw at 36 by repetition; fetched from ccrl.live by the advisor, 14 December 5:10 pm. Referee (1 s a move): her range -0.21 to +0.25, no move of hers lost 0.30. Thirteen games, thirteen draws, 6.5/13. Latest game in the folder: 76.
+- Standings after 76 games (14 December, 5:09 pm; Ayman's paste): FunComp, Mythos 8/13; GOOB, SimpleChess 7/13; Trinity 6.5/13 (5th, 13 draws); Scazzatron 6.5/13; Kestrel 6.5/12; Mittens 6/13; Farzin, Erebus 6/12; Ember 4.5/12; Cadence 4/13.
