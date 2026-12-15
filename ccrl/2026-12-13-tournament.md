@@ -157,3 +157,9 @@ Erebus 8.5/19; Mittens 7.5/18; Cadence 7/19.
   +1.15 vs +0.53; 100 ahead +0.91 vs +0.47; 93 behind -0.59 vs -0.50
   (close). In 93 Erebus printed +1.1 to +1.9 while the referee never gave
   it more than +0.76: Erebus's score runs high too (see game 73, Cadence).
+- 114 Trinity - GOOB 3 (Ayman's file, 15 December 3:19 pm): WIN, 77 moves.
+  Referee (1 s a move): she was better from the book exit on (never below
+  +0.15, mostly +0.5 to +0.9 for fifty moves); GOOB's 53...Ne8 (+1.13)
+  and 68...Qc1 (+2.01) let it go; she converted (one slip, 54.Qb6, 0.38 at
+  +0.9). Printed ahead +2.06 vs referee +0.91 (65 moves). Her second
+  win: 19 games, 2 wins, 17 draws, 0 losses, 10.5/19.
