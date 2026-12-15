@@ -30,3 +30,6 @@
 {"i": 30, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
 {"i": 31, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
 {"i": 29, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 33, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
+{"i": 32, "a1": 1.0, "a2": 0.0, "why": ["resign", "resign"]}
+{"i": 35, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
