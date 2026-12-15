@@ -784,6 +784,18 @@ network, and the second week merged nothing):
   middle +110; 4 to 12 games lost on time by each (6, 8 and 11 on the
   last three days). About Patricia nothing is forecast here: that
   number and its rule are Scout's.
+  RESULT (check-in, 15 December; same night, PC idle throughout,
+  Trinity Away; approved commit 6f25f3e9d5): main (bench 948275, with
+  rep-history) about 3566 (2026-12-14-01, 5:30-8:32 pm; akimbo +103,
+  Patricia +88, Bread +94, Prune +30, Hobbes -125 = 32.75%; W 1208 /
+  L 668 / D 3124 of 5000): inside 3545 to 3575, RIGHT. 1.0.0 about
+  3455 (2026-12-14-02, 8:32-11:27 pm; -26, -16, -27, -88, Hobbes
+  -229 = 21.15%; W 592 / L 1616 / D 2792 of 5000): inside 3440 to
+  3465, RIGHT. Same-night gap +111 +/- 8: inside +100 to +120, on its
+  middle, RIGHT. Games lost on time: main 4 (Patricia 1, Bread 1,
+  Hobbes 2), 1.0.0 7 (Bread 1, Prune 2, Hobbes 4): both inside 4 to
+  12, RIGHT. This is the week's pair of rule 16. Referee inbox:
+  2026-12-15-trinity-weekly-pair.md.
   2026-12-14, 5:35 pm (Session; Ayman: "trinity away now"): tonight's
   pair is running (2026-12-14-01, main, started 5:30 pm). Read this
   afternoon's three advisor notes (1:30 pm twice, 1:45 pm): Scout's
@@ -2601,6 +2613,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-13 5:21 pm PST (Session): the log shows the restart: "2026-12-13 17:20 STARTED 2026-12-13-02: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 6f25f3e9d5)". If the PC is left alone, run 2 ends at about 9:10 pm, run 3 at about 1 am and run 4 at about 4:50 am.
 - 2026-12-14 6:21 am PST: read up to "2026-12-14 02:07 SLEEP (... wake timer set for 21:00)". Slow runs of main for Scout's count: run 2 (2026-12-13-02) restarted 5:20 pm after the 3:39 pm stop, DONE 9:49 pm, about 3566; run 3 (2026-12-13-03) 9:50 pm to 2:06 am DONE, about 3559; both inside the forecast 3545 to 3590; 0 games lost on time; gap over 1.0.0 +69 and +62, reference from 11 December. Run 4 (2026-12-13-04) waits for 9 pm or Trinity Away. Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). Approval pending by rule 10 only for the hand-run Export-Sides files (tools/net; the runner does not use them). Nothing new queued.
 - 2026-12-14 7:13 am PST (pace routine, Session): read up to "2026-12-14 02:07 SLEEP". Queue changed: 2026-12-13-04 (the fourth slow run) is taken out, and no more slow runs are queued for Scout's count (it cannot decide at any number of games the PC can play; Search lane status, "STOPPED AFTER THREE RUNS"). Queued instead for tonight: 2026-12-14-01 main, then 2026-12-14-02 release-1.0.0, 10+0.1, the week's pair of rule 16 played on Monday (forecast in Search lane status, 14 December); Friday's check-in finds the week's pair done. After it Ayman is asked for one double-click on Export-Sides.bat, which brings Scout the three new slow runs' games and the new 10+0.1 games (Patricia's among them) together.
+- 2026-12-15 6:21 am PST: read up to "2026-12-14 23:27 SLEEP". The week's 10+0.1 pair (rule 16, played Monday), same night: main (2026-12-14-01) 5:30-8:32 pm DONE, about 3566; 1.0.0 (2026-12-14-02) 8:32-11:27 pm DONE, about 3455; gap +111 +/- 8 (forecast +100 to +120: right; both ratings inside their ranges); games lost on time 4 and 7 (forecast 4 to 12). Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). APPROVAL PENDING (rule 10): scripts/calibrate.ps1 changed after 6f25f3e9d5 (the Session's request of 14 December, 5:35 pm, for the 4-core measurement), plus the hand-run Export-Sides files. Nothing queued; the queue is used up.
 
 ## Lessons so far
 
