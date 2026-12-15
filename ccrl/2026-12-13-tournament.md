@@ -135,3 +135,25 @@ Kestrel 6/11; SimpleChess, Farzin, Erebus 5.5/11; Ember 4/11; Cadence
 
 - 74 FunComp - Trinity (Berlin), draw at 36 by repetition; fetched from ccrl.live by the advisor, 14 December 5:10 pm. Referee (1 s a move): her range -0.21 to +0.25, no move of hers lost 0.30. Thirteen games, thirteen draws, 6.5/13. Latest game in the folder: 76.
 - Standings after 76 games (14 December, 5:09 pm; Ayman's paste): FunComp, Mythos 8/13; GOOB, SimpleChess 7/13; Trinity 6.5/13 (5th, 13 draws); Scazzatron 6.5/13; Kestrel 6.5/12; Mittens 6/13; Farzin, Erebus 6/12; Ember 4.5/12; Cadence 4/13.
+
+## Games 79-107 (15 December; fetched from ccrl.live; referee 1 s a move, her view)
+Standings at 12:41 pm (111 games; Ayman's paste): FunComp 11/18; Mythos
+10.5/18; Kestrel 10.5/19; Scazzatron 10/19; GOOB 9.5/18; Trinity 9.5/18
+(6th: 1 win, 17 draws, 0 losses); SimpleChess 9.5/18; Farzin 9/19; Ember,
+Erebus 8.5/19; Mittens 7.5/18; Cadence 7/19.
+| game | opponent | her colour | result | her best | her worst | her moves losing >= 0.30 |
+|---|---|---|---|---|---|---|
+| 79 | Cadence | B | draw (61) | +0.32 | -0.34 | none |
+| 86 | SimpleChess | W | draw (113) | +1.01 (88...Qf6) | 0.00 | 57.Qa2 (0.38) |
+| 93 | Erebus | W | draw (72) | +0.30 | -0.76 | 64.Rg1 (0.57; 64.c5) |
+| 100 | Ember | W | draw (58) | +0.67 | -0.13 | none |
+| 107 | Mittens | W | WIN (74) | +4.94 | 0.00 | 60.Bd3 (0.39, at +2.6) |
+- 107, her first win: level to move 42 (0.00 for ten moves); Mittens'
+  42...Ke8 (+0.95) and 49...Kd6 (+1.15) gave her the chance and she
+  converted it cleanly. A chance at +1.00 or better, converted: the first
+  in her Funplex games (Scout's count: 0 of 12 before).
+- 86: her second chance by Scout's bar (+1.01 at move 88), drawn at 113.
+- Printed against referee: 107 ahead +5.27 vs +1.86 (39 moves); 86 ahead
+  +1.15 vs +0.53; 100 ahead +0.91 vs +0.47; 93 behind -0.59 vs -0.50
+  (close). In 93 Erebus printed +1.1 to +1.9 while the referee never gave
+  it more than +0.76: Erebus's score runs high too (see game 73, Cadence).
