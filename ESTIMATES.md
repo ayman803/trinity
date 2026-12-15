@@ -4124,6 +4124,9 @@ tools: measurements/2026-12-08-endings/README.md.
   runs, 2026-12-15-01 to -13, at 12:34 pm. His written answer came
   while that was being recorded and is the one that counts: the
   thirteen were taken out again at 12:35 pm, before any had started.)
+  CONFIRMED by Ayman at 12:36 pm: "Queue them again--was a mistake ...
+  stop". Checked again then: no slow run is in the queue and the
+  runner's log shows none started.
 - 2026-12-15, 7:12 am (Session, pace routine; the referee's verdict says
   this needs Ayman's yes): the slow runs for the "holds a lead"
   count: do they stay stopped? On 14 December the Session took the
