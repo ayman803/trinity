@@ -76,7 +76,7 @@ class Null:
     for the other side); draw term = one for the opponent + one for the size of the lead (the same whoever has it).
     The worth of a lead may differ from opponent to opponent; where an opponent has few positions it is held
     close to the worth it has against all of them (a small penalty)."""
-    PEN = 2.0
+    PEN = float(os.environ.get("PEN", "2.0"))            # PEN=0 in front: no holding close (to see what the penalty does)
 
     def __init__(s, model, K):
         s.model, s.K = model, K
