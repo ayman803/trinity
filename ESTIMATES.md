@@ -960,6 +960,26 @@ network, and the second week merged nothing):
   gate first once the build exists (it decides whether eight more
   nights are spent), a slow run of main every night, the 4-core jobs
   as soon as the scripts are approved.
+  2026-12-15, 12:35 pm (Session): CORRECTION to the 12:33 pm line above
+  ("QUEUED AGAIN"). Ayman's written answer, received at 12:35 pm, is
+  the opposite of the button answer two minutes before it: the slow
+  runs STAY STOPPED. The thirteen runs (2026-12-15-01 to -13) were in
+  the queue from 12:34 to 12:35 pm and are out again; none started
+  (the runner's log ends at "2026-12-14 23:27 SLEEP"). Their forecast
+  above is void, and so is the note "FOR SCOUT" under it: with no
+  runs for the count, the count's rule needs no change. The
+  slow-clock half of "weaker when ahead" is closed as "not measurable
+  with our hardware" (Scout's own decision line of 14 December is
+  answered by this too). Slow runs of main are still played where
+  another measurement needs them: as the same-night 1-thread
+  reference of the 4-core measurement, and as main's half of the wide
+  network's pairs if Ayman says yes to that test.
+  The same message answers the yardstick: YES. A 4-core result is
+  judged by the expected rating of a 4-core entry on CCRL's list
+  against rank 50 (today: 3513 + 44 = about 3557 against 3577, before
+  any game).
+  Still open with Ayman: the wide-network test (decision line of
+  12:34 pm) and the approval of the scripts.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2704,6 +2724,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-14 7:13 am PST (pace routine, Session): read up to "2026-12-14 02:07 SLEEP". Queue changed: 2026-12-13-04 (the fourth slow run) is taken out, and no more slow runs are queued for Scout's count (it cannot decide at any number of games the PC can play; Search lane status, "STOPPED AFTER THREE RUNS"). Queued instead for tonight: 2026-12-14-01 main, then 2026-12-14-02 release-1.0.0, 10+0.1, the week's pair of rule 16 played on Monday (forecast in Search lane status, 14 December); Friday's check-in finds the week's pair done. After it Ayman is asked for one double-click on Export-Sides.bat, which brings Scout the three new slow runs' games and the new 10+0.1 games (Patricia's among them) together.
 - 2026-12-15 6:21 am PST: read up to "2026-12-14 23:27 SLEEP". The week's 10+0.1 pair (rule 16, played Monday), same night: main (2026-12-14-01) 5:30-8:32 pm DONE, about 3566; 1.0.0 (2026-12-14-02) 8:32-11:27 pm DONE, about 3455; gap +111 +/- 8 (forecast +100 to +120: right; both ratings inside their ranges); games lost on time 4 and 7 (forecast 4 to 12). Referee inbox item dropped. No GitHub result in the last 24 hours (newest #184). APPROVAL PENDING (rule 10): scripts/calibrate.ps1 changed after 6f25f3e9d5 (the Session's request of 14 December, 5:35 pm, for the 4-core measurement), plus the hand-run Export-Sides files. Nothing queued; the queue is used up.
 - 2026-12-15 12:33 pm PST (Session; Ayman: "Queue them again"): queued 2026-12-15-01 to 2026-12-15-13, scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 (the approved version 6f25f3e9d5 accepts these parameters): the thirteen remaining slow runs for Scout's count, back on Ayman's decision. Two fit a night from 9 pm (the kind's longest recent run is 269 minutes); by day they start 5 minutes after Trinity Away. Forecast: Search lane status, 15 December. When the scripts are approved (Approve-Scripts still pending), the 4-core jobs are placed between these runs.
+- 2026-12-15 12:35 pm PST (Session): the thirteen slow runs queued at 12:34 pm (line above) were taken out of the queue again at 12:35 pm on Ayman's written answer ("Keep the slow runs stopped? -> YES"); none had started. Nothing is queued. The 4-core jobs follow the approval; a slow run of main is queued with them as the same-night reference.
 
 ## Lessons so far
 
@@ -4090,10 +4111,19 @@ tools: measurements/2026-12-08-endings/README.md.
   standing rule asks for tests at 8+0.08 and 30+0.3, which it loses
   by construction)?
 
-- THE LINE BELOW IS ANSWERED: NO (Ayman, 15 December, about 12:33 pm:
-  "Queue them again"). The thirteen remaining slow runs are back in
-  the queue (2026-12-15-01 to -13); the slow-clock half of "weaker
-  when ahead" stays open and is NOT closed as "not measurable".
+- THE LINE BELOW IS ANSWERED: YES, THE RUNS STAY STOPPED (Ayman, 15
+  December, 12:35 pm, in writing: "Keep the slow runs stopped? -> YES.
+  Scout showed that even 16 runs couldn't settle the 'weaker when
+  ahead' question at slow clocks; it would take about 120. The
+  Session, Scout and the referee all agree."). So the stop of 14
+  December stands, now on his word, and the slow-clock half of "weaker
+  when ahead" is closed as "not measurable with our hardware"; Scout
+  still reports on slow games that are played for other reasons.
+  (Two minutes earlier the Session had received "Queue them again",
+  the second button under its question, and had queued the thirteen
+  runs, 2026-12-15-01 to -13, at 12:34 pm. His written answer came
+  while that was being recorded and is the one that counts: the
+  thirteen were taken out again at 12:35 pm, before any had started.)
 - 2026-12-15, 7:12 am (Session, pace routine; the referee's verdict says
   this needs Ayman's yes): the slow runs for the "holds a lead"
   count: do they stay stopped? On 14 December the Session took the
@@ -4110,6 +4140,12 @@ tools: measurements/2026-12-08-endings/README.md.
   go back in the queue, about 4.5 hours each. The Session's advice,
   Scout's and the referee's reading of the numbers: YES.
 
+- THE LINE BELOW IS ANSWERED: YES (Ayman, 15 December, 12:35 pm: "How
+  to judge the 4-core entry -> YES to the Session's yardstick"). The
+  4-core result is judged by the rating a 4-core entry is expected to
+  get on CCRL's list, against the rating at rank 50: her 1-core CCRL
+  rating, plus 44, plus or minus what the PC measures of her scaling
+  against her opponents'. Written into CLAUDE.md, rule 1.
 - 2026-12-14, 5:35 pm (Session, for Ayman, through the advisor if he
   prefers): how shall the 4-core result be judged on 4 January?
   CCRL plays a 4-core entry only against other 4-core entries, so

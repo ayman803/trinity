@@ -59,6 +59,15 @@ rule governs how fully each one works.)
    (+10 +/- 9 passes, +10 +/- 11 does not); otherwise she is parked under
    rule 8 until a smarter Claude model (owner, 13-14 December: park, not
    end). A 4-core result is judged against 1-core main the same way.
+   (Owner, 15 December 2026, "YES to the Session's yardstick":) CCRL
+   plays a 4-core entry only against other 4-core entries, so a match
+   on the PC with the opponents on 4 cores too cannot show "+10 over
+   1-core main". The 4-core result is judged instead by the rating a
+   4-core entry is expected to get on CCRL's list, against the rating
+   at rank 50: her 1-core CCRL rating, plus what engines near her
+   rating gain as a 4CPU entry (+44 on the list of 14 December; 31
+   pairs), plus or minus the difference the PC measures between her
+   scaling on 4 cores and her opponents'.
 2. After every new network, calibrate against rated engines
    (`5-Calibrate.bat`). Keep at least two opponents where Trinity scores
    between 25% and 75%; replace any opponent outside that range.
