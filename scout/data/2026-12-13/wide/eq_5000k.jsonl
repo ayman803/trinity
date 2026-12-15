@@ -130,3 +130,7 @@
 {"i": 130, "a1": 1.0, "a2": 0.5, "why": ["resign", "repetition"]}
 {"i": 128, "a1": 1.0, "a2": 1.0, "why": ["resign", "resign"]}
 {"i": 129, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 132, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 134, "a1": 0.5, "a2": 0.0, "why": ["draw-adj", "resign"]}
+{"i": 137, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 135, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
