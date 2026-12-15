@@ -19,3 +19,7 @@
 {"i": 17, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 20, "a1": 1.0, "a2": 0.5, "why": ["resign", "draw-adj"]}
 {"i": 19, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 22, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 23, "a1": 1.0, "a2": 0.0, "why": ["resign", "resign"]}
+{"i": 21, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 24, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
