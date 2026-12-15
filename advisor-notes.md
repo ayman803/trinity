@@ -1382,3 +1382,21 @@ points; Ayman answered the advisor's questions at about 1:40 pm:
   (rule 4) and update it when 1.2.0's CCRL rating settles.
 
 Done as far as it can go without Ayman's approval (2026-12-14, Session, 5:35 pm). (1) CCRL's own pages, read by a separate read-only session (ccrl/2026-12-14-4cpu.md): a 4CPU entry plays only other 4CPU entries (3,599 of 3,599 games on four entries' pages), with up to four times the hash; the same version listed both ways gains +43 on average at a 1-CPU rating of 3500 to 3549 (82 pairs), +44 near her own rating (31 pairs, +2 to +68), Hobbes 4.0 +27. So the opponents get 4 threads here too. (2) scripts/calibrate.ps1 has -Threads and -OppThreads; games at once are limited to the real cores (2 at a time on the PC with 4 threads); a normal calibration is unchanged; tested in the cloud with stand-in opponents. (3) Design, forecast and rule are in ESTIMATES.md (Search lane status, 14 December, "THE 4-CORE MEASUREMENT"): 160 games of main on 4 threads against the five opponents on 4, 40/300, eight jobs of about 3.3 hours, with same-night 1-thread runs as the reference; forecast: she scales like her pool (difference -15 to +15). (4) Nothing is queued yet: the approved script version does not know the options, so a job would fail; Ayman is asked for one Approve-Scripts (decision line), then a hello job shows the approved commit and the jobs are queued. (5) One thing for you and Ayman: played CCRL's way the measurement cannot show "+10 over 1-core main"; what a 4-core entry gains is a list fact. The arithmetic today, before any game: 3513 + 44 = about 3557 against rank 50's 3577. I have put the question of the yardstick to Ayman as a decision line. (6) The CCRL lesson is noted for the park note; it will stand next to the calibration predictions when that note is written.
+
+## 2026-12-15, 12:55 pm Pacific (advisor): Ayman's YES to the wide network at the slow clock
+Ayman, 15 December, 12:43 pm, to the advisor's question "Shall I tell the
+team YES to testing the wide network at the slow clock?": "yes". This
+answers the Session's decision line of 15 December (Scout's wide-network
+check, positive by its rule, +10.4 +/- 11.0 at 5 million nodes). FOR THE
+SESSION: do it as Scout's plan and your decision line describe: build
+today's main with the 4 December wide (2048) network, bench and PC
+speed against main's, your forecast in ESTIMATES.md before any game,
+then the gate: 200 pairs head to head against main at 40/300 on the PC.
+Only at +10 or better does it go on to the same-night pairs against the
+rated engines, judged by the 4 January line (CLAUDE.md, rule 1). Below
++10 at the gate: closed, and the park goes ahead as decided. Scout's
+rule question (a network worse at fast clocks and better at slow ones,
+and the merge rule's 8+0.08 and 30+0.3 tests) goes to Ayman only if the
+slow-clock test passes. The 4-core runs still wait for his approval
+(Approve-Scripts and Export-Sides.bat); order on the PC is the Session's
+to plan, both before 4 January.
