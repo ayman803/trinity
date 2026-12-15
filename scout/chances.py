@@ -25,6 +25,14 @@ game the tester resumed); it is then read and scored from that position.
 
           python3 scout/chances.py report <a Trinity build> <out.jsonl> <game.pgn> [...]
 
+  scale   each engine's own printed score (from the move comments) set
+          against the referee's score of the same position after its move:
+          how much larger or smaller an engine prints than the referee
+          sees, when it is ahead and when it is behind (the advisor's
+          question of 14 December: is a stretched score hers alone?).
+
+          python3 scout/chances.py scale <a Trinity build> <out.jsonl> <game.pgn> [...]
+
 The Trinity build is used only to list the legal moves of a position.
 It is a measuring tool only: it changes nothing in the engine or the tests.
 """
@@ -93,7 +101,7 @@ def read(path, helper):
         coms.append("")
     first = next((i for i, c in enumerate(coms) if "(Book)" not in c), len(moves))
     return dict(file=os.path.basename(path), white=tag("White"), black=tag("Black"), result=tag("Result"),
-                fen=fen, white_first=white_first, moves=moves, first=first)
+                fen=fen, white_first=white_first, moves=moves, first=first, coms=coms)
 
 
 def read_all(engine, paths):
@@ -304,8 +312,45 @@ def report(args):
     print("draws in the games without her: %d of %d (%.0f%%)" % (d, len(no_tri), 100 * d / max(1, len(no_tri))))
 
 
+PRINTED = re.compile(r"(-?\d+\.\d+)/(\d+)\s+\d+\s*\}?\s*$")
+
+
+def scale(args):
+    engine, out = args[0], args[1]
+    games = read_all(engine, args[2:])
+    ref = {(r["file"], r["ply"]): r["cp"] for r in map(json.loads, open(out)) if r["cp"] is not None}
+    rows = collections.defaultdict(list)          # engine -> (referee's score for it after its move, its printed score), in pawns
+    for g in games:
+        for i in range(g["first"], len(g["moves"])):
+            m = PRINTED.search(g["coms"][i].replace("\n", " "))
+            cp = ref.get((g["file"], i + 1))
+            if not m or cp is None or abs(cp) > 1000:
+                continue
+            mover_white = g["white_first"] == (i % 2 == 0)
+            rows[short(g["white"] if mover_white else g["black"])].append((-cp / 100, float(m.group(1))))
+    print("An engine's printed score against the referee's score of the position after its move (pawns).")
+    print("ratio = printed / referee, fitted through zero over the moves where the referee has it 0.30 to 2.00 ahead, or behind.")
+    print("%-13s %6s | %-28s | %-28s" % ("engine", "moves", "ahead: moves, ratio, median", "behind: moves, ratio, median"))
+
+    def side(v, sign):
+        s = [(r, p) for r, p in v if 0.30 <= sign * r <= 2.00]
+        if len(s) < 20:
+            return "%4d   too few" % len(s), float("nan")
+        k = sum(r * p for r, p in s) / sum(r * r for r, p in s)
+        q = sorted(p / r for r, p in s)
+        return "%4d   %4.2f   %4.2f" % (len(s), k, q[len(q) // 2]), k
+
+    out_rows = []
+    for e, v in rows.items():
+        a, ka = side(v, 1)
+        b, kb = side(v, -1)
+        out_rows.append((ka if ka == ka else -1, e, len(v), a, b))
+    for _, e, n, a, b in sorted(out_rows, reverse=True):
+        print("%-13s %6d | %-28s | %-28s" % (e, n, a, b))
+
+
 if __name__ == "__main__":
-    modes = {"score": score, "report": report}
+    modes = {"score": score, "report": report, "scale": scale}
     if len(sys.argv) < 5 or sys.argv[1] not in modes:
         sys.exit(__doc__)
     modes[sys.argv[1]](sys.argv[2:])
