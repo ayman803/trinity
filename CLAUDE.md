@@ -65,6 +65,15 @@ rule governs how fully each one works.)
    of tests (the wide network at the slow clock, the 4-core measurement)
    is finished. Everything above that says 4 January now reads that
    date; the +10 line is unchanged.
+   (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
+   conditions, written here before the gate's result is seen:) the wide
+   network's gate (200 pairs head to head against main at 40/300 on the
+   PC) passes at +5 or better (was +10); below +5 it is closed. Fixed now
+   and not moved after the number is seen. The final line is unchanged:
+   +10 against the rated engines with the margin clear of zero, at the
+   review. Expectation recorded: a true +5 head to head is likely about
+   +2 to +3 against the rated engines, which clears the +10 line well
+   under 1 time in 10.
    (Owner, 15 December 2026, "YES to the Session's yardstick":) CCRL
    plays a 4-core entry only against other 4-core entries, so a match
    on the PC with the opponents on 4 cores too cannot show "+10 over

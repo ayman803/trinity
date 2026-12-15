@@ -1413,3 +1413,14 @@ review; the "park after the Funplex tournament" trigger of 13 December
 fell away when the wide-network check came back positive. Open with
 Ayman, not decided: whether the wide network's gate is lowered from +10
 to +5 head to head (asked at 1:00 pm).
+
+## 2026-12-15, 1:15 pm Pacific (advisor): wide-network gate lowered to +5 (Ayman), fixed before the result
+Ayman, 15 December, 1:07 pm: "Yes" to lowering the gate, with the
+referee's two conditions: decided now, before the gate's number, and
+written into the rules today (CLAUDE.md rule 1); the final line stays +10
+against the rated engines, margin clear of zero, at the review (11
+January or when this round of tests ends). FOR THE SESSION: the gate
+passes at +5 or better head to head (200 pairs, 40/300, PC), below +5
+closed. Use this in your forecast row; do not change it after the result.
+Expectation (referee): a true +5 head to head is about +2 to +3 against
+the rated engines; clears +10 well under 1 time in 10.

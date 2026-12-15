@@ -24,4 +24,8 @@ Scazzatron, Mittens, Cadence). Lucerna: the 16065 event's game 231, a won
 game she drew (ccrl/2026-12-06-tournament.md).
 
 ## Her games
-(none yet)
+
+- 1 Trinity - Veloce 0.4.0 (fetched 1:10 pm): WIN, 62 moves. Referee
+  (1 s a move): level to move 35; Veloce's 35...Bh6 (+0.95), 46...Bb6
+  (+1.09) and 47...c5 (+2.08) gave it to her; she converted (worst slip
+  53.Kd1, 0.53 at +4.7). Printed ahead +4.78 vs referee +2.26 (39 moves).
