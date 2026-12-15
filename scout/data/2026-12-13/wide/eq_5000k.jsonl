@@ -170,3 +170,7 @@
 {"i": 169, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 170, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
 {"i": 171, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 172, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
+{"i": 174, "a1": 0.5, "a2": 0.5, "why": ["repetition", "draw-adj"]}
+{"i": 173, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "repetition"]}
+{"i": 175, "a1": 0.5, "a2": 0.5, "why": ["draw-adj", "draw-adj"]}
