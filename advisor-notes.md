@@ -1400,3 +1400,16 @@ and the merge rule's 8+0.08 and 30+0.3 tests) goes to Ayman only if the
 slow-clock test passes. The 4-core runs still wait for his approval
 (Approve-Scripts and Export-Sides.bat); order on the PC is the Session's
 to plan, both before 4 January.
+
+## 2026-12-15, 1:10 pm Pacific (advisor): review date moved to 11 January (Ayman)
+Ayman, 15 December, 1:04 pm: "jan 4 was referee's date i said early jan
+.. so officially now jan 11 or when we finish this round of tests". The
+4 January date was the advisor's own pick for his "early january" (14
+December, 1:30 pm note), not his. Recorded in CLAUDE.md rule 1: review on
+Monday 11 January 2027, or when this round of tests (the wide network at
+the slow clock, the 4-core measurement) is finished. The +10 line is
+unchanged. Also (Ayman, 1:00 pm): the park does not happen before that
+review; the "park after the Funplex tournament" trigger of 13 December
+fell away when the wide-network check came back positive. Open with
+Ayman, not decided: whether the wide network's gate is lowered from +10
+to +5 head to head (asked at 1:00 pm).

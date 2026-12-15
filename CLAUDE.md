@@ -59,6 +59,12 @@ rule governs how fully each one works.)
    (+10 +/- 9 passes, +10 +/- 11 does not); otherwise she is parked under
    rule 8 until a smarter Claude model (owner, 13-14 December: park, not
    end). A 4-core result is judged against 1-core main the same way.
+   (Owner, 15 December 2026, 1:04 pm: "jan 4 was referee's date i said
+   early jan .. so officially now jan 11 or when we finish this round of
+   tests":) the review date is Monday 11 January 2027, or when this round
+   of tests (the wide network at the slow clock, the 4-core measurement)
+   is finished. Everything above that says 4 January now reads that
+   date; the +10 line is unchanged.
    (Owner, 15 December 2026, "YES to the Session's yardstick":) CCRL
    plays a 4-core entry only against other 4-core entries, so a match
    on the PC with the opponents on 4 cores too cannot show "+10 over
