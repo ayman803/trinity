@@ -240,6 +240,7 @@
 2026-12-13-03 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-14-01 | pc | scripts/calibrate.ps1 | -Ref main
 2026-12-14-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0
+2026-12-15-20 | pc | runner/jobs/hello.ps1
 2026-12-15-21 | pc | scripts/speedcheck.ps1 | -Ref net-wide-main
 2026-12-15-22 | pc | scripts/speedcheck.ps1 | -Ref main
 2026-12-15-31 | pc | scripts/sprt.ps1 | -Dev net-wide-main -Base base-1211 -Rounds 20 -TC 40/300 -Hash 256 -TestId wide300
