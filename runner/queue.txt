@@ -243,3 +243,13 @@
 2026-12-15-20 | pc | runner/jobs/hello.ps1
 2026-12-15-21 | pc | scripts/speedcheck.ps1 | -Ref net-wide-main
 2026-12-15-22 | pc | scripts/speedcheck.ps1 | -Ref main
+2026-12-15-51 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-15-52 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-53 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-54 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-55 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-56 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-15-57 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-58 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-59 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-15-60 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
