@@ -178,3 +178,4 @@ Standings at 8:29 am (147 games; Ayman's paste): FunComp, Mythos 15/25; Trinity 
 | 145 | Cadence | W | draw (54) | +0.31 | -0.08 | none |
 - 140: the book handed it to her: referee +1.7 at the book exit (her printed +3.22) after FunComp's book moves 5...Ng4 and 8...b6; she won in 17 moves.
 - Printed against referee when ahead: 130 +1.15 vs +0.67; 140 +5.43 vs +2.47.
+- Standings after 150 games (16 December 10:03 am; Ayman's paste): FunComp, Mythos 15/25; Kestrel 14.5/25; Trinity 14/25 (4th; no new game of hers since 145); SimpleChess 13; GOOB, Scazzatron 12.5; Farzin 12; Ember, Erebus 11; Cadence 10; Mittens 9.5.
