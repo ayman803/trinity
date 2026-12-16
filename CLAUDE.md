@@ -65,6 +65,13 @@ rule governs how fully each one works.)
    of tests (the wide network at the slow clock, the 4-core measurement)
    is finished. Everything above that says 4 January now reads that
    date; the +10 line is unchanged.
+   (Owner, 16 December 2026, 10:10 am, answering the referee's question
+   whether 11 January is the latest date: "this means for example if the
+   tests need an extra day to finish then review is jan 12"; asked for a
+   last possible date, he chose "No last date".) The review is held on
+   11 January if this round of tests has finished by then, otherwise on
+   the day it finishes; no last date. The round is only the two tests
+   named above (wide network, 4-core); nothing new is added to it.
    (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
    conditions, written here before the gate's result is seen:) the wide
    network's gate (200 pairs head to head against main at 40/300 on the
