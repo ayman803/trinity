@@ -1072,6 +1072,33 @@ network, and the second week merged nothing):
   games lost on time. Gap over 1.0.0 +60, reference from 11 December
   (3497 at 40/300). In line with main's eight earlier 40/300 runs
   (3557 to 3575). Referee inbox: 2026-12-16-trinity-reference-run.md.
+  2026-12-16, 7:12 am (pace routine): nothing on GitHub and no search
+  candidate (the round is the wide network's gate and the 4-core
+  measurement; advisor's note of 14 December). Network lane: THE GATE
+  IS SIX CHUNKS OF TEN IN. Overnight, PC idle, 14 games at a time:
+  240 of the 400 games, W 58 / L 50 / D 132 for the wide build, 51.67%,
+  +11.6; margin by pairs 21.9 either way (pairs 0, 26, 60, 34, 0), by
+  games 29.6; 0 games lost on time, 0 illegal moves, 0 crashes;
+  benches 910983 and 948275 in every chunk. NOT READ YET: the rule is
+  read at 400 games, and with 240 the margin still covers everything
+  from clearly worse to clearly better. The last four chunks
+  (2026-12-15-37 to -40) play from 9 pm, or sooner after Trinity Away.
+  Two things seen in the six chunks, for the record and not as a
+  result: draws are 55% of the games (Scout expected about 85%; this
+  book is the uneven one of our tests), so the 400 games will have a
+  margin of about 17 by pairs, not the 11 Scout planned with; the
+  gate is a coarser filter than it was meant to be. Scout asks for the
+  margin by pairs beside the one by games when the 400 are in: it
+  will be given both ways.
+  Scout's file of today: one idea, two-nets-by-clock (both networks in
+  the engine, the clock chooses: main's network for small searches,
+  the wide one for large), only if the gate passes; nothing to build
+  now. No advisor note is open for the Session. No verdict yet on the
+  speed-check item.
+  The reference run of last evening (check-in): main on one thread at
+  40/300 about 3557, in line with the eight before it.
+  PC tonight: the four gate chunks, then the 4-thread jobs
+  (2026-12-15-52 on) fill the night.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2195,6 +2222,10 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 16 December, 7:12 am (pace routine): week of 14 December so
+  far: 1 candidate written (net-wide-main), 0 tested to an end; its
+  gate is 240 of 400 games in. The 4-core measurement is queued behind
+  it (scripts approved 15 December).
   Updated 15 December, 1:15 pm: week of 14 December so far: 1
   candidate written (net-wide-main, a network; its gate is queued on
   the PC), 0 tested to an end.
