@@ -1018,6 +1018,29 @@ network, and the second week merged nothing):
   chunks (from 9 pm, about six or seven a night), then the 4-core
   jobs with their 1-thread reference runs (queued once the log shows
   the approved commit).
+  2026-12-15, 5:40 pm (Session): THE WIDE NETWORK'S GATE WAITS FOR THE
+  SPEED CHECK, and its forecast is restated with the speed cost in
+  it, before the speed number is known (the referee's advice in its
+  verdict of today on the PC depth; Scout's rule in
+  scout/2026-12-15-2.md, which the Session had not read when it
+  queued the gate at 1:15 pm):
+  - Scout's rule: the gate is played only if the wide build keeps 65%
+    of main's speed or more on the PC (speed check 2026-12-15-21 and
+    -22, one engine at a time, 256 MB); under 65% the Session stops
+    and reports. So the ten gate chunks are out of the queue until
+    the two speed figures are read.
+  - GATE FORECAST BY MEASURED SPEED (Session): +8 at 70% of main's
+    speed, and 0.8 more or less for each point of speed above or
+    below 70: +4 at 65%, +6 at 67%, +10 at 72%, +12 at 75%; 16 either
+    way. The +6 logged at 1:15 pm is this line at 67%, the middle of
+    the speed forecast (62% to 72%). Against the gate of +5: about
+    45% at 65%, 55% at 67%, 65% at 72%.
+  - What the speed check cannot show: with 14 games at once the wide
+    network may lose more speed than alone (twice the weights to keep
+    in the processor's memory). The gate itself is played that way,
+    so its result has that cost in it.
+  The approval is confirmed by the log (5:38 pm, ed94153a8e) and the
+  4-core jobs are queued behind the speed checks (Runner check-ins).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
