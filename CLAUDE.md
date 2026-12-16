@@ -128,6 +128,12 @@ rule governs how fully each one works.)
    testers. (Owner, 23 October: 1.0.0 stays with the CCRL tester; newer
    versions are offered only after 1.0.0 is rated and Ayman decides. Do
    not raise it before then.)
+   (Owner, 15 December 2026, 6:00 pm: "im absolutely NOT emailing graham
+   for any reason except a new versions we deem stronger than 1.2".) The
+   only reason Ayman contacts Graham Banks is to offer a new version the
+   team has found stronger than 1.2.0. No agent suggests writing to him
+   for anything else (more games, other testers, questions about
+   tournaments or ratings).
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
 8. Revive rule (owner, 17 October 2026): once the goal is met, or progress
