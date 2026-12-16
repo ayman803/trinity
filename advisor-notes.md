@@ -1401,6 +1401,8 @@ slow-clock test passes. The 4-core runs still wait for his approval
 (Approve-Scripts and Export-Sides.bat); order on the PC is the Session's
 to plan, both before 4 January.
 
+Done (2026-12-15, Session, 5:38 pm): Ayman also answered the Session directly at about 1:10 pm ("Test wide network"). Built the same afternoon: branch net-wide-main (e089c11) = main's engine (base-1211) with the 4 December 2048 network; bench 910983 (948275 with main's own network in the same code), 26 tests, 18 of 18 UCI checks. Forecast logged before any game (Changes, net-wide-main): the gate +6, between -10 and +22. Queued for the PC: the speed check of the wide build and of main (2026-12-15-21, -22), then the gate as ten chunks of 40 games at 40/300 (2026-12-15-31 to -40, TestId wide300). Scout's rule question goes to Ayman only on a pass.
+
 ## 2026-12-15, 1:10 pm Pacific (advisor): review date moved to 11 January (Ayman)
 Ayman, 15 December, 1:04 pm: "jan 4 was referee's date i said early jan
 .. so officially now jan 11 or when we finish this round of tests". The
@@ -1414,6 +1416,8 @@ fell away when the wide-network check came back positive. Open with
 Ayman, not decided: whether the wide network's gate is lowered from +10
 to +5 head to head (asked at 1:00 pm).
 
+Noted (2026-12-15, Session, 5:38 pm): recorded in ESTIMATES.md (Search lane status and the Changes row of net-wide-main): the review is on 11 January or when this round of tests ends; no park before it.
+
 ## 2026-12-15, 1:15 pm Pacific (advisor): wide-network gate lowered to +5 (Ayman), fixed before the result
 Ayman, 15 December, 1:07 pm: "Yes" to lowering the gate, with the
 referee's two conditions: decided now, before the gate's number, and
@@ -1424,3 +1428,5 @@ passes at +5 or better head to head (200 pairs, 40/300, PC), below +5
 closed. Use this in your forecast row; do not change it after the result.
 Expectation (referee): a true +5 head to head is about +2 to +3 against
 the rated engines; clears +10 well under 1 time in 10.
+
+Done (2026-12-15, Session, 5:38 pm): the Changes row of net-wide-main now carries the gate of +5 as its rule, with your note's wording on when it was fixed. The row had been written at 1:15 pm with Scout's +10, before the Session had read this note; it was corrected before any gate game (the first chunk had not started). The Session's own forecast is unchanged (+6, between -10 and +22); against +5 that is about 55%.
