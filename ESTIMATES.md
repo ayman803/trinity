@@ -1041,6 +1041,30 @@ network, and the second week merged nothing):
     so its result has that cost in it.
   The approval is confirmed by the log (5:38 pm, ed94153a8e) and the
   4-core jobs are queued behind the speed checks (Runner check-ins).
+  2026-12-15, 6:28 pm (Session): THE SPEED CHECK IS IN (PC idle, Trinity
+  Away; jobs 2026-12-15-21 and -22, 6:15 to 6:26 pm; one thread, 256
+  MB, 12 middle-game positions of 8 seconds, median nodes a second):
+  - the wide build (bench 910983 on the PC, as here): 1,405,098 by
+    the PC's own build, 1,409,429 by the AVX2 file;
+  - main (bench 948275): 2,139,553 by the PC's own build, 2,181,718 by
+    the AVX2 file.
+  THE WIDE BUILD RUNS AT 65.7% OF MAIN'S SPEED by the PC's own build,
+  which is the build our matches play, and at 64.6% by the AVX2 file,
+  the one a tester would run. Speed forecast "62% to 72%": RIGHT, in
+  its lower half; Scout's node budgets assumed 70%.
+  SCOUT'S FLOOR (65% or more: play the gate; under 65%: stop and
+  report): met by 0.7 of a point on the build that plays the gate,
+  missed by 0.4 on the other file; the positions' own spread is
+  several points, so this is "at the floor", said plainly. By the
+  rule as written, on the build the gate is played with, THE GATE
+  GOES AHEAD: the ten chunks are back in the queue behind the
+  reference run that was already playing (2026-12-15-51, started
+  6:27 pm).
+  GATE FORECAST AT THE MEASURED SPEED, by the line logged at 5:40 pm
+  before the number: +4.5, say +5, 16 either way; about an even
+  chance of reaching the gate of +5 (Scout's +15 assumed 70%). With
+  14 games at once the wide build may lose more; the gate includes
+  that.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2791,6 +2815,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-15 12:35 pm PST (Session): the thirteen slow runs queued at 12:34 pm (line above) were taken out of the queue again at 12:35 pm on Ayman's written answer ("Keep the slow runs stopped? -> YES"); none had started. Nothing is queued. The 4-core jobs follow the approval; a slow run of main is queued with them as the same-night reference.
 - 2026-12-15 1:15 pm PST (Session; Ayman: "Test wide network"): queued 2026-12-15-21 (scripts/speedcheck.ps1 -Ref net-wide-main) and 2026-12-15-22 (scripts/speedcheck.ps1 -Ref main), then 2026-12-15-31 to -40 (scripts/sprt.ps1 -Dev net-wide-main -Base base-1211 -Rounds 20 -TC 40/300 -Hash 256 -TestId wide300): the wide network's gate, 400 games. The approved version 6f25f3e9d5 has all of these parameters. Results: trinity-results test-results/speedcheck-*.txt and sprt/wide300/. Forecasts: Changes, net-wide-main.
 - 2026-12-15 5:39 pm PST (Session): APPROVAL CONFIRMED by the log (rule 10): "2026-12-15 17:38 STARTED 2026-12-15-20: runner/jobs/hello.ps1 (approved commit ed94153a8e)"; Ayman's screenshot showed the approval typed at about 5:35 pm (6f25f3e9d5 -> ed94153a8e, six files, the five foretold "move" lines). Queue now: the two speed checks (2026-12-15-21, -22), then the 4-CORE MEASUREMENT: 2026-12-15-51 and -56, main on one thread at 40/300 (the same-night reference, 160 games each), and 2026-12-15-52 to -55 and -57 to -60, main on 4 threads against the five opponents on 4 threads (-Rounds 2 -Threads 4 -OppThreads 4, 20 games a job, 2 at a time, about 3.3 hours; 160 games in all). Forecast and rule: Search lane status, 14 December, "THE 4-CORE MEASUREMENT". The wide network's ten gate chunks (2026-12-15-31 to -40) are HELD BACK, out of the queue, until the speed check is read: Scout's rule for this test (scout/2026-12-15-2.md, read by the Session only now) is that the gate is played only if the wide build keeps 65% of main's speed or more on the PC, and otherwise the Session stops and reports. They go back in front of the 4-core jobs as soon as the speed is known and at or above 65%.
+- 2026-12-15 6:28 pm PST (Session; Ayman: "trinity away" at about 6:09 pm): read up to "2026-12-15 18:27 STARTED 2026-12-15-51". Speed checks DONE, 6 minutes each (2026-12-15-21 wide build 6:15-6:20 pm, 2026-12-15-22 main 6:21-6:26 pm; approved commit ed94153a8e): 1,405,098 against 2,139,553 nodes a second by the PC's own build, 65.7% (64.6% by the AVX2 file). The 4-core measurement's first reference run of main (2026-12-15-51, one thread, 40/300) started at 6:27 pm and should end at about 10:50 pm. The wide network's ten gate chunks (2026-12-15-31 to -40) are back in the queue right behind it, in front of the 4-thread jobs: with Trinity Away about six of them fit before 6:55 am.
 
 ## Lessons so far
 
