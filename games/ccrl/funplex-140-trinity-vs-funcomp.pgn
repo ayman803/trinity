@@ -1,0 +1,19 @@
+[Site "Trouble At The Funplex"]
+[Date "2026.12.16"]
+[White "Trinity 1.2.0"]
+[Black "FunComp 3.1"]
+[Result "1-0"]
+
+1. e4 {(Book)} d6 {(Book)} 2. d4 {(Book)} Nf6 {(Book)}3. Nc3 {(Book)} g6
+{(Book)} 4. Be3 {(Book)} Bg7 {(Book)} 5. Qd2 {(Book)} Ng4 {(Book)}6. Bg5
+{(Book)} h6 {(Book)} 7. Bh4 {(Book)} Nf6 {(Book)} 8. f4 {(Book)} b6 {(Book)}9.
+O-O-O {(O-O-O) 3.22/26 26} c6 {(c6) -2.26/33 43}10. Bd3 {(Bd3) 2.96/27 36} O-O
+{(O-O) -2.34/33 39}11. f5 {(f5) 3.68/25 19} g5 {(g5 Be1 c5 e5 cxd4 exf6 dxc3
+bxc3 Bxf6 Be4 Nc6 Bxc6 Bxf5 Ne2 Rc8 Bd5 e6 Rf1 Bg6 Bb3 d5 Bf2 Qc7 Be3 Bxc3)
+-2.82/29 29} 12. Bxg5 {(Bxg5) 4.91/26 24} hxg5 {(hxg5) -2.53/28 25}13. g4 {(g4)
+4.81/25 19} e5 {(e5) -3.55/30 94}14. h4 {(h4) 5.51/26 21} Nxg4 {(Nxg4) -4.07/31
+83}15. hxg5 {(hxg5 exd4 Qf4 dxc3 Qxg4 Nd7 Nf3 Qe7 Rdg1 Rd8 Qg3 Kf8 Rh7 Ne5 Kb1
+Nxf3 Qxf3 Qe5 Bc4 d5 f6 Be6 exd5 Bf5 Rxg7) 6.98/23 23} exd4 {(exd4 Qf4 Re8 Qxg4
+dxc3 Nf3 Nd7 Kb1 Rb8 Rdg1 a5 Qf4 Kf8 Rh7 b5 Qh4 cxb2 f6 Nxf6 Rxg7 Nxe4 Bxe4 Kxg7
+Qh6+) -5.28/28 56} 16. Qf4 {(Qf4) 8.23/22 13} Nd7 {(Nd7) -5.37/29 64}17. Qxg4
+{(Qxg4) 8.54/22 14} dxc3 {(dxc3) -5.76/29 12} 1-0

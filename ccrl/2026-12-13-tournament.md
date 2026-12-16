@@ -166,3 +166,15 @@ Erebus 8.5/19; Mittens 7.5/18; Cadence 7/19.
 - Standings at 3:28 pm, 15 December (Ayman's screenshot): FunComp 12/19; Trinity 10.5/19 (2nd, tied on points with Scazzatron 10.5/20, Mythos, SimpleChess, Kestrel 10.5/19).
 - Correction (referee, 15 December): only game 13 threw away a lead of about +1 (22.g4); game 69's 35...Rf8 gave back about half of a +0.9 lead (to +0.4), not all of it. The 14 December line "two real chances, both let go in one move" overstates game 69.
 - 120 Mythos - Trinity (Ayman's file, 15 December 5:47 pm): draw by repetition at move 50. Referee (1 s a move): level throughout (her range -0.20 to +0.18), no move of hers lost 0.30. Her printed score ran high again at moves 27-30 (+0.38 to +0.56; referee about 0.00). Standings after 120 games: FunComp 12.5/20; Trinity, Mythos, SimpleChess, Kestrel 11/20; Scazzatron 10.5; GOOB 10; Farzin 9.5; Ember, Erebus 9; Mittens 8; Cadence 7.5. Trinity: 20 games, 2 wins, 18 draws, 0 losses.
+
+## Games 125-145 (16 December; fetched from ccrl.live; referee 1 s a move, her view)
+Standings at 8:29 am (147 games; Ayman's paste): FunComp, Mythos 15/25; Trinity 14/25 (3rd: 3 wins, 22 draws, 0 losses); Kestrel 13.5/24; SimpleChess 13/25; GOOB 12.5/25; Scazzatron 12/24; Farzin 11.5/24; Ember, Erebus 10.5/24; Cadence 10/25; Mittens 9.5/24.
+| game | opponent | her colour | result | her best | her worst | her moves losing >= 0.30 |
+|---|---|---|---|---|---|---|
+| 125 | Kestrel | B | draw (72) | +0.30 | -0.18 | none |
+| 130 | Farzin | B | draw (65) | +0.94 | 0.00 | none (the edge faded without a single bad move) |
+| 135 | Scazzatron | W | draw (42) | +0.46 | 0.00 | none |
+| 140 | FunComp | W | WIN (17) | +3.54 | +1.72 | none |
+| 145 | Cadence | W | draw (54) | +0.31 | -0.08 | none |
+- 140: the book handed it to her: referee +1.7 at the book exit (her printed +3.22) after FunComp's book moves 5...Ng4 and 8...b6; she won in 17 moves.
+- Printed against referee when ahead: 130 +1.15 vs +0.67; 140 +5.43 vs +2.47.
