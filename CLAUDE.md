@@ -72,6 +72,12 @@ rule governs how fully each one works.)
    11 January if this round of tests has finished by then, otherwise on
    the day it finishes; no last date. The round is only the two tests
    named above (wide network, 4-core); nothing new is added to it.
+   (Owner, 16 December 2026, 10:12 am: "we all review status daily .. if
+   drift is suspected we end the tests on a date our choosing".) The
+   guard against drift: the team checks the round's status daily (the
+   morning check-in and phone summary report it), and any agent that
+   suspects drift says so plainly as a "Decision needed"; Ayman then sets
+   the date the tests end.
    (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
    conditions, written here before the gate's result is seen:) the wide
    network's gate (200 pairs head to head against main at 40/300 on the
