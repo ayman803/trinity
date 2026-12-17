@@ -181,3 +181,17 @@ Standings at 8:29 am (147 games; Ayman's paste): FunComp, Mythos 15/25; Trinity 
 - Standings after 150 games (16 December 10:03 am; Ayman's paste): FunComp, Mythos 15/25; Kestrel 14.5/25; Trinity 14/25 (4th; no new game of hers since 145); SimpleChess 13; GOOB, Scazzatron 12.5; Farzin 12; Ember, Erebus 11; Cadence 10; Mittens 9.5.
 - 152 SimpleChess - Trinity (fetched 10:55 am, 16 December): draw, 71 moves. Referee (1 s a move): she was slightly worse most of the game (best 0.00, worst -0.84 after 25.Kg1); one slip, 24...Re7 (0.55; 24...Rf6), then she held the rook endgame a pawn down. Printed when behind -0.69 vs referee -0.49 (16 moves). Standings at 10:53 am: Mythos 15.5/26; FunComp 15/25; Trinity 14.5/26 (3rd; 3 wins, 23 draws, 0 losses); Kestrel 14.5/25; SimpleChess 13.5/26.
 - 159 Erebus - Trinity (fetched 2:15 pm, 16 December): draw, 102 moves. Referee (1 s a move): level to move 24; her 24...Kf7 (0.30; 24...Bb5) and 27...Nxd4 (0.51; 27...Ke8) left her at -0.91, and she held it. Printed when behind -0.79 vs referee -0.54 (13 moves). Trinity: 27 games, 3 wins, 24 draws, 0 losses, 15/27.
+
+## Games 166-186 (17 December; fetched from ccrl.live; referee 1 s a move, her view)
+Standings at 6:45 am (Ayman's paste): FunComp 19.5/32; Mythos 18/31; Trinity 17.5/31 (3rd: 5 wins, 26 draws, 0 losses); Kestrel 17.5/31; Scazzatron 16.5/32; SimpleChess 16/31; GOOB, Farzin 15.5; Erebus 14.5; Ember 14; Mittens 12.5; Cadence 12.
+| game | opponent | her colour | result | her best | her worst | her moves losing >= 0.30 |
+|---|---|---|---|---|---|---|
+| 166 | Ember | B | WIN (60) | +4.13 | -0.73 | none |
+| 170 | FunComp | W | draw (19) | +0.30 | 0.00 | none |
+| 173 | Mittens | B | WIN (74) | +5.31 | -0.28 | 72...Kf5 (0.35, at +5.2) |
+| 180 | GOOB | B | draw (39) | +0.90 | -0.15 | 17...Ne6 (0.67, from +0.90; 17...Nf3+) |
+| 186 | Mythos | W | draw (61) | +0.28 | -0.06 | none |
+- 166: White was +0.6 to +0.7 out of the book; she neutralised it by move 20 and then outplayed Ember slowly, without any single blunder by Ember (its slips from move 45 on were 0.26 to 0.43 each, seven of them), from -0.16 at move 45 to +4.1. A win she built herself.
+- 173: level to move 49; Mittens' 50.Rc8 (0.77) and 53.Rf4 (1.23) gave it; she converted.
+- 180: her missed chance: +0.90 after 16...Ng5, given back by 17...Ne6.
+- Printed against referee when ahead: 166 +2.10 vs +1.12; 173 +6.64 vs +2.69.

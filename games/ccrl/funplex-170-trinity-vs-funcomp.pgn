@@ -1,0 +1,17 @@
+[Site "Trouble At The Funplex"]
+[Date "2026.12.17"]
+[White "Trinity 1.2.0"]
+[Black "FunComp 3.1"]
+[Result "1/2-1/2"]
+
+1. d4 {(Book)} Nf6 {(Book)} 2. c4 {(Book)} e6 {(Book)}3. Nf3 {(Book)} Bb4+
+{(Book)} 4. Nbd2 {(Book)} b6 {(Book)} 5. a3 {(Book)} Bxd2+ {(Book)}6. Qxd2
+{(Book)} O-O {(Book)} 7. g3 {(Book)} Ba6 {(Book)} 8. Qc2 {(Book)} Bb7 {(Book)}9.
+Bg2 {(Bg2) 0.49/26 20} Be4 {(Be4) -0.23/35 29}10. Qc3 {(Qc3) 0.36/27 21} d5
+{(d5) 0.00/38 24} 11. O-O {(O-O) 0.16/28 26} dxc4 {(dxc4) 0.00/39 23}12. Qxc4
+{(Qxc4) 0.01/27 17} Nc6 {(Nc6) 0.00/38 26}13. Bf4 {(Bf4) 0.01/30 21} Na5 {(Na5)
+0.00/36 22} 14. Qa4 {(Qa4) -0.01/29 20} Qd5 {(Qd5) 0.00/39 24}15. Rac1 {(Rac1)
+-0.01/31 24} c6 {(c6) 0.00/39 34}16. Be5 {(Be5) -0.01/32 32} Nd7 {(Nd7 Bf4 Nf6)
+0.00/40 24} 17. Bf4 {(Bf4) -0.01/35 35} Nf6 {(Nf6) 0.00/45 47}18. Be5 {(Be5)
+0.01/34 41} Nd7 {(Nd7) 0.00/47 36}19. Bf4 {(Bf4) -0.01/38 44} Nf6 {(Nf6) 0.00/49
+82} 1/2-1/2
