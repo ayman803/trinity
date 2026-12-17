@@ -196,3 +196,4 @@ Standings at 6:45 am (Ayman's paste): FunComp 19.5/32; Mythos 18/31; Trinity 17.
 - 180: her missed chance: +0.90 after 16...Ng5, given back by 17...Ne6.
 - Printed against referee when ahead: 166 +2.10 vs +1.12; 173 +6.64 vs +2.69.
 - 191 Trinity - Kestrel (fetched 8:25 am, 17 December): draw, 71 moves. Referee (1 s): she was better most of the game (best +0.74 after 34...Rd6, never below 0.00); 44.Kb1 (0.36; 44.Kb3) let the last +0.36 go. Printed ahead +1.14 vs referee +0.48 (30 moves). Standings at 8:21 am: FunComp 19.5/32; Trinity 18/32 (2nd on the table; 5 wins, 27 draws, 0 losses); Mythos 18/31; Kestrel 18/32.
+- 196 Trinity - Farzin (fetched 10:35 am, 17 December): draw, 70 moves. Referee (1 s): she was slightly better most of the endgame (best +0.53 after 42...h5, never below 0.00), not winning; her printed +1.09 vs referee +0.38 (15 moves). Trinity 33 games: 5 wins, 28 draws, 0 losses, 18.5/33.
