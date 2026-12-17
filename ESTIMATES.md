@@ -2928,6 +2928,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-17 7:26 am PST (Session): scripts/calibrate.ps1 changed on main (the question to an engine about its Threads option now waits for the answer before saying quit; 4-core results list what the match program reports about missing options). NOT ON THE PC until Ayman approves (Approve-Scripts; Decisions needed, 17 December); until the log shows a newer approved commit than ed94153a8e the jobs run the version of 15 December, which has every parameter the queue uses.
 - 2026-12-17 7:28 am PST (Session; Ayman: "trinity away", sent at 7:14 am through another of his chats): the log still ends at "2026-12-17 04:05 SLEEP"; nothing starts before 7:30 am (rule 14). With Trinity Away the long jobs need not wait for 9 pm, so the first pair (2026-12-17-01 main, then -02 wide build) is expected to play by day, about 7:35 am to 4:30 pm. QUEUED BEHIND IT, ahead of the 4-thread jobs: a second pair in the other order, 2026-12-17-03 (wide build) and 2026-12-17-04 (main), about 4:30 pm to 1:30 am if the PC is left alone; if Ayman uses the PC the running job stops and starts over later (rule 11), and the pair then plays from 9 pm. CLARIFICATION of this morning's step-2 rule, made before any of its games: "one pair a night" was written for a PC free only at night. A pair is two runs, one of each build, that follow each other directly in the runner's log with the PC idle during both, by day or by night (rule 13 counts idle daytime runs); two pairs may be played in one day. Everything else stands: eight pairs, the look after four, the line. The approval asked for this morning (Decisions needed) is best given when Ayman is next at the PC anyway: using the keyboard or mouse stops a running job.
 - 2026-12-17 7:33 am PST (Session): the log shows it: "2026-12-17 07:32 STARTED 2026-12-17-01: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256" (approved commit ed94153a8e). Step 2's first pair is under way by day: main until about noon, then the wide build (2026-12-17-02) until about 4:30 pm, then the second pair (-03, -04), if the PC is left alone. Nothing is read before four pairs.
+- 2026-12-17 8:19 am PST (Session; Ayman: "Approved it" at 8:14 am): read up to "2026-12-17 07:32 STARTED 2026-12-17-01" (still the last line; no DISTURBED line, so the first run of the pair is still playing). APPROVAL REPORTED BY AYMAN, NOT YET CONFIRMED BY THE LOG (rule 10): it shows on the next STARTED line, expected at about noon (2026-12-17-02). If the approval is in, the pair's second run plays under the newer approved commit than the first; a normal run's command line is the same in both versions (only the Threads question and a line in 4-core results changed), so the pair stands.
 
 ## Lessons so far
 
@@ -4287,6 +4288,15 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE LINE BELOW IS ANSWERED (Ayman, 17 December, 8:14 am, the
+  button "Approved it"): he reports the approval as given. NOT YET
+  SHOWN BY THE LOG (rule 10): at 8:19 am the log's last line is still
+  "07:32 STARTED 2026-12-17-01 ... (approved commit ed94153a8e)", and
+  that job was not stopped. The approval counts when a STARTED line
+  names a newer commit than ed94153a8e (691d65fb0d or later); the
+  next job starts at about noon. No screenshot was sent. If the next
+  STARTED line still names ed94153a8e, the morning check-in flags
+  "approval pending".
 - 2026-12-17, 7:26 am (Session): may the runner use the corrected
   scripts/calibrate.ps1 (one Approve-Scripts)? One file changed since
   the approval of 15 December, nothing else. Why: both 4-core results
