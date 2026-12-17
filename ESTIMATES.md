@@ -1158,7 +1158,9 @@ network, and the second week merged nothing):
   floor"; the gate read once at 400 games, then judged on the rated
   engines' games alone; reference run: use the mean of main's slow
   runs for the 1-thread side). No advisor note is open for the
-  Session.
+  Session. Referee inbox: 2026-12-17-trinity-wide-network-gate.md
+  (the gate's reading and the counting of the lost chunk); fact sheet
+  brought up to date.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
