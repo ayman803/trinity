@@ -62,6 +62,7 @@ $top100 = 3455
 # if the engine could not be asked. Used for threaded runs only: an
 # opponent without a Threads option would silently play on one thread.
 function Test-EngineOption([string]$Exe, [string]$OptionName) {
+    $proc = $null
     try {
         $psi = New-Object Diagnostics.ProcessStartInfo
         $psi.FileName = $Exe
@@ -72,17 +73,30 @@ function Test-EngineOption([string]$Exe, [string]$OptionName) {
         $psi.CreateNoWindow = $true
         $proc = [Diagnostics.Process]::Start($psi)
         $proc.StandardInput.WriteLine("uci")
-        $proc.StandardInput.WriteLine("quit")
-        $proc.StandardInput.Close()
-        $reading = $proc.StandardOutput.ReadToEndAsync()
-        if (-not $reading.Wait(15000)) {
-            try { $proc.Kill() } catch { }
-            return $null
+        $proc.StandardInput.Flush()
+        # Read the answer line by line until "uciok" (at most 15 seconds),
+        # and only then say "quit". Until 17 December 2026 "quit" was sent
+        # at once and the whole output awaited, so an engine that is slow
+        # to leave counted as "could not be asked" (Prune, 16 December).
+        $deadline = [DateTime]::UtcNow.AddSeconds(15)
+        $seen = New-Object Text.StringBuilder
+        $ok = $false
+        while ($true) {
+            $left = [int]($deadline - [DateTime]::UtcNow).TotalMilliseconds
+            if ($left -le 0) { break }
+            $task = $proc.StandardOutput.ReadLineAsync()
+            if (-not $task.Wait($left)) { break }
+            $line = $task.Result
+            if ($null -eq $line) { break }
+            [void]$seen.AppendLine($line)
+            if ($line -match '^\s*uciok\b') { $ok = $true; break }
         }
-        try { if (-not $proc.WaitForExit(5000)) { $proc.Kill() } } catch { }
-        if ($reading.Result -notmatch "uciok") { return $null }
-        return [bool]($reading.Result -match "(?im)^\s*option\s+name\s+$([regex]::Escape($OptionName))\s+type\b")
+        try { $proc.StandardInput.WriteLine("quit"); $proc.StandardInput.Close() } catch { }
+        try { if (-not $proc.WaitForExit(3000)) { $proc.Kill() } } catch { }
+        if (-not $ok) { return $null }
+        return [bool]($seen.ToString() -match "(?im)^\s*option\s+name\s+$([regex]::Escape($OptionName))\s+type\b")
     } catch {
+        if ($proc) { try { $proc.Kill() } catch { } }
         return $null
     }
 }
@@ -308,6 +322,14 @@ try {
         }
 
         $text = Get-Content $log -Raw
+        # Threaded runs: the match program itself names an engine that
+        # lacks an option it was told to set; put that in the result.
+        $matchNote = ""
+        if ($threaded) {
+            $missing = @([regex]::Matches("$text", "(?m)^Warning; (.+?) doesn't have option (\S+)") |
+                ForEach-Object { "$($_.Groups[1].Value) has no $($_.Groups[2].Value) option" } | Sort-Object -Unique)
+            $matchNote = if ($missing.Count -gt 0) { "Match program: $($missing -join '; ')" } else { "Match program: no engine lacked an option it was given" }
+        }
         $eloLine = ($text -split "`n" | Where-Object { $_ -match "^Elo:" } | Select-Object -Last 1)
         $gamesLine = ($text -split "`n" | Where-Object { $_ -match "^Games:" } | Select-Object -Last 1)
         $timeLosses = 0
@@ -321,6 +343,7 @@ try {
                     $o.Name, [Math]::Round($diff), $margin)
                 if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
                 if ($oppNote) { $lines += "   NOTE: $oppNote" }
+                if ($matchNote) { $lines += "   $matchNote" }
                 continue
             }
             $est = $o.Rating + $diff
@@ -342,6 +365,7 @@ try {
             $lines += "   Crashes or hangs (either side): $crashes; illegal moves: $illegal"
         }
         if ($oppNote) { $lines += "   NOTE: $oppNote" }
+        if ($matchNote) { $lines += "   $matchNote" }
         # fastchess lists each player's own timeouts at the end of the match.
         if ($text -match "Player: Trinity\s+Timeouts: (\d+)" -and [int]$Matches[1] -gt 0) {
             $lines += "   ...of which Trinity lost on time: $($Matches[1])"

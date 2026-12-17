@@ -2923,6 +2923,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-16 5:14 pm PST (Session; Ayman: "trinity away" at about 5:07 pm): the log shows it: "2026-12-16 17:13 STARTED 2026-12-15-37: scripts/sprt.ps1 -Dev net-wide-main -Base base-1211 -Rounds 20 -TC 40/300 -Hash 256 -TestId wide300" (approved commit ed94153a8e). The gate's last four chunks (-37 to -40), about 75 minutes each, should be in by about 10:15 pm if the PC is left alone; the 4-thread jobs (2026-12-15-52 on) follow. The gate is read by its rule (+5 or better) at the next routine, with the margin by pairs and by games. Also read: Ayman's rules of 16 December (CLAUDE.md, rule 1): the review is on 11 January if the round has finished, otherwise the day it finishes, no last date; nothing new is added to the round; its status is checked daily and suspected drift goes to him as a decision.
 - 2026-12-17 6:21 am PST: read up to "2026-12-17 04:05 SLEEP (... wake timer set for 21:00)". Wide-network gate: chunks -37, -39, -40 DONE; chunk -38 FAILED at 7:31 pm after playing all 40 games (the result file could not be published: the runner's pull of trinity-results got "Connection was reset"); published 360 games +5.8 +/- 17.7, with -38's games from its log 400 games about +7.8 +/- 16.6 (gate +5). Not re-queued by the check-in (network fault, not a script fault): the Session decides whether -38 counts from its log. 4-core measurement: jobs -52 and -53 DONE (40 games, W 8 / L 3 / D 29, 0 crashes, 0 time losses); both say Prune could not be asked about a Threads option. No GitHub result in the last 24 hours. No approval pending (ed94153a8e). Queue: six 4-core jobs and one 1-thread run of main still queued; nothing added.
 - 2026-12-17 7:20 am PST (pace routine, Session): the runner's log ends at "2026-12-17 04:05 SLEEP (... wake timer set for 21:00)". QUEUED 2026-12-17-01 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256) and 2026-12-17-02 (the same with -Ref net-wide-main): the first same-night pair of the wide network's step 2 (Changes, net-wide-main: forecast and rules logged first). They stand ahead of the six remaining 4-thread jobs (2026-12-15-54, -55, -57 to -60). TAKEN OUT: 2026-12-15-56 (a 1-thread reference run of main; not started): the pair's run of main is that reference. The approved version ed94153a8e has every parameter used. Timing: a run of this kind took 271 minutes on 15 December, so the runner allows 303 minutes for each; both fit in one night only if the first starts by about 9:20 pm (9 pm by itself, or earlier after Trinity Away). If only one fits, tomorrow's routine sets the queue so that the next night still plays a full pair.
+- 2026-12-17 7:26 am PST (Session): scripts/calibrate.ps1 changed on main (the question to an engine about its Threads option now waits for the answer before saying quit; 4-core results list what the match program reports about missing options). NOT ON THE PC until Ayman approves (Approve-Scripts; Decisions needed, 17 December); until the log shows a newer approved commit than ed94153a8e the jobs run the version of 15 December, which has every parameter the queue uses.
 
 ## Lessons so far
 
@@ -4282,6 +4283,22 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-17, 7:26 am (Session): may the runner use the corrected
+  scripts/calibrate.ps1 (one Approve-Scripts)? One file changed since
+  the approval of 15 December, nothing else. Why: both 4-core results
+  so far say "Prune could not be asked whether it has a Threads
+  option". The script asked each engine and told it to quit in the
+  same breath, then waited for it to leave; Prune is slow to leave,
+  so the wait ran out. Now it waits for the engine's answer and only
+  then tells it to quit, and a 4-core result also lists any engine
+  that the match program itself reports as lacking an option.
+  Nothing in a normal run changes (tried here: the old question
+  fails on a stand-in engine that is slow to quit, the new one gets
+  its answer in 3 seconds; a normal run prints what it printed
+  before). What Approve-Scripts will show: one file,
+  scripts/calibrate.ps1. Without the approval the jobs go on as they
+  are and the 4-core results keep that open note about Prune. Best
+  done today before 9 pm, while no job is running.
 
 - THE LINE BELOW IS ANSWERED: YES (Ayman, 15 December, about 1:10 pm:
   "Test wide network"). Built and queued the same afternoon (Changes,
