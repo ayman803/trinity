@@ -4370,6 +4370,11 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- NOTE ON THE LINE BELOW (Ayman, 18 December, 9:25 am, the button "Will
+  do at 3"): he will run Approve-Scripts when he is back at the PC at
+  about 3 pm. This morning's attempt stopped at the window's question
+  (Runner check-ins, 7:57 am). Still open until the log names a newer
+  approved commit than 9498fa2e6e.
 - 2026-12-18, 7:19 am (Session): may the runner use scripts/calibrate.ps1
   with the processor-use check (one Approve-Scripts)? One file
   changed since yesterday's approval, nothing else. Why: the referee
