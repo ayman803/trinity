@@ -29,3 +29,7 @@ game she drew (ccrl/2026-12-06-tournament.md).
   (1 s a move): level to move 35; Veloce's 35...Bh6 (+0.95), 46...Bb6
   (+1.09) and 47...c5 (+2.08) gave it to her; she converted (worst slip
   53.Kd1, 0.53 at +4.7). Printed ahead +4.78 vs referee +2.26 (39 moves).
+
+## Her first 15 games (fetched 18 December 7:15 am)
+Results: 1 Veloce W 1-0; 12 SparkFish draw; 19 NARC Singularity draw; 26 Thrawn draw; 33 Cadence draw; 42 Eeternal RS (B) draw; 51 Bitfox (B) 1-0 for her; 60 EveAnn (B) draw; 71 aqueval (B) 1-0 for her; 80 Mittens (B) draw; 89 Ruthorin (B) draw; 98 GOOB (B) draw; 105 Mythos (W) WIN; 112 Lucerna 2.0-dev draw; 119 Scazzatron draw. 15 games, 4 wins, 11 draws, 0 losses, 9.5/15. Site table: Ruthorin 10.5; Thrawn 10; NARC, GOOB, Trinity 9.5; SparkFish 8.5; Scazzatron 8.
+- 105 Mythos (referee 1 s): the book left her about +0.6; Mythos' 15...Na5 (0.51) gave her +1.25; she converted (two small slips, 31.Nh2 0.30 and 32.Qe2 0.36, at +1.9). Printed ahead +2.87 vs referee +1.53 (40 moves).

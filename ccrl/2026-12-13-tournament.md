@@ -202,3 +202,14 @@ Standings at 6:45 am (Ayman's paste): FunComp 19.5/32; Mythos 18/31; Trinity 17.
 - 201 Scazzatron - Trinity (fetched 1:55 pm, 17 December): draw, 94 moves (two rooks against queen at the end). Referee (1 s): she was slightly worse most of the game (worst -0.51 after 37...Rg8, best +0.05), no move of hers lost 0.30; printed when behind -0.51 vs referee -0.38 (26 moves), close. Site table (1:45 pm, before this result): FunComp 21/34; Mythos 19/33; Trinity 18.5/33; Kestrel 18.5/33; with this draw Trinity 19/34.
 - Game 140 (Trinity - FunComp, 1-0 in 17) is NOT counted by the site's result table (ccrl.live/16065/result-table, 2:05 pm, 17 December: Trinity's row against FunComp reads ===., three draws; FunComp's against her the same). The game stopped at move 18 with FunComp to have moved long before (its clock 5:51, hers 9:57); most likely voided like game 20 and to be replayed. Her counted record: 34 games, 4 wins, 30 draws, 0 losses, 19/34 (includes game 201). This explains the 34-against-33 difference noted at 12:15 pm.
 - 206 FunComp - Trinity (fetched 4:30 pm, 17 December): draw, 36 moves; probably the replay of the voided game 140 (her fourth counted game against FunComp). Referee (1 s): level throughout (her range -0.30 to +0.08), no move of hers lost 0.30. Site table at 4:27 pm: FunComp 21.5/35; Mythos 20/35; Trinity 19.5/35 (3rd; 4 wins, 31 draws, 0 losses); Kestrel 19/34; GOOB 18.5/35.
+
+## Games 211-232 (18 December; fetched from ccrl.live; referee 1 s a move, her view)
+Site result table at 7:15 am: FunComp 23.5/39; GOOB 22/39; Trinity 22/39 (tied 2nd: 5 counted wins, 34 draws, 0 losses); Mythos 21.5/39; Kestrel 21/39; SimpleChess 20/39.
+| game | opponent | her colour | result | her best | her worst | her moves losing >= 0.30 |
+|---|---|---|---|---|---|---|
+| 211 | Cadence | B | draw (63) | +0.22 | -0.27 | none |
+| 218 | SimpleChess | W | draw (83) | +0.50 | -0.06 | none |
+| 225 | Erebus | W | WIN (32) | +3.99 | +0.75 | 19.Bd2 (0.42, at +1.3) |
+| 232 | Ember | W | draw (77) | +0.76 | -0.18 | none |
+- 225: the book left her about +0.8; she pressed from there (+1.3 by move 19); Erebus' 29...Qf5, 31...Be6 and 32...Qd5 (0.4 to 0.6 each) finished it.
+- Printed ahead: 225 +3.40 vs +1.66; 232 +1.11 vs +0.48.
