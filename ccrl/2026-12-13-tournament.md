@@ -214,3 +214,5 @@ Site result table at 7:15 am: FunComp 23.5/39; GOOB 22/39; Trinity 22/39 (tied 2
 - 225: the book left her about +0.8; she pressed from there (+1.3 by move 19); Erebus' 29...Qf5, 31...Be6 and 32...Qd5 (0.4 to 0.6 each) finished it.
 - Printed ahead: 225 +3.40 vs +1.66; 232 +1.11 vs +0.48.
 - 239 Trinity - Mittens (Ayman's file, 9:43 am, 18 December): WIN, 72 moves. Referee (1 s): level to move 53 (Mittens' 34...Rc2+ gave +0.9 but it was back to +0.1 by move 54); Mittens' 54...Kg7 (1.41; 54...Kf7) decided it; she converted (slips 59.Nd6+ 0.47 and 62.Kc4 0.96, both at +2.6 or more). Printed ahead +4.45 vs referee +1.92 (38 moves). Site table at 9:43 am: FunComp 23.5/39; Trinity 23/40 (2nd: 6 counted wins, 34 draws, 0 losses); GOOB 22/39; Mythos, Kestrel 21.5/40.
+
+- 246 Trinity - GOOB, draw (Ayman, 18 December 2:06 pm). Rook ending, 4 pawns each, both engines 0.00 after 32.Ra6. Trinity 23.5/41 by our count; 3 games left. Game file not yet saved.
