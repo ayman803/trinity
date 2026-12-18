@@ -3009,6 +3009,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-17 4:53 pm PST (Session; Ayman: "trinity away now" at about 4:45 pm): APPROVAL CONFIRMED by the log (rule 10) and the pair is under way: "2026-12-17 16:52 STARTED 2026-12-17-02: scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 9498fa2e6e)". If the PC is left alone: the wide build until about 9:20 pm, then main (2026-12-17-04) until about 1:45 am, both under 9498fa2e6e, then one 4-thread job (2026-12-15-54), the first with the corrected Threads question. Nothing is read before four pairs.
 - 2026-12-18 6:21 am PST: read up to "2026-12-18 04:10 SLEEP (... wake timer set for 21:00)". Wide network step 2, pair 1, the same evening and night: wide build (2026-12-17-02, restarted 4:52 pm) DONE 8:27 pm, about 3560; main (2026-12-17-04) DONE 0:58 am, about 3531 (its lowest of eleven runs at 40/300); pair gap +29 +/- about 28 (forecast for the eight pairs about +3; one pair decides nothing). Then 4-core job 3 (2026-12-15-54) DONE 4:10 am: 20 games W 6 / L 1 / D 13, 0 crashes; with the corrected script the match program now reports options per engine (akimbo and Hobbes have no SyzygyPath option; no engine lacked Threads). 4-core so far 60 games, W 14 / L 4 / D 42. 0 games lost on time overnight. Referee inbox item dropped. No GitHub result. No approval pending (9498fa2e6e). Queue: five 4-core jobs and the wide build's next run (2026-12-17-03) are queued; main's half of pair 2 is the pace routine's to queue. Friday rule: this week's 10+0.1 pair ran on Monday (14 December), so none is queued. Round status: no sign of drift (pair 1 of 8 in, 4-core 3 of 8 jobs).
 - 2026-12-18 7:15 am PST (pace routine, Session): the log ends at "2026-12-18 04:10 SLEEP (... wake timer set for 21:00)". QUEUED 2026-12-18-01 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256), placed ahead of 2026-12-17-03 (the same with -Ref net-wide-main): pair 2 of the wide network's step 2, main first this time. The five remaining 4-thread jobs (2026-12-15-55, -57 to -60) follow. Pushed at 7:15 am, before anything can start (rule 14: nothing from 6:55 to 7:30). The approved version 9498fa2e6e has every parameter used.
+- 2026-12-18 7:19 am PST (Session): scripts/calibrate.ps1 changed on main: 4-thread runs measure, before each match, how many processor cores each engine keeps busy when started alone on its threads, and print it in the result. Tried here: Trinity 0.99, 1.99 and 3.88 cores for 1, 2 and 4 threads; a 2-thread practice run prints the line for both engines; a normal run prints what it printed before. NOT ON THE PC until Ayman approves (Decisions needed, 18 December); until then jobs run the version approved yesterday (9498fa2e6e).
 
 ## Lessons so far
 
@@ -4368,6 +4369,21 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-18, 7:19 am (Session): may the runner use scripts/calibrate.ps1
+  with the processor-use check (one Approve-Scripts)? One file
+  changed since yesterday's approval, nothing else. Why: the referee
+  (verdict of 17 December) asks that somebody sees Prune really use
+  4 cores before the remaining 4-core jobs count; Prune says it has a
+  Threads option, which is not the same thing. What the script now
+  does in a 4-core run only: before each match it starts the engine
+  alone on its threads, lets it think for 4 seconds and writes into
+  the result how many processor cores it kept busy (tried here on
+  Trinity: 1.0, 2.0 and 3.9 for 1, 2 and 4 threads). A normal run
+  prints what it printed before. What Approve-Scripts will show: one
+  file, scripts/calibrate.ps1. Best done when Ayman is next at the
+  PC anyway, just before he clicks Trinity Away for the evening.
+  Without it the 4-core jobs go on as they are and Prune's threads
+  stay unseen.
 - THE APPROVAL BELOW IS CONFIRMED BY THE LOG (17 December, 4:52 pm:
   a STARTED line names approved commit 9498fa2e6e). Nothing is open
   with Ayman.

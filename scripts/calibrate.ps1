@@ -101,6 +101,76 @@ function Test-EngineOption([string]$Exe, [string]$OptionName) {
     }
 }
 
+# How many processor cores an engine keeps busy when it is told to use
+# $ThreadCount threads: the engine is started alone, thinks from the start
+# position for 4 seconds, and the processor time it used in that time is
+# divided by the time that passed. About 4 for an engine that really
+# searches on 4 threads, about 1 for one that ignores the option. $null
+# if it could not be measured. Used for threaded runs only (referee's
+# verdict of 17 December 2026: see an engine use its threads, do not
+# take the option's name for it).
+function Measure-EngineCores([string]$Exe, [int]$ThreadCount) {
+    $proc = $null
+    try {
+        $psi = New-Object Diagnostics.ProcessStartInfo
+        $psi.FileName = $Exe
+        $psi.WorkingDirectory = (Split-Path $Exe -Parent)
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardInput = $true
+        $psi.RedirectStandardOutput = $true
+        $psi.CreateNoWindow = $true
+        $proc = [Diagnostics.Process]::Start($psi)
+        # One read is kept open at a time; a read that ran out of time is
+        # asked again for the same line, never started twice.
+        $state = @{ Pending = $null }
+        $waitFor = {
+            param([string]$Pattern, [int]$Seconds)
+            $deadline = [DateTime]::UtcNow.AddSeconds($Seconds)
+            while ($true) {
+                $left = [int]($deadline - [DateTime]::UtcNow).TotalMilliseconds
+                if ($left -le 0) { return $false }
+                if ($null -eq $state.Pending) { $state.Pending = $proc.StandardOutput.ReadLineAsync() }
+                if (-not $state.Pending.Wait($left)) { return $false }
+                $line = $state.Pending.Result
+                $state.Pending = $null
+                if ($null -eq $line) { return $false }
+                if ($line -match $Pattern) { return $true }
+            }
+        }
+        $send = { param([string]$Text) $proc.StandardInput.WriteLine($Text); $proc.StandardInput.Flush() }
+        & $send "uci"
+        if (-not (& $waitFor '^\s*uciok\b' 15)) { throw "no uciok" }
+        & $send "setoption name Threads value $ThreadCount"
+        & $send "setoption name Hash value 64"
+        & $send "isready"
+        if (-not (& $waitFor '^\s*readyok\b' 30)) { throw "no readyok" }
+        & $send "ucinewgame"
+        & $send "position startpos"
+        & $send "isready"
+        if (-not (& $waitFor '^\s*readyok\b' 30)) { throw "no readyok" }
+        $proc.Refresh()
+        $cpuBefore = $proc.TotalProcessorTime
+        $clock = [Diagnostics.Stopwatch]::StartNew()
+        & $send "go movetime 4000"
+        if (-not (& $waitFor '^\s*bestmove\b' 20)) { throw "no bestmove" }
+        $clock.Stop()
+        $proc.Refresh()
+        $cpuUsed = ($proc.TotalProcessorTime - $cpuBefore).TotalSeconds
+        try { & $send "quit"; $proc.StandardInput.Close() } catch { }
+        try { if (-not $proc.WaitForExit(3000)) { $proc.Kill() } } catch { }
+        if ($clock.Elapsed.TotalSeconds -lt 1) { return $null }
+        $coresBusy = [double]($cpuUsed / $clock.Elapsed.TotalSeconds)
+        # A thinking engine keeps at least one core busy. Far less means the
+        # program started here only launched the engine (a wrapper), so
+        # nothing was measured.
+        if ($coresBusy -lt 0.5) { return $null }
+        return $coresBusy
+    } catch {
+        if ($proc) { try { $proc.Kill() } catch { } }
+        return $null
+    }
+}
+
 function Build-Opponent($Opp) {
     $dir = Join-Path $script:Work "opponents"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -266,6 +336,12 @@ try {
     $started = Get-Date
 
     $lines = @()
+    if ($threaded -and $Threads -gt 1) {
+        $busy = Measure-EngineCores $trinity $Threads
+        $lines += if ($null -eq $busy) { "Processor use: Trinity could not be measured" } else {
+            "Processor use: Trinity kept $($busy.ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)) cores busy when started alone with Threads=$Threads"
+        }
+    }
     $pgnFiles = @()
     $sumW = 0.0; $sumWR = 0.0
     foreach ($pair in $built) {
@@ -276,6 +352,7 @@ try {
         $pgnFiles += , @($o.Name, $pgn)
             # RawScore: since 10 December 2026 Trinity shows a corrected (lower) score in endings by default; our own matches ask for the score she plays by, so games are stopped as they always were and the game files keep that number. A version without the option only prints a warning.
         $oppNote = ""
+        $coresNote = ""
         if ($threaded) {
             # An opponent that has no Threads option plays on one thread; say so.
             $oppThreadsHere = $OppThreads
@@ -290,6 +367,13 @@ try {
                 }
             }
             if ($oppThreadsHere -gt 1 -or $OppThreads -eq 1) { $oppEngine += "option.Threads=$oppThreadsHere" }
+            $coresNote = ""
+            if ($oppThreadsHere -gt 1) {
+                $busy = Measure-EngineCores $oppExe $oppThreadsHere
+                $coresNote = if ($null -eq $busy) { "Processor use: $($o.Name) could not be measured" } else {
+                    "Processor use: $($o.Name) kept $($busy.ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)) cores busy when started alone with Threads=$oppThreadsHere"
+                }
+            }
             $oppEngine += "option.Hash=$($Hash * $oppThreadsHere)"
             $fcHead = @(
                 "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true", "option.Threads=$Threads", "option.Hash=$($Hash * $Threads)"
@@ -344,6 +428,7 @@ try {
                 if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
                 if ($oppNote) { $lines += "   NOTE: $oppNote" }
                 if ($matchNote) { $lines += "   $matchNote" }
+                if ($coresNote) { $lines += "   $coresNote" }
                 continue
             }
             $est = $o.Rating + $diff
@@ -366,6 +451,7 @@ try {
         }
         if ($oppNote) { $lines += "   NOTE: $oppNote" }
         if ($matchNote) { $lines += "   $matchNote" }
+        if ($coresNote) { $lines += "   $coresNote" }
         # fastchess lists each player's own timeouts at the end of the match.
         if ($text -match "Player: Trinity\s+Timeouts: (\d+)" -and [int]$Matches[1] -gt 0) {
             $lines += "   ...of which Trinity lost on time: $($Matches[1])"
