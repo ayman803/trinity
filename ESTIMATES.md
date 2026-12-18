@@ -873,6 +873,13 @@ network, and the second week merged nothing):
   JOBS TOGETHER, 60 games: W 14 / L 4 / D 42 (58.3%): akimbo W 3 /
   L 0 / D 9, Patricia 6 / 0 / 6, Bread 4 / 0 / 8, Prune 1 / 1 / 10,
   Hobbes 0 / 3 / 9. Not read before 160 games.
+  JOBS 4 AND 5 (2026-12-15-55 and -57, 18 December, 7:57 am to 1:24
+  pm, PC idle, Trinity Away; still without the processor-use check):
+  W 4 / L 0 / D 16 and W 3 / L 0 / D 17. FIVE JOBS TOGETHER, 100
+  games: W 21 / L 4 / D 75 (58.5%): akimbo W 3 / L 0 / D 17, Patricia
+  9 / 0 / 11, Bread 7 / 0 / 13, Prune 2 / 1 / 17, Hobbes 0 / 3 / 17;
+  0 crashes or hangs, 0 illegal moves, 0 games lost on time. Not read
+  before 160 games; three jobs remain (recorded 3:28 pm).
   PRUNE'S THREADS (Session, 18 December, 7:15 am). What is known: in job
   3 the script's question was answered by all five engines; none was
   reported without a Threads option, by the script or by the match
@@ -3011,6 +3018,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-18 7:15 am PST (pace routine, Session): the log ends at "2026-12-18 04:10 SLEEP (... wake timer set for 21:00)". QUEUED 2026-12-18-01 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256), placed ahead of 2026-12-17-03 (the same with -Ref net-wide-main): pair 2 of the wide network's step 2, main first this time. The five remaining 4-thread jobs (2026-12-15-55, -57 to -60) follow. Pushed at 7:15 am, before anything can start (rule 14: nothing from 6:55 to 7:30). The approved version 9498fa2e6e has every parameter used.
 - 2026-12-18 7:19 am PST (Session): scripts/calibrate.ps1 changed on main: 4-thread runs measure, before each match, how many processor cores each engine keeps busy when started alone on its threads, and print it in the result. Tried here: Trinity 0.99, 1.99 and 3.88 cores for 1, 2 and 4 threads; a 2-thread practice run prints the line for both engines; a normal run prints what it printed before. NOT ON THE PC until Ayman approves (Decisions needed, 18 December); until then jobs run the version approved yesterday (9498fa2e6e).
 - 2026-12-18 7:57 am PST (Session; Ayman at about 7:45 am: a screenshot of Approve-Scripts waiting at its question, then "trinity away now .. work until 3pm"): QUEUE CHANGED at 7:46 am for a day away of about seven hours, too short for a pair: two 4-thread jobs first (2026-12-15-55, -57, about three hours each), then the pair (2026-12-18-01 main, 2026-12-17-03 wide build), then the last three 4-thread jobs. The log shows it: "2026-12-18 07:57 STARTED 2026-12-15-55: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4 -NoUpdate (approved commit 9498fa2e6e)". THE APPROVAL DID NOT GO THROUGH: the screenshot showed "Scripts changed since your last approval (9498fa2e6e -> 47dbe52c6e): scripts/calibrate.ps1 | 86 ..., 1 file changed, 86 insertions(+)", "Risky changes: none found", "Your last approval was 15 hour(s) ago ... Type AGAIN and press Enter", with nothing typed yet, and the job that started ten minutes later still names yesterday's commit. So today's two 4-thread jobs play without the processor-use check; they count as played, under the rule written this morning (an opponent later seen to keep fewer than 3 cores busy is left out of both sides in all jobs). Still open with Ayman (Decisions needed, 18 December): Approve-Scripts when he is back; after 12:35 pm the window asks for Y, not AGAIN. If he comes back at 3 pm the run of main that follows the two jobs is stopped a little way in and plays again in the evening with its partner.
+- 2026-12-18 3:28 pm PST (Session; Ayman at about 3:26 pm: "TAS done .. do your thing", TAS being Trinity Approve-Scripts): read up to "2026-12-18 15:23 DISTURBED (keyboard or mouse used; stopped, not counted, runs again later) 2026-12-18-01 after 119 min". Today by day, PC idle, both under approved commit 9498fa2e6e: 4-thread job 4 (2026-12-15-55) 7:57 to 10:35 am DONE, 20 games W 4 / L 0 / D 16; 4-thread job 5 (2026-12-15-57) 10:35 am to 1:24 pm DONE, 20 games W 3 / L 0 / D 17; 0 crashes or hangs, 0 illegal moves, no game lost on time in either. Then the pair's run of main (2026-12-18-01) started 1:24 pm and was stopped at 3:23 pm when Ayman came back, as expected; it plays again with its partner. THE APPROVAL IS TYPED (advisor's note of 3:24 pm, from Ayman's window: "9498fa2e6e -> 4bedb6afc8, scripts/calibrate.ps1 only, 86 insertions", "Risky changes: none found", Y, "Approved."). Checked here: 4bedb6afc8 is on main and differs from 9498fa2e6e under scripts/, tools/ and runner/jobs/ in that one file only; nothing under them has changed since. Counts by rule 10 when the next STARTED line names 4bedb6afc8. QUEUE, unchanged, right for the evening: 2026-12-18-01 (main), 2026-12-17-03 (wide build): pair 2; then the last three 4-thread jobs (2026-12-15-58, -59, -60), the first of them with the processor-use check. From Trinity Away, or from 9 pm.
 
 ## Lessons so far
 
@@ -4370,6 +4378,11 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE APPROVAL BELOW IS GIVEN (Ayman, 18 December, about 3:24 pm;
+  advisor's note of 3:24 pm and his message to the Session, "TAS
+  done"): 9498fa2e6e -> 4bedb6afc8, one file. It counts by rule 10
+  when the next STARTED line in the runner's log names 4bedb6afc8
+  (this evening's first job). Nothing else is open with Ayman.
 - NOTE ON THE LINE BELOW (Ayman, 18 December, 9:25 am, the button "Will
   do at 3"): he will run Approve-Scripts when he is back at the PC at
   about 3 pm. This morning's attempt stopped at the window's question
