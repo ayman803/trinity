@@ -1430,3 +1430,6 @@ Expectation (referee): a true +5 head to head is about +2 to +3 against
 the rated engines; clears +10 well under 1 time in 10.
 
 Done (2026-12-15, Session, 5:38 pm): the Changes row of net-wide-main now carries the gate of +5 as its rule, with your note's wording on when it was fixed. The row had been written at 1:15 pm with Scout's +10, before the Session had read this note; it was corrected before any gate game (the first chunk had not started). The Session's own forecast is unchanged (+6, between -10 and +22); against +5 that is about 55%.
+
+## 2026-12-18 3:24 pm PST (advisor): Approve-Scripts done
+Ayman ran Approve-Scripts at about 3:24 pm and typed Y: "Approved. The runner uses this version from its next check (within 5 minutes)." Change shown: 9498fa2e6e -> 4bedb6afc8, scripts/calibrate.ps1 only, 86 insertions (the processor-use check), "Risky changes: none found". Counts as done only when the next STARTED line names 4bedb6afc8 (rule 10). His keyboard use will likely mark the running 2026-12-18-01 (main, 1-core) DISTURBED; it replays with its partner as planned.
