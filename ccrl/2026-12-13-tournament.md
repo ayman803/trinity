@@ -220,4 +220,4 @@ Site result table at 7:15 am: FunComp 23.5/39; GOOB 22/39; Trinity 22/39 (tied 2
 ## Final (advisor, 19 December 7:55 am, from the game files 247-264; site table still cached at 245)
 - 252 Mythos - Trinity draw; 257 Kestrel - Trinity draw; 262 Farzin - Trinity draw.
 - Final by our count (site basis, game 140 not counted): FunComp 26/44; Trinity 25/44 and GOOB 25/44 (tied 2nd); Mythos 24.5; Kestrel 23.5. Tie-break not yet shown by the site.
-- Trinity: 44 games, 6 wins, 0 losses, 38 draws (56.8
+- Trinity: 44 games, 6 wins, 0 losses, 38 draws (56.8 percent). Unbeaten.
