@@ -2699,6 +2699,45 @@ small: it ends with KB16-Seed2 unless Seed2 passes against main.
 
 ## Calibrations
 
+CCRL, weekly check of 19 December (ccrl/2026-12-19.md; list of 18
+December; read by a separate session at 7:13 am, recorded by the pace
+routine at 7:27 am): "Trinity 1.0.0 64-bit" 3514 +/- 19 after 504 games
+(44 wins, 67 losses, 393 draws, 47.7%), rank 86-87 on the
+best-versions list (a week ago 3513 +/- 19, 492 games, rank 83): the
+rating has not moved in three weeks; the rank fell three places
+because entries above her changed. "Trinity 1.2.0 64-bit": 3505 +/- 55
+after 60 games (7 wins, 7 losses, 46 draws, 50.0%; average opponent 1
+below it), on the complete list only, no rank number; the
+best-versions list still shows 1.0.0, the higher of the two by 9.
+Rank 50: 3578 (Rebel 16.3 4CPU, alone; last week 3577); rank 45: 3584;
+rank 55: 3570; 14 of the 21 entries at ranks 40-60 are 4CPU entries.
+1.0.0 is 64 below rank 50, 1.2.0 73 below (+/- 55). Calibration
+opponents on this list: akimbo 3473, Patricia 3487, Bread 3519, Prune
+3543, Hobbes 3610 (the script has 3474, 3488, 3522, 3543, 3612:
+differences of 0 to 3, left as they are). 4CPU entries among them:
+Hobbes 4.0 3636 (+26 over its own 1-CPU entry); Patricia 5.1 and
+Prune 4.0.1 have none.
+GOAL TRACKING (rule 1), the same two readings as last week, further
+apart:
+(a) Our own estimate: 1.0.0's CCRL rating plus main's gap over 1.0.0
+at the slowest clock measured here. Main's twelve runs at 40/300 (160
+games each, 29 November to 18 December): mean 3560 (3531 to 3575);
+1.0.0's three: mean 3507; gap about +53. 3514 + 53 = about
+3567, which is 11 below rank 50.
+(b) CCRL's own number for 1.2.0: 3505 +/- 55 on 60 games, 9 BELOW
+1.0.0 (margin of that difference about 58) and 73 below rank 50.
+Skeptic: (b) is the one that counts, and it is no longer only a
+tournament of eleven engines: 26 opponents now. Our gap of about +53
+at home sits just outside what CCRL's 60 games allow (-9, 58 either
+way). The plain reading is that most of the gain measured at home has
+not shown on CCRL's list so far, and that the distance to rank 50 is
+nearer 64 to 73 than 11. Main is 1.2.0 plus three small December
+merges, so this holds for main too. The 4-core arithmetic is
+unchanged: 3514 + 44 = about 3558 against 3578. Nothing new to decide:
+the review (11 January, or when the round ends) is where this is
+weighed, and the lesson for a park note stands (home calibration
+overstated 1.2.0's gain).
+
 CCRL, weekly check of 12 December (ccrl/2026-12-12.md; list of 11
 December; read by a separate session at 7:13 am, recorded by the pace
 routine): "Trinity 1.0.0 64-bit" 3513 +/- 19 after 492 games (44 wins,
@@ -3085,6 +3124,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-19 6:21 am PST: read up to "2026-12-19 06:04 SLEEP (... wake timer set for 21:00)". Wide network step 2, pair 2: main (2026-12-18-01) DONE 9:11 pm, about 3558; wide build (2026-12-17-03) DONE 1:52 am, about 3573; pair gap +15 (pair 1 +29; mean of two +22; not read before four). 4-core job 6 (2026-12-15-58, 1:53 to 5:46 am) DONE: 20 games W 3 / L 1 / D 16; every engine kept 4.0 cores busy on Threads=4 (the new processor-use check; Prune answered too); so far 120 games of 160, W 24 / L 5 / D 91. 0 games lost on time, 0 crashes. Referee inbox item dropped. No GitHub result. No approval pending (4bedb6afc8). Queue: 4-core jobs -59 and -60 remain; pair 3 is the pace routine's to queue. Round status: pairs 2 of 8, 4-core 6 of 8; no sign of drift.
 - 2026-12-19 7:14 am PST (pace routine, Session): the log ends at "2026-12-19 06:04 SLEEP (... wake timer set for 21:00)". QUEUED at 7:11 am, before anything can start: 2026-12-19-01 (scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256) and 2026-12-19-02 (the same with -Ref main): pair 3 of the wide network's step 2, the wide build first this time; the last two 4-thread jobs (2026-12-15-59, -60) follow. The approved version 4bedb6afc8 has every parameter used. Timing: the runner allows 314 minutes for a run of this kind (the longest of the last three was 281) and 261 for a 4-thread job (233); from an evening Trinity Away at about 5 pm the pair and one 4-thread job fit; from 9 pm the pair's second run may not.
 - 2026-12-19 7:26 am PST (Session): scripts/calibrate.ps1 changed on main: in a 4-thread run a helper notes every 10 seconds the processor time of both engines' programs while the match plays, and the result prints it against each engine's own thinking time (from the game file). Tried here: 2.0 and 2.0 cores for Trinity and a copy on 2 threads each (176 and 178 seconds of thought); 1.9 and 1.0 with the copy on 1 thread; a normal run prints what it printed before and starts no helper. NOT ON THE PC until Ayman approves (Decisions needed, 19 December); until then jobs run the version approved yesterday (4bedb6afc8).
+- 2026-12-19 7:27 am PST (Session): weekly CCRL check done by its own read-only session (branch ccrl-check-20261219, one file); copied to main as ccrl/2026-12-19.md and recorded under Calibrations. 1.0.0: 3514 +/- 19, 504 games, rank 86-87; 1.2.0: 3505 +/- 55, 60 games; rank 50: 3578.
 
 ## Lessons so far
 
