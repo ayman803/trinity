@@ -307,6 +307,14 @@ def report(args):
         if r["ch"]:
             print("   game %-3s %-12s %s vs %-12s best %+6.2f  %s" % (r["game"], r["e"], r["col"], r["o"], min(r["best"], 9999) / 100,
                                                                  {1.0: "won", 0.5: "draw", 0.0: "lost"}[r["pts"]]))
+    # live games: either side at +1.00 or better at one position or more (the "quiet games" test of scout/2026-12-15-3.md)
+    live = lambda l: run_of(l, 1, 100, 1) or run_of(l, -1, 100, 1)
+    hers_l = [live(l) for g, l in use if "trinity" in (g["white"] + g["black"]).lower()]
+    rest_l = [live(l) for g, l in use if "trinity" not in (g["white"] + g["black"]).lower()]
+    if hers_l and rest_l:
+        print("\nlive games (either side at +1.00 or better): her games %d of %d (%.0f%%); games without her %d of %d (%.0f%%); Fisher, one side: %.4f (quiet if below 0.025)" % (
+            sum(hers_l), len(hers_l), 100 * sum(hers_l) / len(hers_l), sum(rest_l), len(rest_l), 100 * sum(rest_l) / len(rest_l),
+            lower_tail(sum(hers_l), len(hers_l), sum(hers_l) + sum(rest_l), len(hers_l) + len(rest_l))))
     no_tri = [g for g, l in use if "trinity" not in (g["white"] + g["black"]).lower()]
     d = sum(1 for g in no_tri if g["result"] == "1/2-1/2")
     print("draws in the games without her: %d of %d (%.0f%%)" % (d, len(no_tri), 100 * d / max(1, len(no_tri))))

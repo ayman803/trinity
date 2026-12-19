@@ -1,0 +1,203 @@
+264 games, 29633 positions scored; 3 of the games start from a set-up position (2, 24, 55)
+results: White wins 40, draws 208, Black wins 16, other 0
+
+A chance = the referee has the engine at +1.00 or better at one position or more (the test)
+engine        games points  chances for  won       chances agst  lost    for+agst
+GOOB             44   25.0  11 ( 25%)     8         4 (  9%)      2      15
+FunComp          44   26.0  10 ( 23%)     9         4 (  9%)      1      14
+Erebus           44   20.0   9 ( 20%)     3        11 ( 25%)      7      20
+Mythos           44   24.5   9 ( 20%)     8         4 (  9%)      3      13
+Scazzatron       44   22.0   9 ( 20%)     5         9 ( 20%)      5      18
+Kestrel          44   23.5   8 ( 18%)     4         4 (  9%)      1      12
+Trinity          44   25.0   8 ( 18%)     6         1 (  2%)      0       9
+SimpleChess      44   23.0   6 ( 14%)     4         6 ( 14%)      2      12
+Ember            44   18.5   5 ( 11%)     1         9 ( 20%)      8      14
+Farzin           44   21.5   5 ( 11%)     4         8 ( 18%)      5      13
+Cadence          44   19.0   3 (  7%)     3        10 ( 23%)      9      13
+Mittens          44   16.0   3 (  7%)     1        16 ( 36%)     13      19
+  at this bar: Trinity 8 of 44 games (18%), won 6 of them; against her 1 of 44; the other 11 engines 78 of 484 (16%), won 50 of them (64%)
+    Fisher, one side: 0.724  (gap if below 0.025). Her place by chance rate: 6 of 12 (level with 1 more); by chances for plus against: 12 of 12
+bar +0.70: Trinity 12 of 44 games (27%), won 6 of them; against her 6 of 44; the other 11 engines 122 of 484 (25%), won 50 of them (41%)
+    Fisher, one side: 0.692  (gap if below 0.025). Her place by chance rate: 5 of 12 (level with 2 more); by chances for plus against: 11 of 12
+bar +1.50: Trinity 6 of 44 games (14%), won 6 of them; against her 0 of 44; the other 11 engines 54 of 484 (11%), won 49 of them (91%)
+    Fisher, one side: 0.779  (gap if below 0.025). Her place by chance rate: 4 of 12; by chances for plus against: 11 of 12
+bar +1.00 at four positions in a row (a chance that lasts): Trinity 6 of 44 games (14%), won 6 of them; against her 0 of 44; the other 11 engines 62 of 484 (13%), won 50 of them (81%)
+    Fisher, one side: 0.667  (gap if below 0.025). Her place by chance rate: 5 of 12; by chances for plus against: 12 of 12
+bar +1.00, without the games that start from a set-up position: Trinity 8 of 44 games (18%), won 6 of them; against her 1 of 44; the other 11 engines 76 of 478 (16%), won 50 of them (66%)
+    Fisher, one side: 0.737  (gap if below 0.025). Her place by chance rate: 6 of 12 (level with 1 more); by chances for plus against: 12 of 12
+
+Trinity's own games (referee's best and worst for her, in pawns):
+  game 3   White vs Scazzatron   1/2-1/2 best +0.46  worst -0.05
+  game 8   White vs FunComp      1/2-1/2 best +0.57  worst +0.00
+  game 13  White vs Cadence      1/2-1/2 best +0.99  worst +0.00
+  game 27  Black vs Erebus       1/2-1/2 best +0.45  worst -0.03
+  game 29  Black vs SimpleChess  1/2-1/2 best +0.00  worst -0.64
+  game 34  Black vs Ember        1/2-1/2 best +0.04  worst -0.84
+  game 41  Black vs Mittens      1/2-1/2 best +0.47  worst -0.35
+  game 48  Black vs GOOB         1/2-1/2 best +0.00  worst -0.90
+  game 54  White vs Mythos       1/2-1/2 best +0.28  worst +0.00
+  game 59  White vs Kestrel      1/2-1/2 best +0.22  worst -0.07
+  game 64  White vs Farzin       1/2-1/2 best +0.04  worst -0.56
+  game 69  Black vs Scazzatron   1/2-1/2 best +0.69  worst -0.46
+  game 74  Black vs FunComp      1/2-1/2 best +0.34  worst -0.19
+  game 79  Black vs Cadence      1/2-1/2 best +0.23  worst -0.34
+  game 86  White vs SimpleChess  1/2-1/2 best +0.94  worst +0.00
+  game 93  White vs Erebus       1/2-1/2 best +0.43  worst -0.81
+  game 100 White vs Ember        1/2-1/2 best +0.62  worst +0.00
+  game 107 White vs Mittens      1-0     best +3.48  worst +0.12
+  game 114 White vs GOOB         1-0     best +2.79  worst +0.12
+  game 120 Black vs Mythos       1/2-1/2 best +0.14  worst -0.23
+  game 125 Black vs Kestrel      1/2-1/2 best +0.17  worst -0.21
+  game 130 Black vs Farzin       1/2-1/2 best +1.02  worst +0.00
+  game 135 White vs Scazzatron   1/2-1/2 best +0.64  worst +0.00
+  game 145 White vs Cadence      1/2-1/2 best +0.32  worst -0.06
+  game 152 Black vs SimpleChess  1/2-1/2 best +0.00  worst -1.06
+  game 159 Black vs Erebus       1/2-1/2 best +0.09  worst -0.92
+  game 166 Black vs Ember        0-1     best +3.77  worst -0.64
+  game 170 White vs FunComp      1/2-1/2 best +0.34  worst -0.03
+  game 173 Black vs Mittens      0-1     best +4.35  worst -0.25
+  game 180 Black vs GOOB         1/2-1/2 best +0.29  worst -0.12
+  game 186 White vs Mythos       1/2-1/2 best +0.30  worst -0.10
+  game 191 White vs Kestrel      1/2-1/2 best +1.14  worst +0.00
+  game 196 White vs Farzin       1/2-1/2 best +0.82  worst +0.00
+  game 201 Black vs Scazzatron   1/2-1/2 best +0.08  worst -0.51
+  game 206 Black vs FunComp      1/2-1/2 best +0.05  worst -0.34
+  game 211 Black vs Cadence      1/2-1/2 best +0.26  worst -0.28
+  game 218 White vs SimpleChess  1/2-1/2 best +0.54  worst -0.20
+  game 225 White vs Erebus       1-0     best +2.98  worst +0.69
+  game 232 White vs Ember        1/2-1/2 best +0.77  worst -0.10
+  game 239 White vs Mittens      1-0     best +3.54  worst -0.04
+  game 246 White vs GOOB         1/2-1/2 best +0.28  worst -0.07
+  game 252 Black vs Mythos       1/2-1/2 best +0.01  worst -0.75
+  game 257 Black vs Kestrel      1/2-1/2 best +0.25  worst -0.43
+  game 262 Black vs Farzin       1/2-1/2 best +0.05  worst -0.37
+median of the best score an engine reached in a game: Trinity +0.34 (44 games), the others +0.29 (484 engine-games)
+
+Not part of the test. Chances (+1.00) by colour, the other engines: White 57 of 242 games (24%); Black 21 of 242 games (9%)
+  game 3   White vs Scazzatron   the other engines with that colour against that opponent: 8 chances in 20 games; her best +0.46
+  game 8   White vs FunComp      the other engines with that colour against that opponent: 3 chances in 20 games; her best +0.57
+  game 13  White vs Cadence      the other engines with that colour against that opponent: 9 chances in 20 games; her best +0.99
+  game 27  Black vs Erebus       the other engines with that colour against that opponent: 4 chances in 20 games; her best +0.45
+  game 29  Black vs SimpleChess  the other engines with that colour against that opponent: 2 chances in 20 games; her best +0.00
+  game 34  Black vs Ember        the other engines with that colour against that opponent: 2 chances in 20 games; her best +0.04
+  game 41  Black vs Mittens      the other engines with that colour against that opponent: 5 chances in 20 games; her best +0.47
+  game 48  Black vs GOOB         the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.00
+  game 54  White vs Mythos       the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.28
+  game 59  White vs Kestrel      the other engines with that colour against that opponent: 3 chances in 20 games; her best +0.22
+  game 64  White vs Farzin       the other engines with that colour against that opponent: 6 chances in 20 games; her best +0.04
+  game 69  Black vs Scazzatron   the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.69
+  game 74  Black vs FunComp      the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.34
+  game 79  Black vs Cadence      the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.23
+  game 86  White vs SimpleChess  the other engines with that colour against that opponent: 4 chances in 20 games; her best +0.94
+  game 93  White vs Erebus       the other engines with that colour against that opponent: 6 chances in 20 games; her best +0.43
+  game 100 White vs Ember        the other engines with that colour against that opponent: 6 chances in 20 games; her best +0.62
+  game 107 White vs Mittens      the other engines with that colour against that opponent: 8 chances in 20 games; her best +3.48
+  game 114 White vs GOOB         the other engines with that colour against that opponent: 2 chances in 20 games; her best +2.79
+  game 120 Black vs Mythos       the other engines with that colour against that opponent: 3 chances in 20 games; her best +0.14
+  game 125 Black vs Kestrel      the other engines with that colour against that opponent: 0 chances in 20 games; her best +0.17
+  game 130 Black vs Farzin       the other engines with that colour against that opponent: 1 chances in 20 games; her best +1.02
+  game 135 White vs Scazzatron   the other engines with that colour against that opponent: 8 chances in 20 games; her best +0.64
+  game 145 White vs Cadence      the other engines with that colour against that opponent: 9 chances in 20 games; her best +0.32
+  game 152 Black vs SimpleChess  the other engines with that colour against that opponent: 2 chances in 20 games; her best +0.00
+  game 159 Black vs Erebus       the other engines with that colour against that opponent: 4 chances in 20 games; her best +0.09
+  game 166 Black vs Ember        the other engines with that colour against that opponent: 2 chances in 20 games; her best +3.77
+  game 170 White vs FunComp      the other engines with that colour against that opponent: 3 chances in 20 games; her best +0.34
+  game 173 Black vs Mittens      the other engines with that colour against that opponent: 5 chances in 20 games; her best +4.35
+  game 180 Black vs GOOB         the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.29
+  game 186 White vs Mythos       the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.30
+  game 191 White vs Kestrel      the other engines with that colour against that opponent: 3 chances in 20 games; her best +1.14
+  game 196 White vs Farzin       the other engines with that colour against that opponent: 6 chances in 20 games; her best +0.82
+  game 201 Black vs Scazzatron   the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.08
+  game 206 Black vs FunComp      the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.05
+  game 211 Black vs Cadence      the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.26
+  game 218 White vs SimpleChess  the other engines with that colour against that opponent: 4 chances in 20 games; her best +0.54
+  game 225 White vs Erebus       the other engines with that colour against that opponent: 6 chances in 20 games; her best +2.98
+  game 232 White vs Ember        the other engines with that colour against that opponent: 6 chances in 20 games; her best +0.77
+  game 239 White vs Mittens      the other engines with that colour against that opponent: 8 chances in 20 games; her best +3.54
+  game 246 White vs GOOB         the other engines with that colour against that opponent: 2 chances in 20 games; her best +0.28
+  game 252 Black vs Mythos       the other engines with that colour against that opponent: 3 chances in 20 games; her best +0.01
+  game 257 Black vs Kestrel      the other engines with that colour against that opponent: 0 chances in 20 games; her best +0.25
+  game 262 Black vs Farzin       the other engines with that colour against that opponent: 1 chances in 20 games; her best +0.05
+an average engine with her opponents and colours: 7.7 chances in 44 games; none at all: probability 0.00 (she: 8)
+the other engines' chances, game by game:
+   game 1   FunComp      White vs Cadence      best  +2.46  won
+   game 2   GOOB         White vs Mittens      best  +1.20  draw
+   game 4   Mythos       White vs Ember        best  +3.31  won
+   game 6   Kestrel      White vs Erebus       best  +1.06  draw
+   game 7   GOOB         White vs Cadence      best  +3.14  won
+   game 17  Erebus       White vs Scazzatron   best  +4.25  won
+   game 22  Erebus       White vs FunComp      best  +1.51  draw
+   game 24  Ember        White vs Scazzatron   best  +1.28  draw
+   game 25  SimpleChess  White vs Cadence      best  +7.35  won
+   game 28  Farzin       White vs GOOB         best  +2.80  won
+   game 29  FunComp      Black vs Ember        best  +4.86  won
+   game 31  Kestrel      White vs Cadence      best  +3.93  won
+   game 43  Farzin       White vs Cadence      best  +3.62  won
+   game 45  Scazzatron   White vs Kestrel      best  +1.25  draw
+   game 50  Scazzatron   White vs Farzin       best  +3.83  won
+   game 51  Mittens      White vs Erebus       best  +1.02  draw
+   game 56  Mittens      White vs Ember        best  +4.59  won
+   game 57  FunComp      White vs Farzin       best  +4.20  won
+   game 58  GOOB         White vs Erebus       best  +1.37  draw
+   game 63  GOOB         White vs Ember        best  +1.07  draw
+   game 65  Mythos       White vs Erebus       best  +1.75  won
+   game 68  GOOB         Black vs Mittens      best  +4.66  won
+   game 74  Mittens      White vs SimpleChess  best  +1.56  draw
+   game 75  Mythos       Black vs Mittens      best  +4.27  won
+   game 76  Scazzatron   White vs SimpleChess  best  +1.25  draw
+   game 77  Ember        White vs Kestrel      best  +1.18  draw
+   game 83  Scazzatron   White vs Erebus       best  +5.35  won
+   game 87  Kestrel      Black vs GOOB         best  +1.00  draw
+   game 102 FunComp      White vs Mittens      best  +2.14  won
+   game 104 Kestrel      White vs Farzin       best  +3.94  won
+   game 105 Ember        Black vs SimpleChess  best  +1.81  draw
+   game 110 Ember        Black vs Erebus       best  +3.22  won
+   game 112 SimpleChess  White vs Mittens      best  +5.31  won
+   game 113 FunComp      Black vs Mythos       best  +2.81  won
+   game 116 Farzin       White vs Scazzatron   best  +1.05  draw
+   game 117 Erebus       White vs Mittens      best  +1.05  draw
+   game 124 Erebus       White vs GOOB         best  +1.10  draw
+   game 128 FunComp      Black vs Scazzatron   best  +3.32  won
+   game 131 Mythos       Black vs Erebus       best  +5.13  won
+   game 132 Kestrel      White vs SimpleChess  best  +4.26  won
+   game 136 Mythos       White vs Ember        best  +3.07  won
+   game 141 Mythos       White vs Mittens      best  +4.19  won
+   game 144 Erebus       White vs Farzin       best  +2.82  draw
+   game 147 FunComp      Black vs SimpleChess  best  +1.06  draw
+   game 148 Kestrel      White vs Mittens      best  +4.80  won
+   game 152 SimpleChess  White vs Trinity      best  +1.06  draw
+   game 156 Ember        White vs Scazzatron   best  +1.75  draw
+   game 157 SimpleChess  White vs Cadence      best  +4.60  won
+   game 164 Erebus       White vs SimpleChess  best  +1.32  won
+   game 169 Erebus       White vs Cadence      best  +1.20  draw
+   game 175 Farzin       White vs Cadence      best  +3.77  won
+   game 187 Scazzatron   White vs Cadence      best  +4.89  won
+   game 189 FunComp      White vs Farzin       best  +2.99  won
+   game 193 Cadence      Black vs Mittens      best  +4.33  won
+   game 194 FunComp      White vs Scazzatron   best  +3.87  won
+   game 195 GOOB         White vs Ember        best  +3.41  won
+   game 197 Erebus       Black vs Mythos       best  +1.06  draw
+   game 204 Kestrel      Black vs Erebus       best  +1.05  draw
+   game 205 GOOB         Black vs Cadence      best  +4.79  won
+   game 212 GOOB         White vs Mythos       best  +2.49  won
+   game 213 SimpleChess  Black vs FunComp      best  +1.06  draw
+   game 215 Scazzatron   White vs Erebus       best  +3.87  won
+   game 219 GOOB         White vs Kestrel      best  +6.06  won
+   game 221 Farzin       Black vs Mittens      best  +4.73  won
+   game 228 Scazzatron   Black vs Mittens      best  +1.14  draw
+   game 231 Mythos       White vs Farzin       best  +1.06  draw
+   game 233 GOOB         White vs Scazzatron   best  +4.05  won
+   game 238 Scazzatron   Black vs Mythos       best  +3.64  won
+   game 243 Kestrel      White vs Scazzatron   best  +1.44  draw
+   game 244 SimpleChess  White vs Mittens      best  +6.23  won
+   game 245 Mythos       White vs FunComp      best  +3.25  won
+   game 247 Cadence      White vs Ember        best  +3.15  won
+   game 249 Erebus       White vs Mittens      best  +4.14  won
+   game 253 Cadence      White vs Scazzatron   best  +3.94  won
+   game 255 FunComp      Black vs Farzin       best  +2.29  won
+   game 260 Scazzatron   White vs FunComp      best  +1.41  draw
+   game 261 GOOB         Black vs Ember        best  +3.12  won
+   game 263 Mythos       Black vs Erebus       best  +2.05  won
+
+live games (either side at +1.00 or better): her games 9 of 44 (20%); games without her 77 of 220 (35%); Fisher, one side: 0.0412 (quiet if below 0.025)
+draws in the games without her: 170 of 220 (77%)
