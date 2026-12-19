@@ -171,6 +171,40 @@ function Measure-EngineCores([string]$Exe, [int]$ThreadCount) {
     }
 }
 
+# Seconds each player spent thinking in a game file, by name, summed over
+# all its games: the time the match program wrote after each move. Book
+# moves carry no time. Used with the processor time gathered during a
+# threaded match (see the sampler in the match loop).
+function Get-ThinkingSeconds([string]$PgnPath) {
+    $total = @{}
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $text = Get-Content -LiteralPath $PgnPath -Raw
+    foreach ($game in ([regex]::Split("$text", '(?m)^(?=\[Event )'))) {
+        if ($game -notmatch '\[White "([^"]*)"\]') { continue }
+        $white = $Matches[1]
+        if ($game -notmatch '\[Black "([^"]*)"\]') { continue }
+        $black = $Matches[1]
+        $body = (($game -split "\r?\n") | Where-Object { $_ -notmatch '^\s*\[' }) -join " "
+        $nextIsWhite = $true
+        $lastMover = ""
+        foreach ($m in [regex]::Matches($body, '\{[^}]*\}|\d+\.\.\.|\d+\.|[^\s{}]+')) {
+            $tok = $m.Value
+            if ($tok.StartsWith("{")) {
+                if ($lastMover -and $tok -match '/\d+\s+([0-9]+(?:\.[0-9]+)?)s') {
+                    $total[$lastMover] = [double]$total[$lastMover] + [double]::Parse($Matches[1], $inv)
+                }
+            } elseif ($tok -match '^\d+\.\.\.$') { $nextIsWhite = $false
+            } elseif ($tok -match '^\d+\.$') { $nextIsWhite = $true
+            } elseif ($tok -match '^(1-0|0-1|1/2-1/2|\*)$') { $lastMover = ""
+            } else {
+                $lastMover = if ($nextIsWhite) { $white } else { $black }
+                $nextIsWhite = -not $nextIsWhite
+            }
+        }
+    }
+    return $total
+}
+
 function Build-Opponent($Opp) {
     $dir = Join-Path $script:Work "opponents"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -397,12 +431,65 @@ try {
             "-pgnout", "file=$pgn"
         )
         Write-Step "Trinity vs $($o.Name) $($o.Version) (CCRL $($o.Rating))"
+        # Threaded runs: while the match plays, a helper notes every 10
+        # seconds how much processor time each engine's programs have used
+        # (referee, 18 December 2026: see the threads at work inside a
+        # match, not only when the engine is started alone).
+        $sampler = $null
+        $sampleFile = Join-Path $results "$name.cpu.txt"
+        if ($threaded) {
+            try {
+                $sampler = Start-Job -ArgumentList @(@($trinity, $oppExe), $sampleFile) -ScriptBlock {
+                    param($Paths, $OutFile)
+                    $names = @($Paths | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_); [IO.Path]::GetFileName($_) } | Select-Object -Unique)
+                    $inv = [Globalization.CultureInfo]::InvariantCulture
+                    $seen = @{}
+                    while ($true) {
+                        foreach ($p in @(Get-Process -Name $names -ErrorAction SilentlyContinue)) {
+                            try {
+                                $path = $p.Path
+                                if ($path -and ($Paths -contains $path)) {
+                                    $seen["$($p.Id) $($p.StartTime.Ticks)"] = "$path`t$($p.TotalProcessorTime.TotalSeconds.ToString($inv))"
+                                }
+                            } catch { }
+                        }
+                        try { Set-Content -LiteralPath $OutFile -Value @($seen.Values) -Encoding UTF8 } catch { }
+                        Start-Sleep -Seconds 10
+                    }
+                }
+            } catch { $sampler = $null }
+        }
         $old = $ErrorActionPreference
         $ErrorActionPreference = "Continue"
         try {
             & $fastchess @fcArgs | Tee-Object -FilePath $log
         } finally {
             $ErrorActionPreference = $old
+            if ($sampler) { try { Stop-Job $sampler; Remove-Job $sampler -Force } catch { } }
+        }
+        $inMatchNote = ""
+        if ($threaded) {
+            $inMatchNote = "Processor use in the match: could not be measured"
+            try {
+                if ($sampler -and (Test-Path -LiteralPath $sampleFile) -and (Test-Path $pgn)) {
+                    $inv2 = [Globalization.CultureInfo]::InvariantCulture
+                    $cpu = @{}
+                    foreach ($row in @(Get-Content -LiteralPath $sampleFile)) {
+                        $parts = "$row" -split "`t"
+                        if ($parts.Count -eq 2) { $cpu[$parts[0]] = [double]$cpu[$parts[0]] + [double]::Parse($parts[1], $inv2) }
+                    }
+                    $think = Get-ThinkingSeconds $pgn
+                    $bits = @()
+                    foreach ($who in @(@("Trinity", $trinity), @($o.Name, $oppExe))) {
+                        $thought = [double]$think[$who[0]]
+                        $used = [double]$cpu[$who[1]]
+                        if ($thought -ge 30 -and $used -gt 0) {
+                            $bits += "$($who[0]) kept $(($used / $thought).ToString('0.0', $inv2)) cores busy over $([Math]::Round($thought)) seconds of thought"
+                        }
+                    }
+                    if ($bits.Count -eq 2) { $inMatchNote = "Processor use in the match: $($bits -join '; ')" }
+                }
+            } catch { }
         }
 
         $text = Get-Content $log -Raw
@@ -429,6 +516,7 @@ try {
                 if ($oppNote) { $lines += "   NOTE: $oppNote" }
                 if ($matchNote) { $lines += "   $matchNote" }
                 if ($coresNote) { $lines += "   $coresNote" }
+                if ($inMatchNote) { $lines += "   $inMatchNote" }
                 continue
             }
             $est = $o.Rating + $diff
@@ -452,6 +540,7 @@ try {
         if ($oppNote) { $lines += "   NOTE: $oppNote" }
         if ($matchNote) { $lines += "   $matchNote" }
         if ($coresNote) { $lines += "   $coresNote" }
+        if ($inMatchNote) { $lines += "   $inMatchNote" }
         # fastchess lists each player's own timeouts at the end of the match.
         if ($text -match "Player: Trinity\s+Timeouts: (\d+)" -and [int]$Matches[1] -gt 0) {
             $lines += "   ...of which Trinity lost on time: $($Matches[1])"

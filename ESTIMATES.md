@@ -3084,6 +3084,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-18 4:55 pm PST (Session; Ayman at about 4:46 pm: "trinity away is free all night .. go"): APPROVAL CONFIRMED by the log (rule 10) and pair 2 is under way: "2026-12-18 16:55 STARTED 2026-12-18-01: scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 4bedb6afc8)". If the PC is left alone: main until about 9:25 pm, the wide build (2026-12-17-03) until about 1 am, both under 4bedb6afc8, then one 4-thread job (2026-12-15-58), the first with the processor-use check; a second 4-thread job does not fit before 6:55 am. Nothing is read before four pairs.
 - 2026-12-19 6:21 am PST: read up to "2026-12-19 06:04 SLEEP (... wake timer set for 21:00)". Wide network step 2, pair 2: main (2026-12-18-01) DONE 9:11 pm, about 3558; wide build (2026-12-17-03) DONE 1:52 am, about 3573; pair gap +15 (pair 1 +29; mean of two +22; not read before four). 4-core job 6 (2026-12-15-58, 1:53 to 5:46 am) DONE: 20 games W 3 / L 1 / D 16; every engine kept 4.0 cores busy on Threads=4 (the new processor-use check; Prune answered too); so far 120 games of 160, W 24 / L 5 / D 91. 0 games lost on time, 0 crashes. Referee inbox item dropped. No GitHub result. No approval pending (4bedb6afc8). Queue: 4-core jobs -59 and -60 remain; pair 3 is the pace routine's to queue. Round status: pairs 2 of 8, 4-core 6 of 8; no sign of drift.
 - 2026-12-19 7:14 am PST (pace routine, Session): the log ends at "2026-12-19 06:04 SLEEP (... wake timer set for 21:00)". QUEUED at 7:11 am, before anything can start: 2026-12-19-01 (scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256) and 2026-12-19-02 (the same with -Ref main): pair 3 of the wide network's step 2, the wide build first this time; the last two 4-thread jobs (2026-12-15-59, -60) follow. The approved version 4bedb6afc8 has every parameter used. Timing: the runner allows 314 minutes for a run of this kind (the longest of the last three was 281) and 261 for a 4-thread job (233); from an evening Trinity Away at about 5 pm the pair and one 4-thread job fit; from 9 pm the pair's second run may not.
+- 2026-12-19 7:26 am PST (Session): scripts/calibrate.ps1 changed on main: in a 4-thread run a helper notes every 10 seconds the processor time of both engines' programs while the match plays, and the result prints it against each engine's own thinking time (from the game file). Tried here: 2.0 and 2.0 cores for Trinity and a copy on 2 threads each (176 and 178 seconds of thought); 1.9 and 1.0 with the copy on 1 thread; a normal run prints what it printed before and starts no helper. NOT ON THE PC until Ayman approves (Decisions needed, 19 December); until then jobs run the version approved yesterday (4bedb6afc8).
 
 ## Lessons so far
 
@@ -4443,6 +4444,22 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-19, 7:26 am (Session): may the runner use scripts/calibrate.ps1
+  with the in-match processor reading (one Approve-Scripts)? One file
+  changed since yesterday's approval, nothing else. Why: last night's
+  check showed every engine keeping 4.0 cores busy when started alone
+  on 4 threads, Prune included. The referee (verdict of 18 December)
+  asks for the same reading inside a real match, since the match
+  program sets the option itself; it cannot be read by hand, because
+  touching the PC stops the job. What the script now does in a 4-core
+  run only: a helper notes every 10 seconds how much processor time
+  each engine has used, and the result gives it against the engine's
+  own thinking time. Tried here: 2.0 and 2.0 cores for two engines on
+  2 threads; 1.9 and 1.0 when one of them was put on 1 thread. A
+  normal run prints what it printed before. What Approve-Scripts
+  will show: one file, scripts/calibrate.ps1. Best done when Ayman
+  is at the PC anyway, before he clicks Trinity Away for the evening.
+  Without it the last two 4-core jobs play as they are.
 - THE APPROVAL BELOW IS CONFIRMED BY THE LOG (18 December, 4:55 pm:
   a STARTED line names approved commit 4bedb6afc8). Nothing is open
   with Ayman.
