@@ -265,5 +265,7 @@
 2026-12-18-01 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-17-03 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-15-58 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
+2026-12-19-01 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-19-02 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-15-59 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
 2026-12-15-60 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 2 -Hash 256 -Threads 4 -OppThreads 4
