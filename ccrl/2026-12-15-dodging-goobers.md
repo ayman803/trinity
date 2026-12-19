@@ -38,3 +38,5 @@ Results: 1 Veloce W 1-0; 12 SparkFish draw; 19 NARC Singularity draw; 26 Thrawn 
 - 19 December 7:55 am (advisor, from game files to 159): Trinity drew 133 SparkFish, 140 NARC, 147 Thrawn, 154 Cadence. 12/20, 4 wins, 0 losses, 16 draws. Approximate standings from the files (site table cached): Ruthorin 15/21, GOOB 13/20, Thrawn 13/20, NARC 12.5/20, Trinity 12/20.
 
 - 19 December 3:10 pm (advisor): 163 Trinity - EeternalRS draw (her printed +0.64 at move 33 fell to 0.00; opponent never above +0.07). Site table: Ruthorin 15.5/21, Thrawn and GOOB 13.5/21, NARC 13/21, SparkFish and Trinity 12.5/21 (Trinity 6th on tie-break; 4 wins, 0 losses, 17 draws). Games 164-171 posted, no Trinity game among them.
+
+- 172 Trinity vs Bitfox, draw (Ayman, 19 December 3:43 pm). Trinity 13/22 (4 wins, 0 losses, 18 draws). Game file not yet saved.
