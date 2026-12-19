@@ -1,0 +1,56 @@
+[Site "Dodging Goobers"]
+[Date "2026.12.19"]
+[White "NARC Singularity 6.1"]
+[Black "Trinity 1.2.0"]
+[Result "1/2-1/2"]
+
+1. e4 {(Book)} d5 {(Book)} 2. exd5 {(Book)} Qxd5 {(Book)}3. Nc3 {(Book)} Qd8
+{(Book)} 4. d4 {(Book)} c6 {(Book)} 5. Bc4 {(Book)} Bf5 {(Book)}6. g4 {(Book)}
+Bg6 {(Book)} 7. f4 {(Book)} e6 {(Book)} 8. Qe2 {(Book)} Be7 {(Book)}9. Nf3
+{(Nf3) 0.46/25 23} Nf6 {(Nf6) -0.80/25 30}10. Rg1 {(Rg1) 0.59/25 19} O-O {(O-O
+h4 Bb4 Bb3 c5 Be3 Qa5 O-O-O Bxc3 f5 exf5 h5 cxd4 Bf4 Bxb2+ Kxb2 Qc3+ Kb1 fxg4
+hxg6 Qxf3 gxf7+ Kh8 Qxf3 gxf3) -0.50/25 27}11. h4 {(h4) 0.49/25 32} Bb4 {(Bb4)
+-0.43/27 28}12. Bb3 {(Bb3) 0.42/25 17} c5 {(c5 Be3 Be4 dxc5 Nc6 Nd2 Nd4 Qc4 Bxc3
+Qxc3 Nf3+ Nxf3 Bxf3 g5 Ne4 Qc4 Qc7 Rf1 Bg2 O-O-O Bxf1 Qxe4 Bh3 Rd6 Bf5) -1.00/25
+24} 13. dxc5 {(dxc5) 0.04/26 51} h5 {(h5) -0.21/28 26}14. gxh5 {(gxh5) 0.53/28
+43} Bxh5 {(Bxh5 Bd2 Nc6 Qg2 g6 O-O-O Bxc5 Rgf1 Na5 Kb1 Nxb3 axb3 Qc7 Rde1 Rfd8
+Ne5 Bf8 f5 Rxd2 Qxd2 exf5 Nc4 Bg7 Qd6 Qxd6) -0.65/25 15}15. Bd2 {(Bd2 Nc6 Qg2 g6
+O-O-O Bxc5 Rgf1 Qc7 Rde1 Rad8 Ne5 Nd4 f5 exf5 Bg5 Be7 Kb1 Nxb3 axb3 Ne4 Nxe4
+fxe4 Bf4 Bd6 Rxe4) 0.43/29 21} Nc6 {(Nc6 Qg2 g6 O-O-O Bxc5 Rgf1 Qc7 Rde1 Na5 Ne5
+Nxb3+ axb3 Rac8 Kb1 Bd4 Rc1 a6 Ne2 Bxe2 Qxe2 Nh5 Rf3 Rfd8 c3 Bc5) -0.17/27 21}
+16. Qg2 {(Qg2) 0.20/28 20} g6 {(g6) -0.04/28 21}17. O-O-O {(O-O-O) 0.27/29 15}
+Bxc5 {(Bxc5) -0.67/26 17} 18. Rgf1 {(Rgf1) 0.25/29 18} Na5 {(Na5) -0.13/27 20}
+19. Rde1 {(Rde1 Qd6 Ng5 Qc6 Qxc6 Nxc6 Nce4 Be7 Bc3 Nd5 Bxd5 exd5 Nf6+ Bxf6 Bxf6
+Rfe8 Rg1 Rxe1+ Rxe1 Bg4 c3 a6 Kd2 Bf5 Nf3) 0.26/28 19} Qd6 {(Qd6) -0.86/27 18}
+20. Ng5 {(Ng5) 0.00/28 19} Nxb3+ {(Nxb3+) -0.64/30 21}21. axb3 {(axb3) 0.14/30
+15} Qc6 {(Qc6 Qxc6 bxc6 Nce4 Nxe4 Nxe4 Be7 Bc3 f6 Ng3 Kf7 f5 e5 fxg6+ Kxg6 Nxh5
+Kxh5 Bxe5 fxe5 Rxe5+ Kh6 Re6+ Kh5 Rxf8 Bxf8) -0.33/24 17}22. Qxc6 {(Qxc6 bxc6
+Nce4 Nxe4 Nxe4 Be7 Bc3 f6 f5 e5 fxg6 Bxg6 h5 Bxe4 Rxe4 Kh7 b4 a6 b3 Rac8 Bd2 Rg8
+Be3 Rg2 Rc4) 0.32/31 26} bxc6 {(bxc6) -0.35/30 12}23. Nce4 {(Nce4) 0.33/31 18}
+Nxe4 {(Nxe4) -0.58/30 21} 24. Nxe4 {(Nxe4) 0.26/32 18} Be7 {(Be7) -0.41/30 13}
+25. Bc3 {(Bc3 f6 f5 e5 fxg6 Bxg6 h5 Bh7 b4 Rad8 b3 Bxe4 Rxe4 Rf7 Bd2 Rh7 h6 Rd6
+Rg4+ Kf7 c3 Bf8 Rh4 Kg6 Kc2) 0.16/28 14} f6 {(f6) -0.33/28 12}26. f5 {(f5)
+0.18/29 28} e5 {(e5 Ng3 Rad8 Re4 Kf7 fxg6+ Kxg6 Nxh5 Kxh5 Bxe5 fxe5 Rxe5+ Kh6
+Re6+ Kh5 Rxf8 Bxf8 Rxc6 a5 Rf6 Bh6+ Kb1 Rf8 Ra6 Rf5) -0.57/27 20}27. fxg6
+{(fxg6) 0.26/28 26} Bxg6 {(Bxg6) -0.37/28 13}28. h5 {(h5) 0.24/28 14} Bh7 {(Bh7
+Nf2 Bf5 Nd3 Bxd3 cxd3 c5 Kd2 Rf7 Rg1+ Kf8 Ref1 Rd8 Rh1 Kg8 Ke3 Rg7 Ke4 Rg3 Rfg1
+Rxd3 Rxg3+ Rxg3 Kf5 Kf7) -0.40/28 34}29. Nf2 {(Nf2 Bf5 Ne4 Bxe4 Rxe4 Rad8 Ra4
+Rd7 Ra6 c5 Rc6 Kh7 Bd2 Rf7 c3 Kg8 Rf2 f5 Re6 Bd6 Rg2+ Rg7 Rxg7+ Kxg7 Bg5)
+0.16/28 39} Bf5 {(Bf5 Nd3 Bxd3 cxd3 c5 Kd2 Rad8 Ra1 Rd7 Ke3 Kf7 Bxe5 Rh8 Ra6
+Rxh5 Bxf6 Rh3+ Kd2 Rdxd3+ Kc2 Bxf6 Rfxf6+ Ke7 Rfc6 Rd7) -0.43/26 18}30. Nd3
+{(Nd3) 0.29/28 23} Bxd3 {(Bxd3) -0.27/28 19}31. cxd3 {(cxd3) 0.03/28 18} c5
+{(c5) -0.27/27 11} 32. Kd2 {(Kd2) 0.12/26 17} Rad8 {(Rad8) -0.28/26 18}33. Ra1
+{(Ra1) 0.16/26 15} Rd7 {(Rd7) -0.13/26 15}34. Ke2 {(Ke2) 0.06/25 22} Bd8 {(Bd8)
+-0.01/29 17} 35. Rg1+ {(Rg1+) 0.00/31 24} Kh7 {(Kh7) 0.01/30 11}36. Rg6 {(Rg6)
+0.00/33 19} Rg8 {(Rg8) -0.01/34 15}37. Rxg8 {(Rxg8 Kxg8 Rh1 Kg7 Ke3 Kf7 h6 Kg6
+Ke4 Bc7 Rf1 Bd8 Rh1) 0.00/33 12} Kxg8 {(Kxg8) -0.01/33 14}38. Rg1+ {(Rg1+)
+0.00/34 16} Kh7 {(Kh7) 0.00/33 12}39. Rg6 {(Rg6) 0.00/36 14} Rb7 {(Rb7) 0.00/36
+24}40. Ke3 {(Ke3 Rxb3 Ke4 a5 Kf5 a4 h6 Rb7 Bd2 Rxb2 Rg7+ Kh8 Bc1 Rf2+ Kg6 Rg2+
+Kf7 Rc2 Rg8+ Kh7 Rg7+ Kh8) 0.00/37 16} Rxb3 {(Rxb3) 0.00/35 13}41. Ke4 {(Ke4)
+0.00/37 12} Rb7 {(Rb7) 0.00/33 12}42. Kf5 {(Kf5 Rd7 Rg3 Rd6 Be1 Rd4 Bc3 Rd6)
+0.00/34 10} a5 {(a5) 0.01/33 15} 43. Ke6 {(Ke6) 0.00/36 14} a4 {(a4) 0.00/36 30}
+44. Bd2 {(Bd2) 0.00/37 13} Rxb2 {(Rxb2) 0.01/35 61}45. Rh6+ {(Rh6+) 0.00/44 13}
+Kg7 {(Kg7) 0.01/39 24} 46. Rg6+ {(Rg6+) 0.00/45 13} Kh8 {(Kh8) 0.01/41 13}47.
+Rh6+ {(Rh6+ Kg7 Rg6+ Kh8 Rh6+) 0.00/44 11} Kg8 {(Kg8 Rg6+ Kh7) 0.01/43 9}48.
+Rg6+ {(Rg6+) 0.00/45 12} Kh7 {(Kh7) -0.01/69 27}49. Rh6+ {(Rh6+) 0.00/46 15} Kg8
+{(Kg8) 0.01/124 4} 50. Rg6+ {(Rg6+) 0.00/50 12} Kh7 {(Kh7) 0.01/73 48} 1/2-1/2

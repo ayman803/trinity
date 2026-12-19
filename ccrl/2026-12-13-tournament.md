@@ -216,3 +216,8 @@ Site result table at 7:15 am: FunComp 23.5/39; GOOB 22/39; Trinity 22/39 (tied 2
 - 239 Trinity - Mittens (Ayman's file, 9:43 am, 18 December): WIN, 72 moves. Referee (1 s): level to move 53 (Mittens' 34...Rc2+ gave +0.9 but it was back to +0.1 by move 54); Mittens' 54...Kg7 (1.41; 54...Kf7) decided it; she converted (slips 59.Nd6+ 0.47 and 62.Kc4 0.96, both at +2.6 or more). Printed ahead +4.45 vs referee +1.92 (38 moves). Site table at 9:43 am: FunComp 23.5/39; Trinity 23/40 (2nd: 6 counted wins, 34 draws, 0 losses); GOOB 22/39; Mythos, Kestrel 21.5/40.
 
 - 246 Trinity - GOOB, draw (Ayman, 18 December 2:06 pm). Rook ending, 4 pawns each, both engines 0.00 after 32.Ra6. Trinity 23.5/41 by our count; 3 games left. Game file not yet saved.
+
+## Final (advisor, 19 December 7:55 am, from the game files 247-264; site table still cached at 245)
+- 252 Mythos - Trinity draw; 257 Kestrel - Trinity draw; 262 Farzin - Trinity draw.
+- Final by our count (site basis, game 140 not counted): FunComp 26/44; Trinity 25/44 and GOOB 25/44 (tied 2nd); Mythos 24.5; Kestrel 23.5. Tie-break not yet shown by the site.
+- Trinity: 44 games, 6 wins, 0 losses, 38 draws (56.8
