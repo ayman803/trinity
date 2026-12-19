@@ -3125,6 +3125,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-19 7:14 am PST (pace routine, Session): the log ends at "2026-12-19 06:04 SLEEP (... wake timer set for 21:00)". QUEUED at 7:11 am, before anything can start: 2026-12-19-01 (scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256) and 2026-12-19-02 (the same with -Ref main): pair 3 of the wide network's step 2, the wide build first this time; the last two 4-thread jobs (2026-12-15-59, -60) follow. The approved version 4bedb6afc8 has every parameter used. Timing: the runner allows 314 minutes for a run of this kind (the longest of the last three was 281) and 261 for a 4-thread job (233); from an evening Trinity Away at about 5 pm the pair and one 4-thread job fit; from 9 pm the pair's second run may not.
 - 2026-12-19 7:26 am PST (Session): scripts/calibrate.ps1 changed on main: in a 4-thread run a helper notes every 10 seconds the processor time of both engines' programs while the match plays, and the result prints it against each engine's own thinking time (from the game file). Tried here: 2.0 and 2.0 cores for Trinity and a copy on 2 threads each (176 and 178 seconds of thought); 1.9 and 1.0 with the copy on 1 thread; a normal run prints what it printed before and starts no helper. NOT ON THE PC until Ayman approves (Decisions needed, 19 December); until then jobs run the version approved yesterday (4bedb6afc8).
 - 2026-12-19 7:27 am PST (Session): weekly CCRL check done by its own read-only session (branch ccrl-check-20261219, one file); copied to main as ccrl/2026-12-19.md and recorded under Calibrations. 1.0.0: 3514 +/- 19, 504 games, rank 86-87; 1.2.0: 3505 +/- 55, 60 games; rank 50: 3578.
+- 2026-12-19 7:39 am PST (Session; Ayman's screenshot of Approve-Scripts, sent about 7:37 am): THE APPROVAL IS TYPED: "Scripts changed since your last approval (4bedb6afc8 -> 72b0a47d6d): scripts/calibrate.ps1 | 89 ..., 1 file changed, 89 insertions(+)", "Risky changes: none found", "Your last approval was 16 hour(s) ago ... Type AGAIN": "again", "Approved. The runner uses this version from its next check (within 5 minutes)." Checked here: 72b0a47d6d is on main (its head) and differs from 4bedb6afc8 under scripts/, tools/ and runner/jobs/ in that one file only (the in-match processor reading). Counts by rule 10 when the next STARTED line names 72b0a47d6d; the log's last line is still "06:04 SLEEP". Queue unchanged: pair 3 (wide build, then main), then the last two 4-thread jobs.
 
 ## Lessons so far
 
@@ -4484,6 +4485,11 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE APPROVAL BELOW IS GIVEN (Ayman's screenshot of Approve-Scripts,
+  19 December, about 7:37 am): 4bedb6afc8 -> 72b0a47d6d, one file,
+  "Risky changes: none found", AGAIN, "Approved." It counts by rule
+  10 when the next STARTED line in the runner's log names 72b0a47d6d.
+  Nothing else is open with Ayman.
 - 2026-12-19, 7:26 am (Session): may the runner use scripts/calibrate.ps1
   with the in-match processor reading (one Approve-Scripts)? One file
   changed since yesterday's approval, nothing else. Why: last night's
