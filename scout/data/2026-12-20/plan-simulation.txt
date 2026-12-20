@@ -1,0 +1,18 @@
+Method C, arithmetic check by simulation (Scout, 20 December 2026, 11:10 am; before the trial's games).
+Sixteen matches of 188 pairs by the plan of scout/yardstick_plan.py, eight changes with made-up true effects that
+simply add up, each game a win, draw or loss by chance (half the games drawn when the sides are equal); repeated 400 times.
+Compared with one change measured alone over the same 3,008 pairs.
+
+true effects [-12, -20, -6, 8, -3, 0, -10, -25]
+  plan, change 1: mean -12.07, spread (sd) 2.87
+  plan, change 2: mean -19.94, spread (sd) 3.27
+  plan, change 3: mean -5.79, spread (sd) 3.39
+  plan, change 4: mean +8.34, spread (sd) 3.23
+  plan, change 5: mean -3.21, spread (sd) 3.11
+  plan, change 6: mean +0.25, spread (sd) 3.35
+  plan, change 7: mean -10.07, spread (sd) 3.04
+  plan, change 8: mean -25.19, spread (sd) 3.02
+  one change alone, 3008 pairs: mean -20.01 (true -20), spread (sd) 3.23
+
+Reading: the plan recovers every effect without bias and with the spread of a run of one change alone over all the
+games. This checks the arithmetic only; whether real changes add up is what the trial with games is for.
