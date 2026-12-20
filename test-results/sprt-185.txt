@@ -1,0 +1,12 @@
+SPRT test #185, finished 2026-12-20 20:54 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/50677962158 (run id 50677962158)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: rep-history (bench 948275) vs base-1210 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 600, Wins: 143, Losses: 131, Draws: 326, Points: 306.0 (51.00 %)
+Ptnml(0-2): [4, 65, 151, 75, 5]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 6.95 +/- 15.05, nElo: 12.85 +/- 27.80
+LLR: 0.26 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): rep-history won 143 / 0; base-1210 won 131 / 0; draws 172 / 154
