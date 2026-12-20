@@ -565,3 +565,14 @@ repository; he pastes results to it. Two standing rules for every agent:
    referee does (commits starting "Referee:"); a check there flags
    breaches. Verdicts are advice; read new ones before acting on the same
    result, and nothing changes without Ayman's OK.
+4. Inbox rule (Ayman, 20 December 2026; replaces what rule 3 says about
+   when to drop an item): drop an item the same day for every change, and
+   nothing else:
+   - code or a model going live (with the test that justified it);
+   - a rule or scoring change;
+   - a decision to keep, drop or park something;
+   - an incident that changes the record (a missed save, a bug found or
+     fixed).
+   Routine results with no change attached (nightly runs, daily scores,
+   test progress, overnight calibrations, tournament games) stay in this
+   repository and trinity-results, not in the referee's inbox.
