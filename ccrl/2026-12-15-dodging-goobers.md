@@ -42,3 +42,8 @@ Results: 1 Veloce W 1-0; 12 SparkFish draw; 19 NARC Singularity draw; 26 Thrawn 
 - 172 Trinity vs Bitfox, draw (Ayman, 19 December 3:43 pm). Trinity 13/22 (4 wins, 0 losses, 18 draws). Game file not yet saved.
 
 - 20 December 4:40 am (advisor): 181 Trinity - EveAnn WIN; 190 Trinity - aqueval WIN. Trinity 15/24 (6 wins, 0 losses, 18 draws). Games posted to 194.
+
+## Referee pass, 20 December 4:50 am (advisor; Stockfish 18, 1 s a move)
+- 172 Trinity - Bitfox, draw at 99: a WON EDGE DRAWN. Referee +1.17 after 25...Bc5; 25.Bxc4 (0.45; 25.Bg5 kept it) and 37.Ne4 (0.33) gave half back; 92.Rb4 (0.96; 92.Rxc5+ kept +0.96) let the ending go to 0.00. Printed +1.58 vs referee +0.70 over 31 moves.
+- 181 Trinity - EveAnn, win at 61: above +0.66 throughout; 33.Rd3 (1.30; 33.g5) the one loose move, +2.55 to +1.25, then converted. Printed +3.59 vs referee +1.52.
+- 190 Trinity - aqueval, win at 42: above +0.38 throughout; 29.Ree3 (0.44) and 42.c4 (0.85) small slips, never in doubt. Printed +3.59 vs referee +1.62.
