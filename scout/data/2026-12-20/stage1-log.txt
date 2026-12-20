@@ -1,0 +1,78 @@
+Faster yardstick, stage 1: running log (Scout). Plan and pass rule: scout/2026-12-20-2.md.
+Times are Pacific, 20 December 2026. Entries are written when the choice is made, before
+the runs they lead to are read.
+
+--- 2:00 pm. Readings so far (short games, Trinity's held-out openings, moves 9-10) ---
+
+Runs at 20,000 nodes a move, Hash 2:
+  placebo copy 2 against main, 1,500 pairs: W746 L674 D1580, +8.34 +/- 8.19   (11:50 am)
+  placebo copy 3 against main, 1,500 pairs: W709 L714 D1577, -0.58 +/- 8.23
+  placebo copy 4 against main, 1,500 pairs: W702 L703 D1595, -0.12 +/- 8.16
+  placebo copy 2 again, same run carried on, 2,137 pairs so far: +3.33 +/- 6.88 (going on to 4,500)
+  main at 16,000 against main at 20,000 (20% less time), 1,500 pairs: W499 L1000 D1501, -58.57 +/- 8.45
+Runs at 10,000 nodes a move, Hash 1:
+  placebo copy 2 against main, 1,500 pairs: W868 L794 D1338, +8.57 +/- 8.79
+  main at 8,000 against main at 10,000 (20% less time), 1,500 pairs: W605 L1158 D1237, -64.78 +/- 9.33
+Run at 40,000 nodes a move, Hash 4 (stopped part-way at 2:00 pm, see below):
+  placebo copy 2 against main, 1,139 pairs: W433 L471 D1374, -5.80 +/- 8.98
+
+The first placebo copy's +8 (twice, at 10,000 and at 20,000 nodes): the other two copies read
+zero, the same copy reads -5.8 at 40,000 nodes, and its 20,000-node run is falling back as
+pairs are added. Taken as chance until its 4,500 pairs are in; the reading at 4,500 is the one
+that counts.
+
+--- 2:00 pm. What the readings say about the method ---
+
+1. How much one pair of games tells. For the same change (20% less time) the average pair moves
+   by 0.36 of its own spread at 10,000 nodes and 0.36 at 20,000. In the full test's own result
+   files a pair's spread is about 0.18 to 0.19 of a point (worked from their win/loss tables),
+   and 20% less time is forecast at -32, which is 0.26 of that spread. So a short pair tells
+   about twice as much as a full-test pair about a time change, and costs 1/17 of the
+   processor time at 20,000 nodes and about 1/30 at 10,000. If other changes scale as time
+   does (that is what stage 2 tests), the full test's own margin (+/- 1.85) needs about 9,200
+   pairs: half the games, each far shorter.
+2. Counted in games, not processor time, the saving is therefore about 2 times, not 10. Ayman's
+   words were "10 times fewer games"; my reading (cost = processor time) is in the plan, and
+   both counts are reported.
+3. A 10,000-node pair tells as much as a 20,000-node pair and costs a little over half. Depth
+   reached: 8.3 plies at 10,000 nodes, 9.3 at 20,000, 13.7 at 180,000 (about the full test's
+   move). Both are far from the test; neither is clearly closer.
+4. Choice of openings by how one-sided they are (Trinity's own score of the opening, 50,000
+   nodes): no gain. A pair tells the same in every band from 0-20 to 100-130 centipawns
+   (20% dose: -0.38, -0.38, -0.36, -0.39, -0.31, -0.41 of a pair's spread at 20,000 nodes).
+5. A do-nothing copy plays a different move from main in 3% of positions at 10,000 nodes, 8% at
+   20,000, 26% at 180,000 (12,000 positions from games at 180,000 nodes, Hash 16).
+6. Speed. A fixed number of nodes hides a change's effect on speed, and 1% of speed is about
+   1.4 Elo at the test clock, so every change needs its speed ratio measured to a few tenths
+   of a percent. On this machine the clock wobbles 2% from round to round between two
+   processes; with both builds taking turns on one processor core and the kernel's own count
+   of processor time it is 0.8% a round (main against itself: 1.0029 +/- 0.0055 in 8 rounds).
+   The hardware instruction counter is not available here. Stage 2 measures each item's speed
+   this way, 12 to 60 rounds, until the ratio's margin is 0.3% or less, on builds of plain
+   AVX2 code (the full test's machines and the PC have no AVX-512; this machine's own build
+   does). All 45 key binaries are being rebuilt that way; the first 17 give the same bench.
+
+--- 2:00 pm. Choices made now (before the runs they lead to) ---
+
+a. The short-game method goes forward at 10,000 nodes a move, Hash 1 (the plan left the budget
+   to stage 1; my logged forecasts were written for 20,000). Reason: point 3. If it fails the
+   key's direction or order in stage 2, the same list is run at 40,000 nodes before the method
+   is given up; that fallback is fixed here, not chosen after the result.
+b. Node jitter. At a fixed number of nodes the engine replays the same game from the same
+   opening, so a run longer than the book (5,292 openings) would repeat itself. From now each
+   pair's nodes are multiplied, for both sides alike, by a number drawn evenly between 0.9 and
+   1.1 (scout/yardstick.py, jitter=0.1), and the margin is worked out over openings. Main
+   against itself still reads exactly even (8 pairs, all 1-1).
+c. Cost of one change in stage 2: the book twice, 10,584 pairs (21,168 games), about 4.6
+   processor-hours with the speed measurement, 1.9% of a full test. Expected margin about
+   +/- 3.3 in the yardstick's own Elo, +/- 1.7 in full-test Elo. Reason for not going lower:
+   eight of the fifteen known-direction items are only about 1.5 times their own margin from
+   zero; at this cost a yardstick with no fault of its own still gets all fifteen signs right
+   about 19 times in 20, at half this cost about 9 times in 10.
+d. Gate (rule 4 and the plan's stage 1 test), run now: 10% less time at 10,000 nodes (1,500
+   pairs), then the three placebo copies at 10,584 pairs each with jitter. Then 2% and 5% less
+   time at 10,584 pairs each.
+e. Dropped as not needed for a decision now: the 40,000-node runs (kept as the fallback of a.),
+   the 10% dose at 20,000 nodes, and the second and third placebo copies' extra pairs at 20,000.
+   The position method's runs are paused until the gate is through, then go on; the
+   many-changes trial starts then too.

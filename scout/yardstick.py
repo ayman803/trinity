@@ -4,7 +4,7 @@
 Plan and scoring rules: scout/2026-12-20-2.md. A measuring tool only: it
 changes nothing in the engine, the tests or the scripts.
 
-    python3 scout/yardstick.py match <out.jsonl> <pairs> <seed> <A> <B> [book=<file>] [moves=1] [workers=4]
+    python3 scout/yardstick.py match <out.jsonl> <pairs> <seed> <A> <B> [book=<file>] [moves=1] [workers=4] [jitter=0.1]
 
     <A>, <B>   one side each, written  path:nodes[:Option=Value[,Option=Value...]]
                for example  bin/main:20000:Hash=2   or   bin/tune:20000:Hash=2,RFP_MARGIN=120
@@ -13,12 +13,27 @@ changes nothing in the engine, the tests or the scripts.
     book=      an EPD or FEN file of openings; default: Trinity's own held-out
                positions at moves 9 and 10 (tools/net/data/heldout-positions.txt)
     moves=1    also store every game's moves (to take positions from them)
+    jitter=    (added 20 December, 2 pm) each pair's nodes are multiplied, for both
+               sides alike, by a number drawn evenly between 1-jitter and 1+jitter.
+               At a fixed number of nodes the engine always plays the same game from
+               the same opening, so without this a run longer than the book (5,292
+               openings) would only replay games it has already played. With it an
+               opening that comes round again gives a new game. The margin is then
+               worked out over openings, not over pairs.
 
     python3 scout/yardstick.py report <out.jsonl> [<out.jsonl> ...]
 
     python3 scout/yardstick.py speed <A> <B> <nodes> <positions> <rounds>
                the two builds' speeds on the same positions and nodes, taking turns
-               (<A>, <B> as above; the nodes written there are ignored)
+               (<A>, <B> as above; the nodes written there are ignored).
+               <rounds> is a number, or  min-max@margin  (for example 12-60@0.003:
+               at least 12 rounds, then on until the 95% margin of the ratio is
+               0.003 or less, at most 60). Time is the processor time the kernel
+               counts for each build. Two settings from the environment:
+               YARD_SPEED_CORE=<n> puts both builds on that one processor core
+               (what slows the core slows both alike; on this cloud machine the
+               ratio wobbled 2% a round without it and 0.8% with it), and
+               YARD_SPEED_BOOK=<file> takes the positions from that file.
 
 One line per pair in out.jsonl; a run that is started again with the same
 line continues where it stopped. Rules of the games are those of
@@ -137,6 +152,15 @@ class Eng:
                 s.searches += 1
                 return l.split()[1], score
 
+    def cpu(s):
+        """Processor seconds this engine has used so far, all its threads (the kernel's own count), or None."""
+        try:
+            with open(f"/proc/{s.p.pid}/stat") as f:
+                t = f.read().rsplit(")", 1)[1].split()
+            return (int(t[11]) + int(t[12])) / os.sysconf("SC_CLK_TCK")
+        except Exception:
+            return None
+
     def quit(s):
         try:
             s.send("quit")
@@ -190,6 +214,13 @@ def stats(rows):
     mu = sum(ps) / n
     var = sum((x - mu) ** 2 for x in ps) / max(1, n - 1)
     se = math.sqrt(var / n)
+    groups = {}
+    for r, x in zip(rows, ps):
+        groups.setdefault(r.get("o", r["i"]), []).append(x - mu)
+    if 1 < len(groups) < n:
+        # openings played more than once: the margin is taken over openings
+        g = len(groups)
+        se = math.sqrt(g / (g - 1) * sum(sum(v) ** 2 for v in groups.values())) / n
     penta = [sum(1 for r in rows if r["a1"] + r["a2"] == v) for v in (0, 0.5, 1, 1.5, 2)]
     games = [r["a1"] for r in rows] + [r["a2"] for r in rows]
     w = sum(1 for g in games if g == 1.0)
@@ -253,7 +284,7 @@ def read_rows(path):
 def match(argv):
     out, pairs, seed = argv[0], int(argv[1]), int(argv[2])
     A, B = parse_side(argv[3]), parse_side(argv[4])
-    book, keep, nworkers = None, False, 4
+    book, keep, nworkers, jitter = None, False, 4, 0.0
     for a in argv[5:]:
         if a.startswith("book="):
             book = a[5:]
@@ -261,6 +292,8 @@ def match(argv):
             keep = True
         elif a.startswith("workers="):
             nworkers = int(a[8:])
+        elif a.startswith("jitter="):
+            jitter = float(a[7:])
     fens = load_book(book)
     random.Random(seed).shuffle(fens)
     done = read_rows(out)
@@ -279,12 +312,19 @@ def match(argv):
             fen = fens[i % len(fens)]
             a.secs = b.secs = 0.0
             a.searches = b.searches = 0
+            f = 1.0
+            if jitter:
+                f = 1 + jitter * (2 * random.Random(seed * 1000003 + i).random() - 1)
+            a.nodes, b.nodes = max(1, round(A[1] * f)), max(1, round(B[1] * f))
             a.newgame(); b.newgame()
             r1, why1, m1 = play(a, b, fen)
             a.newgame(); b.newgame()
             r2, why2, m2 = play(b, a, fen)
             row = {"i": i, "a1": r1, "a2": 1 - r2, "why": [why1, why2], "plies": len(m1) + len(m2),
                    "ta": round(a.secs, 3), "tb": round(b.secs, 3), "na": a.searches, "nb": b.searches}
+            if jitter or pairs > len(fens):
+                row["o"] = i % len(fens)
+                row["f"] = round(f, 5)
             if keep:
                 row["fen"] = fen
                 row["m1"] = " ".join(m1)
@@ -319,14 +359,27 @@ def report(paths):
 def speed(argv):
     """speed <A> <B> <nodes> <positions> <rounds>: seconds for the same nodes on the same positions, the two builds taking turns."""
     A, B = parse_side(argv[0] + ":0" if ":" not in argv[0] else argv[0]), parse_side(argv[1] + ":0" if ":" not in argv[1] else argv[1])
-    nodes, npos, rounds = int(argv[2]), int(argv[3]), int(argv[4])
-    fens = load_book(None)
+    nodes, npos = int(argv[2]), int(argv[3])
+    target = None
+    if "@" in argv[4]:
+        span, target = argv[4].split("@")
+        rmin, rounds = (int(x) for x in span.split("-"))
+        target = float(target)
+    else:
+        rmin = rounds = int(argv[4])
+    fens = load_book(os.environ.get("YARD_SPEED_BOOK"))
     random.Random(7).shuffle(fens)
     fens = fens[:npos]
     a, b = Eng(A[0], nodes, A[2]), Eng(B[0], nodes, B[2])
+    core = os.environ.get("YARD_SPEED_CORE")
+    if core:
+        # both builds on one and the same processor core, taking turns: whatever slows that core slows both alike
+        for e in (a, b):
+            subprocess.run(["taskset", "-a", "-cp", core, str(e.p.pid)], stdout=subprocess.DEVNULL)
     ratios = []
     for r in range(rounds):
         ta = tb = 0.0
+        ca, cb = a.cpu(), b.cpu()
         for k, fen in enumerate(fens):
             order = (a, b) if (k + r) % 2 == 0 else (b, a)
             for e in order:
@@ -337,11 +390,19 @@ def speed(argv):
                     ta += e.secs
                 else:
                     tb += e.secs
+        if ca is not None and cb is not None and a.cpu() > ca and b.cpu() > cb:
+            # processor time over the whole round (not disturbed by other jobs waiting for a core) in place of the clock
+            ta, tb = a.cpu() - ca, b.cpu() - cb
         ratios.append(tb / ta)
         print(f"round {r + 1}: A {ta:.2f} s, B {tb:.2f} s for {npos} x {nodes} nodes ; A's speed / B's speed {tb / ta:.4f}", flush=True)
+        if target is not None and len(ratios) >= max(rmin, 3):
+            m = sum(ratios) / len(ratios)
+            sd = math.sqrt(sum((x - m) ** 2 for x in ratios) / (len(ratios) - 1))
+            if 1.96 * sd / math.sqrt(len(ratios)) <= target:
+                break
     m = sum(ratios) / len(ratios)
     sd = math.sqrt(sum((x - m) ** 2 for x in ratios) / max(1, len(ratios) - 1))
-    print(f"SPEED A/B {m:.4f} +/- {1.96 * sd / math.sqrt(len(ratios)):.4f} (95%, {rounds} rounds)")
+    print(f"SPEED A/B {m:.4f} +/- {1.96 * sd / math.sqrt(len(ratios)):.4f} (95%, {len(ratios)} rounds)")
     a.quit(); b.quit()
 
 
