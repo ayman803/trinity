@@ -1364,6 +1364,65 @@ network, and the second week merged nothing):
   answers on the method and the processor checks both "sound". No
   advisor note is open for the Session. No sign of drift: 3 pairs in
   3 nights, the 4-core jobs 7 of 8.
+  2026-12-20, 12:44 pm (Session; Ayman: "go to git and see what advisor
+  wants you to do now not later"): the advisor's notes of today read
+  and marked. DONE NOW: (1) THE CHECK ON GITHUB'S TEST MACHINES
+  (advisor's note of 12:38 pm; Ayman: yes, check). What a test uses
+  today: 5 machines, each with 4 processor cores and playing 3 games
+  at a time (15 games at once); 1,800 games a machine take about 4
+  hours 8 minutes (run #184 of 11 December: 247 to 250 minutes of
+  play on each of the five, half a minute to build), so one run is
+  9,000 games and a full test of 36,000 games is four runs one after
+  another, about 16 hours 40. What GitHub allows: 20 machines running
+  at once for the whole account, every workflow and repository
+  together, free for a public repository, each job at most 6 hours.
+  The 20 is seen in our own history, not taken from memory: on 1
+  November six tests were started together (30 game machines); 20
+  ran at once and the other 10 waited 61 to 75 minutes for a free
+  place. Expected time for 36,000 games at 8+0.08, the run kept at
+  9,000 games so the test has the same four looks: 10 machines about
+  8 hours 25; 15 machines about 5 hours 40; 20 machines about 4
+  hours 20. For method C's 144,000 games: 66 hours today, about 23
+  with 15 machines, about 17 with 20. PROPOSED, NOT DONE (a workflow
+  change is said before it is made): 15 machines. It leaves five
+  places for the short check that runs at every push and for small
+  jobs; 20 would leave none. The test itself stays the same test:
+  9,000 games a run, each opening still used once in a run (15
+  machines x 300 openings = 4,500 of the book's 4,852), 3 games at a
+  time on each machine, same clock, bounds, looks and stop rules.
+  What would change: one file, .github/workflows/sprt.yml, four
+  lines: the list of machines 1 to 5 becomes 1 to 15, the count 5
+  becomes 15, the usual games per machine 1,800 becomes 600 with its
+  description. The adding-up script already takes the number of
+  machines as given. Not a PC script: no Approve-Scripts. First use
+  would be a 600-game trial (40 games a machine, a few minutes) to
+  see fifteen machines start and the result add up. Limits, plainly:
+  two full tests at the same time would not both fit (the second
+  waits or runs on five); and it is heavier use of a free service,
+  within its published limit and for its stated purpose (testing the
+  repository's own software): if GitHub slows us, the same four
+  lines go back. Put to Ayman (Decisions needed).
+  (2) THE SCOREBOARD'S BLANK PAIR 3 (advisor's note of 9:52 am): the
+  wide build's result of 19 December was never uploaded, so
+  docs/scoreboard/scoreboard_extra.py now also reads a result block
+  from the runner's saved output when its file is missing; run on
+  today's data it gives three pairs (+29, +15, -8). Shows at the
+  scoreboard's next refresh.
+  READ, FOR LATER, as the notes themselves say: the shelf of small
+  ideas joined the round this morning (CLAUDE.md, rule 1: method C on
+  GitHub at about four full tests' size, one bundle test, a passing
+  bundle in same-night pairs on the PC; the review stays on 11
+  January, where Ayman judges whether the shelf is helping). The
+  Session's part, the on/off switches for the shelf ideas in one
+  build, starts when Scout's stage 1 trial of C has agreed and his
+  plan of matches is written; neither exists yet. Scout's two other
+  wishes (scout/2026-12-20-2.md): the test's opening book in
+  trinity-results (the Session cannot write there today; not urgent,
+  stage 1 does not need it) and four 9,000-game runs with one side
+  on a shorter clock or another hash size (needs the workflow to
+  give each side its own clock; best made together with the change
+  above, if Ayman says yes). The referee's inbox takes changes only
+  from today (CLAUDE.md, Visiting Referee, rule 4): followed.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -4561,6 +4620,17 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-20, 12:44 pm (Session, from the advisor's note of 12:38 pm): shall
+  the GitHub test use 15 machines at once instead of 5? A full test
+  of 36,000 games would take about 5 hours 40 instead of about 16
+  hours 40; method C's 144,000 games about 23 hours instead of 66.
+  GitHub allows 20 at once for the account (seen in our own history
+  on 1 November); 15 leaves room for the small jobs. The test stays
+  the same test (9,000 games a run, the same looks, each opening once
+  a run, 3 games at a time on each machine). One file changes,
+  .github/workflows/sprt.yml, four lines; no Approve-Scripts. First
+  use: a 600-game trial of a few minutes. Details: Search lane
+  status, 20 December.
 - THE APPROVAL BELOW IS CONFIRMED BY THE LOG (19 December, 4:06 pm:
   a STARTED line names approved commit 72b0a47d6d). Nothing is open
   with Ayman.

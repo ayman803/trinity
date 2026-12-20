@@ -37,10 +37,28 @@ if os.path.exists(p):
         tours.append(r)
 
 # 3. This round: 40/300 calibrations of main and the wide network, 1 thread, since 17 Dec
+# A run whose upload failed (as on 19 December, 2026-12-19-01: "Connection
+# was reset") has no file in test-results, but its whole result block is in
+# the runner's saved output of that job. Such blocks are read from there,
+# under the file name the upload would have used (Session, 20 December).
+def recovered():
+    have = set(os.path.basename(f) for f in glob.glob(os.path.join(RES, 'test-results', 'calibration-*.txt')))
+    out = {}
+    for f in sorted(glob.glob(os.path.join(RES, 'runner', 'output', '*.txt'))):
+        t = open(f, encoding='utf-8', errors='replace').read()
+        for m in re.finditer(r"CALIBRATION RESULT for '([^'\n]+)'[^\0]*?Logs: sprt\\results\\(\d{4}-\d\d-\d\d)_(\d\d)-(\d\d)_calibration", t):
+            name = f"calibration-{m.group(2)}_{m.group(3)}-{m.group(4)}-{m.group(1)}.txt"
+            if name not in have:
+                out[name] = m.group(0)
+    return out
+
+import fnmatch
 def runs(pattern):
     out = []
-    for f in glob.glob(os.path.join(RES, 'test-results', pattern)):
-        t = open(f, encoding='utf-8', errors='replace').read()
+    texts = [(f, open(f, encoding='utf-8', errors='replace').read())
+             for f in glob.glob(os.path.join(RES, 'test-results', pattern))]
+    texts += [(n, t) for n, t in recovered().items() if fnmatch.fnmatch(n, pattern)]
+    for f, t in texts:
         st = re.search(r'calibration-(\d{4}-\d\d-\d\d)_(\d\d)-(\d\d)-', os.path.basename(f))
         m = re.search(r"CALIBRATION RESULT for '([^']+)'", t)
         if not (st and m and 'tc 40/300' in t):
