@@ -90,6 +90,12 @@ rule governs how fully each one works.)
    after 11 January; no last date, and the daily drift check (Ayman sets
    the end date if drift is suspected) applies to it too. Nothing else
    joins the round.
+   (Owner, 20 December 2026, 11:32 am, asked whether to drop the shelf
+   and keep 11 January: "No. We will judge if it helps on jan 11".) The
+   shelf stays in the round, and the review is held on 11 January as
+   planned: there Ayman judges whether the shelf work is helping, and
+   only then decides whether to wait for it (moving the date) or not.
+   Until 11 January the shelf work goes ahead as planned.
    (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
    conditions, written here before the gate's result is seen:) the wide
    network's gate (200 pairs head to head against main at 40/300 on the
