@@ -1496,3 +1496,6 @@ Checked: ayman803/trinity is a public repository, so GitHub's standard machines 
 
 ## 2026-12-20 1:25 pm PST (advisor): budget limit for a bigger network (Ayman)
 Ayman, 1:24 pm, on the 11 January agenda item (a bigger-network attempt if the wide network passes): "$300 would be my limit but only if it buy us real elo". Recorded as: at most $300 in total for one bigger-network attempt, and only if the review on 11 January decides to try it; "real Elo" read as the same line as the round, +10 against the rated engines with its margin clear of zero. Training on the PC's own GPU (about $0) is the default; money is for speed only. No money is spent before Ayman's yes on 11 January.
+
+## 2026-12-20 1:32 pm PST (advisor): revive line (Ayman's idea, his words "mark it")
+Trinity, once parked, is revived when (a) a new Claude model comes out and a one-week trial with it produces an idea that passes a full test at +5 or more against main, or (b) Ayman decides to commit to a year of steady work on her. When a new Claude model is released, the advisor reminds Ayman, and he decides whether to run the trial. Replaces "waiting for a smarter Claude model" (13-14 December). In CLAUDE.md rule 8.
