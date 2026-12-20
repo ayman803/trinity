@@ -78,6 +78,18 @@ rule governs how fully each one works.)
    morning check-in and phone summary report it), and any agent that
    suspects drift says so plainly as a "Decision needed"; Ayman then sets
    the date the tests end.
+   (Owner, 20 December 2026, about 11:28 am, on the advisor's note that a
+   bundle of shelf ideas found by Scout's method C could not count at the
+   review: "change the date if necessary".) The round now has a third
+   part: the shelf of small ideas, tested together by method C on GitHub
+   (about 4 full tests' size), the ideas it picks out merged into one
+   bundle, the bundle tested once against main (pass line written down
+   before it runs), and a bundle that passes measured on the PC against
+   the rated engines in same-night pairs, judged by the same +10 line.
+   The review moves to the day this third part finishes, if that is
+   after 11 January; no last date, and the daily drift check (Ayman sets
+   the end date if drift is suspected) applies to it too. Nothing else
+   joins the round.
    (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
    conditions, written here before the gate's result is seen:) the wide
    network's gate (200 pairs head to head against main at 40/300 on the
