@@ -1,11 +1,14 @@
-# Self-play SPRT test of a Trinity branch against main, split over 5
-# GitHub-hosted runners. It only tests this repository's engine (two builds
+# Self-play SPRT test of a Trinity branch against main, split over 15
+# GitHub-hosted runners (5 until 20 December 2026; Ayman: "Use 15
+# machines". GitHub runs at most 20 jobs at once for the account, so 15
+# leaves room for the small jobs. To go back to 5: the job list and JOBS
+# below, and 1800 games per job). It only tests this repository's engine (two builds
 # of Trinity playing each other) and is started by hand:
 # Actions tab -> "SPRT test" -> "Run workflow".
 #
 # All jobs shuffle the opening book the same way (seed = run number) and
 # each takes its own slice of it, so no opening is played by two jobs as
-# long as 5 x games/2 <= 4852 (the book's size). Each job plays 3 games at a
+# long as 15 x games/2 <= 4852 (the book's size). Each job plays 3 games at a
 # time on its 4 vCPUs, leaving room so that games are not lost on time. The
 # last job adds up all results (and those of an earlier run, if given) and
 # writes one SPRT result to the run's summary page.
@@ -31,8 +34,8 @@ on:
         description: "Branch to compare against"
         default: "main"
       games:
-        description: "Games per job (5 jobs; 1800 takes about 4-5 hours; up to 1940 uses each opening once)"
-        default: "1800"
+        description: "Games per job (15 jobs; 600 makes a run of 9000 games and takes about 1.5 hours; up to 646 uses each opening once)"
+        default: "600"
       tc:
         description: "Time control: 8+0.08 (usual), a longer one such as 30+0.3, or repeating like CCRL's: 40/60 = 40 moves per 60 s (fewer games fit in a run)"
         default: "8+0.08"
@@ -57,7 +60,7 @@ env:
   BOOK_URL: https://github.com/official-stockfish/books/raw/master/UHO_Lichess_4852_v1.epd.zip
   TC: ${{ inputs.tc }}
   BOUNDS: ${{ inputs.bounds || '0 5' }}
-  JOBS: "5"
+  JOBS: "15"
 
 jobs:
   play:
@@ -67,7 +70,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [1, 2, 3, 4, 5]
+        job: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     env:
       DEV: ${{ inputs.branch }}
       BASE: ${{ inputs.base }}
@@ -87,6 +90,10 @@ jobs:
           done
           [[ "$TC" =~ ^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$ ]] || { echo "Time control must look like 8+0.08 or 40/60."; exit 1; }
           [[ "$GAMES" =~ ^[0-9]+$ ]] && (( GAMES >= 2 && GAMES <= 6000 )) || { echo "Games per job must be 2-6000."; exit 1; }
+          # All jobs share one shuffle of the book: more games than this and
+          # two jobs would play the same opening (the old 1800 per job, given
+          # by habit, would do that with 15 jobs).
+          (( JOBS * (GAMES / 2) <= 4852 )) || { echo "::error::$JOBS jobs x $GAMES games would play some openings twice in one run. Use at most $(( 4852 / JOBS * 2 )) games per job (600 is the usual run of 9000 games)."; exit 1; }
 
       - name: Build both versions
         run: |

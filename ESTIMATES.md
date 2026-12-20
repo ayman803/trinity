@@ -1423,6 +1423,29 @@ network, and the second week merged nothing):
   give each side its own clock; best made together with the change
   above, if Ayman says yes). The referee's inbox takes changes only
   from today (CLAUDE.md, Visiting Referee, rule 4): followed.
+  2026-12-20, 12:47 pm (Session; Ayman, on the decision of 12:44 pm: "Use
+  15 machines"): THE GITHUB TEST NOW RUNS ON 15 MACHINES.
+  .github/workflows/sprt.yml changed as said: the list of machines 1
+  to 15, the count 15, the usual games per machine 600 (a run stays
+  9,000 games). One line more than announced, a guard: a number of
+  games per machine that would make two machines play the same
+  opening in one run (more than 646, for example the old 1,800 given
+  by habit) is refused with a plain message. FOR EVERY AGENT THAT
+  STARTS A TEST: give 600 games per machine, or leave the field
+  empty; a continued test (continue_from) goes on in runs of 9,000 as
+  before. To go back to 5 machines: the same lines, written in the
+  file's first comment.
+  TRIAL, a check of the machinery and NOT a candidate test: one run
+  of rep-history against base-1210 (a pair already tested and
+  merged: +0.83 +/- 2.21 over 24,000 games at the 40-moves clock),
+  40 games a machine, 600 games, 8+0.08, bounds 0 to 5, no cap.
+  Forecast, before it starts: all 15 machines start within two
+  minutes of each other; 600 games in all; play takes 5 to 7 minutes
+  on each machine and the whole run under 15; the result reads "not
+  decided yet" (600 games cannot decide anything, the Elo figure
+  means nothing at this size); 0 illegal moves, crashes or games
+  lost on time. Its result file is marked here as a trial so that it
+  is not counted as a test of a candidate.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -4620,6 +4643,9 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE LINE BELOW IS ANSWERED: YES (Ayman, 20 December, about 12:45 pm,
+  the button "Use 15 machines"). Changed the same hour (Search lane
+  status, 20 December); a 600-game trial follows.
 - 2026-12-20, 12:44 pm (Session, from the advisor's note of 12:38 pm): shall
   the GitHub test use 15 machines at once instead of 5? A full test
   of 36,000 games would take about 5 hours 40 instead of about 16
