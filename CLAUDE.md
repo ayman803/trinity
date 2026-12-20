@@ -96,6 +96,13 @@ rule governs how fully each one works.)
    planned: there Ayman judges whether the shelf work is helping, and
    only then decides whether to wait for it (moving the date) or not.
    Until 11 January the shelf work goes ahead as planned.
+   (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
+   1":) the test for the shelf on 11 January, written now: if the shelf's
+   method C run has finished and the combined estimate of the ideas it
+   picked reads +4 or more with its margin clear of zero, the review waits
+   for the bundle test and the bundle's PC pairs, with a last date of
+   1 February 2027. Otherwise the review goes ahead on 11 January without
+   the shelf.
    (Owner, 15 December 2026, 1:07 pm, "Yes", with the referee's two
    conditions, written here before the gate's result is seen:) the wide
    network's gate (200 pairs head to head against main at 40/300 on the
