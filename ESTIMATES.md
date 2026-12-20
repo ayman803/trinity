@@ -1446,6 +1446,19 @@ network, and the second week merged nothing):
   means nothing at this size); 0 illegal moves, crashes or games
   lost on time. Its result file is marked here as a trial so that it
   is not counted as a test of a candidate.
+  2026-12-20, 12:55 pm (Session): THE TRIAL ON 15 MACHINES WORKED (run
+  #185, test-results/sprt-185.txt; a check of the machinery, NOT a
+  candidate test: it is not counted in the weekly count and not
+  judged against a gain). All 15 machines started within 18 seconds
+  of each other (12:47:40 to 12:47:58 pm) and finished within 7
+  minutes; the whole run took 7 and a half minutes; "15 of 15 jobs
+  finished"; 600 games added up: W 143 / L 131 / D 326 for
+  rep-history against base-1210 at 8+0.08, "not decided yet", 0
+  games lost on time, 0 illegal moves, 0 crashes or hangs (the Elo
+  line, +7 with 15 either way, means nothing at this size). Forecast
+  right on every point. From now a run of 9,000 games should take
+  about 1 hour 25 and a full test of 36,000 about 5 hours 40; the
+  first real test will show the true figure.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
