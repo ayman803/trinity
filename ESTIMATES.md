@@ -3127,6 +3127,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-19 7:27 am PST (Session): weekly CCRL check done by its own read-only session (branch ccrl-check-20261219, one file); copied to main as ccrl/2026-12-19.md and recorded under Calibrations. 1.0.0: 3514 +/- 19, 504 games, rank 86-87; 1.2.0: 3505 +/- 55, 60 games; rank 50: 3578.
 - 2026-12-19 7:39 am PST (Session; Ayman's screenshot of Approve-Scripts, sent about 7:37 am): THE APPROVAL IS TYPED: "Scripts changed since your last approval (4bedb6afc8 -> 72b0a47d6d): scripts/calibrate.ps1 | 89 ..., 1 file changed, 89 insertions(+)", "Risky changes: none found", "Your last approval was 16 hour(s) ago ... Type AGAIN": "again", "Approved. The runner uses this version from its next check (within 5 minutes)." Checked here: 72b0a47d6d is on main (its head) and differs from 4bedb6afc8 under scripts/, tools/ and runner/jobs/ in that one file only (the in-match processor reading). Counts by rule 10 when the next STARTED line names 72b0a47d6d; the log's last line is still "06:04 SLEEP". Queue unchanged: pair 3 (wide build, then main), then the last two 4-thread jobs.
 - 2026-12-19 3:29 pm PST (Session; Ayman, asked whether he is away by day: "will TA around 5pm"): he stays at the PC by day and clicks Trinity Away at about 5 pm. The queue stays as it is: pair 3 (2026-12-19-01 wide build, 2026-12-19-02 main), then the 4-thread jobs. From 5 pm the pair should end at about 2:15 am and one 4-thread job (the first with the in-match processor reading) fits behind it.
+- 2026-12-19 4:06 pm PST (Session; Ayman at about 4:00 pm: "TA early .. all yours"): APPROVAL CONFIRMED by the log (rule 10) and pair 3 is under way: "2026-12-19 16:06 STARTED 2026-12-19-01: scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 72b0a47d6d)". (The PC had gone to sleep at 3:00 pm, "nothing queued can start now", and woke with his click.) If the PC is left alone: the wide build until about 8:45 pm, main (2026-12-19-02) until about 1:15 am, both under 72b0a47d6d, then one 4-thread job (2026-12-15-59), the first with the in-match processor reading; the last one (2026-12-15-60) does not fit before 6:55 am. Nothing is read before four pairs.
 
 ## Lessons so far
 
@@ -4486,6 +4487,9 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE APPROVAL BELOW IS CONFIRMED BY THE LOG (19 December, 4:06 pm:
+  a STARTED line names approved commit 72b0a47d6d). Nothing is open
+  with Ayman.
 - THE APPROVAL BELOW IS GIVEN (Ayman's screenshot of Approve-Scripts,
   19 December, about 7:37 am): 4bedb6afc8 -> 72b0a47d6d, one file,
   "Risky changes: none found", AGAIN, "Approved." It counts by rule
