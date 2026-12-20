@@ -1441,3 +1441,7 @@ Ayman asked for the scoreboard (https://claude.ai/artifact/7DbcwsUbXNAjmjpMYNw19
 
 ## 2026-12-20 10:00 am PST (advisor): referee inbox takes changes only
 Ayman, 20 December: drop a referee inbox item the same day for every change, and nothing else (code or a model going live, with its test; a rule or scoring change; a keep, drop or park decision; an incident that changes the record). Routine results (overnight calibrations, test progress, tournament games) stay in this repository. Recorded in CLAUDE.md (Visiting Referee, rule 4), the referee README and facts sheet. For the morning check-in and Scout: stop dropping items for overnight calibrations and routine measurements.
+
+## 2026-12-20 10:40 am PST (advisor): faster-yardstick challenge, two rulings by Ayman
+Ayman, 20 December, about 10:37 am, on Scout's plan (scout/2026-12-20-2.md), in his words: "The 10% limit is processor time, counting everything: referee-engine judging, speed measurements and pilots, on the same kind of machine as the full tests. Anything method C picks out still needs its own full test before merging." With it: a pass that shows a method sees changes of about +4 and up is worth having, but must not be described as "it reads +2".
+For Scout: section 4 rule 3 counts all computing, pilots and speed measurements included, measured on the same kind of machine as the full tests (GitHub's), not Scout's cloud machine; convert if measured elsewhere. Method C's results are a shortlist only.
