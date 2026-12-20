@@ -1468,3 +1468,6 @@ Ayman asked what stronger engines have that she lacks. The advisor's answer, rec
 2. Years of small search improvements: dozens of ideas of +1 to +3 each, every one proven with very large testing. She has the main ideas, not the long tail; the shelf of small ideas averaged +0.3 in its December full tests.
 3. Testing power, the underlying gap: they can prove +1 to +2; we see about +/- 2 to 4 per full test.
 In short: a better network, plus many small gains we cannot afford to prove one by one; no single missing technique. Ayman's reading, same time: "we have hit a ceiling for sure".
+
+## 2026-12-20 12:42 pm PST (advisor): review stays on 11 January (Ayman)
+Offered: park now, review about 25 December when the wide network and 4-core finish, or keep 11 January. Ayman, 12:41 pm: "keep j11". No rule change: the review is on 11 January, with the shelf in the round as decided at 11:32 am.
