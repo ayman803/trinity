@@ -1452,3 +1452,6 @@ For Scout and the Session: plan C on the shelf at about 4 full tests (about 144,
 
 ## 2026-12-20 11:35 am PST (advisor): the shelf bundle joins the round (Ayman)
 Ayman, 20 December about 11:28 am: "change the date if necessary". Recorded in CLAUDE.md rule 1: the shelf (method C on GitHub, about 4 full tests) and its bundle test, and a passing bundle's same-night pairs on the PC, are now part of the round; the review moves to the day that finishes if after 11 January. For the Session: the shelf switches (one on/off switch per shelf idea, Scout's section 5C) are now planned work; write them once Scout's stage 1 trial of C agrees, then queue C on GitHub. For Scout: plan the C matches and the bundle's pass line, written down before either runs.
+
+## 2026-12-20 11:35 am PST (advisor): shelf stays, review on 11 January
+Ayman, 11:32 am, asked whether to drop the shelf from the round and keep 11 January: "No. We will judge if it helps on jan 11". The shelf work (Scout's pilot, method C, the bundle) goes ahead; the review is held on 11 January, and there Ayman decides whether to wait for the shelf. Recorded in CLAUDE.md rule 1. The daily status should show the shelf's progress so he can judge it then.
