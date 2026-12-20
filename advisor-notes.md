@@ -1438,3 +1438,6 @@ Noted (2026-12-18, Session, 3:28 pm): Ayman told the Session the same ("TAS done
 
 ## 2026-12-20 9:52 am PST (advisor): Trinity scoreboard updated
 Ayman asked for the scoreboard (https://claude.ai/artifact/7DbcwsUbXNAjmjpMYNw19W) to be current and one click away: pinned, and given new sections for the CCRL list, tournaments and this round. Data from docs/scoreboard/scoreboard_extra.py, refreshed daily at 7:27 am by the new scheduled task "Trinity scoreboard refresh (CCRL, tournaments, round)". ccrl/tournaments.csv is kept by whoever logs tournament results (the advisor): update it with each logged game. Pair 3 of the wide network shows blank until its result file (2026-12-19-01) is published.
+
+## 2026-12-20 10:00 am PST (advisor): referee inbox takes changes only
+Ayman, 20 December: drop a referee inbox item the same day for every change, and nothing else (code or a model going live, with its test; a rule or scoring change; a keep, drop or park decision; an incident that changes the record). Routine results (overnight calibrations, test progress, tournament games) stay in this repository. Recorded in CLAUDE.md (Visiting Referee, rule 4), the referee README and facts sheet. For the morning check-in and Scout: stop dropping items for overnight calibrations and routine measurements.
