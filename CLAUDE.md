@@ -188,6 +188,14 @@ rule governs how fully each one works.)
    of Claude models is available. The revived session starts by reading
    ESTIMATES.md (lessons, parked ideas) and proposes fresh ideas under the
    same rules.
+   (Owner, 20 December 2026, 1:31 pm, "those words are good, it was my
+   idea .. mark it"; replaces "waiting for a smarter Claude model" of
+   13-14 December as the trigger:) REVIVE LINE. Trinity, once parked, is
+   revived when (a) a new Claude model comes out and a one-week trial
+   with it produces an idea that passes a full test at +5 or more
+   against main, or (b) Ayman decides he wants to commit to a year of
+   steady work on her. When a new Claude model is released, the advisor
+   reminds Ayman, and he decides whether to run the one-week trial.
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
