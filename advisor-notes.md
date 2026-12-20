@@ -1484,3 +1484,6 @@ Offered: park now, review about 25 December when the wide network and 4-core fin
 
 ## 2026-12-20 12:46 pm PST (advisor): the shelf's test for 11 January (Ayman: "feb 1")
 Adopted from the referee: on 11 January, if the method C run on the shelf has finished and the combined estimate of the ideas it picked reads +4 or more with its margin clear of zero, the review waits for the bundle test and the bundle's PC pairs, last date 1 February 2027; otherwise the review goes ahead on 11 January without the shelf. In CLAUDE.md rule 1. For Scout and the Session: plan the C run so it can finish before 11 January if at all possible, and report its combined estimate with its margin.
+
+## 2026-12-20 12:50 pm PST (advisor): 15 GitHub machines, cost and order
+Checked: ayman803/trinity is a public repository, so GitHub's standard machines are free however many run (the referee's check). Order of GitHub test time from now: the shelf's method C run first, then any of Scout's yardstick work that needs GitHub (its pilot runs on Scout's own cloud machine).
