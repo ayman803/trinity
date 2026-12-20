@@ -174,6 +174,14 @@ rule governs how fully each one works.)
    tournaments or ratings).
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
+   (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's
+   suggestion after the advisor noted that the agents check whether a
+   step was done right better than whether it is the right step:) every
+   weekly report ends with one line, "The question we haven't asked this
+   week:", followed by one real question about direction, not about the
+   next step. Weekly reports are: the weekly CCRL check, Scout's file
+   each Sunday, and the advisor's evening update each Sunday. The
+   referee does the same at the end of each week's verdicts.
 8. Revive rule (owner, 17 October 2026): once the goal is met, or progress
    flattens (no merged gain over several weeks of steady testing), park
    Trinity rather than force big bets, and revive it when a new generation
