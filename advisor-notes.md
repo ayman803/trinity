@@ -1489,3 +1489,7 @@ Adopted from the referee: on 11 January, if the method C run on the shelf has fi
 
 ## 2026-12-20 12:50 pm PST (advisor): 15 GitHub machines, cost and order
 Checked: ayman803/trinity is a public repository, so GitHub's standard machines are free however many run (the referee's check). Order of GitHub test time from now: the shelf's method C run first, then any of Scout's yardstick work that needs GitHub (its pilot runs on Scout's own cloud machine).
+
+## 2026-12-20 1:12 pm PST (advisor): two things for everyone
+1. New standing line (Ayman, 1:09 pm, "yes please"; CLAUDE.md rule 7): every weekly report ends with "The question we haven't asked this week:" and one real question about direction. Weekly reports: the weekly CCRL check, Scout's Sunday file, the advisor's Sunday evening update; the referee does the same in its weekly verdicts.
+2. Agenda for the review on 11 January, a question for Ayman, not a plan: if the wide network passes the +10 line, does he want to fund one bigger-network attempt (a larger network trained longer, on a rented GPU if needed) with a fixed budget and a stop date? If it does not pass, park as planned. Advisor's odds for a bigger network giving +10 or more: about 1 in 5 at best (every new network since October a tie or worse; the wide one has a 34% speed cost to win back). Anything that costs money needs Ayman's yes first.
