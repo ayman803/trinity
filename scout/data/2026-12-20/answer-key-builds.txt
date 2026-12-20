@@ -1,0 +1,29 @@
+Answer key builds (Scout, 20 December 2026, 10:45 to 11:01 am): each side rebuilt from its commit; bench run on the cloud machine;
+'file' = the bench number in the full-test result file. 25 of 25 items: both sides reproduce it.
+The five clock items have equal bench numbers on both sides by nature (the bench does not use the clock).
+item | change: commit, bench (file) | base: commit, bench (file)
+01-lmp-early | dev 3a1d9f0b5f06a57a0fa7ae001583fca703b6c311 895637 (file 895637) ok | base b5d93413d148714cd51017df862a737c8bf34a25 1012002 (file 1012002) ok
+02-no-qsfut | dev b846ae65a7c29f64feca561dac0eff5bd79e72af 916512 (file 916512) ok | base 0d9b14fa3a3005a819bf8bcd1ee876fa3e370e01 892727 (file 892727) ok
+03-rfp-wide | dev 5de8b34ab1ea1dfacedd53a9cb2cd31ab36aa823 1408587 (file 1408587) ok | base 9913aa046d17816341e96cc815e2dc8a64919b6f 916512 (file 916512) ok
+04-unsure-1024 | dev eb74e4b2709c75bb61f75b66f1b4eac8ab5d5d6d 805153 (file 805153) ok | base 96048b139dee49fc2daf89daeac1ab75caa48507 626889 (file 626889) ok
+05-fut-wide | dev 54672f41b7fa53e3be570fbb632bd45380784eed 1012002 (file 1012002) ok | base 9913aa046d17816341e96cc815e2dc8a64919b6f 916512 (file 916512) ok
+06-rescore-quiets | dev 7a0bc636c9d09e1002134203ed54a31cf36c2885 804532 (file 804532) ok | base 568bd49e85bbf7736ad798c44ec10efa5b5a344b 828267 (file 828267) ok
+07-spsa-1024 | dev b41995ec669e4be7a86e72525190a32ddf3590c1 627481 (file 627481) ok | base da08e44217ddcf82a69960877d4dc1b29039bb1c 626889 (file 626889) ok
+08-no-checkext | dev 77588c8c6f6eaba86afc094dd5b01ab27223bf08 633234 (file 633234) ok | base 13add4b394c2a879f654140b88c4d1a95e6da767 982007 (file 982007) ok
+09-no-fut | dev dccaa5a3b332b5f5750416d35b8e79cc8a2dbf44 1159611 (file 1159611) ok | base e0da35aea4d19f58aa5c45506d5445a3a9f501fa 892727 (file 892727) ok
+10-net-wdl25x12 | dev 662dd91b19079835f81acd3c6abfd430716975b2 959021 (file 959021) ok | base 0257188d9ae319320d21f63fba4a800b334f154d 991226 (file 991226) ok
+11-net-data1024 | dev 4158c512bda99dfa1ec868a473dfdaf6fd43839a 895589 (file 895589) ok | base b4003df6c215091555dad93b9b8b1e7d55e060d4 780879 (file 780879) ok
+12-net-wide2048 | dev 028a6435a17ebbb183167697482b6e9014eea573 781681 (file 781681) ok | base 951974504c3d4fdfd3a5ff95102f16459bbd3f9b 780879 (file 780879) ok
+13-speed-picker | dev fdf3348fd49b8f6d3f634a09bcf51ac51e7948b8 828267 (file 828267) ok | base df7be94374592e66edc8dcd749054facff3ee78c 780879 (file 780879) ok
+14-speed-pick2 | dev c18b3d1d711b11fb0c43e6fdbe347c289c1efc51 828267 (file 828267) ok | base c47319d40fbe381087b2154f40599462b9f20cee 828267 (file 828267) ok
+15-ending-pawns | dev 59be74d45eda0ded32d33a0a822d7eab44b443dd 957252 (file 957252) ok | base e60f48bd8797e0852a8793ed53ac433021a760c3 948275 (file 948275) ok
+16-second-depth | dev 73df7b4a13caf570c97cf0197d0a46a092b7d672 918768 (file 918768) ok | base e60f48bd8797e0852a8793ed53ac433021a760c3 948275 (file 948275) ok
+17-net-ts900 | dev be6f20b9dce87e695bc4be2d99a343b60f4d4ffd 869842 (file 869842) ok | base e60f48bd8797e0852a8793ed53ac433021a760c3 948275 (file 948275) ok
+18-combo-1205 | dev 1b2a069210db7928167fde5789c296929637e81d 860685 (file 860685) ok | base e60f48bd8797e0852a8793ed53ac433021a760c3 948275 (file 948275) ok
+19-nonpawn-corr2 | dev 8dfe05eefa357c10149ca979eb84d9e68c7e58fc 982007 (file 982007) ok | base 59f42a2f8da4b5bd94fbb2c3857cf38858c7c807 1012002 (file 1012002) ok
+20-quiet-skip | dev 291959509987a669c93c59b0a17e57c1b1f1ef5e 1012002 (file 1012002) ok | base b2624557d170dc1580b9bce660aafca5ccfc2879 1012002 (file 1012002) ok
+21-tm-control | dev 702667d9b54a7794aa3c3646f2957ebfd33cc2b8 780879 (file 780879) ok | base e1603db13f97eb7445588de76da3c00e9558d6d6 780879 (file 780879) ok
+22-tm-floor2 | dev e33a086460c5354672006c87570e1bee96d00204 982007 (file 982007) ok | base a66f123efe4b3280e3d29e2135bb6f30398302bd 982007 (file 982007) ok
+23-tm-hump | dev 91b58896e9f02dbf1e21e7be8735a07e6b30d2b7 948275 (file 948275) ok | base 0a5cf65e8954b7bb5bb6c8036c0d6bcf7559d1b1 948275 (file 948275) ok
+24-tm-front | dev 6f8fc89771cef2cd01e9778125995528d24385d8 948275 (file 948275) ok | base e60f48bd8797e0852a8793ed53ac433021a760c3 948275 (file 948275) ok
+25-tm-pieces | dev ee7fd35430f01067256108f934c33f1bd41955ed 948275 (file 948275) ok | base d3603df214677771a63f688dd987e3ddfae73820 948275 (file 948275) ok

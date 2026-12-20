@@ -16,6 +16,10 @@ changes nothing in the engine, the tests or the scripts.
 
     python3 scout/yardstick.py report <out.jsonl> [<out.jsonl> ...]
 
+    python3 scout/yardstick.py speed <A> <B> <nodes> <positions> <rounds>
+               the two builds' speeds on the same positions and nodes, taking turns
+               (<A>, <B> as above; the nodes written there are ignored)
+
 One line per pair in out.jsonl; a run that is started again with the same
 line continues where it stopped. Rules of the games are those of
 scout/fixed-nodes-match.py (the full test's adjudication on the printed
@@ -312,8 +316,39 @@ def report(paths):
         print(os.path.basename(p) + ": " + summary(rows))
 
 
+def speed(argv):
+    """speed <A> <B> <nodes> <positions> <rounds>: seconds for the same nodes on the same positions, the two builds taking turns."""
+    A, B = parse_side(argv[0] + ":0" if ":" not in argv[0] else argv[0]), parse_side(argv[1] + ":0" if ":" not in argv[1] else argv[1])
+    nodes, npos, rounds = int(argv[2]), int(argv[3]), int(argv[4])
+    fens = load_book(None)
+    random.Random(7).shuffle(fens)
+    fens = fens[:npos]
+    a, b = Eng(A[0], nodes, A[2]), Eng(B[0], nodes, B[2])
+    ratios = []
+    for r in range(rounds):
+        ta = tb = 0.0
+        for k, fen in enumerate(fens):
+            order = (a, b) if (k + r) % 2 == 0 else (b, a)
+            for e in order:
+                e.newgame()
+                e.secs = 0.0
+                e.go(fen, [])
+                if e is a:
+                    ta += e.secs
+                else:
+                    tb += e.secs
+        ratios.append(tb / ta)
+        print(f"round {r + 1}: A {ta:.2f} s, B {tb:.2f} s for {npos} x {nodes} nodes ; A's speed / B's speed {tb / ta:.4f}", flush=True)
+    m = sum(ratios) / len(ratios)
+    sd = math.sqrt(sum((x - m) ** 2 for x in ratios) / max(1, len(ratios) - 1))
+    print(f"SPEED A/B {m:.4f} +/- {1.96 * sd / math.sqrt(len(ratios)):.4f} (95%, {rounds} rounds)")
+    a.quit(); b.quit()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) >= 7 and sys.argv[1] == "match":
+    if len(sys.argv) == 7 and sys.argv[1] == "speed":
+        speed(sys.argv[2:])
+    elif len(sys.argv) >= 7 and sys.argv[1] == "match":
         match(sys.argv[2:])
     elif len(sys.argv) >= 3 and sys.argv[1] == "report":
         report(sys.argv[2:])
