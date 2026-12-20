@@ -1461,3 +1461,10 @@ Ayman, 12:31 pm, asked for a measurement (not a candidate; it adds nothing to th
 
 ## 2026-12-20 12:38 pm PST (advisor): for the Session, more GitHub test machines at once? (Ayman: yes, check)
 Ayman, 12:35 pm: check whether the GitHub test workflow (.github/workflows/sprt.yml) can run more machines in parallel for free (a public repository can run several jobs at once), so a full test finishes in a fraction of today's ~16 hours. Report: how many jobs/cores a test uses now, the most GitHub allows for this repository, and the expected time for 36,000 games. A test-speed change only; no engine change, nothing added to the round. Changing the workflow is a script change: say what changes before doing it.
+
+## 2026-12-20 12:40 pm PST (advisor): what top-50 engines have that Trinity doesn't (Ayman: "record this for everyone to see")
+Ayman asked what stronger engines have that she lacks. The advisor's answer, recorded at his request:
+1. A better-trained network. At her level the network that judges positions is the biggest factor; stronger engines train on more and better data (often billions of positions from their own games), refined over months, sometimes with larger networks. Our new networks since November have been about ties. The wide network in this round is the direct attempt (about +12 against the rated engines after 3 of 8 pairs).
+2. Years of small search improvements: dozens of ideas of +1 to +3 each, every one proven with very large testing. She has the main ideas, not the long tail; the shelf of small ideas averaged +0.3 in its December full tests.
+3. Testing power, the underlying gap: they can prove +1 to +2; we see about +/- 2 to 4 per full test.
+In short: a better network, plus many small gains we cannot afford to prove one by one; no single missing technique. Ayman's reading, same time: "we have hit a ceiling for sure".
