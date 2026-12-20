@@ -1481,3 +1481,6 @@ In short: a better network, plus many small gains we cannot afford to prove one 
 
 ## 2026-12-20 12:42 pm PST (advisor): review stays on 11 January (Ayman)
 Offered: park now, review about 25 December when the wide network and 4-core finish, or keep 11 January. Ayman, 12:41 pm: "keep j11". No rule change: the review is on 11 January, with the shelf in the round as decided at 11:32 am.
+
+## 2026-12-20 12:46 pm PST (advisor): the shelf's test for 11 January (Ayman: "feb 1")
+Adopted from the referee: on 11 January, if the method C run on the shelf has finished and the combined estimate of the ideas it picked reads +4 or more with its margin clear of zero, the review waits for the bundle test and the bundle's PC pairs, last date 1 February 2027; otherwise the review goes ahead on 11 January without the shelf. In CLAUDE.md rule 1. For Scout and the Session: plan the C run so it can finish before 11 January if at all possible, and report its combined estimate with its margin.
