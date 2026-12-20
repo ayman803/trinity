@@ -111,3 +111,14 @@ e. Dropped as not needed for a decision now: the 40,000-node runs (kept as the f
   are stopped at 5,399 positions and resumed only if B1's margin makes it worth it. Go on if
   the placebo's margin, scaled to 24 processor-hours on the test machines, is +/- 1.9 or
   better; set aside if not.
+
+3:46 pm. Order of work on the machine (no result seen that bears on it).
+The many-changes trial's one-at-a-time runs were at 7,960 of about 27,000
+pairs: slower than estimated at 2:16 pm, because the edge-keeping referee
+shares the four cores. The Session's shelf switches wait on the trial, so
+the edge-keeping scoring is paused (Dodging Goobers done, Heimdall and the
+Rarog part-way) and resumes by itself when the trial ends. All of these
+runs are at fixed nodes, so sharing the machine changes how long they
+take, not what they read. The waiter for the first placebo copy's 4,500
+pairs was stopped at its time limit; that run is paused at 2,227 pairs and
+resumes after the trial, as planned.
