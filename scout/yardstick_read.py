@@ -159,13 +159,17 @@ def cmd_quality(a):
 def b1_values(pos, ref, scale, trb, trd, nb, nd):
     per, flips, miss = {}, 0, 0
     for pid in pos:
-        if pid not in ref or pid not in trb or pid not in trd or not ref[pid].get("best"):
+        if pid not in trb or pid not in trd:
             continue
         mb, md = move_at(trb[pid]["t"], nb), move_at(trd[pid]["t"], nd)
         if mb is None or md is None:
             continue
         if mb == md:
+            # the same move is worth the same: no referee needed (so the referee may be asked about the differing positions only)
             per[pid] = 0.0
+            continue
+        if pid not in ref or not ref[pid].get("best"):
+            miss += 1
             continue
         v = ref[pid]["v"]
         if mb not in v or md not in v:
