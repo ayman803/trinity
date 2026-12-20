@@ -47,3 +47,5 @@ Results: 1 Veloce W 1-0; 12 SparkFish draw; 19 NARC Singularity draw; 26 Thrawn 
 - 172 Trinity - Bitfox, draw at 99: a WON EDGE DRAWN. Referee +1.17 after 25...Bc5; 25.Bxc4 (0.45; 25.Bg5 kept it) and 37.Ne4 (0.33) gave half back; 92.Rb4 (0.96; 92.Rxc5+ kept +0.96) let the ending go to 0.00. Printed +1.58 vs referee +0.70 over 31 moves.
 - 181 Trinity - EveAnn, win at 61: above +0.66 throughout; 33.Rd3 (1.30; 33.g5) the one loose move, +2.55 to +1.25, then converted. Printed +3.59 vs referee +1.52.
 - 190 Trinity - aqueval, win at 42: above +0.38 throughout; 29.Ree3 (0.44) and 42.c4 (0.85) small slips, never in doubt. Printed +3.59 vs referee +1.62.
+
+- 20 December 9:10 am (advisor): 199 Trinity - Mittens WIN. Trinity 16/25 (7 wins, 0 losses, 18 draws), 4th on tie-break with NARC 16/25; Ruthorin 18.5, Thrawn 16.5, GOOB 15.5. Games posted to 201.
