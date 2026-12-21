@@ -334,3 +334,17 @@ cost about 27 processor-hours on the test machines, over the limit of 24; cut to
 sits on the gate's margin limit with nothing left for the one-time costs Ayman's ruling
 counts. It could not pass, so it is not run. Full reasons: the correction at the end of
 yardstick-A-frozen.txt. My mistake was to fix the fallback at 2:00 pm without costing it.
+
+21 December, 7:42 am. Stage 1's last run, and the end of stage 1.
+- Smaller hash (a copy of main whose table holds a quarter of the entries, against main,
+  both Hash 1, 10,000 nodes, jitter, 10,584 pairs, finished 7:02 am): W5777 L6113 D9278,
+  -5.52 +/- 3.53 own Elo. Rule of 8:28 pm on 20 December: passes unless on the wrong side
+  of zero by more than its margin. It is on the right side and clear of zero. Passes.
+  Forecast -1 to -8, most likely -3; clear of zero 45%. Both hash doses pass (forecast 90%).
+- Stage 1 is complete. The key's games started by themselves at 7:02 am on three cores
+  (the speed lane keeps the fourth until it ends; it has done 16 of 20 items).
+- My waiting program had a fault: it could not see the end of stage 1 (it added a count
+  from a file that did not exist yet and stopped counting), so I learned of the 7:02 am
+  finish at 7:41 am, when the program hit its 2-hour limit. No run depends on it; nothing
+  was lost but 40 minutes of my attention.
+- The entry above headed "5:47 am" was pushed at 5:46 am by the clock.
