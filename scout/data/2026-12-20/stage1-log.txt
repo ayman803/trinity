@@ -252,3 +252,8 @@ reading; the first copy stood at 3,400 of 10,584 pairs).
 10:15 pm. Gate, first copy finished (10:15 pm): placebo copy 2 against main,
 10,000 nodes, Hash 1, jitter, 10,584 pairs: W5978 L5945 D9245,
 +0.54 +/- 3.52. Within its margin. Copies 3 and 4 follow.
+
+21 December, 12:32 am. Gate, second copy finished (12:32 am): placebo copy 3 against main,
+10,000 nodes, Hash 1, jitter, 10,584 pairs: W5947 L5919 D9302, +0.46 +/- 3.50. Within
+its margin. Copy 4 is running. (The waiter of 10:15 pm was stopped by its two-hour limit
+at 12:15 am and restarted; no run was touched.)
