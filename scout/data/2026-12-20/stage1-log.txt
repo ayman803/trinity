@@ -297,3 +297,14 @@ with the freeze below; not refitted after stage 2.
 Stage 1's last runs (2% and 5% less time, the two hash doses) keep the other three cores;
 the key's games follow them on all the cores that are free. Nothing of the key had been
 measured before 1:41 am.
+
+21 December, 3:42 am. 2% less time (main at 9,800 nodes against main at 10,000, Hash 1,
+jitter, 10,584 pairs, finished 2:54 am): W5661 L6250 D9257, -9.67 +/- 3.27 own Elo.
+Right side of zero and clear of it: the yardstick sees a 2% loss of thinking time, which
+the full test prices at about -3. By the frozen conversion the reading should be about
+-6.0; it is 3.6 further from zero, a little outside its own margin (2.2 standard errors,
+about 1 time in 30 by chance). Read as full-test Elo: -4.7 +/- 1.6 against -2.9 expected.
+One run cannot say whether small doses cost more per percent than the 10% and 20% doses
+that set the conversion (each dose alone prices a doubling at 332 +/- 112, 232 +/- 57 and
+201 +/- 29) or this is chance; the 5% dose, running now, is the next reading on that. The
+conversion stays as frozen whatever it shows.
