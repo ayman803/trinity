@@ -84,3 +84,7 @@ Raw numbers (answer key by method A so far; each line the change against its own
 - His note on the other verdict (fallback withdrawn: sound): state the one-time cost
   in the stage 2 report. It will (stage 1 about 100 and the key about 140
   processor-hours on the test machines' scale, about one full test).
+- Correction: the entry above is headed "12:44 pm" and says the verdict was read at
+  12:42 pm. By the clock the verdict was read at about 12:41 pm and the entry was
+  pushed at 12:42 pm. My error, the same as at 5:46 am: I wrote the time ahead of the
+  clock instead of reading it.
