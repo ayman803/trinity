@@ -4,7 +4,7 @@
 Plan and pass rule: scout/2026-12-20-2.md (sections 3b and 4). A measuring
 tool only: it changes nothing in the engine, the tests or the scripts.
 
-    python3 scout/yardstick_key.py run <built.txt> <bin dir> <speed bin dir> <out dir> <nodes> <hash> <pairs> <jitter> <items> [workers=3] [core=3] [speedbook=<file>]
+    python3 scout/yardstick_key.py run <built.txt> <bin dir> <speed bin dir> <out dir> <nodes> <hash> <pairs> <jitter> <items> [workers=3] [core=3] [speedbook=<file>] [lane=speed|games]
 
         For each item of the list in the plan file, in order:
         1. speed: the change's build against its base, same positions, 180,000
@@ -19,6 +19,10 @@ tool only: it changes nothing in the engine, the tests or the scripts.
         (written when the builds were checked against the result files' bench
         numbers); binaries are <bin dir>/<commit>. <items> is like 1-20.
         Results: <out dir>/NN.speed.txt and <out dir>/NN.jsonl. Resumable.
+        lane=speed does step 1 only for every item, lane=games does step 2 only
+        and waits for an item's speed file if it is not there yet: the two can
+        then run side by side (speed on its one core, games on the others). The
+        measurements are the same ones either way.
 
     python3 scout/yardstick_key.py table <out dir> <own Elo per doubling> <own Elo per full-test Elo>
 
@@ -26,7 +30,7 @@ tool only: it changes nothing in the engine, the tests or the scripts.
         direction and order counts. The two numbers come from stage 1's time
         doses (fixed before stage 2).
 """
-import math, os, re, subprocess, sys
+import math, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAN = os.path.join(HERE, "2026-12-20-2.md")
@@ -71,7 +75,7 @@ def read_speed(path):
 def run(argv):
     bt, bindir, spdir, out = argv[0], argv[1], argv[2], argv[3]
     nodes, hash_mb, pairs, jitter, want = int(argv[4]), argv[5], int(argv[6]), argv[7], span(argv[8])
-    workers, core, book = "3", "3", None
+    workers, core, book, lane = "3", "3", None, "both"
     for a in argv[9:]:
         if a.startswith("workers="):
             workers = a[8:]
@@ -79,6 +83,10 @@ def run(argv):
             core = a[5:]
         elif a.startswith("speedbook="):
             book = a[10:]
+        elif a.startswith("lane="):
+            lane = a[5:]
+    if lane not in ("both", "speed", "games"):
+        sys.exit("lane must be speed or games")
     os.makedirs(out, exist_ok=True)
     shas = built(bt)
     me = os.path.join(HERE, "yardstick.py")
@@ -90,14 +98,22 @@ def run(argv):
             continue
         dev, base = shas[num]
         sp = os.path.join(out, f"{num:02d}.speed.txt")
+        if read_speed(sp) is None and lane == "games":
+            while read_speed(sp) is None:      # the speed lane is still measuring this item
+                time.sleep(30)
         if read_speed(sp) is None:
             env = dict(os.environ, YARD_SPEED_CORE=core)
             if book:
                 env["YARD_SPEED_BOOK"] = book
-            with open(sp, "w") as f:
+            part = sp + ".part"                # the finished file appears in one step
+            with open(part, "w") as f:
                 subprocess.run([sys.executable, me, "speed", os.path.join(spdir, dev), os.path.join(spdir, base),
                                 "180000", "100", "12-60@0.003"], stdout=f, env=env, check=True)
-        ratio, _ = read_speed(sp)
+            os.replace(part, sp)
+        ratio, rm = read_speed(sp)
+        if lane == "speed":
+            print(f"{num:02d} {name}: speed {ratio:.4f} +/- {rm:.4f}", flush=True)
+            continue
         a = f"{os.path.join(bindir, dev)}:{round(nodes * ratio)}:Hash={hash_mb}"
         b = f"{os.path.join(bindir, base)}:{nodes}:Hash={hash_mb}"
         log = os.path.join(out, f"{num:02d}.log")
@@ -105,7 +121,7 @@ def run(argv):
             subprocess.run([sys.executable, me, "match", os.path.join(out, f"{num:02d}.jsonl"), str(pairs), str(9000 + num),
                             a, b, f"jitter={jitter}", f"workers={workers}"], stdout=f, check=True)
         print(f"{num:02d} {name}: speed {ratio:.4f} ; " + ys.summary(list(ys.read_rows(os.path.join(out, f'{num:02d}.jsonl')).values())), flush=True)
-    print("KEYRUNDONE", flush=True)
+    print("KEYSPEEDDONE" if lane == "speed" else "KEYRUNDONE", flush=True)
 
 
 def table(argv):

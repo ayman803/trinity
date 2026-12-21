@@ -180,3 +180,27 @@ settings every change gets: 10,000 nodes, jitter, 10,584 pairs each.
 - They are not a condition for stage 2 (the plan's gate is the placebo
   copies, the 10% and 20% doses and the margin); like the 2% and 5% doses
   they go into the stage 1 report.
+
+8:34 pm. How the gate will be read (written before any placebo copy's final
+reading; the first copy stood at 3,400 of 10,584 pairs).
+- Rule 4, first half: each of the three copies' readings at 10,584 pairs
+  lies within its own 95% margin of zero.
+- Rule 4, second half ("scatter no more than their margins say"): each
+  reading divided by its standard error (margin / 1.96), squared, and the
+  three added, at most 7.81 (the 95% point for three; the trial of the
+  many-changes method used the same test with 15.5 for eight).
+- Margin for one change: the largest of the three copies' margins,
+  divided by the conversion number, at most +/- 1.9.
+- The conversion number (rule 5), from the two big doses only: a line
+  through zero fitted to the 10% and 20% readings against the base-2
+  logarithm of the nodes given (0.9 and 0.8), each weighted by its
+  margin; that is the yardstick's own Elo for a doubling. Divided by
+  the full test's price of a doubling (100, ESTIMATES.md, lesson of 29
+  November) it gives own Elo for one full-test Elo.
+- Machine, from the gate on: stage 2 measures each change's speed on one
+  core and plays its games on the others. scout/yardstick_key.py now
+  lets the two go side by side (lane=speed, lane=games); the
+  measurements are the same ones. Checked at 8:38 pm on main against
+  itself with the other cores busy: speed 0.9996 +/- 0.0030 in 20
+  rounds; the games lane waited for that file, then played 8 pairs,
+  every pair 1-1.
