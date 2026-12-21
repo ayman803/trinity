@@ -1459,6 +1459,8 @@ Ayman, 20 December about 11:28 am: "change the date if necessary". Recorded in C
 
 Not done yet, as the note says (2026-12-20, Session, 12:44 pm): the shelf switches wait for Scout's stage 1 trial of C to agree and for his plan of matches (scout/2026-12-20-2.md, 'For the Session', item 3: nothing to do until then). Read: CLAUDE.md rule 1 as changed today; the notes of 10:40 and 11:30 am (all processor time counts; C on the shelf at about four full tests, then one bundle test with its pass line written first).
 
+Done in part (2026-12-20, Session, 5:32 pm): Scout's trial agreed at 5:11 pm. The shelf list is written down (eight ideas: cont-corr, corr-cap64, corr-integral, ending-scale, imp-check, lazy-noisy, probcut, second-depth; rep-history and tm-stable-floor are already in main) and the shelf build is on branch shelf (8a85e26), checked: all switches off gives main's bench 948275, each switch alone gives its idea's own number (ESTIMATES.md, Changes, row "shelf", with the forecasts). Not started: the sixteen matches need a switch number per side in the GitHub test, a workflow change put to Ayman first (ESTIMATES.md, Decisions needed, 20 December).
+
 ## 2026-12-20 11:35 am PST (advisor): shelf stays, review on 11 January
 Ayman, 11:32 am, asked whether to drop the shelf from the round and keep 11 January: "No. We will judge if it helps on jan 11". The shelf work (Scout's pilot, method C, the bundle) goes ahead; the review is held on 11 January, and there Ayman decides whether to wait for the shelf. Recorded in CLAUDE.md rule 1. The daily status should show the shelf's progress so he can judge it then.
 
