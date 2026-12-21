@@ -156,7 +156,8 @@ settings and stage 2.
   jitter) at 3,000 of 10,584 pairs: -5.15 +/- 6.30 so far; no reading is
   taken before its 10,584.
 
-9:07 pm. The hash doses (found missing; written before either is run).
+8:28 pm. The hash doses (found missing; written before either is run).
+(This entry's time was first written as 9:07 pm, a guess; the clock said 8:28 pm.)
 The plan's stage 1 lists them (section 6) and Ayman's answer key names
 them ("smaller and larger hash"); my list of 2:00 pm (d.) left them out
 without saying so. They are added after the 2% and 5% doses, at the
