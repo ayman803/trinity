@@ -1,0 +1,31 @@
+Position method (B1), complete referee data, 20 December 2026 (scout/yardstick_read.py)
+scale 88.5 centipawns (expected result = 1/(1+exp(-score/scale))), fitted on 3408 positions
+  referee +0: expected 50.0%
+  referee +50: expected 63.8%
+  referee +100: expected 75.6%
+  referee +200: expected 90.5%
+  referee +400: expected 98.9%
+  check by tenths of the positions (mean referee score: actual result, curve):
+       -179:  13.5% ,  15.4%
+        -49:  39.0% ,  36.5%
+        -19:  46.8% ,  44.6%
+         -3:  48.1% ,  49.2%
+         +0:  50.0% ,  50.0%
+         +3:  50.4% ,  50.7%
+        +13:  50.4% ,  53.7%
+        +30:  55.0% ,  58.4%
+        +61:  60.6% ,  66.6%
+       +175:  85.6% ,  84.7%
+
+placebo copy 2 against main, both at 180,000 nodes:
+B1 base 180000 / dev 180000 nodes: 11979 positions from 400 games, different move in 3126 (26.1%), 21 unscored ; mean difference a move +0.0681 +/- 0.5744 per 1000 ; x 50.1 moves = +2.37 +/- 19.98 Elo ; sd a position 31.10 per 1000
+   averaged over budgets from half to double: +3.93 +/- 15.50 Elo on 9725 positions
+main at 171000 against main at 180,000:
+B1 base 180000 / dev 171000 nodes: 11999 positions from 400 games, different move in 163 (1.4%), 1 unscored ; mean difference a move -0.2214 +/- 0.1405 per 1000 ; x 50.1 moves = -7.70 +/- 4.89 Elo ; sd a position 8.62 per 1000
+   averaged over budgets from half to double: -2.12 +/- 1.38 Elo on 11553 positions
+main at 162000 against main at 180,000:
+B1 base 180000 / dev 162000 nodes: 11997 positions from 400 games, different move in 333 (2.8%), 3 unscored ; mean difference a move -0.3558 +/- 0.2169 per 1000 ; x 50.1 moves = -12.38 +/- 7.55 Elo ; sd a position 12.12 per 1000
+   averaged over budgets from half to double: -4.41 +/- 1.97 Elo on 11099 positions
+main at 144000 against main at 180,000:
+B1 base 180000 / dev 144000 nodes: 11993 positions from 400 games, different move in 691 (5.8%), 7 unscored ; mean difference a move -0.8088 +/- 0.3217 per 1000 ; x 50.1 moves = -28.20 +/- 11.19 Elo ; sd a position 18.06 per 1000
+   averaged over budgets from half to double: -10.93 +/- 2.54 Elo on 10293 positions

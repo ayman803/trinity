@@ -204,3 +204,47 @@ reading; the first copy stood at 3,400 of 10,584 pairs).
   itself with the other cores busy: speed 0.9996 +/- 0.0030 in 20
   rounds; the games lane waited for that file, then played 8 pairs,
   every pair 1-1.
+
+9:54 pm. The position method, first variant (B1): reading and verdict.
+- Data: 12,000 positions from 400 games of main against itself at
+  180,000 nodes a move, Hash 16; each build's search of every position;
+  the referee (Stockfish 18, 1,000,000 nodes, three lines, then a second
+  look at any move not among them) on the 3,408 positions where builds
+  chose different moves. Referee score to expected result:
+  1 / (1 + exp(-score / 88.5)), fitted on those positions' own games.
+- A fault in my tool, found on the first reading at 9:10 pm: it kept
+  only the referee's lines of its very last depth, which the node limit
+  usually cuts short. In 1,389 of the 3,147 positions where the placebo
+  copy and main differ, one of the two moves had no score. Fixed in
+  scout/yardstick_positions.py (it now takes the last depth finished for
+  every line asked), checked on 40 of the affected positions (40 of 40
+  scored), and the referee went over the 1,672 affected positions again
+  (done 9:50 pm). First reading with the fault, for the record: placebo
+  -2.37 +/- 14.72 on 10,611 positions.
+- Complete reading, in Elo (difference in expected score a move, times
+  50.1 moves a side a game):
+    placebo copy 2 against main, both at 180,000 nodes: different move
+      in 3,126 of 11,979 positions (26.1%), 21 unscored: +2.37 +/- 19.98
+    main at 171,000 against main at 180,000 (5% less): 163 different
+      (1.4%): -7.70 +/- 4.89
+    main at 162,000 (10% less): 333 different (2.8%): -12.38 +/- 7.55
+    main at 144,000 (20% less): 691 different (5.8%): -28.20 +/- 11.19
+  Averaged over budgets from half to double: +3.93 +/- 15.50 ; -2.12
+  +/- 1.38 ; -4.41 +/- 1.97 ; -10.93 +/- 2.54.
+- What it shows. The doses come out in order and near the size the
+  price of speed gives (-7.5, -15, -32). But their margins are small
+  only because a build differs from itself in few positions. Another
+  build of the same strength differs in 26% of positions, and each such
+  difference swings widely (about 6 points of expected score), so a
+  real change gets the placebo's margin: +/- 20 on 12,000 positions.
+- Cost of that reading for one change (my estimate, test machines): the
+  change's own searches 0.6 processor-hours, the referee on the 26%
+  about 3.3, a tenth of main's share 0.2: about 4.1. At 24
+  processor-hours that is about 70,000 positions and a margin of about
+  +/- 8.2. The rule logged at 2:16 pm: go on at +/- 1.9 or better.
+  Reaching +/- 1.9 would take about 110 times the pilot, about 450
+  processor-hours, nearly two full tests.
+- Verdict: B1 is set aside. B2 was set aside at 2:16 pm, so the
+  position method is out; no more referee time goes to it. (Forecasts:
+  B1 reaches stage 2 30%, B2 50%. Neither did.) The short-game method
+  and the many-changes method remain.
