@@ -1,0 +1,61 @@
+THE SHORT-GAME YARDSTICK (method A), FROZEN FOR STAGE 2
+Scout, 21 December 2026, 1:39 am Pacific. Written after the gate (stage1-log.txt, same folder)
+and before any answer-key item is measured: so far the key's builds have only been
+compiled and checked against the bench numbers in their result files; none has had its
+speed measured or played a game. Plan and pass rule: scout/2026-12-20-2.md, sections 3, 4, 6.
+
+1. What one reading is
+   - Games: scout/yardstick.py match. Openings: Trinity's own held-out positions at moves
+     9 and 10 (tools/net/data/heldout-positions.txt, 5,292 of them), the whole list twice.
+     Each opening gives a pair of games, colours reversed: 10,584 pairs, 21,168 games.
+   - Search: a fixed number of nodes a move, one thread, Hash 1. The base build gets
+     10,000 nodes; the change gets 10,000 times its measured speed ratio (the full test
+     gives both the same time, so a faster build searches more).
+   - Jitter 0.1: each pair's nodes are multiplied, for both sides alike, by a number
+     drawn evenly between 0.9 and 1.1, so an opening that comes round again gives a new
+     game. The margin is worked out over openings.
+   - Game rules: the tool's own, unchanged since the gate (the full test's adjudication
+     on the printed scores, repetition, 50 moves, bare material).
+   - Speed ratio: scout/yardstick.py speed, the change against its base, the 100
+     positions of speed-positions.epd (same folder), 180,000 nodes each, both builds on
+     one processor core taking turns, 12 to 60 rounds, on until the ratio's 95% margin is
+     0.003 or less. Builds for this: plain AVX2 code, like the full test's machines.
+   - The reading: Elo from the pairs with its 95% margin; the speed ratio's own margin is
+     added to it (207.4 x log2(1 + margin), root of the sum of squares).
+   - Run by: scout/yardstick_key.py run ... 10000 1 10584 0.1 1-20 (speed on one core,
+     games on the others), and scored by: scout/yardstick_key.py table <out> 207.4 2.07.
+
+2. Conversion (pass rule 5), fixed now
+   207.4 of the yardstick's own Elo for a doubling of thinking time; 2.07 own Elo for one
+   full-test Elo. From stage 1's two time doses at these settings (10% less: -35.21 +/-
+   8.74; 20% less: -64.78 +/- 9.33; 1,500 pairs each), by the method written in the log at
+   8:34 pm on 20 December. Not refitted to the key afterwards.
+
+3. The list
+   Items 1 to 20 of section 3b of the plan, in that order, each change against the base
+   its full test used. Items 21 to 25 are clock changes: a fixed number of nodes cannot
+   see them; they are not run and the method does not pass for that kind.
+
+4. How it is scored
+   Section 4 of the plan as written: direction on items 1 to 15 by the sign of the
+   reading; order on every two items whose full-test results differ by more than 1.5
+   times their combined margin; rank agreement and the count of readings within the two
+   margins combined are reported. The time doses and the placebo copies are stage 1's
+   (the log). The hash doses are judged by the rule in the log (8:28 pm).
+
+5. If it fails
+   If it fails direction or order on the key, the same list is run once more at 40,000
+   nodes a move (Hash 4, everything else as above) before the method is given up. Fixed
+   at 2:00 pm on 20 December, repeated here. No other setting is changed after a result
+   is seen.
+
+6. Cost of one change
+   21,168 short games, about 4.3 processor-hours on this machine, and the speed
+   measurement, about 0.3: about 4.6, or about 7 processor-hours on the full test's kind
+   of machine (times 1.5), against the rule's 24. A full test is 36,000 games and about
+   240 processor-hours.
+
+7. What the gate showed at these settings
+   Three placebo copies (main with only the starting number of the hash keys changed),
+   10,584 pairs each: +0.54 +/- 3.52, +0.46 +/- 3.50, +0.80 +/- 3.45. Margin for one change
+   in full-test Elo: +/- 1.70.

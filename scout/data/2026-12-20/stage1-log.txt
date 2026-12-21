@@ -257,3 +257,37 @@ reading; the first copy stood at 3,400 of 10,584 pairs).
 10,000 nodes, Hash 1, jitter, 10,584 pairs: W5947 L5919 D9302, +0.46 +/- 3.50. Within
 its margin. Copy 4 is running. (The waiter of 10:15 pm was stopped by its two-hour limit
 at 12:15 am and restarted; no run was touched.)
+
+21 December, 1:39 am. Gate, third copy finished (1:37 am): placebo copy 4 against main,
+10,000 nodes, Hash 1, jitter, 10,584 pairs: W5905 L5856 D9407, +0.80 +/- 3.45.
+
+THE GATE, read as written at 8:34 pm:
+- Rule 4, first half: +0.54 +/- 3.52, +0.46 +/- 3.50, +0.80 +/- 3.45. Each within its own
+  margin. Met.
+- Rule 4, second half: (reading / (margin / 1.96)) squared, the three added: 0.36, against
+  a limit of 7.81. Met.
+- Margin for one change: 3.52 / 2.07 = +/- 1.70 in full-test Elo, against a limit of
+  +/- 1.9. Met. (The conversion number is itself 207 +/- 26 a doubling, so this margin
+  is 1.5 to 1.9 over the conversion's own range.)
+- 10% less time -35.21 +/- 8.74 and 20% less -64.78 +/- 9.33 (1,500 pairs each, no
+  jitter): both negative, each clear of zero, in order (the gap between them, 29.6, is
+  +/- 12.8). Met.
+- Cost of one change: about 4.6 processor-hours here with the speed measurement, about 7
+  on the full test's kind of machine, against a limit of 24. Met.
+The short-game method passes the gate and goes on to stage 2 (the answer key).
+
+A check I added on seeing the three numbers (not part of the rule): they agree with each
+other more closely than chance usually gives (+0.5, +0.5, +0.8, where a spread of about
+1.8 is expected; about 1 time in 100). If the three runs shared games, the margins would
+not mean what they say. They do not: the same pair's score in two runs correlates 0.009,
+0.002 and -0.005 (chance alone: +/- 0.02), and only about 45 of 10,584 pairs have games of
+the same length in two runs. Inside each run, the 21 blocks of 504 pairs scatter as the
+margin says (0.91, 1.50, 0.95 times the expected variance; 0.48 to 1.71 is the 95% range).
+So the margins hold and the close agreement is luck. The gate's verdict does not lean on
+it either way.
+
+Conversion number, worked out as written at 8:34 pm from the two doses above: a line
+through zero against the base-2 logarithm of the nodes given, each dose weighted by its
+margin: 207.4 of the yardstick's own Elo for a doubling (standard error 13.2); divided by
+100 (the full test's price of a doubling): 2.07 own Elo for one full-test Elo. Fixed
+with the freeze below; not refitted after stage 2.
