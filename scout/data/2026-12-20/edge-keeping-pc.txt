@@ -1,0 +1,109 @@
+# The PC's 826 games at 40/300 (main against five rated engines, 29 November to 11 December): edge keeping, the split by opponent and missed wins.
+# Rule: scout/2026-12-20-4.md (rule 9) and scout/2026-12-20-6.md section 6, written before these scores were read. Referee: Stockfish 18, 1,000,000 nodes, every second move's position.
+# Run 21 December 2026, about 12:50 am Pacific. Ratings: ccrl-ratings-pc.txt. Referee scores: edge-referee-1m-pc.jsonl.gz
+
+##### scout/edge-keeping.py report
+pc: 826 game files, 826 with a result, 25956 positions scored
+
+== The PC's 40/300 games: she against her opponents in the same games (kept apart) ==
+games 826 ; episodes (first position at +0.30 or better): 771, of them with a small starting edge (+0.30 to +0.99): 736 (hers 420, the others' 316)
+  Trinity                  start +0.48 ; 10 moves later +0.54 ; 20 moves later +0.59 ; edge gone (+0.10 or less) after 10: 18% ; +1.00 or more after 10: 15% ; n 420
+  the others, as they are  start +0.49 ; 10 moves later +0.35 ; 20 moves later +0.24 ; edge gone (+0.10 or less) after 10: 27% ; +1.00 or more after 10: 6% ; n 316
+  10 moves later (the test): Trinity +0.54, the others weighted to her mix +0.35, difference +0.19 (95%: +0.13 to +0.25), on 420 episodes of hers ; TEST: she keeps them better than the field
+  20 moves later: Trinity +0.59, the others weighted to her mix +0.23, difference +0.36 (95%: +0.26 to +0.46), on 420 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 23, the others' 12
+
+== The PC's games, every qualifying position (not the test) ==
+games 826 ; positions at +0.30 or better: 9780, of them with a small starting edge (+0.30 to +0.99): 5913 (hers 3313, the others' 2600)
+  Trinity                  start +0.56 ; 10 moves later +0.56 ; 20 moves later +0.58 ; edge gone (+0.10 or less) after 10: 19% ; +1.00 or more after 10: 18% ; n 3313
+  the others, as they are  start +0.56 ; 10 moves later +0.44 ; 20 moves later +0.35 ; edge gone (+0.10 or less) after 10: 24% ; +1.00 or more after 10: 11% ; n 2600
+  10 moves later (the test): Trinity +0.56, the others weighted to her mix +0.43, difference +0.13 (95%: +0.08 to +0.18), on 3313 episodes of hers ; TEST: she keeps them better than the field
+  20 moves later: Trinity +0.58, the others weighted to her mix +0.34, difference +0.24 (95%: +0.15 to +0.32), on 3313 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 2623, the others' 1244
+
+##### scout/edge-keeping.py opponents
+pc: 826 games with both engines rated, 0 left out (a version not on the list)
+
+small-edge cases with both engines rated: 736 (hers 420, the others' 316)
+
+=== Part 1: edge keeping by opponent (first small edge of a game, +0.30 to +0.99; what is left 10 and 20 moves later) ===
+The line through the others' cases, tournament by tournament (edge 10 moves later = c + g x rating gap + s x starting edge):
+  pc                         n  316 ; 100 rating points are worth +0.22 after 10 moves, +0.41 after 20
+
+-- against weaker opponents (rated below the engine) --
+  hers 299 (average gap +30, start +0.48, after 10 +0.60, after 20 +0.72) ; the others' 133 (average gap +62, start +0.48, after 10 +0.48, after 20 +0.46)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.60, the others +0.46, difference +0.14 (95%: +0.06 to +0.22), on 299 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.72, the others +0.44, difference +0.28 (95%: +0.16 to +0.40), on 299 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.21 (95%: +0.15 to +0.29), on 299 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.41 (95%: +0.30 to +0.51), on 299 cases of hers
+
+-- against clearly weaker opponents (at least 30 below) --
+  hers 224 (average gap +40, start +0.47, after 10 +0.56, after 20 +0.68) ; the others' 77 (average gap +90, start +0.48, after 10 +0.51, after 20 +0.58)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.56, the others +0.49, difference +0.07 (95%: -0.03 to +0.17), on 224 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.68, the others +0.55, difference +0.13 (95%: -0.03 to +0.27), on 224 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.17 (95%: +0.09 to +0.24), on 224 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.34 (95%: +0.22 to +0.45), on 224 cases of hers
+
+-- against stronger opponents (rated above the engine) --
+  hers 121 (average gap -52, start +0.49, after 10 +0.37, after 20 +0.27) ; the others' 183 (average gap -28, start +0.49, after 10 +0.26, after 20 +0.08)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.37, the others +0.27, difference +0.10 (95%: +0.02 to +0.19), on 121 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.27, the others +0.08, difference +0.19 (95%: +0.07 to +0.30), on 121 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.15 (95%: +0.05 to +0.23), on 121 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.28 (95%: +0.15 to +0.41), on 121 cases of hers
+
+-- against clearly stronger opponents (at least 30 above) --
+  hers 52 (average gap -90, start +0.51, after 10 +0.30, after 20 +0.12) ; the others' 124 (average gap -41, start +0.49, after 10 +0.24, after 20 +0.05)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.30, the others +0.26, difference +0.04 (95%: -0.06 to +0.15), on 52 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.12, the others +0.06, difference +0.07 (95%: -0.07 to +0.19), on 52 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.13 (95%: +0.02 to +0.25), on 52 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.26 (95%: +0.11 to +0.42), on 52 cases of hers
+
+=== Part 2: missed wins (games against a lower-rated opponent in which the referee had the engine at the bar or better at some scored position) ===
+
+-- against weaker opponents (rated below the engine) --
+  her games: 506 (won 138, drawn 355, lost 13), average gap +28 ; the others' games from the higher-rated side: 320 (won 10%, drawn 85%, lost 4%), average gap +56
+  from +1.00 or better: hers 160 games: won 138, drawn 22 (14%), lost 0 ; the others' 52 games: won 33, drawn 19 (37%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 15%, they 53%, difference -39 points (95%: -66 to -9), on 48 games of hers
+  from +2.00 or better: hers 138 games: won 137, drawn 1 (1%), lost 0 ; the others' 33 games: won 33, drawn 0 (0%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 0%, they 0%, difference +0 points (95%: +0 to +0), on 41 games of hers
+
+-- against clearly weaker opponents (at least 30 below) --
+  her games: 346 (won 97, drawn 241, lost 8), average gap +41 ; the others' games from the higher-rated side: 160 (won 16%, drawn 83%, lost 1%), average gap +90
+  from +1.00 or better: hers 112 games: won 97, drawn 15 (13%), lost 0 ; the others' 37 games: won 26, drawn 11 (30%), lost 0
+  from +2.00 or better: hers 97 games: won 96, drawn 1 (1%), lost 0 ; the others' 26 games: won 26, drawn 0 (0%), lost 0
+
+By tournament, from +1.00 or better against opponents rated below (listed only):
+  pc                         hers 160 games, drawn 22 ; the others'  52 games, drawn  19 (37%)
+
+##### scout/edge-keeping.py pairings
+games with a result and scored positions: 826
+
+=== the referee had the side at +1.00 or better at some scored position ===
+  Bread      (160 games)  she:  48 games: won  41, drawn   7 (15%), lost 0
+                          it:   12 games: won   5, drawn   7 (58%), lost 0
+  Hobbes     (160 games)  she:   5 games: won   1, drawn   4 (80%), lost 0
+                          it:   37 games: won  26, drawn  11 (30%), lost 0
+  Patricia   (160 games)  she:  47 games: won  39, drawn   8 (17%), lost 0
+                          it:    6 games: won   2, drawn   4 (67%), lost 0
+  Prune      (160 games)  she:  22 games: won  13, drawn   9 (41%), lost 0
+                          it:   15 games: won   7, drawn   8 (53%), lost 0
+  akimbo     (186 games)  she:  65 games: won  58, drawn   7 (11%), lost 0
+                          it:   14 games: won   6, drawn   6 (43%), lost 2
+  all pairings          she: 187 games: won 152, drawn  35 (19%), lost 0
+                        they:  84 games: won  46, drawn  36 (43%), lost 2
+  her drawn share minus theirs: -24 points (95%: -36 to -12)
+
+=== the referee had the side at +2.00 or better at some scored position ===
+  Bread      (160 games)  she:  41 games: won  41, drawn   0 (0%), lost 0
+                          it:    8 games: won   5, drawn   3 (38%), lost 0
+  Hobbes     (160 games)  she:   1 games: won   1, drawn   0 (0%), lost 0
+                          it:   26 games: won  26, drawn   0 (0%), lost 0
+  Patricia   (160 games)  she:  39 games: won  38, drawn   1 (3%), lost 0
+                          it:    2 games: won   2, drawn   0 (0%), lost 0
+  Prune      (160 games)  she:  13 games: won  13, drawn   0 (0%), lost 0
+                          it:    7 games: won   7, drawn   0 (0%), lost 0
+  akimbo     (186 games)  she:  58 games: won  58, drawn   0 (0%), lost 0
+                          it:    6 games: won   6, drawn   0 (0%), lost 0
+  all pairings          she: 152 games: won 151, drawn   1 (1%), lost 0
+                        they:  49 games: won  46, drawn   3 (6%), lost 0
+  her drawn share minus theirs: -5 points (95%: -13 to +1)
