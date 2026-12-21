@@ -1537,6 +1537,33 @@ network, and the second week merged nothing):
   margin lengthens the wide network's test by two nights, by a rule
   written before any game; it is said here so that Ayman can end it
   earlier if he sees drift in it.
+  2026-12-21, 7:53 am (Session; Ayman at about 7:42 am: "Start the shelf
+  matches"): THE SHELF'S SIXTEEN MATCHES ARE RUNNING ON GITHUB.
+  Done in this order: (1) .github/workflows/sprt.yml got the two
+  fields said yesterday, "switches" (each side's switch number) and
+  "queue" (the matches still to play; each run starts the next by
+  itself); both are empty for a normal test, which is unchanged.
+  (2) THE TRIAL Scout's rule 3 asks for, run #186, 600 games of
+  match 0 (all eight ideas on against none), NOT counted: 15 of 15
+  machines, W 136 / L 145 / D 319, 0 games lost on time, 0 illegal
+  moves, 0 crashes or hangs; the result file names the switches (255
+  and 0), and the match program raised no warning about the option.
+  (3) MATCH 0 started at 7:52 am as run #187 (9,000 games, 8+0.08),
+  with matches 1 to 15 queued behind it by their switch numbers,
+  taken from Scout's own table and checked (the two sides always
+  share out the eight ideas exactly). Each match takes about an hour
+  and a half on the 15 machines; all sixteen should be in by about
+  7 am tomorrow if none breaks. A match that breaks is played again
+  in full (Scout's rule 4).
+  HOW TO READ THE RUNS UNTIL THEN (for the check-in and the phone
+  summary): each "SPRT shelf vs shelf" result is one match of the
+  plan, not a test of a candidate. It reads "not decided yet" by
+  itself, as it must; it is not counted as an undecided test, not
+  continued and not judged. Only match 0 may be looked at alone
+  (everything on against main, margin about 3.7). The ideas are read
+  apart only when all sixteen are in, with scout/yardstick_shelf.py
+  and the list file test-results/shelf-matches.txt (one line per
+  finished match). Forecasts: Changes, row "shelf".
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2660,6 +2687,10 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 21 December, 7:53 am: the shelf's sixteen matches started on
+  GitHub (run #187 is match 0; #186 was its 600-game trial, not
+  counted). They are one measurement of eight earlier ideas, not
+  sixteen candidate tests.
   Updated 21 December, 7:14 am (pace routine): week of 21 December so
   far: 1 test build written (shelf: eight earlier ideas behind
   switches; no new candidate), 0 tested to an end, 0 merged. The wide

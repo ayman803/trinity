@@ -1,0 +1,13 @@
+# The shelf's sixteen matches (Scout's plan, scout/2026-12-20-3.md), for
+#   python3 scout/yardstick_shelf.py read test-results/shelf-matches.txt cont-corr corr-cap64 corr-integral ending-scale imp-check lazy-noisy probcut second-depth
+# One line per FINISHED match: <match number 0-15> <result file>.
+# Both sides are the shelf build (branch shelf, 8a85e26); side A is the
+# first-named side of the result file. Switch numbers, side A then side B:
+#   0: 255 0     1: 78 177    2: 173 82    3: 28 227
+#   4: 155 100   5: 42 213    6: 201 54    7: 120 135
+#   8: 119 136   9: 198 57   10: 37 218   11: 148 107
+#  12: 19 236   13: 162 93   14: 65 190   15: 240 15
+# Each result file names its switch numbers in its last line; a line is
+# added here only when that line agrees with the table above.
+# Run #186 (600 games of match 0) was the trial of the machinery and is
+# NOT counted. Nothing is read apart until all sixteen are in.
