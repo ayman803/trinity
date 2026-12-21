@@ -4745,6 +4745,10 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE QUESTION BELOW IS ANSWERED: YES (Ayman, 21 December, about 7:42
+  am, the button "Start the shelf matches"). The workflow change went
+  in at 7:43 am; the 600-game trial and then the sixteen matches follow
+  (Search lane status, 21 December).
 - STILL OPEN on 21 December, 7:14 am (pace routine): the question below
   (start the shelf's sixteen matches?). Nothing runs on GitHub until
   it is answered.
