@@ -58,3 +58,29 @@ Raw numbers (answer key by method A so far; each line the change against its own
 - 3 rfp-wide (reverse futility margin doubled, 85 to 170): W4801 L7058 D9309, -37.19 +/- 3.59; full test -10.16 +/- 3.75.
 - 4 unsure-1024 (one ply less late-move reduction where the eval correction is 12 or more): W5749 L6351 D9068, -9.88 +/- 3.62; full test +10.77 +/- 3.82 (9,000 games, 8+0.08).
 - 5 fut-wide (main-search futility margins doubled): W5933 L5702 D9533, +3.79 +/- 3.45; full test +5.75 +/- 3.75.
+
+21 December, 12:44 pm. The referee's verdict on the gate, read now, and what I do with it.
+- The verdict (referee repository, verdicts/2026-12-21-trinity-short-game-yardstick-gate.md,
+  posted 9:35 am; I read it at 12:42 pm, after items 1 to 5 were seen): the gate's
+  margin of +/- 1.70 full-test Elo rests on the conversion 2.07, which comes from the
+  time doses and an assumed 100 Elo a doubling in the full test. His advice: "Write
+  now, before the key is scored, that the margin is recomputed with that measured
+  slope", pass if +/- 1.9 or better, fail the margin if wider. Second point: the
+  placebo copies had jitter 0.1 and the two gate doses none.
+- I could not write it before the key's first items: five were seen when I read it.
+  Written now, before items 6 to 20 are seen. The stage 2 report gives, next to the
+  frozen 2.07 (which stays the conversion for rules 1 to 5, not refitted): the slope
+  through zero of the own-Elo reading on the full-test result over items 1 to 20
+  (plain least squares: sum of reading times result, divided by sum of result
+  squared), and the gate's margin recomputed with it (3.52 own Elo divided by that
+  slope). If that margin is wider than +/- 1.9, the report says the method fails the
+  margin line as well. This can only make the test stricter.
+- On the five items seen, so the reader knows what I knew when I wrote this: slope
+  1.61, margin +/- 2.2 (wider than 1.9). The five ratios of reading to result are
+  3.2, 1.4, 3.7, -0.9 and 0.7: so far there is no one conversion for search changes.
+- His second point: the 2% and 5% doses of stage 1 were run with jitter 0.1, like the
+  copies, and fit the same line as the two gate doses (stage 1 log, 5:42 am: four
+  doses, 209 +/- 11 a doubling). The report repeats that.
+- His note on the other verdict (fallback withdrawn: sound): state the one-time cost
+  in the stage 2 report. It will (stage 1 about 100 and the key about 140
+  processor-hours on the test machines' scale, about one full test).
