@@ -132,3 +132,26 @@ run together with the scoring of the PC's games. Still to come, in the
 order logged at 2:00 pm: 10% dose at 10,000 nodes, three placebo copies
 (10,584 pairs each, jitter), 2% and 5% doses, then the freeze of the
 settings and stage 2.
+
+8:26 pm. Readings since the last entry, and the machine.
+(The "5:14 pm" above was written at about 5:13 pm by the clock.)
+- 10% less time at 10,000 nodes, Hash 1 (main at 9,000 nodes against main at
+  10,000), 1,500 pairs, finished 7:17 pm: W690 L993 D1317, -35.21 +/- 8.74.
+  With the 20% dose (-64.78 +/- 9.33) the two are in order and each is clear
+  of zero. The conversion number is worked out at the freeze, after the
+  placebo copies, not here.
+- The first placebo copy at 20,000 nodes, Hash 2, carried to 4,500 pairs
+  (finished 8:22 pm): W2117 L2175 D4708, -2.24 +/- 4.70. This is the reading
+  that counts (entry of 2:00 pm): within its margin. Its +8 at 1,500 pairs
+  was chance.
+- 7:03 pm: the side jobs (the first placebo copy's run, the lean referee for
+  the position method, the referee's scoring of the PC's games) were set to
+  the lowest priority so that the gate would get the processor first. At
+  8:23 pm the gate was still getting only about one core of the four: its
+  searches are a hundredth of a second long and wait behind the referee's
+  long ones. Left as it is: the machine is fully used either way, so all
+  the work ends at the same hour; the side jobs end first (about 11 pm),
+  then the gate has the machine. Fixed nodes: none of this changes a
+  reading. First gate copy (placebo copy 2 against main, 10,000 nodes,
+  jitter) at 3,000 of 10,584 pairs: -5.15 +/- 6.30 so far; no reading is
+  taken before its 10,584.
