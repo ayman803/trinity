@@ -1461,6 +1461,8 @@ Not done yet, as the note says (2026-12-20, Session, 12:44 pm): the shelf switch
 
 Done in part (2026-12-20, Session, 5:32 pm): Scout's trial agreed at 5:11 pm. The shelf list is written down (eight ideas: cont-corr, corr-cap64, corr-integral, ending-scale, imp-check, lazy-noisy, probcut, second-depth; rep-history and tm-stable-floor are already in main) and the shelf build is on branch shelf (8a85e26), checked: all switches off gives main's bench 948275, each switch alone gives its idea's own number (ESTIMATES.md, Changes, row "shelf", with the forecasts). Not started: the sixteen matches need a switch number per side in the GitHub test, a workflow change put to Ayman first (ESTIMATES.md, Decisions needed, 20 December).
 
+Done (2026-12-21, Session, 7:54 am): Ayman answered "Start the shelf matches" at about 7:42 am. The workflow has the two fields (switch numbers per side; a queue so each match starts the next); the 600-game trial of match 0 (run #186, not counted) was clean; match 0 started at 7:52 am as run #187 with matches 1 to 15 queued behind it. About an hour and a half a match, all sixteen by about 7 am on 22 December. Each "SPRT shelf vs shelf" result is one match of the plan, not a candidate test. List file for Scout's tool: test-results/shelf-matches.txt.
+
 ## 2026-12-20 11:35 am PST (advisor): shelf stays, review on 11 January
 Ayman, 11:32 am, asked whether to drop the shelf from the round and keep 11 January: "No. We will judge if it helps on jan 11". The shelf work (Scout's pilot, method C, the bundle) goes ahead; the review is held on 11 January, and there Ayman decides whether to wait for the shelf. Recorded in CLAUDE.md rule 1. The daily status should show the shelf's progress so he can judge it then.
 
