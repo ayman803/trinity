@@ -325,3 +325,12 @@ Hash 1 unless said, jitter).
 - Still running: smaller hash (a quarter of the table at Hash 1), due about 7 am.
 - The waiting program was stopped twice at its 2-hour limit (3:41 am, 5:41 am) and
   restarted; no run was touched.
+
+21 December, 5:47 am. The fallback at 40,000 nodes is withdrawn, before any game of the
+key has been played (the key's games wait for the smaller-hash run, then at 800 of 10,584
+pairs; only the speed ratios of items 1 to 11 had been measured). Found while writing the
+stage 1 report's cost section: as frozen (10,584 pairs at 40,000 nodes) one change would
+cost about 27 processor-hours on the test machines, over the limit of 24; cut to fit, it
+sits on the gate's margin limit with nothing left for the one-time costs Ayman's ruling
+counts. It could not pass, so it is not run. Full reasons: the correction at the end of
+yardstick-A-frozen.txt. My mistake was to fix the fallback at 2:00 pm without costing it.
