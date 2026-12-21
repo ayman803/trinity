@@ -122,3 +122,13 @@ runs are at fixed nodes, so sharing the machine changes how long they
 take, not what they read. The waiter for the first placebo copy's 4,500
 pairs was stopped at its time limit; that run is paused at 2,227 pairs and
 resumes after the trial, as planned.
+
+5:11 pm. The many-changes trial ended; verdict in scout/2026-12-20-3.md
+(all three fixed tests pass). 5:14 pm: order of work again, no result
+seen that bears on it: the short-game gate, the first placebo copy's run
+and the lean referee were held until the edge-keeping check's four
+tournaments were scored (6:51 pm), then resumed by themselves. They now
+run together with the scoring of the PC's games. Still to come, in the
+order logged at 2:00 pm: 10% dose at 10,000 nodes, three placebo copies
+(10,584 pairs each, jitter), 2% and 5% doses, then the freeze of the
+settings and stage 2.

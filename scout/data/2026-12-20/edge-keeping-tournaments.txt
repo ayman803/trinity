@@ -1,0 +1,97 @@
+Funplex: 264 game files, 264 with a result, 7502 positions scored
+Dodging_Goobers: 214 game files, 214 with a result, 6178 positions scored
+Heimdall_And_The_Rarog: 296 game files, 296 with a result, 8126 positions scored
+Hobnobbing_With_Royalty: 482 game files, 482 with a result, 14296 positions scored
+
+== The tournaments together (first position per game and engine) ==
+games 1256 ; episodes (first position at +0.30 or better): 1263, of them with a small starting edge (+0.30 to +0.99): 1249 (hers 91, the others' 1158)
+  Trinity                  start +0.48 ; 10 moves later +0.45 ; 20 moves later +0.42 ; edge gone (+0.10 or less) after 10: 19% ; +1.00 or more after 10: 9% ; n 91
+  the others, as they are  start +0.50 ; 10 moves later +0.47 ; 20 moves later +0.45 ; edge gone (+0.10 or less) after 10: 16% ; +1.00 or more after 10: 9% ; n 1158
+  10 moves later (the test): Trinity +0.45, the others weighted to her mix +0.45, difference -0.00 (95%: -0.08 to +0.08), on 91 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.42, the others weighted to her mix +0.43, difference -0.01 (95%: -0.13 to +0.13), on 91 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 1, the others' 13
+
+== Tournament: Funplex ==
+games 264 ; episodes (first position at +0.30 or better): 248, of them with a small starting edge (+0.30 to +0.99): 244 (hers 23, the others' 221)
+  Trinity                  start +0.42 ; 10 moves later +0.44 ; 20 moves later +0.43 ; edge gone (+0.10 or less) after 10: 9% ; +1.00 or more after 10: 4% ; n 23
+  the others, as they are  start +0.48 ; 10 moves later +0.39 ; 20 moves later +0.39 ; edge gone (+0.10 or less) after 10: 24% ; +1.00 or more after 10: 10% ; n 221
+  10 moves later (the test): Trinity +0.44, the others weighted to her mix +0.35, difference +0.09 (95%: -0.03 to +0.20), on 23 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.43, the others weighted to her mix +0.37, difference +0.06 (95%: -0.15 to +0.27), on 23 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 0, the others' 4
+
+== Tournament: Dodging_Goobers ==
+games 214 ; episodes (first position at +0.30 or better): 237, of them with a small starting edge (+0.30 to +0.99): 235 (hers 15, the others' 220)
+  Trinity                  start +0.57 ; 10 moves later +0.72 ; 20 moves later +0.79 ; edge gone (+0.10 or less) after 10: 7% ; +1.00 or more after 10: 27% ; n 15
+  the others, as they are  start +0.57 ; 10 moves later +0.56 ; 20 moves later +0.50 ; edge gone (+0.10 or less) after 10: 13% ; +1.00 or more after 10: 13% ; n 220
+  10 moves later (the test): Trinity +0.72, the others weighted to her mix +0.57, difference +0.16 (95%: -0.08 to +0.40), on 15 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.79, the others weighted to her mix +0.51, difference +0.28 (95%: -0.10 to +0.71), on 15 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 1, the others' 1
+
+== Tournament: Heimdall_And_The_Rarog ==
+games 296 ; episodes (first position at +0.30 or better): 294, of them with a small starting edge (+0.30 to +0.99): 294 (hers 26, the others' 268)
+  Trinity                  start +0.43 ; 10 moves later +0.37 ; 20 moves later +0.38 ; edge gone (+0.10 or less) after 10: 23% ; +1.00 or more after 10: 0% ; n 26
+  the others, as they are  start +0.48 ; 10 moves later +0.45 ; 20 moves later +0.41 ; edge gone (+0.10 or less) after 10: 17% ; +1.00 or more after 10: 7% ; n 268
+  10 moves later (the test): Trinity +0.37, the others weighted to her mix +0.42, difference -0.05 (95%: -0.17 to +0.08), on 26 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.38, the others weighted to her mix +0.38, difference -0.00 (95%: -0.23 to +0.23), on 26 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 0, the others' 0
+
+== Tournament: Hobnobbing_With_Royalty ==
+games 482 ; episodes (first position at +0.30 or better): 484, of them with a small starting edge (+0.30 to +0.99): 476 (hers 27, the others' 449)
+  Trinity                  start +0.51 ; 10 moves later +0.37 ; 20 moves later +0.26 ; edge gone (+0.10 or less) after 10: 30% ; +1.00 or more after 10: 11% ; n 27
+  the others, as they are  start +0.50 ; 10 moves later +0.47 ; 20 moves later +0.47 ; edge gone (+0.10 or less) after 10: 13% ; +1.00 or more after 10: 9% ; n 449
+  10 moves later (the test): Trinity +0.37, the others weighted to her mix +0.49, difference -0.12 (95%: -0.28 to +0.04), on 27 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.26, the others weighted to her mix +0.49, difference -0.23 (95%: -0.43 to -0.01), on 27 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 0, the others' 8
+
+Engine by engine, small starting edges, all tournaments (not weighted):
+  Ruthorin         n  16  start +0.62  after 10 +0.82  after 20 +0.94
+  EeternalRS_V0.4.0 n  15  start +0.58  after 10 +0.80  after 20 +0.83
+  Thrawn           n  16  start +0.56  after 10 +0.71  after 20 +0.84
+  PZChessBot       n  34  start +0.55  after 10 +0.68  after 20 +0.95
+  zigqueen         n  32  start +0.52  after 10 +0.68  after 20 +0.82
+  Pacer-Zero-V1    n   8  start +0.45  after 10 +0.65  after 20 +0.99
+  crownd           n  36  start +0.50  after 10 +0.63  after 20 +0.76
+  SparkFish        n  16  start +0.59  after 10 +0.63  after 20 +0.56
+  Veloce           n  16  start +0.54  after 10 +0.61  after 20 +0.45
+  Ayano            n  29  start +0.52  after 10 +0.61  after 20 +0.65
+  Cinder           n  32  start +0.48  after 10 +0.60  after 20 +0.75
+  Clever           n  25  start +0.50  after 10 +0.59  after 20 +0.65
+  FunComp          n  21  start +0.51  after 10 +0.58  after 20 +0.66
+  Hobbes           n  30  start +0.48  after 10 +0.57  after 20 +0.60
+  NARC             n  46  start +0.55  after 10 +0.56  after 20 +0.54
+  Pacer-Zero       n   9  start +0.46  after 10 +0.56  after 20 +0.82
+  JustBot          n  24  start +0.47  after 10 +0.55  after 20 +0.55
+  Arasan           n  21  start +0.48  after 10 +0.54  after 20 +0.42
+  Igel             n  28  start +0.45  after 10 +0.54  after 20 +0.56
+  EveAnn           n  13  start +0.56  after 10 +0.53  after 20 +0.41
+  Mythos           n  51  start +0.48  after 10 +0.52  after 20 +0.53
+  Luminex          n  22  start +0.52  after 10 +0.51  after 20 +0.49
+  GOOB             n  70  start +0.49  after 10 +0.48  after 20 +0.47
+  Heimdall         n  58  start +0.48  after 10 +0.45  after 20 +0.49
+  Trinity          n  91  start +0.48  after 10 +0.45  after 20 +0.42
+  Cadence          n  33  start +0.51  after 10 +0.43  after 20 +0.28
+  Scazzatron       n  32  start +0.55  after 10 +0.41  after 20 +0.31
+  ngn              n  30  start +0.50  after 10 +0.39  after 20 +0.38
+  SimpleChess      n  22  start +0.49  after 10 +0.39  after 20 +0.37
+  Bitfox           n  12  start +0.54  after 10 +0.38  after 20 +0.17
+  StockDory        n  29  start +0.47  after 10 +0.37  after 20 +0.22
+  Erebus           n  48  start +0.51  after 10 +0.36  after 20 +0.33
+  Rarog            n  17  start +0.49  after 10 +0.34  after 20 +0.30
+  clrsrc           n  29  start +0.47  after 10 +0.34  after 20 +0.36
+  aqueval          n  12  start +0.53  after 10 +0.31  after 20 -0.23
+  Farzin           n  20  start +0.48  after 10 +0.31  after 20 +0.40
+  Ember            n  47  start +0.49  after 10 +0.31  after 20 +0.16
+  CeylonDemon      n  27  start +0.52  after 10 +0.30  after 20 +0.05
+  Lucerna          n  34  start +0.52  after 10 +0.29  after 20 +0.06
+  Kestrel          n  24  start +0.42  after 10 +0.27  after 20 +0.23
+  Valkand          n  26  start +0.47  after 10 +0.24  after 20 +0.10
+  Stardust         n  18  start +0.55  after 10 +0.24  after 20 +0.05
+  Mittens          n  30  start +0.51  after 10 +0.06  after 20 -0.03
+
+== The tournaments together, every qualifying position (not the test) ==
+games 1256 ; positions at +0.30 or better: 15798, of them with a small starting edge (+0.30 to +0.99): 10954 (hers 799, the others' 10155)
+  Trinity                  start +0.54 ; 10 moves later +0.51 ; 20 moves later +0.52 ; edge gone (+0.10 or less) after 10: 19% ; +1.00 or more after 10: 15% ; n 799
+  the others, as they are  start +0.56 ; 10 moves later +0.54 ; 20 moves later +0.55 ; edge gone (+0.10 or less) after 10: 18% ; +1.00 or more after 10: 15% ; n 10155
+  10 moves later (the test): Trinity +0.51, the others weighted to her mix +0.51, difference -0.00 (95%: -0.06 to +0.07), on 799 episodes of hers ; TEST: no sign either way
+  20 moves later: Trinity +0.52, the others weighted to her mix +0.52, difference -0.00 (95%: -0.11 to +0.12), on 799 episodes of hers
+  larger starting edges (+1.00 or more), listed only: hers 297, the others' 4547

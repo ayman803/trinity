@@ -21,6 +21,12 @@ advisor's note of 20 December, 12:35 pm.)
           with "pc" is the PC's calibration games: reported apart, she against her
           opponents in the same games.
 
+  strength  (added 20 December, 6:55 pm, after the tournaments' result was seen: a
+          second look, not the test.) Each engine's small-edge keeping set against
+          its own results in the same tournament, since a stronger engine keeps
+          edges better whatever its habits. Same arguments as report.
+          python3 scout/edge-keeping.py strength <a Trinity build> <name>=<scores.jsonl>=<list of game files> [...]
+
 The Trinity build is used only to list the legal moves of a position.
 A measuring tool only: it changes nothing in the engine or the tests.
 """
@@ -278,6 +284,67 @@ def report(args):
         show("The PC's games, every qualifying position (not the test)", pc_games, pc_all, her, "positions at +0.30 or better")
 
 
+def strength(args):
+    """A second look, not the test: edge keeping against results in the same tournament."""
+    engine = args[0]
+    pts = []
+    for spec_ in args[1:]:
+        name, scores, lst = spec_.split("=")
+        paths = [l.strip() for l in open(lst) if l.strip()]
+        games = read_games(engine, paths)
+        ref = {(r["file"], r["ply"]): r["cp"] for r in map(json.loads, open(scores)) if r["cp"] is not None}
+        sc, by = {}, {}
+        for g in games:
+            r = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}.get(g["result"])
+            if r is None:
+                continue
+            for nm, pt in ((ch.short(g["white"]), r), (ch.short(g["black"]), 1 - r)):
+                a = sc.setdefault(nm, [0.0, 0])
+                a[0] += pt
+                a[1] += 1
+            for e in episodes(g, ref):
+                if band(e["start"]) is not None:
+                    by.setdefault(e["engine"], []).append(e)
+        order = sorted(sc, key=lambda n_: -sc[n_][0] / sc[n_][1])
+        for nm in sc:
+            grp = by.get(nm, [])
+            if len(grp) >= 8:
+                v = [e["a10"] / 100 for e in grp]
+                m = mean(v)
+                sd = (sum((x - m) ** 2 for x in v) / (len(v) - 1)) ** 0.5
+                pts.append(dict(t=name, engine=nm, score=sc[nm][0] / sc[nm][1], games=sc[nm][1], place=order.index(nm) + 1, of=len(order),
+                                n=len(grp), a10=m, se=sd / len(v) ** 0.5, a20=mean([e["a20"] / 100 for e in grp])))
+    # one straight line through all engines but her: edge after 10 moves against score in the tournament, weighted by episodes
+    her = lambda q: q["engine"].lower().startswith("trinity")
+    rest = [q for q in pts if not her(q)]
+    w = sum(q["n"] for q in rest)
+    mx = sum(q["n"] * q["score"] for q in rest) / w
+    my = sum(q["n"] * q["a10"] for q in rest) / w
+    sxx = sum(q["n"] * (q["score"] - mx) ** 2 for q in rest)
+    sxy = sum(q["n"] * (q["score"] - mx) * (q["a10"] - my) for q in rest)
+    syy = sum(q["n"] * (q["a10"] - my) ** 2 for q in rest)
+    slope = sxy / sxx
+    print("\nA second look, not the test: edge 10 moves after a small edge, against the engine's score in the same tournament")
+    print("engines with 8 or more small-edge episodes in a tournament: %d points without her; weighted line: %+.2f at a 50%% score, %+.3f for each 10 points of score ; correlation %.2f"
+          % (len(rest), my + slope * (0.5 - mx), slope / 10, sxy / (sxx * syy) ** 0.5))
+    # scatter of the others around the line, beyond their own sampling noise, in pawns
+    extra = max(0.0, sum((q["a10"] - (my + slope * (q["score"] - mx))) ** 2 - q["se"] ** 2 for q in rest) / len(rest)) ** 0.5
+    print("engines differ around the line by about %.2f beyond chance" % extra)
+    tw = ts = tv = 0.0
+    for q in pts:
+        if her(q):
+            line = my + slope * (q["score"] - mx)
+            print("  %-24s her score %4.1f%% (place %d of %d, %d games) ; edge after 10: %+.2f +/- %.2f (n %d) ; the line at her score: %+.2f ; she minus the line: %+.2f"
+                  % (q["t"], 100 * q["score"], q["place"], q["of"], q["games"], q["a10"], 1.96 * q["se"], q["n"], line, q["a10"] - line))
+            tw += q["n"]
+            ts += q["n"] * (q["a10"] - line)
+            tv += (q["n"] * q["se"]) ** 2
+    if tw:
+        print("  all her tournaments: she minus the line %+.2f +/- %.2f (her own sampling margin only, n %d)" % (ts / tw, 1.96 * tv ** 0.5 / tw, int(tw)))
+    below = sum(1 for q in rest if q["a10"] - (my + slope * (q["score"] - mx)) < 0)
+    print("  of the others' %d points, %d lie below the line" % (len(rest), below))
+
+
 if __name__ == "__main__":
     a = sys.argv
     if len(a) == 4 and a[1] == "split":
@@ -286,6 +353,8 @@ if __name__ == "__main__":
         score(a[2:])
     elif len(a) >= 4 and a[1] == "report":
         report(a[2:])
+    elif len(a) >= 4 and a[1] == "strength":
+        strength(a[2:])
     else:
         print(__doc__)
         sys.exit(1)

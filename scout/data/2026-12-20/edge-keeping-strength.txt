@@ -1,0 +1,10 @@
+
+A second look, not the test: edge 10 moves after a small edge, against the engine's score in the same tournament
+engines with 8 or more small-edge episodes in a tournament: 54 points without her; weighted line: +0.46 at a 50% score, +0.110 for each 10 points of score ; correlation 0.78
+engines differ around the line by about 0.05 beyond chance
+  Funplex                  her score 56.8% (place 3 of 12, 44 games) ; edge after 10: +0.44 +/- 0.13 (n 23) ; the line at her score: +0.53 ; she minus the line: -0.09
+  Dodging_Goobers          her score 63.5% (place 4 of 16, 26 games) ; edge after 10: +0.72 +/- 0.22 (n 15) ; the line at her score: +0.61 ; she minus the line: +0.12
+  Heimdall_And_The_Rarog   her score 45.7% (place 10 of 14, 47 games) ; edge after 10: +0.37 +/- 0.11 (n 26) ; the line at her score: +0.41 ; she minus the line: -0.04
+  Hobnobbing_With_Royalty  her score 47.5% (place 9 of 16, 59 games) ; edge after 10: +0.37 +/- 0.17 (n 27) ; the line at her score: +0.43 ; she minus the line: -0.06
+  all her tournaments: she minus the line -0.03 +/- 0.08 (her own sampling margin only, n 91)
+  of the others' 54 points, 29 lie below the line
