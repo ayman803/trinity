@@ -1,0 +1,60 @@
+Faster yardstick, stage 2 (the answer key by method A): running log.
+Method as frozen at 1:40 am on 21 December (scout/data/2026-12-20/yardstick-A-frozen.txt,
+with its correction of 5:46 am: no fallback at more nodes). Each item: the change against
+its own base, 10,584 pairs (21,168 games), base at 10,000 nodes a move, the change at
+10,000 times its measured speed ratio, Hash 1, one thread, jitter 0.1. Readings are in the
+yardstick's own Elo; 2.07 own Elo = 1 full-test Elo. Stage 1's log:
+scout/data/2026-12-20/stage1-log.txt.
+
+21 December, 12:41 pm. Five of twenty items played; item 4 reads on the wrong side.
+- Speed ratios of all 20 items were finished at 8:38 am (each +/- 0.003 or 0.004).
+  The key's games started at 7:02 am and have had all four cores since 8:38 am.
+- Items played so far (wins / losses / draws of the change; own Elo; as full-test Elo;
+  the full test's result):
+  1 lmp-early    speed 0.9808  W4152 L8599 D8417  -74.09 +/- 3.75  = -35.8 +/- 1.8   full -23.35 +/- 3.74   right side
+  2 no-qsfut     speed 1.0224  W9119 L4092 D7957  +84.12 +/- 3.83  = +40.6 +/- 1.9   full +59.76 +/- 6.76   right side
+  3 rfp-wide     speed 0.9779  W4801 L7058 D9309  -37.19 +/- 3.59  = -18.0 +/- 1.7   full -10.16 +/- 3.75   right side
+  4 unsure-1024  speed 0.9937  W5749 L6351 D9068   -9.88 +/- 3.62  =  -4.8 +/- 1.7   full +10.77 +/- 3.82   WRONG SIDE
+  5 fut-wide     speed 1.0091  W5933 L5702 D9533   +3.79 +/- 3.45  =  +1.8 +/- 1.7   full  +5.75 +/- 3.75   right side
+- Item 4 is a miss, not noise: the reading is below zero by 2.7 times its margin (more
+  than 5 standard errors), and the full test was above zero by 2.8 times its margin.
+  The speed allowance explains little of it (the change got 9,937 nodes for 10,000,
+  worth about -1.9 own Elo). Builds checked: the change's bench is 805153 and its
+  base's 626889, as in ESTIMATES.md.
+- What this means under the rule, said now and not softened later: pass rule 1 is
+  "direction right on items 1 to 15, by the sign of the reading". One wrong sign fails
+  it, whatever the other items read. With the fallback withdrawn (5:46 am), method A
+  does not pass Ayman's rule. No item is rerun, no rule or setting is changed, and no
+  reading at more nodes will be offered as a second attempt.
+- What item 4 is: unsure-1024 reduces late moves one ply LESS where the eval correction
+  is large (12 or more). At 8+0.08 that gained; at 10,000 nodes it loses. This is the
+  same direction as the warning sign in stage 1's report (section 6): in C's trial,
+  reducing late quiet moves MORE (LMR_QUIET_DIV 180 for 225) read +22.9 +/- 6.4 at 10,000
+  nodes, while the tuner at 5+0.05 keeps 225. Two readings now say that games this
+  short want more reduction than games at the test's clock do.
+- My forecast (scout/2026-12-20-2.md section 7, before any measurement): A passes
+  rules 1 to 4 for items 1 to 20: 20%. So
+  a miss was expected, but not this one: the misses I named as likeliest were
+  no-checkext, spsa-1024, ending-pawns and the two speed items. unsure-1024 was not on
+  that list.
+- The key runs on to the end (14 and a half items left, about 15 hours; due about
+  4 am on 22 December). Reason: the frozen correction says the stage 2 report states "how
+  close it came", and which kinds of change the short games read right is what any
+  later use, or dropping the method, has to be decided on. Nothing else waits for this
+  machine.
+- One forecast added now, before its games (item 19 has not started): nonpawn-corr2
+  (full test +3.55 +/- 2.62) makes more nodes "unsure", so fewer reductions, and runs
+  4.2% slower (speed 0.9583, worth about -12.7 own Elo). If short games do punish
+  fewer reductions, it reads below zero: 80%, most likely about -8 own Elo. Item 19 is
+  outside items 1 to 15, so it does not count for rule 1 either way.
+- The waiting program was stopped at its 2-hour limit at 10:39 am and 12:39 pm and
+  restarted each time; no run was touched.
+
+Raw numbers (answer key by method A so far; each line the change against its own base,
+10,584 pairs = 21,168 games, 10,000 nodes a move times the speed ratio, Hash 1, jitter
+0.1, no bounds; own Elo, 2.07 own = 1 full-test Elo):
+- 1 lmp-early (late move pruning starts sooner, LMP_BASE 359 to 260): W4152 L8599 D8417, -74.09 +/- 3.75; full test -23.35 +/- 3.74.
+- 2 no-qsfut (futility pruning in the quiescence search removed): W9119 L4092 D7957, +84.12 +/- 3.83; full test +59.76 +/- 6.76.
+- 3 rfp-wide (reverse futility margin doubled, 85 to 170): W4801 L7058 D9309, -37.19 +/- 3.59; full test -10.16 +/- 3.75.
+- 4 unsure-1024 (one ply less late-move reduction where the eval correction is 12 or more): W5749 L6351 D9068, -9.88 +/- 3.62; full test +10.77 +/- 3.82 (9,000 games, 8+0.08).
+- 5 fut-wide (main-search futility margins doubled): W5933 L5702 D9533, +3.79 +/- 3.45; full test +5.75 +/- 3.75.
