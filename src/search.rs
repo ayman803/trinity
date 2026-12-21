@@ -20,6 +20,7 @@ use crate::board::Board;
 use crate::eval;
 use crate::movegen;
 use crate::nnue::{self, AccPair, Network, RefreshCache};
+use crate::shelf;
 use crate::tt::*;
 use crate::tune;
 use crate::types::*;
@@ -108,7 +109,45 @@ const HISTORY_MAX: i32 = 16_384;
 const CORR_SIZE: usize = 16_384;
 const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
-const CORR_MAX: i32 = CORR_GRAIN * 32;
+/// Largest correction an entry may hold: 32 cp, or 64 with the shelf idea
+/// corr-cap64 (#105).
+#[inline(always)]
+fn corr_max() -> i32 {
+    CORR_GRAIN * if shelf::on(shelf::CORR_CAP64) { 64 } else { 32 }
+}
+
+/// Shelf idea probcut (#148): tried from this depth on (its check search is
+/// 4 plies less deep), a capture must stay this far above beta.
+const PROBCUT_MIN_DEPTH: i32 = 5;
+const PROBCUT_MARGIN: i32 = 150;
+
+/// Shelf idea second-depth (#157): the second search after a reduced one
+/// came back above alpha goes one ply deeper when it came back above by
+/// more than SECOND_DEEP, and stops one ply short of full depth when above
+/// by SECOND_SHORT or less after a reduction of three plies or more
+/// (Scout's counts, 6 December 2026).
+const SECOND_DEEP: i32 = 150;
+const SECOND_SHORT: i32 = 20;
+
+/// Shelf idea ending-scale (#145). With 13 pieces or fewer, shrink a SMALL
+/// evaluation and leave a large one alone: e' = e * (k + (1 - k) * min(|e|,
+/// W) / W). Shape and numbers are Scout's, fitted on Trinity's own games
+/// (scout/2026-12-03.md, scout/ending-scale-fit.py): with few pieces a plus
+/// under about +1.4 wins far less often than the same number in the
+/// middlegame, while a large plus wins as often. The published principle,
+/// an evaluation weighted by how much material is left: Chess Programming
+/// Wiki, Tapered Eval (https://www.chessprogramming.org/Tapered_Eval).
+#[inline(always)]
+fn ending_scale(e: i32, pieces: u32) -> i32 {
+    let (k, w) = match pieces {
+        0..=5 => (25, 600),
+        6..=9 => (25, 300),
+        10..=13 => (35, 200),
+        _ => return e,
+    };
+    let a = e.abs().min(w);
+    e * (k * w + (100 - k) * a) / (100 * w)
+}
 
 /// Table for the PRINTED score in endings: (LOW, HIGH) factors in
 /// hundredths by the pawns of the side the score favours (none, 1, 2, 3,
@@ -205,6 +244,10 @@ fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2]) {
 /// written for existing moves, so nothing is cleared up front.
 /// Ordering score of a quiet move not scored yet (see `score_moves`).
 const QUIET_PENDING: i32 = 600_000_000;
+/// Shelf idea lazy-noisy (#40): ordering score of every move but the hash
+/// move until the hash move has been searched (most nodes with one end
+/// right there).
+const REST_PENDING: i32 = 1_500_000_000;
 
 struct ScoredMoves {
     list: MoveList,
@@ -291,6 +334,13 @@ pub struct Searcher {
     /// Like `corr_hist`, keyed by each side's non-pawn pieces:
     /// [side to move][colour of the pieces][key].
     non_pawn_corr: Box<[[[i32; CORR_SIZE]; 2]; 2]>,
+    /// Shelf idea cont-corr (#144). Like `corr_hist`, looked up by the last
+    /// two moves played (the opponent's and our own before it):
+    /// [piece][to][piece][to]. The "continuation correction history" of
+    /// the Chess Programming Wiki's list of correction-history types
+    /// (https://www.chessprogramming.org/Static_Evaluation_Correction_History),
+    /// written from that description.
+    cont_corr: Box<[[[[i32; 64]; 12]; 64]; 12]>,
     killers: [[Move; 2]; MAX_PLY + 2],
     counters: Box<[[Move; 64]; 12]>,
     frames: [Frame; MAX_PLY + 2],
@@ -331,6 +381,7 @@ impl Searcher {
             capt_hist: zeroed_box(),
             corr_hist: zeroed_box(),
             non_pawn_corr: zeroed_box(),
+            cont_corr: zeroed_box(),
             killers: [[Move::NONE; 2]; MAX_PLY + 2],
             counters: zeroed_box(),
             frames: [Frame::default(); MAX_PLY + 2],
@@ -352,6 +403,7 @@ impl Searcher {
         self.capt_hist = zeroed_box();
         self.corr_hist = zeroed_box();
         self.non_pawn_corr = zeroed_box();
+        self.cont_corr = zeroed_box();
         self.counters = zeroed_box();
         self.killers = [[Move::NONE; 2]; MAX_PLY + 2];
     }
@@ -425,35 +477,70 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        let raw = if shelf::on(shelf::ENDING_SCALE) { ending_scale(raw, b.occupied().count_ones()) } else { raw };
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
     }
 
+    /// Shelf idea cont-corr: where the last two moves point in the
+    /// continuation correction table, if both were real moves (not the
+    /// root, not a null move).
+    #[inline(always)]
+    fn cont_corr_index(&self, ply: usize) -> Option<(usize, usize, usize, usize)> {
+        if ply < 2 {
+            return None;
+        }
+        let (last, before) = (&self.frames[ply - 1], &self.frames[ply - 2]);
+        if last.piece == NO_PIECE || before.piece == NO_PIECE {
+            return None;
+        }
+        Some((last.piece as usize, last.mv.to(), before.piece as usize, before.mv.to()))
+    }
+
     /// Static eval adjusted by the correction histories for this pawn
     /// structure and for each side's non-pawn pieces (re-test of 4 October).
     #[inline(always)]
-    fn corrected_eval(&self, b: &Board, raw: i32) -> i32 {
+    fn corrected_eval(&self, b: &Board, ply: usize, raw: i32) -> i32 {
         let pawn = self.corr_hist[b.stm][b.pawn_key as usize & (CORR_SIZE - 1)];
         let non_pawn: i32 = [WHITE, BLACK]
             .into_iter()
             .map(|c| self.non_pawn_corr[b.stm][c][b.non_pawn_keys[c] as usize & (CORR_SIZE - 1)])
             .sum();
         // The two non-pawn tables share the weight of the pawn table.
-        let c = pawn + non_pawn / 2;
+        let mut c = pawn + non_pawn / 2;
+        if shelf::on(shelf::CONT_CORR) {
+            // The table of the last two moves counts half.
+            c += self.cont_corr_index(ply).map_or(0, |(p1, t1, p2, t2)| self.cont_corr[p1][t1][p2][t2]) / 2;
+        }
         (raw + c / CORR_GRAIN).clamp(-TB_BOUND + 1, TB_BOUND - 1)
     }
 
-    fn update_correction(&mut self, b: &Board, depth: i32, diff: i32) {
+    fn update_correction(&mut self, b: &Board, ply: usize, depth: i32, diff: i32) {
         let weight = (depth + 1).min(16);
         let target = diff * CORR_GRAIN;
+        let max = corr_max();
+        // Shelf idea corr-integral (#101): `diff` is what the corrected eval
+        // still missed, so each entry adds a share of it (a running sum, as
+        // an integral controller does) instead of moving toward it:
+        // averaging toward the leftover settled short of the true gap
+        // (Scout, 2 November).
+        let integral = shelf::on(shelf::CORR_INTEGRAL);
         let update = |entry: &mut i32| {
-            *entry = ((*entry * (CORR_WEIGHT_SCALE - weight) + target * weight) / CORR_WEIGHT_SCALE)
-                .clamp(-CORR_MAX, CORR_MAX);
+            *entry = if integral {
+                (*entry + target * weight / CORR_WEIGHT_SCALE).clamp(-max, max)
+            } else {
+                ((*entry * (CORR_WEIGHT_SCALE - weight) + target * weight) / CORR_WEIGHT_SCALE).clamp(-max, max)
+            };
         };
         update(&mut self.corr_hist[b.stm][b.pawn_key as usize & (CORR_SIZE - 1)]);
         for c in [WHITE, BLACK] {
             update(&mut self.non_pawn_corr[b.stm][c][b.non_pawn_keys[c] as usize & (CORR_SIZE - 1)]);
+        }
+        if shelf::on(shelf::CONT_CORR) {
+            if let Some((p1, t1, p2, t2)) = self.cont_corr_index(ply) {
+                update(&mut self.cont_corr[p1][t1][p2][t2]);
+            }
         }
     }
 
@@ -560,14 +647,14 @@ impl Searcher {
     /// the placeholder `QUIET_PENDING` (below killers, above bad captures);
     /// `score_quiets` replaces it once the first of them is picked, so
     /// nodes that cut off earlier never pay for their history lookups.
-    fn score_moves(&self, b: &Board, moves: &mut ScoredMoves, tt_move: Move, ply: usize, lazy: bool) {
+    fn score_moves(&self, b: &Board, moves: &mut ScoredMoves, tt_move: Move, ply: usize, lazy: bool, from: usize) {
         let counter = if ply > 0 {
             let f = self.frames[ply - 1];
             if f.piece != NO_PIECE { self.counters[f.piece as usize][f.mv.to()] } else { Move::NONE }
         } else {
             Move::NONE
         };
-        for i in 0..moves.len() {
+        for i in from..moves.len() {
             let m = moves.list[i];
             let score = if m == tt_move {
                 2_000_000_000
@@ -727,7 +814,7 @@ impl Searcher {
                 Some(e) => i32::from(e.eval),
                 None => self.evaluate(b, ply),
             };
-            static_eval = self.corrected_eval(b, raw_eval);
+            static_eval = self.corrected_eval(b, ply, raw_eval);
             eval = static_eval;
             if let Some(e) = tt_entry {
                 let s = score_from_tt(i32::from(e.score), ply);
@@ -743,7 +830,14 @@ impl Searcher {
         // "Unsure" node: the learned correction moves the network's opinion
         // a lot here, so the evaluation is less trustworthy; reduce less.
         let unsure = raw_eval > -INF && (static_eval - raw_eval).abs() >= 12;
-        let improving = !in_check && ply >= 2 && static_eval > self.frames[ply - 2].static_eval;
+        // Improving: better than our last static eval, two plies ago. Shelf
+        // idea imp-check (#96): or four plies ago if we were in check then
+        // (no eval to compare).
+        let mut before = if ply >= 2 { self.frames[ply - 2].static_eval } else { -INF };
+        if before == -INF && ply >= 4 && shelf::on(shelf::IMP_CHECK) {
+            before = self.frames[ply - 4].static_eval;
+        }
+        let improving = !in_check && ply >= 2 && static_eval > before;
         self.killers[ply + 1] = [Move::NONE; 2];
 
         if !pv_node && !in_check && excluded.is_none() {
@@ -781,6 +875,46 @@ impl Searcher {
                     return if score >= TB_BOUND { beta } else { score };
                 }
             }
+
+            // Shelf idea probcut (#148). ProbCut (M. Buro, 1994): the result
+            // of a shallow search is a good estimate of a deep one. If a
+            // capture, searched four plies less deep, still beats beta by a
+            // wide margin, the full search would very likely fail high as
+            // well: cut here. Only captures that win the missing material by
+            // exchange are tried, and each must first hold in the
+            // quiescence search.
+            let pc_beta = beta + PROBCUT_MARGIN;
+            if shelf::on(shelf::PROBCUT)
+                && depth >= PROBCUT_MIN_DEPTH
+                && beta.abs() < TB_BOUND
+                && !tt_entry.is_some_and(|e| {
+                    i32::from(e.depth) >= depth - 3 && score_from_tt(i32::from(e.score), ply) < pc_beta
+                })
+            {
+                let mut caps = ScoredMoves::new(MoveList::new());
+                movegen::generate(b, &mut caps.list, true);
+                self.score_moves(b, &mut caps, tt_move, ply, false, 0);
+                for i in 0..caps.len() {
+                    let m = caps.pick(i);
+                    if !b.see_ge(m, pc_beta - static_eval) {
+                        continue;
+                    }
+                    let child = self.make(b, m, ply);
+                    let mut score = -self.qsearch(&child, -pc_beta, -pc_beta + 1, ply + 1);
+                    if score >= pc_beta {
+                        score = -self.negamax(&child, -pc_beta, -pc_beta + 1, depth - 4, ply + 1, !cut_node, Move::NONE);
+                    }
+                    self.unmake();
+                    if self.stopped() {
+                        return 0;
+                    }
+                    if score >= pc_beta {
+                        // True of a search three plies less deep than this node.
+                        self.shared.tt.store(b.hash, m, score_to_tt(score, ply), raw_eval, depth - 3, BOUND_LOWER);
+                        return if score >= TB_BOUND { beta } else { score - (pc_beta - beta) };
+                    }
+                }
+            }
         }
 
         // Internal iterative reduction: without a hash move our ordering is
@@ -795,7 +929,16 @@ impl Searcher {
         if moves.list.is_empty() {
             return if in_check { -MATE + ply as i32 } else { 0 };
         }
-        self.score_moves(b, &mut moves, tt_move, ply, true);
+        if shelf::on(shelf::LAZY_NOISY) && !tt_move.is_none() && moves.list.contains(tt_move) {
+            // Shelf idea lazy-noisy (#40): search the hash move first; score
+            // the rest only if needed, with the history its search has just
+            // updated.
+            for j in 0..moves.len() {
+                moves.scores[j].write(if moves.list[j] == tt_move { 2_000_000_000 } else { REST_PENDING });
+            }
+        } else {
+            self.score_moves(b, &mut moves, tt_move, ply, true, 0);
+        }
 
         let orig_alpha = alpha;
         let mut best_score = -INF;
@@ -808,6 +951,10 @@ impl Searcher {
         let mut i = 0;
         while i < moves.len() {
             let mut m = moves.pick(i);
+            if moves.score(i) == REST_PENDING {
+                self.score_moves(b, &mut moves, tt_move, ply, true, i);
+                m = moves.pick(i);
+            }
             if moves.score(i) == QUIET_PENDING {
                 // First quiet move reached. If the pruning below would skip
                 // it, it skips every quiet move, so don't score them.
@@ -907,7 +1054,21 @@ impl Searcher {
                 }
                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
                 if score > alpha && r > 0 {
-                    score = -self.negamax(&child, -alpha - 1, -alpha, new_depth, ply + 1, !cut_node, Move::NONE);
+                    // Shelf idea second-depth (#157): the second search's
+                    // depth follows the margin: a move that came back far
+                    // above alpha gets one ply more, a move that came back
+                    // above by a hair after a deep reduction one ply less
+                    // than full depth.
+                    let mut second_depth = new_depth;
+                    if shelf::on(shelf::SECOND_DEPTH) {
+                        let margin = score - alpha;
+                        if margin > SECOND_DEEP {
+                            second_depth = new_depth + 1;
+                        } else if margin <= SECOND_SHORT && r >= 3 {
+                            second_depth = new_depth - 1;
+                        }
+                    }
+                    score = -self.negamax(&child, -alpha - 1, -alpha, second_depth, ply + 1, !cut_node, Move::NONE);
                 }
                 if score > alpha && pv_node {
                     score = -self.negamax(&child, -beta, -alpha, new_depth, ply + 1, false, Move::NONE);
@@ -982,7 +1143,7 @@ impl Searcher {
                 && !(bound == BOUND_LOWER && best_score <= static_eval)
                 && !(bound == BOUND_UPPER && best_score >= static_eval)
             {
-                self.update_correction(b, depth, best_score - static_eval);
+                self.update_correction(b, ply, depth, best_score - static_eval);
             }
             self.shared.tt.store(b.hash, best_move, score_to_tt(best_score, ply), raw_eval, depth, bound);
         }
@@ -1022,7 +1183,7 @@ impl Searcher {
                 Some(e) => i32::from(e.eval),
                 None => self.evaluate(b, ply),
             };
-            best = self.corrected_eval(b, raw_eval);
+            best = self.corrected_eval(b, ply, raw_eval);
             if let Some(e) = tt_entry {
                 let s = score_from_tt(i32::from(e.score), ply);
                 if (e.bound == BOUND_LOWER && s > best)
@@ -1042,7 +1203,7 @@ impl Searcher {
         let mut moves = ScoredMoves::new(MoveList::new());
         movegen::generate(b, &mut moves.list, !in_check);
         let tt_move = tt_entry.map_or(Move::NONE, |e| e.mv);
-        self.score_moves(b, &mut moves, tt_move, ply, false);
+        self.score_moves(b, &mut moves, tt_move, ply, false, 0);
 
         let mut best_move = Move::NONE;
         let mut searched = 0;

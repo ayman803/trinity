@@ -86,6 +86,8 @@ impl Engine {
                 // Off: endings are shown with the corrected (lower) score.
                 // On: every score is printed as the search plays by it.
                 println!("option name RawScore type check default false");
+                // Test build: on/off switches of the shelf ideas (src/shelf.rs).
+                println!("option name Shelf type spin default 0 min 0 max {}", (1u32 << crate::shelf::COUNT) - 1);
                 #[cfg(feature = "tune")]
                 for (name, default, min, max, _) in crate::tune::LIST {
                     println!("option name {name} type spin default {default} min {min} max {max}");
@@ -168,6 +170,13 @@ impl Engine {
                 }
             }
             "rawscore" => self.raw_score = value.eq_ignore_ascii_case("true"),
+            "shelf" => {
+                if let Ok(v) = value.parse::<u32>() {
+                    crate::shelf::set(v);
+                    // Tables learned under other switches are dropped.
+                    self.rebuild();
+                }
+            }
             #[cfg(feature = "tune")]
             _ if value.parse::<i32>().is_ok_and(|v| crate::tune::set(&name, v)) => {}
             _ => println!("info string unknown option: {name}"),
