@@ -35,6 +35,13 @@ advisor's note of 20 December, 12:35 pm.)
           python3 scout/edge-keeping.py opponents <a Trinity build> <ratings file> <name>=<scores.jsonl>=<list of game files> [...]
           <ratings file>: lines "engine as named in the games | list entry | rating | ...".
 
+  pairings  (added 21 December; rule in scout/2026-12-20-6.md, section 6, written
+          before the PC games' scores were read.) The PC's games opponent by
+          opponent: games in which the referee had a side at +1.00 (and +2.00) or
+          better at some scored position, and how they ended, hers next to that
+          opponent's against her; then all pairings together.
+          python3 scout/edge-keeping.py pairings <a Trinity build> <name>=<scores.jsonl>=<list of game files> [...]
+
 The Trinity build is used only to list the legal moves of a position.
 A measuring tool only: it changes nothing in the engine or the tests.
 """
@@ -568,6 +575,63 @@ def opponents(args):
               % (t, len(h), sum(1 for x in h if x["out"] == 0), len(o), sum(1 for x in o if x["out"] == 0), ("%d%%" % round(100 * mean([x["out"] == 0 for x in o]))) if o else "-"))
 
 
+def pairings(args):
+    """The PC's games, opponent by opponent: games in which the referee had a side at the bar or better at some
+    scored position, and how they ended; then all pairings together, her drawn share minus her opponents'."""
+    engine = args[0]
+    her = lambda n_: n_.lower().startswith("trinity")
+    sides_of, games_by_t = {}, {}
+    for spec_ in args[1:]:
+        name, scores, lst = spec_.split("=")
+        paths = [l.strip() for l in open(lst) if l.strip()]
+        ref = {(r["file"], r["ply"]): r["cp"] for r in map(json.loads, open(scores)) if r["cp"] is not None}
+        for g in read_games(engine, paths):
+            res = {"1-0": 1, "0-1": -1, "1/2-1/2": 0}.get(g["result"])
+            sw, sb = ch.short(g["white"]), ch.short(g["black"])
+            if res is None or her(sw) == her(sb):
+                continue
+            pw = pb = None
+            for ply in grid(g):
+                cp = ref.get((g["file"], ply))
+                if cp is None:
+                    continue
+                w = cp if g["white_first"] == (ply % 2 == 0) else -cp
+                pw = w if pw is None else max(pw, w)
+                pb = -w if pb is None else max(pb, -w)
+            if pw is None:
+                continue
+            opp = sb if her(sw) else sw
+            games_by_t.setdefault(name, []).append(g["file"])
+            sides_of[(name, g["file"])] = [dict(opp=opp, her=her(sw), peak=pw, out=res), dict(opp=opp, her=her(sb), peak=pb, out=-res)]
+    flat = [x for v in sides_of.values() for x in v]
+    opps = sorted(set(x["opp"] for x in flat))
+
+    def line(rows):
+        n = len(rows)
+        d = sum(1 for x in rows if x["out"] == 0)
+        return "%3d games: won %3d, drawn %3d (%s), lost %d" % (n, sum(1 for x in rows if x["out"] == 1), d, ("%d%%" % round(100.0 * d / n)) if n else "-",
+                                                             sum(1 for x in rows if x["out"] == -1))
+
+    def diff(rows, bar):
+        h = [x["out"] == 0 for x in rows if x["her"] and x["peak"] >= bar]
+        o = [x["out"] == 0 for x in rows if not x["her"] and x["peak"] >= bar]
+        return (mean(h) - mean(o)) if h and o else None
+
+    print("games with a result and scored positions: %d" % len(sides_of))
+    for bar in (100, 200):
+        print("\n=== the referee had the side at %+.2f or better at some scored position ===" % (bar / 100))
+        for o in opps:
+            rows = [x for x in flat if x["opp"] == o]
+            print("  %-10s (%3d games)  she: %s" % (o, len(rows) // 2, line([x for x in rows if x["her"] and x["peak"] >= bar])))
+            print("  %-10s              it:  %s" % ("", line([x for x in rows if not x["her"] and x["peak"] >= bar])))
+        print("  all pairings          she: %s" % line([x for x in flat if x["her"] and x["peak"] >= bar]))
+        print("                        they: %s" % line([x for x in flat if not x["her"] and x["peak"] >= bar]))
+        d = diff(flat, bar)
+        iv = boot(games_by_t, lambda keys, bar=bar: diff([x for k in keys for x in sides_of.get(k, [])], bar))
+        if d is not None:
+            print("  her drawn share minus theirs: %+d points (95%%: %s)" % (round(100 * d), ("%+d to %+d" % (round(100 * iv[0]), round(100 * iv[1]))) if iv else "too few"))
+
+
 if __name__ == "__main__":
     a = sys.argv
     if len(a) == 4 and a[1] == "split":
@@ -580,6 +644,8 @@ if __name__ == "__main__":
         strength(a[2:])
     elif len(a) >= 5 and a[1] == "opponents":
         opponents(a[2:])
+    elif len(a) >= 4 and a[1] == "pairings":
+        pairings(a[2:])
     else:
         print(__doc__)
         sys.exit(1)

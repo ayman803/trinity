@@ -1,0 +1,8 @@
+# Engine as named in the PC's calibration games | CCRL 40/15 complete list entry (list dated 18 December 2026) | rating | games on the list
+# Trinity main is not on the list: put at 3520, the middle of the team's standing estimate (3515 to 3525). Rule: scout/2026-12-20-6.md, section 6.
+Trinity | (not on the list: main, the team's estimate) | 3520 | -
+akimbo | akimbo 1.0.0 64-bit | 3473 | 2509
+Patricia | Patricia 5.1 64-bit | 3487 | 689
+Bread | Bread 4.0.0 64-bit | 3519 | 848
+Prune | Prune 4.0.1 64-bit | 3543 | 1047
+Hobbes | Hobbes 4.0 64-bit | 3610 | 1072
