@@ -291,3 +291,9 @@ through zero against the base-2 logarithm of the nodes given, each dose weighted
 margin: 207.4 of the yardstick's own Elo for a doubling (standard error 13.2); divided by
 100 (the full test's price of a doubling): 2.07 own Elo for one full-test Elo. Fixed
 with the freeze below; not refitted after stage 2.
+
+21 December, 1:41 am. Stage 2 started at 1:41 am, after the freeze was pushed at 1:40 am
+(yardstick-A-frozen.txt, commit 39bd85b). Speed lane: the 20 items' speed ratios on core 3.
+Stage 1's last runs (2% and 5% less time, the two hash doses) keep the other three cores;
+the key's games follow them on all the cores that are free. Nothing of the key had been
+measured before 1:41 am.
