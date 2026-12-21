@@ -308,3 +308,20 @@ One run cannot say whether small doses cost more per percent than the 10% and 20
 that set the conversion (each dose alone prices a doubling at 332 +/- 112, 232 +/- 57 and
 201 +/- 29) or this is chance; the 5% dose, running now, is the next reading on that. The
 conversion stays as frozen whatever it shows.
+
+21 December, 5:42 am. Two more of stage 1's last runs (each 10,584 pairs, 10,000 nodes,
+Hash 1 unless said, jitter).
+- 5% less time (main at 9,500 nodes against main at 10,000, finished 4:15 am): W5587
+  L6457 D9124, -14.29 +/- 3.42 own Elo. The frozen conversion expects -15.3: inside the
+  margin (0.6 standard errors). Read as full-test Elo: -6.9 +/- 1.7 against -7.4.
+- So the 2% dose's excess (logged 3:42 am) is not repeated at 5%. All four time doses
+  together (2%, 5%, 10%, 20%) fit one line: 209 +/- 11 own Elo a doubling, with the
+  scatter round it about what chance gives (chi-square 5.9 on 3; about 1 time in 9).
+  This is a check only: the conversion stays 207.4 as frozen, not refitted.
+- Larger hash (main with Hash 4 against main with Hash 1, finished 5:38 am): W5973 L5867
+  D9328, +1.74 +/- 3.40 own Elo. Rule logged at 8:28 pm on 20 December: passes unless on
+  the wrong side of zero by more than its margin. It is on the right side (not clear of
+  zero, as forecast: 0 to +4, most likely +1.5). Passes.
+- Still running: smaller hash (a quarter of the table at Hash 1), due about 7 am.
+- The waiting program was stopped twice at its 2-hour limit (3:41 am, 5:41 am) and
+  restarted; no run was touched.
