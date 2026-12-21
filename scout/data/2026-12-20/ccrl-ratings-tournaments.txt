@@ -1,0 +1,48 @@
+# Engine as named in the tournaments' game files | CCRL 40/15 complete list entry (list dated 18 December 2026) | rating | games on the list
+# '-' = that version is not on the list: left out of the split. Read 20 December 2026 from computerchess.org.uk/4040/rating_list_all.html
+aqueval 1.1.0 | Aqueval 1.1.0 64-bit | 3207 | 12
+Arasan 26.1 | Arasan 26.1 64-bit | 3554 | 517
+Ayano 0.11.0 | Ayano 0.11.0 64-bit | 3547 | 393
+Bitfox 3.0.0 | Bitfox 3.0.0 64-bit | 3447 | 673
+Cadence 0.7.1 | Cadence 0.7.1 64-bit | 3333 | 201
+CeylonDemon 3.3 | CeylonDemon 3.3 64-bit | 3393 | 702
+Cinder 0.6.1 | Cinder 0.6.1 64-bit | 3607 | 1721
+Clever Girl 2.0 | - | - | -
+clrsrc 1.4.0 | clrsrc 1.4.0 64-bit | 3496 | 352
+crownd | Crownd 1.0 64-bit | 3608 | 625
+EeternalRS_V0.4.0 | Eeternal RS 0.4.0 64-bit | 3503 | 46
+Ember 1.4.0 | Ember 1.4.0 64-bit | 3378 | 725
+Ember 1.4.1 | Ember 1.4.1 64-bit | 3388 | 50
+Erebus 2.2.7 | Erebus 2.2.7 64-bit | 3460 | 871
+EveAnn 9.0 | EveAnn 9.0 64-bit | 3433 | 599
+Farzin 0.5.2 | Farzin 0.5.2 64-bit | 3453 | 102
+FunComp 3.1 | FunComp 3.1 64-bit | 3532 | 132
+GOOB 3 (AVX2-BMI2) | GOOB 3.0.0 64-bit | 3518 | 72
+Heimdall 1.5.2 | Heimdall 1.5.2 64-bit | 3566 | 484
+Hobbes 4.0 | Hobbes 4.0 64-bit | 3610 | 1072
+Igel 3.9.0 64 BMI2 AVX2 | Igel 3.9.0 64-bit | 3602 | 686
+JustBot 0.6.0 | JustBot 0.6.0 64-bit | 3596 | 596
+Kestrel 5.3 | - | - | -
+Lucerna 2.0-dev | Lucerna 2.0 64-bit | 3458 | 55
+Luminex 6.7.0 | Luminex 6.7.0 64-bit | 3575 | 78
+Mittens CCRL Windows | Mittens CCRL 64-bit | 3352 | 108
+Mythos 2.0.0 | Mythos 2.0.0 64-bit | 3487 | 62
+NARC Genesys 5.1 | NARC Genesys 5.1 64-bit | 3425 | 140
+NARC Singularity 6.1 | NARC Singularity 6.1 64-bit | 3535 | 11
+ngn 0.4.0 | - | - | -
+Pacer-Zero v1 64-bit | - | - | -
+Pacer-Zero-V1 64 bit | - | - | -
+PZChessBot v8.0 | PZChessBot 8.0 64-bit | 3603 | 568
+Rarog 2.8.0 | Rarog 2.8.0 64-bit | 3442 | 88
+Ruthorin 3.6 | Ruthorin 3.6 64-bit | 3561 | 55
+Scazzatron 1.1 | Scazzatron 1.1 64-bit | 3440 | 100
+SimpleChess 3.7.0 | SimpleChess 3.7.0 64-bit | 3495 | 50
+SparkFish 4.0 | SparkFish 4.0 64-bit | 3515 | 11
+Stardust Quasar 1.1.0 | Stardust Quasar 1.1.0 64-bit | 3411 | 44
+StockDory 0.4 | StockDory Barracuda 0.4 64-bit | 3492 | 332
+Thrawn v3.3 | Thrawn 3.3 64-bit | 3529 | 517
+Trinity 1.0.0 | Trinity 1.0.0 64-bit | 3514 | 504
+Trinity 1.2.0 | Trinity 1.2.0 64-bit | 3505 | 60
+Valkand 1.1 | Valkand 1.1 64-bit | 3423 | 104
+Veloce 0.4.0 | Veloce 0.4.0 64-bit | 3402 | 12
+zigqueen 6.6.0 | ZigQueen 6.6.0 64-bit | 3600 | 626

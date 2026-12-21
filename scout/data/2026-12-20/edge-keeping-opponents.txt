@@ -1,0 +1,72 @@
+Funplex: 220 games with both engines rated, 44 left out (a version not on the list)
+Dodging_Goobers: 214 games with both engines rated, 0 left out (a version not on the list)
+Heimdall_And_The_Rarog: 224 games with both engines rated, 72 left out (a version not on the list)
+Hobnobbing_With_Royalty: 421 games with both engines rated, 61 left out (a version not on the list)
+
+small-edge cases with both engines rated: 1070 (hers 87, the others' 983)
+
+=== Part 1: edge keeping by opponent (first small edge of a game, +0.30 to +0.99; what is left 10 and 20 moves later) ===
+The line through the others' cases, tournament by tournament (edge 10 moves later = c + g x rating gap + s x starting edge):
+  Funplex                    n  178 ; 100 rating points are worth +0.09 after 10 moves, +0.21 after 20
+  Dodging_Goobers            n  220 ; 100 rating points are worth +0.16 after 10 moves, +0.31 after 20
+  Heimdall_And_The_Rarog     n  195 ; 100 rating points are worth +0.21 after 10 moves, +0.31 after 20
+  Hobnobbing_With_Royalty    n  390 ; 100 rating points are worth +0.15 after 10 moves, +0.32 after 20
+
+-- against weaker opponents (rated below the engine) --
+  hers 58 (average gap +82, start +0.46, after 10 +0.54, after 20 +0.62) ; the others' 546 (average gap +98, start +0.50, after 10 +0.60, after 20 +0.69)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.54, the others +0.54, difference +0.00 (95%: -0.10 to +0.10), on 58 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.62, the others +0.63, difference -0.01 (95%: -0.18 to +0.17), on 58 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.03 (95%: -0.07 to +0.12), on 58 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.03 (95%: -0.13 to +0.20), on 58 cases of hers
+
+-- against clearly weaker opponents (at least 30 below) --
+  hers 48 (average gap +96, start +0.46, after 10 +0.56, after 20 +0.64) ; the others' 466 (average gap +113, start +0.50, after 10 +0.61, after 20 +0.73)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.56, the others +0.56, difference +0.00 (95%: -0.11 to +0.12), on 48 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.64, the others +0.67, difference -0.02 (95%: -0.22 to +0.17), on 48 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line +0.03 (95%: -0.08 to +0.14), on 48 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line +0.02 (95%: -0.16 to +0.21), on 48 cases of hers
+
+-- against stronger opponents (rated above the engine) --
+  hers 29 (average gap -58, start +0.51, after 10 +0.27, after 20 +0.06) ; the others' 437 (average gap -89, start +0.52, after 10 +0.33, after 20 +0.16)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.27, the others +0.30, difference -0.02 (95%: -0.14 to +0.08), on 29 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.06, the others +0.14, difference -0.07 (95%: -0.20 to +0.04), on 29 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line -0.07 (95%: -0.19 to +0.03), on 29 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line -0.15 (95%: -0.27 to -0.05), on 29 cases of hers
+
+-- against clearly stronger opponents (at least 30 above) --
+  hers 21 (average gap -73, start +0.52, after 10 +0.27, after 20 +0.07) ; the others' 353 (average gap -108, start +0.51, after 10 +0.30, after 20 +0.12)
+  10 moves later, plain (as the test, the others weighted to her mix): Trinity +0.27, the others +0.27, difference -0.00 (95%: -0.16 to +0.13), on 21 cases of hers
+  20 moves later, plain (as the test, the others weighted to her mix): Trinity +0.07, the others +0.08, difference -0.01 (95%: -0.17 to +0.13), on 21 cases of hers
+  10 moves later, against the line (rating gap allowed for): Trinity minus the line -0.06 (95%: -0.21 to +0.07), on 21 cases of hers
+  20 moves later, against the line (rating gap allowed for): Trinity minus the line -0.11 (95%: -0.25 to +0.02), on 21 cases of hers
+
+=== Part 2: missed wins (games against a lower-rated opponent in which the referee had the engine at the bar or better at some scored position) ===
+
+-- against weaker opponents (rated below the engine) --
+  her games: 93 (won 20, drawn 73, lost 0), average gap +79 ; the others' games from the higher-rated side: 985 (won 26%, drawn 71%, lost 3%), average gap +92
+  from +1.00 or better: hers 27 games: won 20, drawn 7 (26%), lost 0 ; the others' 285 games: won 256, drawn 29 (10%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 26%, they 11%, difference +15 points (95%: -4 to +34), on 27 games of hers
+  from +2.00 or better: hers 21 games: won 20, drawn 1 (5%), lost 0 ; the others' 252 games: won 250, drawn 2 (1%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 5%, they 0%, difference +4 points (95%: -2 to +15), on 21 games of hers
+
+-- against clearly weaker opponents (at least 30 below) --
+  her games: 70 (won 19, drawn 51, lost 0), average gap +100 ; the others' games from the higher-rated side: 811 (won 30%, drawn 67%, lost 2%), average gap +109
+  from +1.00 or better: hers 25 games: won 19, drawn 6 (24%), lost 0 ; the others' 267 games: won 242, drawn 25 (9%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 24%, they 12%, difference +12 points (95%: -6 to +33), on 25 games of hers
+  from +2.00 or better: hers 20 games: won 19, drawn 1 (5%), lost 0 ; the others' 240 games: won 239, drawn 1 (0%), lost 0
+      the others weighted to her mix of tournament and size of gap: she drew 5%, they 1%, difference +4 points (95%: -2 to +16), on 20 games of hers
+
+By tournament, from +1.00 or better against opponents rated below (listed only):
+  Funplex                    hers  5 games, drawn  0 ; the others'  39 games, drawn   6 (15%)
+  Dodging_Goobers            hers  8 games, drawn  1 ; the others'  66 games, drawn   9 (14%)
+  Heimdall_And_The_Rarog     hers  8 games, drawn  4 ; the others'  53 games, drawn   4 (8%)
+  Hobnobbing_With_Royalty    hers  6 games, drawn  2 ; the others' 127 games, drawn  10 (8%)
+
+Her drawn games against lower-rated engines with +1.00 or better by the referee at some scored position (the seven of part 2):
+  Dodging Goobers          172 Trinity 1.2.0 - Bitfox 3.0.0 (3447), White: peak +1.11 at move 25; +1.00 or better in 3 of 46 scored positions, first at move 21; 99 moves
+  Heimdall And The Rarog   207 Rarog 2.8.0 (3442) - Trinity 1.2.0, Black: peak +1.28 at move 31; in 6 of 36, first at move 21; 79 moves
+  Heimdall And The Rarog   231 Trinity 1.2.0 - Lucerna 2.0-dev (3458), White: peak +2.31 at move 69; in 16 of 42, first at move 27; 91 moves
+  Heimdall And The Rarog   70 Mythos 2.0.0 (3487) - Trinity 1.2.0, Black: peak +1.57 at move 51; in 16 of 76, first at move 29; 158 moves
+  Heimdall And The Rarog   99 Trinity 1.2.0 - Lucerna 2.0-dev (3458), White: peak +1.28 at move 65; in 6 of 60, first at move 59; 127 moves
+  Hobnobbing With Royalty  279 Trinity 1.0.0 - Valkand 1.1 (3423), White: peak +1.27 at move 37; in 2 of 69, first at move 31; 144 moves
+  Hobnobbing With Royalty  339 CeylonDemon 3.3 (3393) - Trinity 1.0.0, Black: peak +1.13 at move 113; in 1 of 86, first at move 113; 178 moves

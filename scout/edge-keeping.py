@@ -27,6 +27,14 @@ advisor's note of 20 December, 12:35 pm.)
           edges better whatever its habits. Same arguments as report.
           python3 scout/edge-keeping.py strength <a Trinity build> <name>=<scores.jsonl>=<list of game files> [...]
 
+  opponents  (added 20 December, about 10 pm, asked in the advisor's note of 4:15 pm;
+          rule in scout/2026-12-20-6.md, written before these numbers were looked
+          at, but after the tournaments' overall result: exploratory.) The
+          edge-keeping result split by opponent (rated below or above the engine
+          on CCRL), and the count of missed wins against lower-rated opponents.
+          python3 scout/edge-keeping.py opponents <a Trinity build> <ratings file> <name>=<scores.jsonl>=<list of game files> [...]
+          <ratings file>: lines "engine as named in the games | list entry | rating | ...".
+
 The Trinity build is used only to list the legal moves of a position.
 A measuring tool only: it changes nothing in the engine or the tests.
 """
@@ -345,6 +353,221 @@ def strength(args):
     print("  of the others' %d points, %d lie below the line" % (len(rest), below))
 
 
+GAPCUT = 30                                                  # "clearly" weaker or stronger: at least this many rating points
+GAPBINS = [(0, 30), (30, 75), (75, 150), (150, 10 ** 6)]     # size of the rating gap, for weighting the missed-wins count
+
+
+def read_ratings(path):
+    r = {}
+    for l in open(path):
+        if l.startswith("#"):
+            continue
+        p = [x.strip() for x in l.split("|")]
+        if len(p) >= 3 and p[2].isdigit():
+            r[p[0]] = int(p[2])
+    return r
+
+
+def fit_line(rows):
+    """Least squares y = c + g * gap + s * start over rows (gap, start, y). None if too few rows or no spread."""
+    if len(rows) < 10:
+        return None
+    X = [(1.0, float(r[0]), float(r[1])) for r in rows]
+    A = [[sum(x[i] * x[j] for x in X) for j in range(3)] + [sum(x[i] * r[2] for x, r in zip(X, rows))] for i in range(3)]
+    for c in range(3):
+        piv = max(range(c, 3), key=lambda k: abs(A[k][c]))
+        if abs(A[piv][c]) < 1e-9:
+            return None
+        A[c], A[piv] = A[piv], A[c]
+        for k in range(3):
+            if k != c:
+                f = A[k][c] / A[c][c]
+                A[k] = [a - f * b for a, b in zip(A[k], A[c])]
+    return [A[i][3] / A[i][i] for i in range(3)]
+
+
+def line_resid(eps, is_her):
+    """Her cases minus what a line through the others' cases of the same tournament gives for her gap and starting edge."""
+    by_t = {}
+    for e in eps:
+        by_t.setdefault(e["t"], []).append(e)
+    out, fits = [], {}
+    for t, es in by_t.items():
+        field = [e for e in es if not is_her(e)]
+        f10 = fit_line([(e["gap"], e["start"], e["a10"]) for e in field])
+        f20 = fit_line([(e["gap"], e["start"], e["a20"]) for e in field])
+        if not f10 or not f20:
+            continue
+        fits[t] = (f10, f20, len(field))
+        for e in es:
+            if is_her(e):
+                out.append((e["gap"], e["a10"] - (f10[0] + f10[1] * e["gap"] + f10[2] * e["start"]),
+                            e["a20"] - (f20[0] + f20[1] * e["gap"] + f20[2] * e["start"])))
+    return out, fits
+
+
+def gapbin(g):
+    for i, (a, b) in enumerate(GAPBINS):
+        if a <= g < b:
+            return i
+    return None
+
+
+def missed(sides, is_her, bar, cls):
+    """Games of the higher-rated side in which the referee had it at <bar> or better at some scored position:
+    her share drawn, the others' pooled, and the others weighted to her mix of tournament and size of gap."""
+    use = [x for x in sides if cls(x["gap"]) and x["peak"] >= bar]
+    her = [x for x in use if is_her(x)]
+    oth = [x for x in use if not is_her(x)]
+    cells = {}
+    for x in use:
+        c = cells.setdefault((x["t"], gapbin(abs(x["gap"]))), [[], []])
+        c[0 if is_her(x) else 1].append(1.0 if x["out"] == 0 else 0.0)
+    w = hs = fs = 0.0
+    for h, f in cells.values():
+        if h and f:
+            w += len(h)
+            hs += sum(h)
+            fs += len(h) * sum(f) / len(f)
+    return dict(her=her, oth=oth, w=int(w), her_w=(hs / w if w else None), oth_w=(fs / w if w else None))
+
+
+def boot(games_by_t, fn, n=2000, seed=11):
+    """95% interval of fn(list of (tournament, game) keys) when whole games are drawn again, tournament by tournament."""
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        keys = []
+        for t, names in games_by_t.items():
+            keys += [(t, names[rng.randrange(len(names))]) for _ in range(len(names))]
+        v = fn(keys)
+        if v is not None:
+            out.append(v)
+    if len(out) < 100:
+        return None
+    out.sort()
+    return out[int(0.025 * len(out))], out[int(0.975 * len(out)) - 1]
+
+
+def opponents(args):
+    engine, rat = args[0], read_ratings(args[1])
+    games_by_t, eps_of, sides_of, left = {}, {}, {}, {}
+    for spec_ in args[2:]:
+        name, scores, lst = spec_.split("=")
+        paths = [l.strip() for l in open(lst) if l.strip()]
+        games = read_games(engine, paths)
+        ref = {(r["file"], r["ply"]): r["cp"] for r in map(json.loads, open(scores)) if r["cp"] is not None}
+        for g in games:
+            res = {"1-0": 1, "0-1": -1, "1/2-1/2": 0}.get(g["result"])
+            if res is None:
+                continue
+            rw, rb = rat.get(g["white"]), rat.get(g["black"])
+            if rw is None or rb is None:
+                left[name] = left.get(name, 0) + 1
+                continue
+            sw, sb = ch.short(g["white"]), ch.short(g["black"])
+            assert sw != sb
+            games_by_t.setdefault(name, []).append(g["file"])
+            es = []
+            for e in episodes(g, ref, False):
+                if band(e["start"]) is None:
+                    continue
+                e["t"] = name
+                e["gap"] = (rw - rb) if e["engine"] == sw else (rb - rw)
+                es.append(e)
+            eps_of[(name, g["file"])] = es
+            pw = pb = None
+            for ply in grid(g):
+                cp = ref.get((g["file"], ply))
+                if cp is None:
+                    continue
+                w = cp if g["white_first"] == (ply % 2 == 0) else -cp
+                pw = w if pw is None else max(pw, w)
+                pb = -w if pb is None else max(pb, -w)
+            sides_of[(name, g["file"])] = [] if pw is None else [
+                dict(t=name, engine=sw, gap=rw - rb, peak=pw, out=res), dict(t=name, engine=sb, gap=rb - rw, peak=pb, out=-res)]
+        print("%s: %d games with both engines rated, %d left out (a version not on the list)" % (name, len(games_by_t.get(name, [])), left.get(name, 0)))
+    her = lambda e: e["engine"].lower().startswith("trinity")
+    classes = [("against weaker opponents (rated below the engine)", lambda g: g > 0),
+               ("against clearly weaker opponents (at least %d below)" % GAPCUT, lambda g: g >= GAPCUT),
+               ("against stronger opponents (rated above the engine)", lambda g: g < 0),
+               ("against clearly stronger opponents (at least %d above)" % GAPCUT, lambda g: g <= -GAPCUT)]
+    all_eps = [e for v in eps_of.values() for e in v]
+    print("\nsmall-edge cases with both engines rated: %d (hers %d, the others' %d)" % (len(all_eps), sum(1 for e in all_eps if her(e)), sum(1 for e in all_eps if not her(e))))
+
+    print("\n=== Part 1: edge keeping by opponent (first small edge of a game, +0.30 to +0.99; what is left 10 and 20 moves later) ===")
+    _, fits = line_resid(all_eps, her)
+    print("The line through the others' cases, tournament by tournament (edge 10 moves later = c + g x rating gap + s x starting edge):")
+    for t, (f10, f20, n_) in fits.items():
+        print("  %-26s n %4d ; 100 rating points are worth %+.2f after 10 moves, %+.2f after 20" % (t, n_, f10[1], f20[1]))
+    for title, cls in classes:
+        sub = {k: [e for e in v if cls(e["gap"])] for k, v in eps_of.items()}
+        flat = [e for v in sub.values() for e in v]
+        hers, oth = [e for e in flat if her(e)], [e for e in flat if not her(e)]
+        print("\n-- %s --" % title)
+        if not hers or not oth:
+            print("  no cases of hers" if not hers else "  no cases of the others")
+            continue
+        print("  hers %d (average gap %+.0f, start %+.2f, after 10 %+.2f, after 20 %+.2f) ; the others' %d (average gap %+.0f, start %+.2f, after 10 %+.2f, after 20 %+.2f)"
+              % (len(hers), mean([e["gap"] for e in hers]), mean([e["start"] for e in hers]) / 100, mean([e["a10"] for e in hers]) / 100, mean([e["a20"] for e in hers]) / 100,
+                 len(oth), mean([e["gap"] for e in oth]), mean([e["start"] for e in oth]) / 100, mean([e["a10"] for e in oth]) / 100, mean([e["a20"] for e in oth]) / 100))
+        for key, label in (("a10", "10 moves later"), ("a20", "20 moves later")):
+            r = compare(flat, her, key)
+            if not r:
+                print("  %s, plain: no cell with both her and the others" % label)
+                continue
+            iv = bootstrap(games_by_t, sub, her, key)
+            print("  %s, plain (as the test, the others weighted to her mix): Trinity %+.2f, the others %+.2f, difference %+.2f (95%%: %+.2f to %+.2f), on %d cases of hers"
+                  % (label, r[0] / 100, r[1] / 100, (r[0] - r[1]) / 100, iv[0] / 100, iv[1] / 100, r[2]))
+        for idx, label in ((1, "10 moves later"), (2, "20 moves later")):
+            def stat(keys, idx=idx, cls=cls):
+                rs, _ = line_resid([e for k in keys for e in eps_of.get(k, [])], her)
+                v = [r[idx] for r in rs if cls(r[0])]
+                return mean(v) if v else None
+            rs, _ = line_resid(all_eps, her)
+            v = [r[idx] for r in rs if cls(r[0])]
+            iv = boot(games_by_t, stat)
+            print("  %s, against the line (rating gap allowed for): Trinity minus the line %+.2f (95%%: %s), on %d cases of hers"
+                  % (label, mean(v) / 100, ("%+.2f to %+.2f" % (iv[0] / 100, iv[1] / 100)) if iv else "too few", len(v)))
+
+    print("\n=== Part 2: missed wins (games against a lower-rated opponent in which the referee had the engine at the bar or better at some scored position) ===")
+    all_sides = [x for v in sides_of.values() for x in v]
+    for title, cls in classes[:2]:
+        hs = [x for x in all_sides if her(x) and cls(x["gap"])]
+        print("\n-- %s --" % title)
+        print("  her games: %d (won %d, drawn %d, lost %d), average gap %+.0f ; the others' games from the higher-rated side: %d (won %d%%, drawn %d%%, lost %d%%), average gap %+.0f"
+              % (len(hs), sum(1 for x in hs if x["out"] == 1), sum(1 for x in hs if x["out"] == 0), sum(1 for x in hs if x["out"] == -1), mean([x["gap"] for x in hs]) if hs else 0,
+                 sum(1 for x in all_sides if not her(x) and cls(x["gap"])),
+                 round(100 * mean([x["out"] == 1 for x in all_sides if not her(x) and cls(x["gap"])])),
+                 round(100 * mean([x["out"] == 0 for x in all_sides if not her(x) and cls(x["gap"])])),
+                 round(100 * mean([x["out"] == -1 for x in all_sides if not her(x) and cls(x["gap"])])),
+                 mean([x["gap"] for x in all_sides if not her(x) and cls(x["gap"])])))
+        for bar in (100, 200):
+            m = missed(all_sides, her, bar, cls)
+            h, o = m["her"], m["oth"]
+            if not h or not o:
+                print("  from %+.2f: no such games of hers" % (bar / 100))
+                continue
+            def stat(keys, bar=bar, cls=cls):
+                mm = missed([x for k in keys for x in sides_of.get(k, [])], her, bar, cls)
+                return None if mm["her_w"] is None else mm["her_w"] - mm["oth_w"]
+            iv = boot(games_by_t, stat)
+            print("  from %+.2f or better: hers %d games: won %d, drawn %d (%d%%), lost %d ; the others' %d games: won %d, drawn %d (%d%%), lost %d"
+                  % (bar / 100, len(h), sum(1 for x in h if x["out"] == 1), sum(1 for x in h if x["out"] == 0), round(100 * mean([x["out"] == 0 for x in h])), sum(1 for x in h if x["out"] == -1),
+                     len(o), sum(1 for x in o if x["out"] == 1), sum(1 for x in o if x["out"] == 0), round(100 * mean([x["out"] == 0 for x in o])), sum(1 for x in o if x["out"] == -1)))
+            if m["her_w"] is not None:
+                print("      the others weighted to her mix of tournament and size of gap: she drew %d%%, they %d%%, difference %+d points (95%%: %s), on %d games of hers"
+                      % (round(100 * m["her_w"]), round(100 * m["oth_w"]), round(100 * (m["her_w"] - m["oth_w"])),
+                         ("%+d to %+d" % (round(100 * iv[0]), round(100 * iv[1]))) if iv else "too few", m["w"]))
+    # tournament by tournament, from +1.00, opponents rated below: listed only
+    print("\nBy tournament, from +1.00 or better against opponents rated below (listed only):")
+    for t in games_by_t:
+        m = missed([x for x in all_sides if x["t"] == t], her, 100, lambda g: g > 0)
+        h, o = m["her"], m["oth"]
+        print("  %-26s hers %2d games, drawn %2d ; the others' %3d games, drawn %3d (%s)"
+              % (t, len(h), sum(1 for x in h if x["out"] == 0), len(o), sum(1 for x in o if x["out"] == 0), ("%d%%" % round(100 * mean([x["out"] == 0 for x in o]))) if o else "-"))
+
+
 if __name__ == "__main__":
     a = sys.argv
     if len(a) == 4 and a[1] == "split":
@@ -355,6 +578,8 @@ if __name__ == "__main__":
         report(a[2:])
     elif len(a) >= 4 and a[1] == "strength":
         strength(a[2:])
+    elif len(a) >= 5 and a[1] == "opponents":
+        opponents(a[2:])
     else:
         print(__doc__)
         sys.exit(1)
