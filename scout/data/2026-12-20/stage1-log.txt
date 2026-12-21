@@ -248,3 +248,7 @@ reading; the first copy stood at 3,400 of 10,584 pairs).
   position method is out; no more referee time goes to it. (Forecasts:
   B1 reaches stage 2 30%, B2 50%. Neither did.) The short-game method
   and the many-changes method remain.
+
+10:15 pm. Gate, first copy finished (10:15 pm): placebo copy 2 against main,
+10,000 nodes, Hash 1, jitter, 10,584 pairs: W5978 L5945 D9245,
++0.54 +/- 3.52. Within its margin. Copies 3 and 4 follow.
