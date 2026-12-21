@@ -1,0 +1,30 @@
+plan: 16 matches, 3008 pairs (6016 games)
+  match  0 ++++++++: 188 pairs W57 L186 D133 -124.24 +/- 29.14
+  match  1 -+++--+-: 188 pairs W116 L114 D146   +1.85 +/- 24.77
+  match  2 +-++-+-+: 188 pairs W166 L82 D128  +78.95 +/- 27.99
+  match  3 --+++---: 188 pairs W182 L62 D132 +114.90 +/- 28.26
+  match  4 ++-++--+: 188 pairs W64 L178 D134 -108.76 +/- 26.75
+  match  5 -+-+-+--: 188 pairs W106 L112 D158   -5.54 +/- 27.29
+  match  6 +--+--++: 188 pairs W156 L81 D139  +70.24 +/- 27.08
+  match  7 ---++++-: 188 pairs W189 L55 D132 +129.50 +/- 29.31
+  match  8 +++-+++-: 188 pairs W60 L162 D154  -96.67 +/- 29.25
+  match  9 -++---++: 188 pairs W59 L168 D149 -103.69 +/- 27.88
+  match 10 +-+--+--: 188 pairs W167 L62 D147  +99.67 +/- 25.86
+  match 11 --+-+--+: 188 pairs W134 L93 D149  +38.04 +/- 26.51
+  match 12 ++--+---: 188 pairs W70 L158 D148  -82.85 +/- 27.09
+  match 13 -+---+-+: 188 pairs W65 L156 D155  -85.79 +/- 26.23
+  match 14 +-----+-: 188 pairs W163 L72 D141  +85.79 +/- 27.48
+  match 15 ----++++: 188 pairs W128 L100 D148  +25.92 +/- 25.68
+  what the plan leaves unexplained: 3.1 (16 matches, 8 effects; the 95% point for 8 is 15.5)
+change | by the plan | alone | difference in standard errors
+  rfp115     |  -12.07 +/- 6.83 |  -10.37 +/- 6.38 (3000 pairs, W1600 L1779 D2621) | -0.36
+  lmp250     |  -78.04 +/- 6.83 |  -85.23 +/- 6.75 (3000 pairs, W1133 L2576 D2291) | +1.47
+  fut120     |   -1.23 +/- 6.83 |   +5.56 +/- 6.42 (3000 pairs, W1724 L1628 D2648) | -1.42
+  lmrdiv180  |  +17.28 +/- 6.83 |  +22.91 +/- 6.42 (3000 pairs, W1835 L1440 D2725) | -1.18
+  seeq45     |  -15.35 +/- 6.83 |  -14.43 +/- 6.32 (3000 pairs, W1587 L1836 D2577) | -0.19
+  nmp130     |   +0.39 +/- 6.83 |   +5.44 +/- 6.20 (3000 pairs, W1717 L1623 D2660) | -1.07
+  scale100   |   -3.74 +/- 6.83 |   -0.93 +/- 6.37 (3000 pairs, W1656 L1672 D2672) | -0.59
+  time90     |  -28.50 +/- 6.83 |  -34.22 +/- 6.34 (3000 pairs, W1389 L1978 D2633) | +1.20
+  agreement: sum of squares 8.7 (95% point for 8: 15.5)
+  all together: sum of the plan's effects -121.26 +/- 19.32 ; measured -111.11 +/- 7.02 (3000 pairs, W987 L2843 D2170)
+  margin by the plan 6.83 with 3008 pairs in all; a run alone had 3000 pairs
