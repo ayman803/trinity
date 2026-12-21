@@ -160,7 +160,7 @@ def ref_look(e, p, nodes, multipv, searchmoves=None):
     e.send(f"setoption name MultiPV value {multipv}")
     e.send("position fen " + p["fen"] + (" moves " + " ".join(p["moves"]) if p["moves"] else ""))
     e.send(f"go nodes {nodes}" + (" searchmoves " + " ".join(searchmoves) if searchmoves else ""))
-    lines = {}
+    by_depth = {}
     while True:
         l = e.p.stdout.readline()
         if not l:
@@ -168,13 +168,16 @@ def ref_look(e, p, nodes, multipv, searchmoves=None):
         if l.startswith("info") and " multipv " in l and " pv " in l and "bound" not in l:
             t = l.split()
             idx = int(t[t.index("multipv") + 1])
-            lines[idx] = (int(t[t.index("depth") + 1]), t[t.index("pv") + 1], score_of(t))
+            by_depth.setdefault(int(t[t.index("depth") + 1]), {})[idx] = (t[t.index("pv") + 1], score_of(t))
         elif l.startswith("bestmove"):
             break
-    if not lines:
+    if not by_depth:
         return {}, 0
-    top = max(d for d, _, _ in lines.values())
-    return {mv: sc for d, mv, sc in lines.values() if d == top}, top
+    # The deepest depth the referee finished for every line asked. (Until 20 December, 9:12 pm, this kept
+    # only the lines of the very last depth, which the node limit usually cuts short: moves were lost.)
+    most = max(len(v) for v in by_depth.values())
+    top = max(d for d, v in by_depth.items() if len(v) == most)
+    return {mv: sc for mv, sc in by_depth[top].values()}, top
 
 
 def referee(argv):
