@@ -135,3 +135,26 @@ Raw numbers (answer key by method A so far; each line the change against its own
   12:41 pm; nothing here changes that.
 - key-games.txt and key-pairs.txt.gz now hold 16 items. The waiting program was
   stopped at its limit at 11:42 pm and restarted; the games were not touched.
+
+4:04 am, 22 December: the key is finished and scored. Method A does not pass.
+- The last game ended at 3:56 am. Items 17 to 20:
+  17 net-ts900      speed 0.9979  W5979 L6196 D8993   -3.56 +/- 3.75   full  -0.17 +/- 2.19
+  18 combo-1205     speed 0.9965  W5848 L6017 D9303   -2.77 +/- 3.60   full  +0.25 +/- 2.64
+  19 nonpawn-corr2  speed 0.9583  W5504 L6177 D9487  -11.05 +/- 3.63   full  +3.55 +/- 2.62
+  20 quiet-skip     speed 1.0026  W5793 L5765 D9610   +0.46 +/- 2.62   full  +1.72 +/- 2.55
+  (Margins from here on include the speed measurement's own margin, as the frozen
+  method says; the earlier entries gave the games' margin alone, about 0.1 narrower.)
+- Scored with: scout/yardstick_key.py table <out> 207.4 2.07. Rule 1, direction: 13 of
+  15 (wrong: unsure-1024, no-checkext). Rule 2, order: 118 of 129 pairs. Rank
+  agreement over the 20: +0.83. Size: 13 of 20 within the two margins combined.
+- The check written at 12:44 pm on 21 December: slope through zero of reading on
+  full-test result over items 1 to 20 = 1.72 own Elo for one full-test Elo; margin
+  3.52 / 1.72 = +/- 2.05, wider than +/- 1.9. The method fails the margin line as well.
+- Item 19's forecast (below zero 80%, about -8): -11.05. At equal nodes it reads
+  +1.7; the minus is its speed allowance (-12.7), not the reason I gave.
+- The report: scout/2026-12-22.md. No fallback, no rerun, no setting changed.
+- key-games.txt and key-pairs.txt.gz now hold all 20 items. The waiting program was
+  stopped at its limit at 1:42 am and 3:43 am and restarted; the games were not
+  touched.
+- Started at 3:59 am on this machine: the reductions-by-size measurement of
+  scout/2026-12-21.md, section 1.
