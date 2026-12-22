@@ -88,3 +88,27 @@ Raw numbers (answer key by method A so far; each line the change against its own
   12:42 pm. By the clock the verdict was read at about 12:41 pm and the entry was
   pushed at 12:42 pm. My error, the same as at 5:46 am: I wrote the time ahead of the
   clock instead of reading it.
+
+21 December, 7:43 pm. Twelve of twenty items played; the machine was restarted.
+- Items 6 to 12 as played (wins / losses / draws of the change; own Elo; the full test):
+   6 rescore-quiets  speed 0.9858  W6012 L6242 D8914   -3.78 +/- 3.55   full  -6.37 +/- 3.87   right side
+   7 spsa-1024       speed 0.9925  W6228 L5708 D9232   +8.54 +/- 3.53   full  +5.91 +/- 2.71   right side
+   8 no-checkext     speed 1.0060  W5960 L5815 D9393   +2.38 +/- 3.51   full  -4.38 +/- 2.92   WRONG SIDE (inside its margin)
+   9 no-fut          speed 1.0177  W5770 L6549 D8849  -12.79 +/- 3.58   full  -7.07 +/- 4.60   right side
+  10 net-wdl25x12    speed 1.0006  W6458 L5896 D8814   +9.23 +/- 3.69   full  +7.64 +/- 3.90   right side
+  11 net-data1024    speed 1.0037  W6135 L7000 D8033  -14.21 +/- 3.78   full -10.85 +/- 4.08   right side
+  12 net-wide2048    speed 0.7259  W4871 L8644 D7653  -62.60 +/- 3.90   full -29.76 +/- 4.16   right side
+- Two wrong signs in twelve (items 4 and 8). Item 8 was one of the misses I named
+  beforehand; rule 1 counts by the sign, so it is a miss although inside its margin.
+- The cloud machine was restarted at about 7:41 pm (not by me). The games stopped in
+  item 13 (speed-picker) at 2,219 of 10,584 pairs. Each pair is saved as it ends and
+  the saved file was whole, so I restarted the same script at 7:42 pm and it carried
+  on from there; items 1 to 12 were not replayed. A pair that was in play at the
+  restart is played again with the same opening and seed. About one minute was lost.
+- Saved into the repository now, in case a later restart clears my scratch folder:
+  key-speed.txt (all 20 speed ratios), key-games.txt (one line per finished item)
+  and key-pairs.txt.gz (every pair of every finished item; its counts were checked
+  against the printed totals, 12 of 12 agree). They are refreshed when the key ends.
+- The waiting program was stopped at its limit at 2:39, 4:39 and 6:39 pm and
+  restarted each time, and was lost with the restart at 7:41 pm; no run was touched
+  by those.
