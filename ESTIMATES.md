@@ -1564,6 +1564,95 @@ network, and the second week merged nothing):
   apart only when all sixteen are in, with scout/yardstick_shelf.py
   and the list file test-results/shelf-matches.txt (one line per
   finished match). Forecasts: Changes, row "shelf".
+  2026-12-21, 7:10 pm (Session; Ayman at 6:52 pm, with the advisor's
+  words: "Build the Back-by-time box for Trinity Away"): three things.
+  (1) THE BACK-BY BOX IS BUILT (advisor's note of 5:16 pm; Ayman's
+  "Yes" of 5:14 pm). Clicking Trinity Away asks "Back by what time?".
+  With a time, the runner starts a job only if it should be finished
+  by then (rule 14's estimate), cuts tuning and resumable training to
+  end by then, and ends Trinity Away when the time comes; a blank
+  answer is no limit, as before. A queue line may be marked
+  "with-next" (the first half of a pair): with a time in force it
+  starts only if the next line's job fits before the time too.
+  Written into CLAUDE.md, runner rule 11 (with the one place where the
+  Session reads the advisor's note its own way: when the time passes,
+  Trinity Away ends; it does not carry on without a limit). Checked
+  in the cloud with a stand-in clock: 21 typed times and 39 runner
+  situations, all as intended. NOT ON THE PC YET: it needs Ayman's
+  reinstall, asked for tomorrow at 7 am when no job runs; no
+  approval is needed (nothing under scripts/, tools/ or runner/jobs/
+  changed). The first day of use is the live check, read from the
+  runner's log.
+  (2) TODAY ON THE PC. This morning's run of the wide build
+  (2026-12-21-01, 7:48 am to 12:08 pm, PC idle): about 3568 +/- 21,
+  W 31 / L 11 / D 118; it has no partner, as decided at 8:42 am
+  before its result existed: recorded, NOT counted. The last
+  4-thread job followed (12:09 to 2:20 pm). Then the morning's
+  Trinity Away was still in force, so the runner started the
+  evening pair's first run (2026-12-21-03) at 2:20 pm; Ayman came
+  back and used the PC at 5:20 pm: DISTURBED after 180 minutes, not
+  counted, it plays again. The Session's miss (advisor's note of
+  5:15 pm): at 8:42 am it should have said plainly that a long job
+  might be running when he came back, or held the pair until the
+  evening. The box above is the fix. Pair 5 (2026-12-21-03 wide,
+  then -02 main) plays tonight after Ayman's evening Trinity Away
+  (about 6:50 pm).
+  (3) THE 4-CORE MEASUREMENT IS READ: "LIKE HER POOL". All eight
+  jobs are in, 160 games, read once by the rule of 14 December.
+  Job 8 (2026-12-15-60): W 4 / L 2 / D 14. Bread's second reading
+  inside a match: 2.7 cores busy (the first: 2.6; 4.0 when started
+  alone), so Bread stays left out as decided on 20 December. Her own
+  reading in job 8: 3.5 to 4.0 cores (job 7: 3.7 to 3.9); akimbo,
+  Patricia, Prune and Hobbes 4.0 each.
+  The 160 games, Trinity on 4 threads against opponents on 4: W 30 /
+  L 8 / D 122 (56.9%): akimbo 4/0/28, Patricia 14/0/18, Bread 9/0/23,
+  Prune 3/1/28, Hobbes 0/7/25. 0 crashes or hangs and 0 illegal moves
+  (every file says so); her 8 losses all ended by adjudication, none
+  on time.
+  The 1-thread reference: every 40/300 run of main on one thread
+  against the same five (the eight before 14 December, the reference
+  run of 15 December, and the runs of main played since, which the
+  note of 17 December, 7:20 am, named as the reference in place of a
+  second run of its own): fourteen runs, 2,240 games, W 368 / L 140 /
+  D 1732 (55.1%).
+  THE NUMBER (4-thread score minus 1-thread score, in Elo; the count
+  WITHOUT BREAD decides): 4 threads W 21 / L 8 / D 99 of 128
+  (55.08%), 1 thread W 272 / L 132 / D 1388 of 1,792 (53.91%):
+  +8.2, margin 29.3. With Bread: 56.88% against 55.09%, +12.6,
+  margin 26.5. By opponent: akimbo -42 +/- 44, Patricia +82 +/- 76,
+  Prune +9 +/- 44, Hobbes -9 +/- 54 (Bread +31 +/- 61).
+  THE SAME WITH OTHER REFERENCES, said plainly because the choice
+  moves the number: only the ten runs the rule's first wording names
+  (the eight earlier ones, 15 December, and 17 December's morning
+  run): +4.7 +/- 29.7 without Bread, +10.6 +/- 26.9 with. Only the
+  six runs of 15 to 20 December (the nights of the measurement):
+  +15.5 +/- 30.5 without Bread, +18.7 +/- 27.6 with. The rule's own
+  reference includes the earlier runs, and by it the number is under
+  15, so the second 160 games (kept for a result between 15 and 30)
+  are not played; the six-night figure sits on that edge and is
+  given to the referee as a question, not hidden.
+  BY THE RULE: within 20 either way = "like her pool". She gains from
+  4 cores about what her opponents gain. A 4-core entry is expected
+  at about her 1-core CCRL rating plus 44: 3514 + 44 = 3558, or 3566
+  with the +8 measured here (Ayman's yardstick of 15 December). Rank
+  50 is 3578 (list of 18 December): ABOUT 12 TO 20 BELOW IT. The
+  measurement cannot tell 3535 from 3595 (margin about 30, besides
+  CCRL's own +/- 19 on 3514 and the spread of the +44, which runs
+  from +2 to +68 among her neighbours). A second reading, direct:
+  39.1% over 32 games against Hobbes 4.0 on 4 threads, whose 4CPU
+  rating is known (3636): about 3559 +/- 52.
+  FORECASTS of 14 December: pooled difference -15 to +15, middle 0:
+  right (+8.2). Hobbes 32% to 50%: right (39.1%). 0 crashes, 0
+  illegal moves: right. 0 to 2 games lost on time: right as far as
+  the published games show (none of hers). "Every opponent has a
+  Threads option": right, but not foreseen: Bread has the option and
+  does not keep its 4 cores busy in a match.
+  WHERE IT STANDS: this part of the round is finished. Nothing is
+  asked of CCRL (rule 6). At the review on 11 January the 4-core
+  entry is judged by the yardstick: expected below rank 50, not
+  shown to reach it. One thing noted for later, not a test now: she
+  keeps 3.5 to 4.0 cores busy while thinking where four opponents
+  keep 4.0.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -3419,6 +3508,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-21 7:14 am PST (pace routine, Session): the log ends at "2026-12-21 02:47 SLEEP (... wake timer set for 21:00)". The look after four pairs is taken (Changes, net-wide-main: at or above 0, the test carries on). QUEUED at 7:12 am, before anything can start: 2026-12-21-01 (scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256) and 2026-12-21-02 (the same with -Ref main): pair 5, the wide build first; the last 4-thread job (2026-12-15-60) follows. It did not fit last night: the pair ended at 2:46 am and the runner needs 261 minutes for it. The approved version 72b0a47d6d has every parameter used.
 - 2026-12-21 8:37 am PST (Session; Ayman at 8:35 am: "i did away trinity 1 hour ago"): the log shows it: "2026-12-21 07:48 STARTED 2026-12-21-01: scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 72b0a47d6d)". Pair 5's first run, the wide build, is playing by day and should end at about 12:35 pm; its partner (main, 2026-12-21-02) would then play until about 5:10 pm. The pair counts only if the PC is left alone until then; if Ayman is back sooner, main's run is stopped, the morning's wide run stays without a partner (recorded, not counted) and a whole pair is played in the evening. Asked Ayman when he is back; the queue after the running job is set by his answer (before about 12:15 pm).
 - 2026-12-21 8:42 am PST (Session; Ayman, asked when he is back: "back about 4pm"): QUEUE CHANGED for a day away until about 4 pm. Main's run cannot finish by then (it would need until about 5:10 pm), so behind the running wide run comes the last 4-thread job (2026-12-15-60; its seven predecessors took 158 to 233 minutes, so from about 12:35 pm it should end between 3:15 and 4:30 pm), then tonight's whole pair: 2026-12-21-03 (a new run of the wide build) and 2026-12-21-02 (main), wide build first as planned for pair 5. DECIDED NOW, while it is still playing and before its result exists: this morning's wide run (2026-12-21-01) is left without a partner, recorded and not counted, by the pair rule (the two runs of a pair follow each other in one sitting with the PC not used between them). If a run starts between the 4-thread job's end and Ayman's return, it is stopped by his return and plays again in the evening.
+- 2026-12-21 7:10 pm PST (Session): read up to "2026-12-21 17:20 DISTURBED (keyboard or mouse used; stopped, not counted, runs again later) 2026-12-21-03 after 180 min (approved commit 72b0a47d6d)". Before it: "12:08 DONE 2026-12-21-01 after 261 min" (the wide build's morning run, about 3568 +/- 21, W 31 / L 11 / D 118: no partner, recorded and not counted, as decided at 8:42 am), "12:09 STARTED 2026-12-15-60", "14:20 DONE 2026-12-15-60 after 131 min" (the eighth and last 4-thread job: the measurement is read, Search lane status of 7:10 pm), "14:20 STARTED 2026-12-21-03" (the morning's Trinity Away was still in force, so tonight's first run started by day; stopped by Ayman's return at 5:20 pm; advisor's note of 5:15 pm). Ayman clicked Trinity Away again at about 6:50 pm (his message of 6:52 pm); at 7:05 pm the log shows no new STARTED line yet. Expected tonight: 2026-12-21-03 (wide build) and then 2026-12-21-02 (main) = pair 5; each is allowed 321 minutes, so the second starts only if the first ends by about 1:30 am. RUNNER CHANGED ON MAIN (537f10d): Trinity Away asks "Back by what time?" (CLAUDE.md, runner rule 11); it reaches the PC with Ayman's next reinstall, asked for tomorrow morning; no approval needed. From tomorrow's queue the first run of each pair carries the mark "with-next" (ignored by the runner installed now).
 
 ## Lessons so far
 
