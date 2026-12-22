@@ -1527,3 +1527,12 @@ Ayman, 5:50 pm: "my idea is that i try to accomplish what the big boys do with m
 
 ## 2026-12-21 5:58 pm PST (advisor): self-learning loop, two conditions added (Ayman: "yes", from the referee's verdict)
 For the 11 January option: (1) STOP LINE: the loop's best network must beat her current one by +5 or more, clear of the margin, or the loop stops (written before any result). (2) FIRST TEST, before any further rental or purchase: about $25 of rented processor time to add one billion of her own self-play positions to her current training data; if the retrained network is weaker, her own games hurt and the loop is unlikely to work on the cheap.
+
+## 2026-12-21 6:16 pm PST (advisor): for Scout, "how did they climb?" (Ayman: "i agree .. go")
+A reading task, no rule change, no PC or GitHub time, nothing added to the round. Allowed sources only (CCRL pages, the Chess Programming Wiki, papers, engines' own websites and write-ups in words; not GitHub other than ayman803's, not talkchess, no code, commit logs or test logs; the fence stays as it is).
+Question: did engines that climbed from about CCRL rank 85 to rank 50 get there mostly by new networks or by search ideas? It decides whether the "stage 1" opening (other engines' release notes in words, for Scout only) goes to the 11 January review as an option.
+WRITE THESE THREE DOWN IN YOUR FILE BEFORE READING ANY ENGINE'S HISTORY (the referee's conditions, Ayman's "go"):
+1. Choice of engines by a rule, not by hand: the 5 most recent engines on the CCRL 40/15 list whose best version went from about rank 80-90 to about rank 45-55 (state exactly how "most recent" and the rank window are read from CCRL's pages).
+2. Classification: for each engine, its biggest rating jumps between versions from CCRL; each jump marked "network" (mostly a new network), "search ideas", "mixed" or "unknown", from allowed sources only; mixed and unknown are never guessed. "A real share" = at least one third of the total rating gained came from jumps marked "search ideas".
+3. Your forecast of the search-ideas share, logged first.
+Report the raw table (engine, versions, CCRL ratings, jump size, mark, source link). Outcome goes to the 11 January agenda either way: mostly network -> the fence stays shut; a real share -> stage 1 is an option there, with the tighter pass line (the 10-idea method C batch averages +1 or more with its margin clear of +0.3, or at least 2 of the 10 pass on their own). Stage 1 itself does NOT start before 11 January.
