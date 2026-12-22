@@ -11,3 +11,10 @@
 # added here only when that line agrees with the table above.
 # Run #186 (600 games of match 0) was the trial of the machinery and is
 # NOT counted. Nothing is read apart until all sixteen are in.
+0 test-results/sprt-187.txt
+1 test-results/sprt-188.txt
+2 test-results/sprt-189.txt
+3 test-results/sprt-190.txt
+4 test-results/sprt-191.txt
+5 test-results/sprt-192.txt
+6 test-results/sprt-193.txt
