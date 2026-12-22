@@ -34,6 +34,7 @@ import math, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAN = os.path.join(HERE, "2026-12-20-2.md")
+PLAN = os.environ.get("YARD_PLAN", PLAN)   # added 22 December: another list in the same table format (scout/2026-12-22.md, section 6)
 sys.path.insert(0, HERE)
 import yardstick as ys
 
