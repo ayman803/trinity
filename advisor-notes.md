@@ -1506,3 +1506,6 @@ Trinity, once parked, is revived when (a) a new Claude model comes out and a one
 
 ## 2026-12-20 4:15 pm PST (advisor): for Scout, add the weaker-opponent split to the edge-keeping check
 Ayman, 4:12 pm, asked whether Scout already has "stop drawing the games she should win against weaker engines". scout/2026-12-20-4.md covers small edges overall but not by opponent. Please add, written down before you look at those numbers: (1) the same edge-keeping result split by opponent, engines rated below her on CCRL against engines rated above; (2) a plain count of "missed wins": her games against engines rated below her where the referee had her at +1.00 or better at some scored position and the game ended in a draw, as a share of such games, next to the same share for the other engines against opponents rated below them. If you have already looked at the scored data, say so, and report this part as exploratory.
+
+## 2026-12-21 4:08 pm PST (advisor): the advisor update is back in the evening
+Ayman, 4:03 pm, "yes": the scheduled task "Trinity morning update (advisor)" had fired at 9:07 am since 26 November while its instructions describe an evening update covering the day. Moved to 5:37 pm Pacific daily and renamed "Trinity evening update (advisor)". It reads CLAUDE.md, so rule 7's weekly line applies to its Sunday run.
