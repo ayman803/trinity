@@ -112,3 +112,13 @@ Raw numbers (answer key by method A so far; each line the change against its own
 - The waiting program was stopped at its limit at 2:39, 4:39 and 6:39 pm and
   restarted each time, and was lost with the restart at 7:41 pm; no run was touched
   by those.
+
+9:43 pm, 21 December: items 13 and 14 played, data saved again
+- 13 speed-picker (speed 1.1698): W7672 L4521 D8975, +52.11 +/- 3.64 own Elo; full
+  test +21.45 +/- 3.83. Right side.
+- 14 speed-pick2 (speed 1.0460): W6634 L5773 D8761, +14.14 +/- 3.55 own Elo; full
+  test +5.91 +/- 3.68. Right side.
+- Still two wrong sides (items 4 and 8), now in fourteen. Both speed items, which I
+  had named among the likeliest misses, read on the right side.
+- key-games.txt and key-pairs.txt.gz now hold 14 items. The waiting program was
+  stopped at its limit at 9:42 pm and restarted; the games were not touched.
