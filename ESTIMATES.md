@@ -1654,6 +1654,61 @@ network, and the second week merged nothing):
   shown to reach it. One thing noted for later, not a test now: she
   keeps 3.5 to 4.0 cores busy while thinking where four opponents
   keep 4.0.
+  2026-12-22, 7:20 am (pace routine): THE SHELF IS READ AND THE
+  BUNDLE'S TEST IS RUNNING. All sixteen matches are in (#187 to
+  #202, 144,000 games, 0 crashes, 0 illegal moves, 0 games lost on
+  time). Read once with Scout's tool; my run and his agree: FIVE OF
+  THE EIGHT IDEAS ARE PICKED (ending-scale +1.48, second-depth
+  +1.17, lazy-noisy +0.94, imp-check +0.58, probcut +0.56, each
+  +/- 0.94); the three that enlarge the evaluation's correction
+  are not (cont-corr -0.65, corr-cap64 -1.50, corr-integral -2.68)
+  and are closed. COMBINED ESTIMATE +4.35 +/- 2.13: AYMAN'S LINE OF
+  20 DECEMBER (+4 or more, margin clear of zero) IS MET, by 0.35.
+  By his rule of that day the review then waits for the bundle's
+  test and, if it passes, the bundle's PC pairs, with 1 February as
+  the last date. All eight together are worth nothing (match 0:
+  -0.73 +/- 3.83). Numbers, checks and forecasts: Changes, row
+  "shelf".
+  THE BUNDLE (Changes, row "shelf-bundle"): main plus the five, a
+  clean build with no switches (branch shelf-bundle, b9f1352). Its
+  bench, 945755, equals the shelf build's with the five switched on
+  (Scout's check, item 3 of his list): it is the thing the matches
+  measured. Forecasts logged and pushed at 7:18 am; TEST #203
+  started at 7:18 am against main pinned as base-1222, 8+0.08,
+  bounds [0, 5], runs of 9,000, at most 36,000, from scratch (no
+  shelf game counted). A run takes about an hour and a half; the
+  test ends on a pass or a fail, or at about 1 pm at the latest. A
+  PASS IS NOT MERGED BY THE ROUTINE: it goes to Ayman as a merge
+  question (the plan, and the wide network's pairs build "main"
+  fresh each night, so main should not change under them).
+  THE WIDE NETWORK, 5 PAIRS OF 10 IN, NOT READ: pair 5 (last night,
+  one sitting, PC idle) wide build about 3560 (W 28 / L 12 / D 120),
+  main about 3544 (W 24 / L 16 / D 120), +16 (plain average +18).
+  Five pairs: +29, +15, -8, -6, +16, mean +9.2 (plain +8.8); all
+  games +8.3 with 16.2 either way. As it stands it would not pass;
+  it needs about +14 a pair from here. QUEUED: pair 6, main first
+  (2026-12-22-01, marked "with-next"), then the wide build
+  (2026-12-22-02). It fits in the night if the first run starts by
+  about 9 pm.
+  THE 4-CORE MEASUREMENT: read yesterday ("like her pool"); no
+  verdict from the referee yet on the question of the reference.
+  THE BACK-BY BOX: first night without a fault (check-in). Not yet
+  seen: a typed time holding a job back.
+  Scout's two files of today, read. (1) The short-game yardstick
+  (method A) does not pass Ayman's rule: 13 of 15 known changes on
+  the right side; it fails on changes to the search. His forecast
+  that it would pass was 20%: recorded here as he asks. Nothing for
+  the Session to do. (2) His reading of the shelf and six items for
+  the Session, all acted on: the list file is complete (item 1),
+  the bundle is built and its test started by the plan (2), the
+  bench check done (3), his forecast is in the row beside mine (4),
+  the three ideas are closed in his wording (5), and the referee's
+  inbox item is dropped by the Session (6). His question for Ayman
+  (may the bundle and the wide network be judged in one build at
+  the review?) waits for the bundle's result, as he says. No new
+  advisor note since 21 December, 6:32 pm; none open. No sign of
+  drift: pairs 5 of 10 in five nights, the shelf read on the day
+  planned.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2777,6 +2832,12 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 22 December, 7:20 am (pace routine): week of 21 December so
+  far: 2 builds written (shelf; shelf-bundle, the one candidate), 0
+  tested to an end, 0 merged; the shelf's sixteen matches finished
+  (one measurement: 5 of 8 ideas picked, 3 closed); the bundle's test
+  #203 is running. Wide network: 5 pairs of 10 in. 4-core
+  measurement: finished and read.
   Updated 21 December, 7:53 am: the shelf's sixteen matches started on
   GitHub (run #187 is match 0; #186 was its 600-game trial, not
   counted). They are one measurement of eight earlier ideas, not
@@ -3514,6 +3575,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-21 7:20 pm PST (Session; Ayman's screenshot of the installer window, sent about 7:13 pm): THE RUNNER IS REINSTALLED with the Back-by box: "INSTALLED on 'pc'", "Runner started on 'pc'" at 19:12:59, and its first look at the queue three seconds later wrote the usual note ("Waiting: 2026-12-21-03 is a long job; long jobs start from 21:00"), so the new queue reading and choosing run under the PC's own PowerShell. THE DRY RUN: hello job 2026-12-21-04, queued at 7:14 pm ahead of the pair: "2026-12-21 19:18 STARTED 2026-12-21-04: runner/jobs/hello.ps1 (approved commit 72b0a47d6d)" and "19:18 DONE 2026-12-21-04 after 1 min"; its output shows the usual checks (C:\Trinity read-only for the runner, links readable, 95 GB free). The approval is untouched (72b0a47d6d). Still to be seen live: the box itself with a time typed, the next time Ayman is away by day (nothing long may be STARTED before the time he types). Ayman is asked to click Trinity Away now and leave the box blank; pair 5 (2026-12-21-03 wide, then -02 main) follows.
 - 2026-12-21 7:31 pm PST (Session; Ayman: "Trinity Away clicked", with a screenshot of the new window): THE BOX IS SEEN ON THE PC. He typed "7am"; the window answered "Away until 7:00 am tomorrow." with the three lines under it, as built. A time after the 6:55 am deadline changes nothing for tonight (the morning deadline still rules), and Trinity Away ends by itself at 7:00 am. PAIR 5 IS PLAYING: "2026-12-21 19:29 STARTED 2026-12-21-03: scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 -NoUpdate (approved commit 72b0a47d6d)", about 6 minutes after his last key press. The wide build should end between about 11:50 pm and 12:20 am; main (2026-12-21-02) follows if it can start by about 1:30 am, and would end by about 5 am. Still not seen on the PC: a typed time holding a job back (the first day he is away by day).
 - 2026-12-22 6:21 am PST: read up to "2026-12-22 06:05 SLEEP". Since the Session's 7:31 pm line: pair 5 of the wide network played in full: wide build (2026-12-21-03) DONE 0:06 am, about 3560; main (2026-12-21-02) DONE 4:15 am, about 3544; pair gap +16; five pairs +29, +15, -8, -6, +16, mean +9.2 (800 games each: wide 55.2%, main 54.0%). 0 games lost on time. The new runner (Back-by box) ran its first night with no fault; Ayman's typed "7am" changed nothing before the 6:55 am deadline, as expected. GitHub, last 24 hours: the shelf's method C matches #194 to #201 (matches 7 to 14), each with the switch numbers its table expects; 15 of 16 matches are in (#187 to #201; #186 was the machinery trial), and test-results/shelf-matches.txt lists 0 to 6 so far (the Session adds the rest); by its rule nothing is read until all sixteen are in. No referee inbox item (routine results; inbox rule of 20 December). No approval pending (72b0a47d6d). Queue: empty; pair 6 is the pace routine's to queue. Round status: wide-network pairs 5 of 8; 4-core measurement complete (read by the Session on 21 December); shelf 15 of 16 matches. No sign of drift.
+- 2026-12-22 7:20 am PST (pace routine, Session): the log ends at "2026-12-22 06:05 SLEEP (the night's work is done; no queued job fits before 06:55)". Pair 5 of the wide network is in (Changes, net-wide-main). QUEUED pair 6, main first this time: 2026-12-22-01 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256, with the mark "with-next") and 2026-12-22-02 (the same with -Ref net-wide-main). The approved version 72b0a47d6d has every parameter used. Timing: the last three runs of this kind took 261, 278 and 248 minutes, so the runner allows 311 minutes for each; both fit before 6:55 am if the first starts by about 9 pm (9 pm by itself, or sooner after an evening Trinity Away). By day: if Ayman clicks Trinity Away and types a return time, the pair (622 minutes by the runner's estimate) cannot fit before it and must not start; that is the first live check of the Back-by box, read from this log tomorrow. If he leaves the box blank by day, the pair may start by day as before.
 
 ## Lessons so far
 
