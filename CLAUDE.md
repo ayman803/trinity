@@ -318,6 +318,9 @@ before any code (with the advisor's and Scout's additions):
    with a stand-in clock, 21 typed times and 39 runner situations, all
    as intended; the first day of use on the PC is the live check, read
    from the runner's log.)
+   (Reinstalled by Ayman on 21 December 2026 at 7:12 pm; a hello job
+   ran through the new runner at 7:18 pm. A time typed into the box
+   has not yet been seen at work on the PC.)
 12. First real jobs: a 200-game calibration of release 1.0.0 (plumbing
    check), then a full known-answer calibration of 1.0.0 (expected about
    3466), then current `main`.
