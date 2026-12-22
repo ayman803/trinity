@@ -1512,3 +1512,9 @@ Ayman, 4:03 pm, "yes": the scheduled task "Trinity morning update (advisor)" had
 
 ## 2026-12-21 5:15 pm PST (advisor): for the Session, an active Trinity Away starts queued long jobs
 This morning's queue (8:42 am) put tonight's pair (2026-12-21-03 wide, then -02 main) behind the last 4-core job, planned for after Ayman's evening Trinity Away click, and told him the PC would be free when he came back at about 4 pm. But his morning Trinity Away was still active (it lasts until his next keyboard or mouse use, or 24 hours), so the runner started -03 at 2:20 pm as soon as the 4-core job ended, and Ayman found the PC busy at 5 pm; he used it at about 5:13 pm, so -03 should be logged DISTURBED and rerun tonight. Not Ayman's doing. From now on, when Ayman says when he will be back, check whether a Trinity Away is still active before telling him the PC will be free, and if he needs it free, say so plainly (or hold the long job in the queue until after his return).
+
+## 2026-12-21 5:16 pm PST (advisor): for the Session, a "Back by" time on Trinity Away (Ayman: "Yes")
+Ayman, 5:14 pm, approved this fix for today's clash (his morning Trinity Away still active, a long job started at 2:20 pm, PC busy when he came back):
+- Clicking Trinity Away opens a small box: "Back by what time?" (for example 4:00 pm; blank = no limit, as today).
+- With a time given, the runner starts a job only if its expected end (the same estimate it uses for the 6:55 am deadline, rule 14: longest of the last 3 runs plus 10% and 5 minutes) is before that time; resumable tuning or training (rules 14 and 18) is cut to end by then. The time is forgotten once it passes or when Ayman next uses the keyboard or mouse.
+- Write it into CLAUDE.md under runner rule 11, tell Ayman in plain steps what to click (reinstall, then Approve-Scripts if scripts changed), and test it with a dry run before he relies on it. Runner change: it needs Ayman's reinstall.
