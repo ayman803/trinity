@@ -1,0 +1,13 @@
+SPRT test #193, finished 2026-12-22 01:53 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/50935412463 (run id 50935412463)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: shelf (bench 948275) vs shelf (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2172, Losses: 2061, Draws: 4767, Points: 4555.5 (50.62 %)
+Ptnml(0-2): [40, 1025, 2251, 1152, 32]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 4.29 +/- 3.76, nElo: 8.19 +/- 7.18
+LLR: 2.12 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): shelf won 2171 / 1; shelf won 2061 / 0; draws 2518 / 2249
+Shelf switches: the first side (counted as shelf above) played with 201, the second side with 54
