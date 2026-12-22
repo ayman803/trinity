@@ -319,8 +319,10 @@ before any code (with the advisor's and Scout's additions):
    as intended; the first day of use on the PC is the live check, read
    from the runner's log.)
    (Reinstalled by Ayman on 21 December 2026 at 7:12 pm; a hello job
-   ran through the new runner at 7:18 pm. A time typed into the box
-   has not yet been seen at work on the PC.)
+   ran through the new runner at 7:18 pm. First use the same evening:
+   he typed 7am, the window answered "Away until 7:00 am tomorrow." and
+   the night's first job started at 7:29 pm. A typed time holding a
+   job back has not yet been seen on the PC.)
 12. First real jobs: a 200-game calibration of release 1.0.0 (plumbing
    check), then a full known-answer calibration of 1.0.0 (expected about
    3466), then current `main`.
