@@ -122,3 +122,16 @@ Raw numbers (answer key by method A so far; each line the change against its own
   had named among the likeliest misses, read on the right side.
 - key-games.txt and key-pairs.txt.gz now hold 14 items. The waiting program was
   stopped at its limit at 9:42 pm and restarted; the games were not touched.
+
+11:44 pm, 21 December: items 15 and 16 played, data saved again
+- 15 ending-pawns (speed 0.9973): W5717 L6043 D9408, -5.35 +/- 2.79 own Elo; full
+  test -5.64 +/- 3.67. Right side.
+- 16 second-depth (speed 1.0001): W5993 L5648 D9527, +5.66 +/- 3.45 own Elo; full
+  test +1.37 +/- 1.86. Same side (items 16 to 20 are not in the direction rule:
+  their full-test results are within their own margins of zero or close to it).
+- The direction rule covers items 1 to 15, and all fifteen are now played: thirteen
+  on the right side, two on the wrong side (item 4 unsure-1024, clear of its margin;
+  item 8 no-checkext, inside its margin). The method does not pass, as written at
+  12:41 pm; nothing here changes that.
+- key-games.txt and key-pairs.txt.gz now hold 16 items. The waiting program was
+  stopped at its limit at 11:42 pm and restarted; the games were not touched.
