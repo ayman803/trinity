@@ -49,3 +49,5 @@ Results: 1 Veloce W 1-0; 12 SparkFish draw; 19 NARC Singularity draw; 26 Thrawn 
 - 190 Trinity - aqueval, win at 42: above +0.38 throughout; 29.Ree3 (0.44) and 42.c4 (0.85) small slips, never in doubt. Printed +3.59 vs referee +1.62.
 
 - 20 December 9:10 am (advisor): 199 Trinity - Mittens WIN. Trinity 16/25 (7 wins, 0 losses, 18 draws), 4th on tie-break with NARC 16/25; Ruthorin 18.5, Thrawn 16.5, GOOB 15.5. Games posted to 201.
+
+- 22 December 7:20 am (advisor, from the game files to 276): 259 Trinity - NARC Singularity draw (77 moves), 266 Trinity - Thrawn draw (62), 273 Trinity - Cadence draw (79). Referee (Stockfish 18, 1 s a move): her best +0.72, +0.79 and +0.68; never worse than -0.14; no move of hers lost 0.30. Printed ahead +0.92/+1.06/+0.90 vs referee +0.61/+0.60/+0.44. Trinity 22/35 (9 wins, 26 draws, 0 losses). By our count from the files: Ruthorin about 25.5/36; Thrawn 22/35; Trinity 22/35; GOOB 21/35 (a few files share game numbers, so other engines' counts may be off by a game).
