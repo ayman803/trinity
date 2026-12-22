@@ -6,6 +6,10 @@
 # arguments: optional, separated by spaces. Each id runs once per machine,
 # in the order listed. A job whose script is not in the approved commit
 # waits until Ayman runs Approve-Scripts.
+# A fifth field "with-next" (from the runner installed after 21 December
+# 2026; older runners ignore it) marks the first half of a pair: when
+# Trinity Away carries a "Back by" time, it starts only if the job on the
+# next line fits before that time as well.
 2026-10-18-01 | pc | runner/jobs/hello.ps1
 2026-10-18-02 | pc | runner/jobs/hello.ps1
 2026-10-18-03 | pc | runner/jobs/hello.ps1

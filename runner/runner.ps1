@@ -111,7 +111,14 @@ function Get-Queue {
         if ($f.Count -lt 3) { continue }
         $jobArgs = @()
         if ($f.Count -ge 4 -and $f[3]) { $jobArgs = @($f[3] -split '\s+' | Where-Object { $_ }) }
-        $jobs += [pscustomobject]@{ Id = $f[0]; Machine = $f[1]; Script = $f[2]; Args = $jobArgs }
+        # An optional fifth field "with-next" marks the first half of a
+        # pair: see Test-PairFitsBackBy (21 December 2026).
+        $withNext = ($f.Count -ge 5 -and $f[4] -eq "with-next")
+        $jobs += [pscustomobject]@{ Id = $f[0]; Machine = $f[1]; Script = $f[2]; Args = $jobArgs; WithNext = $withNext; PartnerId = "" }
+    }
+    # The partner of a "with-next" job is the job on the next line.
+    for ($i = 0; $i -lt $jobs.Count - 1; $i++) {
+        if ($jobs[$i].WithNext -and $jobs[$i + 1].Machine -eq $jobs[$i].Machine) { $jobs[$i].PartnerId = $jobs[$i + 1].Id }
     }
     return $jobs
 }
@@ -273,12 +280,33 @@ function Get-IdleMinutes {
 # of 30, and long jobs need not wait for the evening. Only with a working beacon: if it is silent, the
 # 11 pm rule below applies as before.
 $AwayFile = Join-Path $RunnerDir "beacon\away.txt"
+# "Back by" time (owner with the advisor, 21 December 2026, after a morning
+# Trinity Away was still in force at 2:20 pm and a run of four and a half
+# hours started before Ayman came back). The button may write the time he
+# expects to be back as the file's second line, "backby yyyy-MM-ddTHH:mm",
+# his local time (away.ps1). Until then a job starts only if it should be
+# finished by that time (Get-JobDeadline). When the time comes Trinity Away
+# is over, as if he had come back: the ordinary rules apply again (long
+# jobs from the evening), so nothing long starts in the day behind him.
+function Get-AwayBackBy {
+    try {
+        if (-not (Test-Path -LiteralPath $AwayFile)) { return $null }
+        foreach ($l in @(Get-Content -LiteralPath $AwayFile)) {
+            if ("$l" -match '^\s*backby\s+(\d{4}-\d\d-\d\dT\d\d:\d\d)\s*$') {
+                return [DateTime]::ParseExact($Matches[1], "yyyy-MM-ddTHH:mm", [Globalization.CultureInfo]::InvariantCulture)
+            }
+        }
+    } catch { }
+    return $null
+}
 function Test-Away {
     try {
         if (-not (Test-Path -LiteralPath $AwayFile)) { return $false }
         $click = (Get-Item -LiteralPath $AwayFile).LastWriteTimeUtc
         $now = [DateTime]::UtcNow
         if (($now - $click).TotalHours -gt 24) { return $false }
+        $back = Get-AwayBackBy
+        if ($null -ne $back -and (Get-Date) -ge $back) { return $false }
         $idle = Get-IdleMinutes
         if ($null -eq $idle) { return $false }
         return ($now.AddMinutes(-$idle) -le $click.AddMinutes(10))
@@ -394,22 +422,38 @@ function Invoke-Cycle {
     # (the hello test always fits); later resumable tuning may fill the gap.
     if (Test-MorningQuiet) { Write-Note "Waiting: the PC is Ayman's from $MorningDeadline to $MorningBack."; return $false }
     $next = $null
+    $heldBack = @{}
     foreach ($job in $pending) {
+        if ($heldBack.ContainsKey($job.Id)) { continue }
         $hours = if ($approval.Limits.ContainsKey($job.Script)) { [double]$approval.Limits[$job.Script] } else { 8 }
+        # The first half of a pair ("with-next" in the queue) does not start
+        # before a "Back by" time unless its partner fits behind it too;
+        # the partner is then not started alone either. A partner that has
+        # already run puts no condition on the first half.
+        if ($job.PartnerId) {
+            $partner = @($pending | Where-Object { $_.Id -eq $job.PartnerId })[0]
+            if ($partner) {
+                $partnerHours = if ($approval.Limits.ContainsKey($partner.Script)) { [double]$approval.Limits[$partner.Script] } else { 8 }
+                if (-not (Test-PairFitsBackBy $job $hours $partner $partnerHours)) { $heldBack[$partner.Id] = $true; continue }
+            }
+        }
         if ($job.Script -eq "runner/jobs/hello.ps1" -or (Test-JobFits $job $hours)) { $next = $job; break }
     }
     if (-not $next) {
         $script:NothingFits = $true
         $script:NextStart = Get-NextStart $pending $approval.Limits
         $first = $pending[0]
-        if (-not (Test-Evening) -and -not (Test-Away) -and $first.Args -notcontains "-Tune" -and -not (Test-ResumableTraining $first)) {
+        $backBy = if (Test-Away) { Get-AwayBackBy } else { $null }
+        if ($null -ne $backBy -and $backBy -lt (Get-MorningDeadline)) {
+            Write-Note "Waiting: Trinity Away says back by $($backBy.ToString('HH:mm')); $($first.Id) would not be finished by then, so it is not started."
+        } elseif (-not (Test-Evening) -and -not (Test-Away) -and $first.Args -notcontains "-Tune" -and -not (Test-ResumableTraining $first)) {
             Write-Note "Waiting: $($first.Id) is a long job; long jobs start from $EveningStart (if they finish by $MorningDeadline)."
         } else {
             Write-Note "Waiting: $($first.Id) would not finish before $MorningDeadline; it starts after $MorningBack."
         }
         return $false
     }
-    if ($next.Id -ne $pending[0].Id) { Write-Note "$($pending[0].Id) would not finish before $MorningDeadline; running $($next.Id) first." }
+    if ($next.Id -ne $pending[0].Id) { Write-Note "$($pending[0].Id) would not finish before $((Get-JobDeadline).ToString('HH:mm')); running $($next.Id) first." }
     $problem = ""
     if ($next.Id -notmatch $IdPattern) { $problem = "bad job id" }
     elseif ($Ready -notcontains $next.Script) { $problem = "script not cleared for the runner: $($next.Script)" }
@@ -496,6 +540,36 @@ function Get-MorningDeadline($At = $null) {
     return $t
 }
 
+# The time a job started now must be finished by: the morning deadline, or
+# sooner the "Back by" time of an active Trinity Away. For a later start
+# ($At) only the morning deadline counts: nobody can know Trinity Away for
+# a later hour.
+function Get-JobDeadline($At = $null) {
+    $now = if ($null -ne $At) { [DateTime]$At } else { Get-Date }
+    $deadline = Get-MorningDeadline $now
+    if ($null -eq $At -and (Test-Away)) {
+        $back = Get-AwayBackBy
+        if ($null -ne $back -and $back -gt $now -and $back -lt $deadline) { $deadline = $back }
+    }
+    return $deadline
+}
+
+# A pair (the wide network's same-night pairs, December 2026) is two runs
+# that count only when played one after the other in one sitting. With a
+# "Back by" time in force, the first half is started only if both halves
+# should be finished by that time; otherwise half a pair would be played
+# for nothing and the queue would be left out of step. Against the morning
+# deadline nothing changes: there the first half still starts whenever it
+# fits by itself, as before.
+function Test-PairFitsBackBy($Job, [double]$LimitHours, $Partner, [double]$PartnerLimitHours) {
+    if (-not (Test-Away)) { return $true }
+    $back = Get-AwayBackBy
+    $now = Get-Date
+    if ($null -eq $back -or $back -le $now -or $back -ge (Get-MorningDeadline $now)) { return $true }
+    $needed = (Get-ExpectedMinutes $Job $LimitHours) + (Get-ExpectedMinutes $Partner $PartnerLimitHours)
+    return ($needed -le ($back - $now).TotalMinutes)
+}
+
 # Between the deadline and $MorningBack: the PC is Ayman's; nothing starts.
 function Test-MorningQuiet {
     $now = Get-Date
@@ -513,7 +587,7 @@ function Test-MorningQuiet {
 # for now: nobody can know it for a later hour.)
 function Test-JobFits($Job, [double]$LimitHours, $At = $null) {
     $now = if ($null -ne $At) { [DateTime]$At } else { Get-Date }
-    $left = ((Get-MorningDeadline $now) - $now).TotalMinutes
+    $left = ((Get-JobDeadline $At) - $now).TotalMinutes
     if ($Job.Args -contains "-Tune") { return ($left - 20 -ge 30) }
     if (Test-ResumableTraining $Job) { return ($left - 25 -ge 60) }
     $expected = Get-ExpectedMinutes $Job $LimitHours
@@ -561,12 +635,12 @@ function Test-Evening($At = $null) {
 function Get-FittedArgs($Job, [double]$LimitHours = 9) {
     if (Test-ResumableTraining $Job) {
         # Until the deadline, and within the job's own time limit.
-        $left = [Math]::Floor(((Get-MorningDeadline) - (Get-Date)).TotalMinutes) - 25   # builds, bench, publishing
+        $left = [Math]::Floor(((Get-JobDeadline) - (Get-Date)).TotalMinutes) - 25   # builds, bench, publishing
         $left = [Math]::Min($left, [Math]::Floor($LimitHours * 60) - 30)
         return @(@($Job.Args | Where-Object { $_ -ne "-Minutes" }) + @("-Minutes", "$left"))
     }
     if ($Job.Args -notcontains "-Tune") { return $Job.Args }
-    $left = [Math]::Floor(((Get-MorningDeadline) - (Get-Date)).TotalMinutes) - 20   # build time and the last step
+    $left = [Math]::Floor(((Get-JobDeadline) - (Get-Date)).TotalMinutes) - 20   # build time and the last step
     $out = @(); $skip = $false; $minutes = $left
     for ($i = 0; $i -lt $Job.Args.Count; $i++) {
         if ($skip) { $skip = $false; continue }

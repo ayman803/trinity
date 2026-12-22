@@ -135,7 +135,7 @@ try {
     Run-Icacls @("$RunnerDir\repo", "/grant", "${Account}:(OI)(CI)M")
     Run-Icacls @("$RunnerDir\secret", "/inheritance:r", "/grant", "*S-1-5-32-544:(OI)(CI)F", "/grant", "*S-1-5-18:(OI)(CI)F",
         "/grant", "${Owner}:(OI)(CI)F", "/grant", "${Account}:(OI)(CI)R")
-    foreach ($f in @("runner.ps1", "Approve-Scripts.ps1", "beacon.ps1", "Power-History.ps1")) { Copy-Item -LiteralPath (Join-Path $Repo "runner\$f") -Destination $RunnerDir -Force }
+    foreach ($f in @("runner.ps1", "Approve-Scripts.ps1", "beacon.ps1", "Power-History.ps1", "away.ps1")) { Copy-Item -LiteralPath (Join-Path $Repo "runner\$f") -Destination $RunnerDir -Force }
     # Calibration opponents (Ayman's .exe files in sprt\opponents): the runner
     # account could not read that folder (21 October, "access denied"), so the
     # installer, an administrator, copies them to $RunnerDir\opponents (read-only
@@ -164,7 +164,9 @@ try {
     # "Trinity Away" (owner, 12 November): jobs may start 5 minutes after the
     # click instead of 30 (runner.ps1, Test-Away). The window closes itself,
     # so no key press counts as coming back.
-    Set-Content -LiteralPath "$RunnerDir\Away.bat" -Value "@echo off`r`necho away> `"$RunnerDir\beacon\away.txt`"`r`necho Away: the runner may start a job in about 5 to 10 minutes.`r`necho Touching the keyboard or mouse from now on cancels this. This window closes by itself.`r`ntimeout /t 15 /nobreak >nul"
+    # Since 21 December 2026 the button asks "Back by what time?" (away.ps1
+    # writes the answer for the runner); blank means no limit, as before.
+    Set-Content -LiteralPath "$RunnerDir\Away.bat" -Value "@echo off`r`n`"$ps`" -NoProfile -ExecutionPolicy Bypass -File `"$RunnerDir\away.ps1`" -RunnerDir `"$RunnerDir`""
     # Which runner is installed (advisor, 16 November: a reinstall from an
     # old folder was not visible), shown first by Runner-Status.
     $repoCommit = (& git -c safe.directory=* -C $Repo rev-parse --short=10 HEAD 2>$null) -join ""

@@ -294,6 +294,30 @@ before any code (with the advisor's and Scout's additions):
    next reinstall; 1 minute before) or 24 hours pass. It needs the beacon, so he stays signed in. (Needs the
    runner reinstalled; the reinstall keeps Sleep set to Never if he chose
    it.)
+   (Owner with the advisor, 21 December 2026, 5:14 pm, "Yes": that
+   morning's Trinity Away was still in force at 2:20 pm, a run of four
+   and a half hours started, and the PC was busy when Ayman came back.)
+   BACK BY. Clicking "Trinity Away" now asks "Back by what time?". Ayman
+   types the time (4pm, 4:30 pm or 16:00) and presses Enter, or presses
+   Enter alone for no time limit, as before. With a time, the runner
+   starts a job only if it should be finished by that time (rule 14's
+   estimate), and resumable tuning or training is cut to end by then.
+   When the time comes, Trinity Away is over, as if he had come back:
+   the ordinary rules apply again (30 minutes without use, long jobs
+   from 9 pm). The advisor's note said the time "is forgotten once it
+   passes"; the Session reads that as the end of Trinity Away, because
+   an Away that carried on without a limit would start the very job the
+   box is there to stop. Keyboard or mouse use ends it too, as before.
+   Pairs: a queue line may carry a fifth field, "with-next" (the first
+   half of a same-night pair); while a Back-by time is in force that job
+   starts only if the job on the next line fits before the time as
+   well, so half a pair is not played for nothing. Against the 6:55 am
+   deadline nothing changes. (runner/away.ps1, runner.ps1 and the
+   installer; needs the runner reinstalled, and no approval: nothing
+   under scripts/, tools/ or runner/jobs/ changed. Checked in the cloud
+   with a stand-in clock, 21 typed times and 39 runner situations, all
+   as intended; the first day of use on the PC is the live check, read
+   from the runner's log.)
 12. First real jobs: a 200-game calibration of release 1.0.0 (plumbing
    check), then a full known-answer calibration of 1.0.0 (expected about
    3466), then current `main`.
