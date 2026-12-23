@@ -35,6 +35,9 @@
 //!       (1%) learning rate (the lowlr-tail experiment).
 //!   trinity-trainer compare <checkpoint a> <checkpoint b>
 //!       How far apart two checkpoints' weights are (checks a resumed run).
+//! With the environment variable TRINITY_L0_CLIP (for example 0.249) the
+//! first-layer weights are kept small enough to fit in one byte each
+//! (see the comment where the optimiser is set up).
 //! Output: checkpoints/<name>-<N>/quantised.bin  (copy it to nets/default.nnue)
 
 use std::{
@@ -392,9 +395,27 @@ fn main() {
     // Keep the sum of the shared and per-bucket parts within what the
     // quantised network can hold (the shared part may use the full range,
     // as the input weights of the older networks it starts from do).
-    trainer
-        .optimiser
-        .set_params_for_weight("l0w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() });
+    //
+    // One-byte first layer (23 December 2026): with TRINITY_L0_CLIP set
+    // (0.249), the shared part and the per-bucket part are each kept within
+    // that limit, so every saved first-layer weight (their sum times QA, at
+    // most 0.498 x 255 = 127) fits in one byte, and the engine can keep its
+    // columns in half the memory. Without the variable nothing changes.
+    let l0_clip = std::env::var("TRINITY_L0_CLIP").ok().and_then(|v| v.parse().ok());
+    match l0_clip {
+        Some(clip) => {
+            trainer
+                .optimiser
+                .set_params_for_weight("l0w", AdamWParams { max_weight: clip, min_weight: -clip, ..Default::default() });
+            trainer
+                .optimiser
+                .set_params_for_weight("l0f", AdamWParams { max_weight: clip, min_weight: -clip, ..Default::default() });
+            println!("First-layer weights limited to +/- {clip} (the shared part and the per-bucket part each)");
+        }
+        None => trainer
+            .optimiser
+            .set_params_for_weight("l0w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() }),
+    }
 
     let settings = LocalSettings { threads: 4, test_set: None, output_directory: "checkpoints", batch_queue_size: 64 };
     let steps = |superbatches: usize| TrainingSteps {
