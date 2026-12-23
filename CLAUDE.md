@@ -123,6 +123,25 @@ merges, releases and contact with CCRL (rule 6).
    Ayman moves the review to whatever day suits once the round's results
    are in. The daily drift check stays, so the round does not run on
    without notice.
+   (Owner, 23 December 2026, 8:24 am, "Yes to all four", to the
+   Session's four questions of that morning, ESTIMATES.md, Decisions
+   needed:) (1) The shelf bundle is merged into main (it passed #205;
+   done the same morning). (2) On the PC, after the wide network's own
+   ten pairs, ONE build holding both the bundle and the wide network is
+   measured in same-night pairs against the old main (pinned as branch
+   base-1222, the main of 14 to 22 December), ten nights, judged by the
+   same +10 line; this replaces the bundle's own PC pairs of the rule
+   of 20 December. (3) The five rated engines' programs may be used on
+   GitHub's machines for tests, supplied by Ayman from his own files in
+   a private repository of his own; no agent opens another engine's
+   page, and no new download is added to the fence's list. Three known
+   answers are checked before any result from it is trusted, and
+   whether such results may count at the review is asked of Ayman after
+   those checks. (4) From the next PC test on, both runs of a pair play
+   the same openings in the same order (a change in
+   scripts/calibrate.ps1 and one approval); not the wide network's
+   pairs, which are in mid-test. Until its last pair the wide network's
+   test keeps the old main (base-1222) as its other side.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it

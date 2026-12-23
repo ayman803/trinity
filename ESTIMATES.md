@@ -5040,6 +5040,14 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- THE FOUR QUESTIONS BELOW ARE ANSWERED: YES TO ALL FOUR (Ayman, 23
+  December, 8:24 am, the button "Yes to all four"). Done the same
+  morning: the bundle is merged (main 1109af7, bench 945755), with the
+  wide network's remaining pairs kept against the old main (base-1222).
+  Recorded in CLAUDE.md, rule 1. Still to do, in the Search lane
+  status of 23 December: the one build for the PC, the same-openings
+  change (one Approve-Scripts), the rated engines on GitHub's machines
+  (steps for Ayman).
 - 2026-12-23, 7:23 am (pace routine). FOUR QUESTIONS, each a yes or
   a no. The first is the plan's own; the other three bend the round's
   rules and are put to Ayman as his note of 22 December, 5:54 pm, asks
