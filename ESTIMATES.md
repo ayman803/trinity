@@ -1918,7 +1918,7 @@ network, and the second week merged nothing):
    each, 0 crashes, 0 illegal moves, 0 games lost on time; their
    switch lines agree with the table) and listed in
    test-results/shelf2-matches.txt; match 4 (#211) is running; nothing
-   is read apart before all sixteen, expected about 1 pm on 24
+   is read apart before all sixteen, expected about 8 am on 24
    December at an hour and a half a match. SCOUT (scout/2026-12-23-2.md,
    section 8, "who gets the first edge"): a measurement, nothing for
    the Session in it. PC: no new log line since "08:21 SLEEP"; it
