@@ -247,7 +247,12 @@ merges, releases and contact with CCRL (rule 6).
    decision is a change (Visiting Referee rule 4: a decision Ayman is
    asked counts); (4) carries on with any work that does not depend on
    the answer. When he answers (in its chat, in the issue, or through
-   another agent), it records the answer and closes the issue. The
+   another agent), it records the answer and closes the issue.
+   (Advisor, 23 December, 2:58 pm, after the first runs: every agent
+   writes to GitHub as ayman803, so an agent's comment could pass for
+   his answer. No agent comments on a needs-ayman issue except the
+   Session's closing comment, signed "— the Session"; an unsigned comment
+   by ayman803 on such an issue is Ayman's own answer.) The
    referee looks at her inbox every hour at :26 (8:26 am to 10:26 pm),
    and the advisor's hourly check at :41 (7:41 am to 10:41 pm) emails
    Ayman "Trinity: needs you" with the question, the advisor's
