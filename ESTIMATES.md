@@ -1891,6 +1891,25 @@ network, and the second week merged nothing):
    (2026-12-23-05 to -07), behind tonight's pair in the file. GitHub:
    the second shelf's sixteen matches go on (speed checks take 3 of
    the 20 machines for a few minutes each).
+   2026-12-23, 11:40 am (Session): THE REFEREE'S CHECK OF THE
+   TM-AHEAD SWITCH (verdict of 23 December on the second shelf: the
+   bench cannot show that switch 2 does anything, and the shelf plays
+   only increment games). Done in the cloud with the stopping rule's
+   own factors printed (temporary lines, not kept; branch shelf2
+   unchanged, bench 945755 again afterwards). Position: White a pawn
+   up from the start, her score +2.3 to +2.5; two clocks, 30 s plus
+   0.3 s a move (planned think 1929 ms) and 40 moves in 60 s (1637
+   ms). Depths 13 to 18, the two factors (work share, score change):
+   switch off 1.030/1.010, 0.981/1.090, 1.195/1.060, 1.064/0.910,
+   0.981/1.070, 1.010/1.080; switch on the same except that every
+   factor below 1 is 1.000 (depth 14, 16 and 17). Identical at both
+   clocks: the switch acts after the planned think is set, so the
+   increment games of the shelf exercise the same lines as CCRL's
+   moves-to-go clock. So the switch works; what it changes is small
+   (2% to 9% of the stopping point at three depths of six), in line
+   with its forecast of +0.7. A first try by wall clock and node
+   counts could not show it: this chat's machine is too uneven (the
+   level control position differed in 7 of 17 runs).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5128,6 +5147,29 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-23, 11:40 am (Session). ONE QUESTION, yes or no, from the
+  referee's two verdicts of this morning (verdicts/2026-12-23-trinity-
+  bundle-merged-and-four-rule-changes and ...-contempt-built-second-
+  shelf-started; advice, read before anything they touch was acted
+  on). "Shall both of the referee's two rules be adopted?" (1) THREE
+  SHOTS AT ONE LINE: the wide network, the one build and contempt are
+  each judged by the +10 line; with three tries the chance that one
+  clears it by luck is up to three times one test's. Rule: whichever
+  build meets the line plays four fresh pairs before the review counts
+  it. (2) CONTEMPT'S TEN NIGHTS: its forecast is about +1 against a
+  line of +10. Rule, written before its first look at the fast clock
+  is played (the day pair 2026-12-23-03 and -04, not yet started): if
+  that look reads below 0, the ten slow pairs are not played and
+  contempt waits for the pool test; at 0 or above they go ahead as
+  planned. The Session recommends yes to both: (1) costs four nights
+  only if a build passes, and guards the one result the review rests
+  on; (2) gives up to ten PC nights back for a test its own
+  forecasts give under 1 chance in 20. Both change a rule of the
+  round, so they are Ayman's. Not a rule and done already, on the same
+  verdicts: the fact sheet says in words what the +10 line means for
+  the one build (against the main of before the merge, so the bundle's
+  gain counts), and the tm-ahead switch of the second shelf was
+  checked (Search lane status, 23 December, 11:40 am).
 - 2026-12-23, 8:53 am (Session). WAITING FOR AYMAN, two things to do
   at the PC, no question in them (steps in the Session's reply of this
   morning): (a) "Trinity Approve-Scripts" on the desktop: the
