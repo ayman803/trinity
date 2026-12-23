@@ -58,11 +58,42 @@ pub struct Accumulator {
     pub vals: [i16; HIDDEN],
 }
 
+/// A first-layer column in half the memory: every weight cut to what one
+/// byte holds (-127 to 127). The few weights that are larger keep what is
+/// left over in the column's short list of `Rest`s, so column plus list
+/// add up to exactly the network's own weights. An update after a move
+/// reads two or three columns for each side; with 2048 neurons a full
+/// column is 4 KB, a whole memory page, and reading them is most of what
+/// the wide network costs (Speed #5, 23 December 2026).
+#[derive(Clone, Copy)]
+#[repr(C, align(64))]
+struct LowColumn {
+    vals: [i8; HIDDEN],
+}
+
+/// What is left of a weight that does not fit in one byte, and its place
+/// in the column.
+#[derive(Clone, Copy)]
+#[repr(C)]
+struct Rest {
+    index: u16,
+    value: i16,
+}
+
+// `Rest::index` is masked with HIDDEN - 1 instead of bounds-checked.
+const _: () = assert!(HIDDEN.is_power_of_two() && HIDDEN <= 1 << 16);
+
 #[repr(C)]
 pub struct Network {
     /// One column of `HIDDEN` weights per input feature and king bucket
-    /// (quantised by QA).
+    /// (quantised by QA). Read only when a position is set up from
+    /// scratch; the search's updates read `feature_low` and `rests`.
     feature_weights: [Accumulator; INPUTS * KING_BUCKETS],
+    /// The same columns, one byte a weight.
+    feature_low: [LowColumn; INPUTS * KING_BUCKETS],
+    /// Column `f`'s list is `rests[rest_start[f]..rest_start[f + 1]]`.
+    rest_start: [u32; INPUTS * KING_BUCKETS + 1],
+    rests: Vec<Rest>,
     feature_bias: Accumulator,
     /// Per bucket: the first `HIDDEN` weights apply to the side to move,
     /// the rest to the other side (quantised by QB).
@@ -118,6 +149,8 @@ impl Network {
             if ptr.is_null() {
                 std::alloc::handle_alloc_error(layout);
             }
+            // The one field for which all-zero bytes are not a value.
+            std::ptr::addr_of_mut!((*ptr).rests).write(Vec::new());
             Box::from_raw(ptr)
         };
         // Anything not read stays zero (unused neurons of a legacy net).
@@ -127,6 +160,21 @@ impl Network {
                 *v = vals.next().unwrap();
             }
         }
+        // Each column again as one byte a weight plus its list of rests.
+        let mut rests = Vec::new();
+        for f in 0..INPUTS * KING_BUCKETS {
+            net.rest_start[f] = rests.len() as u32;
+            for i in 0..HIDDEN {
+                let w = net.feature_weights[f].vals[i];
+                let low = w.clamp(-127, 127);
+                net.feature_low[f].vals[i] = low as i8;
+                if low != w {
+                    rests.push(Rest { index: i as u16, value: w - low });
+                }
+            }
+        }
+        net.rest_start[INPUTS * KING_BUCKETS] = rests.len() as u32;
+        net.rests = rests;
         for v in net.feature_bias.vals[..hidden].iter_mut() {
             *v = vals.next().unwrap();
         }
@@ -146,6 +194,21 @@ impl Network {
             net.output_bias[bucket] = net.output_bias[0];
         }
         Ok(net)
+    }
+
+    /// Column `f`, one byte a weight.
+    #[inline(always)]
+    fn low(&self, f: usize) -> &[i8; HIDDEN] {
+        &self.feature_low[f].vals
+    }
+
+    /// Add (`sign` 1) or remove (`sign` -1) the rests of column `f`: with
+    /// the column's bytes that makes exactly the column's weights.
+    #[inline(always)]
+    fn apply_rests(&self, acc: &mut [i16; HIDDEN], f: usize, sign: i16) {
+        for r in &self.rests[self.rest_start[f] as usize..self.rest_start[f + 1] as usize] {
+            acc[usize::from(r.index) & (HIDDEN - 1)] += sign * r.value;
+        }
     }
 }
 
@@ -266,27 +329,36 @@ impl AccPair {
             }
             let src = &self.acc[persp].vals;
             let dst = &mut out.acc[persp].vals;
-            let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
-            // One fused pass per case: dst = src + adds - subs.
+            let fa = [feature(persp, v, adds[0].0, adds[0].1), feature(persp, v, adds[na - 1].0, adds[na - 1].1)];
+            let fs = [feature(persp, v, subs[0].0, subs[0].1), feature(persp, v, subs[ns - 1].0, subs[ns - 1].1)];
+            // One fused pass per case over the one-byte columns:
+            // dst = src + adds - subs.
             match (na, ns) {
                 (1, 1) => {
-                    let (a0, s0) = (col(adds[0]), col(subs[0]));
+                    let (a0, s0) = (net.low(fa[0]), net.low(fs[0]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i];
+                        dst[i] = src[i] + i16::from(a0[i]) - i16::from(s0[i]);
                     }
                 }
                 (1, 2) => {
-                    let (a0, s0, s1) = (col(adds[0]), col(subs[0]), col(subs[1]));
+                    let (a0, s0, s1) = (net.low(fa[0]), net.low(fs[0]), net.low(fs[1]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i] - s1[i];
+                        dst[i] = src[i] + i16::from(a0[i]) - i16::from(s0[i]) - i16::from(s1[i]);
                     }
                 }
                 _ => {
-                    let (a0, a1, s0, s1) = (col(adds[0]), col(adds[1]), col(subs[0]), col(subs[1]));
+                    let (a0, a1, s0, s1) = (net.low(fa[0]), net.low(fa[1]), net.low(fs[0]), net.low(fs[1]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] + a1[i] - s0[i] - s1[i];
+                        dst[i] = src[i] + i16::from(a0[i]) + i16::from(a1[i]) - i16::from(s0[i]) - i16::from(s1[i]);
                     }
                 }
+            }
+            // Then the few weights that are larger than a byte.
+            for &f in &fa[..na] {
+                net.apply_rests(dst, f, 1);
+            }
+            for &f in &fs[..ns] {
+                net.apply_rests(dst, f, -1);
             }
         }
     }
@@ -358,9 +430,17 @@ impl RefreshCache {
         }
         e.pieces = b.pieces;
         e.colors = b.colors;
-        let col = |f: usize| &net.feature_weights[f].vals;
         let acc = &mut e.acc.vals;
         let dst = &mut out.vals;
+        // First the few weights that are larger than a byte, then the
+        // one-byte columns in fused passes.
+        for &f in &adds[..na] {
+            net.apply_rests(acc, f, 1);
+        }
+        for &f in &subs[..ns] {
+            net.apply_rests(acc, f, -1);
+        }
+        let col = |f: usize| net.low(f);
         let (mut ia, mut is) = (0, 0);
         loop {
             let (ra, rs) = (na - ia, ns - is);
@@ -370,35 +450,35 @@ impl RefreshCache {
             match (ra.min(2), rs.min(2)) {
                 (2, 2) => {
                     let (a0, a1, s0, s1) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i] - s1[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]) + i16::from(a1[i]) - i16::from(s0[i]) - i16::from(s1[i]));
                 }
                 (2, 1) => {
                     let (a0, a1, s0) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]) + i16::from(a1[i]) - i16::from(s0[i]));
                 }
                 (1, 2) => {
                     let (a0, s0, s1) = (col(adds[ia]), col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| a0[i] - s0[i] - s1[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]) - i16::from(s0[i]) - i16::from(s1[i]));
                 }
                 (1, 1) => {
                     let (a0, s0) = (col(adds[ia]), col(subs[is]));
-                    fused_pass(acc, o, |i| a0[i] - s0[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]) - i16::from(s0[i]));
                 }
                 (2, 0) => {
                     let (a0, a1) = (col(adds[ia]), col(adds[ia + 1]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]) + i16::from(a1[i]));
                 }
                 (0, 2) => {
                     let (s0, s1) = (col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| -s0[i] - s1[i]);
+                    fused_pass(acc, o, |i| -i16::from(s0[i]) - i16::from(s1[i]));
                 }
                 (1, 0) => {
                     let a0 = col(adds[ia]);
-                    fused_pass(acc, o, |i| a0[i]);
+                    fused_pass(acc, o, |i| i16::from(a0[i]));
                 }
                 (0, 1) => {
                     let s0 = col(subs[is]);
-                    fused_pass(acc, o, |i| -s0[i]);
+                    fused_pass(acc, o, |i| -i16::from(s0[i]));
                 }
                 _ => *dst = *acc,
             }
