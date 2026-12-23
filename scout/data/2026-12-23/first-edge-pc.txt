@@ -1,0 +1,66 @@
+
+Bread: 160 games, she W41 D114 L5 ; no edge for either side at any scored position: 23 (14%)
+  edge already there at the end of the book: hers 52, the opponent's 52
+  first edge after the book: hers 22, the opponent's 11 ; hers 67% of 33 (95%: 50% to 80%)
+    up to move 20   hers  16, the opponent's   8
+    moves 21 to 40  hers   6, the opponent's   2
+    after move 40   hers   0, the opponent's   1
+  what became of her first edges:           22: winning size 10 (45%), won 8, drawn 14, lost 0, the other side got an edge later 1
+  what became of the opponent's first edges: 11: winning size 0 (0%), won 0, drawn 9, lost 2, the other side got an edge later 3
+  (the book's edges) hers:                   52: winning size 33 (63%), won 29, drawn 23, lost 0, the other side got an edge later 0
+  (the book's edges) the opponent's:         52: winning size 12 (23%), won 5, drawn 45, lost 2, the other side got an edge later 7
+
+Hobbes: 160 games, she W1 D133 L26 ; no edge for either side at any scored position: 34 (21%)
+  edge already there at the end of the book: hers 49, the opponent's 49
+  first edge after the book: hers 3, the opponent's 25 ; hers 11% of 28 (95%: 4% to 27%)
+    up to move 20   hers   3, the opponent's  15
+    moves 21 to 40  hers   0, the opponent's   9
+    after move 40   hers   0, the opponent's   1
+  what became of her first edges:           3: winning size 0 (0%), won 0, drawn 3, lost 0, the other side got an edge later 0
+  what became of the opponent's first edges: 25: winning size 9 (36%), won 5, drawn 20, lost 0, the other side got an edge later 0
+  (the book's edges) hers:                   49: winning size 5 (10%), won 1, drawn 47, lost 1, the other side got an edge later 5
+  (the book's edges) the opponent's:         49: winning size 27 (55%), won 20, drawn 29, lost 0, the other side got an edge later 2
+
+Patricia: 160 games, she W39 D119 L2 ; no edge for either side at any scored position: 21 (13%)
+  edge already there at the end of the book: hers 38, the opponent's 38
+  first edge after the book: hers 49, the opponent's 14 ; hers 78% of 63 (95%: 66% to 86%)
+    up to move 20   hers  33, the opponent's  11
+    moves 21 to 40  hers  12, the opponent's   3
+    after move 40   hers   4, the opponent's   0
+  what became of her first edges:           49: winning size 18 (37%), won 15, drawn 34, lost 0, the other side got an edge later 3
+  what became of the opponent's first edges: 14: winning size 1 (7%), won 1, drawn 10, lost 3, the other side got an edge later 6
+  (the book's edges) hers:                   38: winning size 16 (42%), won 12, drawn 26, lost 0, the other side got an edge later 2
+  (the book's edges) the opponent's:         38: winning size 5 (13%), won 1, drawn 28, lost 9, the other side got an edge later 21
+
+Prune: 160 games, she W13 D140 L7 ; no edge for either side at any scored position: 36 (22%)
+  edge already there at the end of the book: hers 43, the opponent's 43
+  first edge after the book: hers 26, the opponent's 12 ; hers 68% of 38 (95%: 53% to 81%)
+    up to move 20   hers  18, the opponent's  10
+    moves 21 to 40  hers   8, the opponent's   2
+    after move 40   hers   0, the opponent's   0
+  what became of her first edges:           26: winning size 5 (19%), won 4, drawn 22, lost 0, the other side got an edge later 3
+  what became of the opponent's first edges: 12: winning size 0 (0%), won 0, drawn 12, lost 0, the other side got an edge later 0
+  (the book's edges) hers:                   43: winning size 15 (35%), won 7, drawn 36, lost 0, the other side got an edge later 0
+  (the book's edges) the opponent's:         43: winning size 14 (33%), won 7, drawn 34, lost 2, the other side got an edge later 4
+
+akimbo: 186 games, she W58 D122 L6 ; no edge for either side at any scored position: 28 (15%)
+  edge already there at the end of the book: hers 58, the opponent's 53
+  first edge after the book: hers 35, the opponent's 12 ; hers 74% of 47 (95%: 60% to 85%)
+    up to move 20   hers  23, the opponent's  10
+    moves 21 to 40  hers  11, the opponent's   1
+    after move 40   hers   1, the opponent's   1
+  what became of her first edges:           35: winning size 13 (37%), won 13, drawn 22, lost 0, the other side got an edge later 3
+  what became of the opponent's first edges: 12: winning size 1 (8%), won 1, drawn 8, lost 3, the other side got an edge later 4
+  (the book's edges) hers:                   58: winning size 34 (59%), won 30, drawn 27, lost 1, the other side got an edge later 2
+  (the book's edges) the opponent's:         53: winning size 12 (23%), won 4, drawn 37, lost 12, the other side got an edge later 21
+
+ALL: 826 games, she W152 D628 L46 ; no edge for either side at any scored position: 142 (17%)
+  edge already there at the end of the book: hers 240, the opponent's 235
+  first edge after the book: hers 135, the opponent's 74 ; hers 65% of 209 (95%: 58% to 71%)
+    up to move 20   hers  93, the opponent's  54
+    moves 21 to 40  hers  37, the opponent's  17
+    after move 40   hers   5, the opponent's   3
+  what became of her first edges:           135: winning size 46 (34%), won 40, drawn 95, lost 0, the other side got an edge later 10
+  what became of the opponent's first edges: 74: winning size 11 (15%), won 7, drawn 59, lost 8, the other side got an edge later 13
+  (the book's edges) hers:                   240: winning size 103 (43%), won 79, drawn 159, lost 2, the other side got an edge later 9
+  (the book's edges) the opponent's:         235: winning size 70 (30%), won 37, drawn 173, lost 25, the other side got an edge later 55
