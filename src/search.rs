@@ -1285,6 +1285,13 @@ impl Searcher {
                     1.0
                 };
                 let score_scale = (1.0 + f64::from(score_drop) * 0.01).clamp(0.75, 1.5);
+                // Ahead by a pawn or more on her own scale: neither sign may
+                // cut the think short. In clocked games she used 82% of her
+                // plan when ahead against 92% level and 99% behind, because
+                // a rising score and one move taking most of the nodes both
+                // say "stop early" (Scout, 11 December 2026).
+                let (node_scale, score_scale) =
+                    if score >= 100 { (node_scale.max(1.0), score_scale.max(1.0)) } else { (node_scale, score_scale) };
                 let scale = stability_scale * node_scale * score_scale;
                 if !limits.infinite && self.elapsed_ms() as f64 >= self.soft_ms as f64 * scale * 0.6 {
                     break;
