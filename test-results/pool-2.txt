@@ -1,0 +1,10 @@
+Pool test #2, finished 2026-12-23 17:36 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51391428430 (run id 51391428430)
+Test: 'main' against 'main', each against the stand-in 'release-1.0.0' (a machinery trial, not a measurement against rated engines), tc 10+0.1, 20 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 945755; candidate 945755
+vs StandIn: base W 212 / L 23 / D 365; candidate W 231 / L 21 / D 348; 300 rounds (600 games a build); 65.75% and 67.50%; candidate minus base +13.7, margin 22.0 paired (23.3 apart)
+ALL OPPONENTS: base W 212 / L 23 / D 365; candidate W 231 / L 21 / D 348; 300 rounds (600 games a build); 65.75% and 67.50%; candidate minus base +13.7, margin 22.0 paired (23.3 apart)
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 1200
+POOL RESULT: candidate minus base +13.7 +/- 22.0 (paired; 23.3 apart) over 600 games a build
