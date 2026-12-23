@@ -353,12 +353,22 @@ impl AccPair {
                     }
                 }
             }
-            // Then the few weights that are larger than a byte.
-            for &f in &fa[..na] {
-                net.apply_rests(dst, f, 1);
+        }
+        // Then the few weights that are larger than a byte, for both sides,
+        // in a second round: by now the fused pass's writes have long left
+        // the processor's store queue, so these small reads of the same
+        // numbers do not wait on them.
+        for persp in [WHITE, BLACK] {
+            let v = view(net, before, persp);
+            if persp == us && piece_type(moved) == KING && view(net, after, persp) != v {
+                continue;
             }
-            for &f in &fs[..ns] {
-                net.apply_rests(dst, f, -1);
+            let dst = &mut out.acc[persp].vals;
+            for &(p, sq) in &adds[..na] {
+                net.apply_rests(dst, feature(persp, v, p, sq), 1);
+            }
+            for &(p, sq) in &subs[..ns] {
+                net.apply_rests(dst, feature(persp, v, p, sq), -1);
             }
         }
     }
@@ -432,14 +442,6 @@ impl RefreshCache {
         e.colors = b.colors;
         let acc = &mut e.acc.vals;
         let dst = &mut out.vals;
-        // First the few weights that are larger than a byte, then the
-        // one-byte columns in fused passes.
-        for &f in &adds[..na] {
-            net.apply_rests(acc, f, 1);
-        }
-        for &f in &subs[..ns] {
-            net.apply_rests(acc, f, -1);
-        }
         let col = |f: usize| net.low(f);
         let (mut ia, mut is) = (0, 0);
         loop {
@@ -487,6 +489,17 @@ impl RefreshCache {
             }
             ia += ra.min(2);
             is += rs.min(2);
+        }
+        // Then the few weights that are larger than a byte, on the entry
+        // and on the result alike (after the passes, so that no pass reads
+        // numbers a small write has just changed).
+        for &f in &adds[..na] {
+            net.apply_rests(acc, f, 1);
+            net.apply_rests(dst, f, 1);
+        }
+        for &f in &subs[..ns] {
+            net.apply_rests(acc, f, -1);
+            net.apply_rests(dst, f, -1);
         }
     }
 }
