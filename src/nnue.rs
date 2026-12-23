@@ -58,11 +58,52 @@ pub struct Accumulator {
     pub vals: [i16; HIDDEN],
 }
 
+/// A first-layer column with one byte a weight. Used only for a network
+/// whose first-layer weights all fit in one byte (-127 to 127): its
+/// columns then take half the memory, and reading them after every move
+/// is most of what a wide network costs (Speed #5, 23 December 2026: the
+/// 2048-neuron build ran 10% to 23% more positions a second this way).
+/// A network trained with that limit is the same network in either
+/// form; any other network keeps its two-byte columns.
+#[derive(Clone, Copy)]
+#[repr(C, align(64))]
+struct LowColumn {
+    vals: [i8; HIDDEN],
+}
+
+/// A first-layer column the update code can read: the network's own
+/// two-byte weights, or the same weights as one byte each.
+trait Column {
+    type Weight: Copy + Into<i16>;
+    fn weights(&self) -> &[Self::Weight; HIDDEN];
+}
+
+impl Column for Accumulator {
+    type Weight = i16;
+    #[inline(always)]
+    fn weights(&self) -> &[i16; HIDDEN] {
+        &self.vals
+    }
+}
+
+impl Column for LowColumn {
+    type Weight = i8;
+    #[inline(always)]
+    fn weights(&self) -> &[i8; HIDDEN] {
+        &self.vals
+    }
+}
+
 #[repr(C)]
 pub struct Network {
     /// One column of `HIDDEN` weights per input feature and king bucket
     /// (quantised by QA).
     feature_weights: [Accumulator; INPUTS * KING_BUCKETS],
+    /// The same columns as one byte a weight; filled, and read by the
+    /// search's updates, only when `one_byte` is true.
+    feature_low: [LowColumn; INPUTS * KING_BUCKETS],
+    /// True when every first-layer weight fits in one byte.
+    one_byte: bool,
     feature_bias: Accumulator,
     /// Per bucket: the first `HIDDEN` weights apply to the side to move,
     /// the rest to the other side (quantised by QB).
@@ -127,6 +168,14 @@ impl Network {
                 *v = vals.next().unwrap();
             }
         }
+        net.one_byte = net.feature_weights.iter().all(|col| col.vals.iter().all(|w| (-127..=127).contains(w)));
+        if net.one_byte {
+            for f in 0..INPUTS * KING_BUCKETS {
+                for i in 0..HIDDEN {
+                    net.feature_low[f].vals[i] = net.feature_weights[f].vals[i] as i8;
+                }
+            }
+        }
         for v in net.feature_bias.vals[..hidden].iter_mut() {
             *v = vals.next().unwrap();
         }
@@ -146,6 +195,13 @@ impl Network {
             net.output_bias[bucket] = net.output_bias[0];
         }
         Ok(net)
+    }
+
+    /// Whether the search's updates read one-byte columns (a network
+    /// whose first-layer weights all fit in one byte).
+    #[cfg(test)]
+    pub fn one_byte(&self) -> bool {
+        self.one_byte
     }
 }
 
@@ -266,27 +322,12 @@ impl AccPair {
             }
             let src = &self.acc[persp].vals;
             let dst = &mut out.acc[persp].vals;
-            let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
-            // One fused pass per case: dst = src + adds - subs.
-            match (na, ns) {
-                (1, 1) => {
-                    let (a0, s0) = (col(adds[0]), col(subs[0]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i];
-                    }
-                }
-                (1, 2) => {
-                    let (a0, s0, s1) = (col(adds[0]), col(subs[0]), col(subs[1]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i] - s1[i];
-                    }
-                }
-                _ => {
-                    let (a0, a1, s0, s1) = (col(adds[0]), col(adds[1]), col(subs[0]), col(subs[1]));
-                    for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] + a1[i] - s0[i] - s1[i];
-                    }
-                }
+            let fa = [feature(persp, v, adds[0].0, adds[0].1), feature(persp, v, adds[na - 1].0, adds[na - 1].1)];
+            let fs = [feature(persp, v, subs[0].0, subs[0].1), feature(persp, v, subs[ns - 1].0, subs[ns - 1].1)];
+            if net.one_byte {
+                update_side(&net.feature_low, dst, src, &fa[..na], &fs[..ns]);
+            } else {
+                update_side(&net.feature_weights, dst, src, &fa[..na], &fs[..ns]);
             }
         }
     }
@@ -358,56 +399,107 @@ impl RefreshCache {
         }
         e.pieces = b.pieces;
         e.colors = b.colors;
-        let col = |f: usize| &net.feature_weights[f].vals;
-        let acc = &mut e.acc.vals;
-        let dst = &mut out.vals;
-        let (mut ia, mut is) = (0, 0);
-        loop {
-            let (ra, rs) = (na - ia, ns - is);
-            // The pass that uses up what is left also writes `out`.
-            let last = ra <= 2 && rs <= 2;
-            let o = if last { Some(&mut *dst) } else { None };
-            match (ra.min(2), rs.min(2)) {
-                (2, 2) => {
-                    let (a0, a1, s0, s1) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i] - s1[i]);
-                }
-                (2, 1) => {
-                    let (a0, a1, s0) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i]);
-                }
-                (1, 2) => {
-                    let (a0, s0, s1) = (col(adds[ia]), col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| a0[i] - s0[i] - s1[i]);
-                }
-                (1, 1) => {
-                    let (a0, s0) = (col(adds[ia]), col(subs[is]));
-                    fused_pass(acc, o, |i| a0[i] - s0[i]);
-                }
-                (2, 0) => {
-                    let (a0, a1) = (col(adds[ia]), col(adds[ia + 1]));
-                    fused_pass(acc, o, |i| a0[i] + a1[i]);
-                }
-                (0, 2) => {
-                    let (s0, s1) = (col(subs[is]), col(subs[is + 1]));
-                    fused_pass(acc, o, |i| -s0[i] - s1[i]);
-                }
-                (1, 0) => {
-                    let a0 = col(adds[ia]);
-                    fused_pass(acc, o, |i| a0[i]);
-                }
-                (0, 1) => {
-                    let s0 = col(subs[is]);
-                    fused_pass(acc, o, |i| -s0[i]);
-                }
-                _ => *dst = *acc,
-            }
-            if last {
-                break;
-            }
-            ia += ra.min(2);
-            is += rs.min(2);
+        if net.one_byte {
+            apply_changes(&net.feature_low, &mut e.acc.vals, &mut out.vals, &adds[..na], &subs[..ns]);
+        } else {
+            apply_changes(&net.feature_weights, &mut e.acc.vals, &mut out.vals, &adds[..na], &subs[..ns]);
         }
+    }
+}
+
+/// One side's update after a move, in one fused pass over the columns of
+/// `table`: dst = src + adds - subs (one or two of each).
+#[inline(always)]
+fn update_side<C: Column>(
+    table: &[C; INPUTS * KING_BUCKETS],
+    dst: &mut [i16; HIDDEN],
+    src: &[i16; HIDDEN],
+    adds: &[usize],
+    subs: &[usize],
+) {
+    let col = |f: usize| table[f].weights();
+    let w = |x: C::Weight| -> i16 { x.into() };
+    match (adds.len(), subs.len()) {
+        (1, 1) => {
+            let (a0, s0) = (col(adds[0]), col(subs[0]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + w(a0[i]) - w(s0[i]);
+            }
+        }
+        (1, 2) => {
+            let (a0, s0, s1) = (col(adds[0]), col(subs[0]), col(subs[1]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + w(a0[i]) - w(s0[i]) - w(s1[i]);
+            }
+        }
+        _ => {
+            let (a0, a1, s0, s1) = (col(adds[0]), col(adds[1]), col(subs[0]), col(subs[1]));
+            for i in 0..HIDDEN {
+                dst[i] = src[i] + w(a0[i]) + w(a1[i]) - w(s0[i]) - w(s1[i]);
+            }
+        }
+    }
+}
+
+/// Add the columns `adds` of `table` to `acc` and remove the columns
+/// `subs`, up to four at a time in one pass each; the pass that uses up
+/// what is left writes `out` as well, so nothing is copied afterwards.
+#[inline(always)]
+fn apply_changes<C: Column>(
+    table: &[C; INPUTS * KING_BUCKETS],
+    acc: &mut [i16; HIDDEN],
+    dst: &mut [i16; HIDDEN],
+    adds: &[usize],
+    subs: &[usize],
+) {
+    let col = |f: usize| table[f].weights();
+    let w = |x: C::Weight| -> i16 { x.into() };
+    let (na, ns) = (adds.len(), subs.len());
+    let (mut ia, mut is) = (0, 0);
+    loop {
+        let (ra, rs) = (na - ia, ns - is);
+        let last = ra <= 2 && rs <= 2;
+        let o = if last { Some(&mut *dst) } else { None };
+        match (ra.min(2), rs.min(2)) {
+            (2, 2) => {
+                let (a0, a1, s0, s1) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]), col(subs[is + 1]));
+                fused_pass(acc, o, |i| w(a0[i]) + w(a1[i]) - w(s0[i]) - w(s1[i]));
+            }
+            (2, 1) => {
+                let (a0, a1, s0) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]));
+                fused_pass(acc, o, |i| w(a0[i]) + w(a1[i]) - w(s0[i]));
+            }
+            (1, 2) => {
+                let (a0, s0, s1) = (col(adds[ia]), col(subs[is]), col(subs[is + 1]));
+                fused_pass(acc, o, |i| w(a0[i]) - w(s0[i]) - w(s1[i]));
+            }
+            (1, 1) => {
+                let (a0, s0) = (col(adds[ia]), col(subs[is]));
+                fused_pass(acc, o, |i| w(a0[i]) - w(s0[i]));
+            }
+            (2, 0) => {
+                let (a0, a1) = (col(adds[ia]), col(adds[ia + 1]));
+                fused_pass(acc, o, |i| w(a0[i]) + w(a1[i]));
+            }
+            (0, 2) => {
+                let (s0, s1) = (col(subs[is]), col(subs[is + 1]));
+                fused_pass(acc, o, |i| -w(s0[i]) - w(s1[i]));
+            }
+            (1, 0) => {
+                let a0 = col(adds[ia]);
+                fused_pass(acc, o, |i| w(a0[i]));
+            }
+            (0, 1) => {
+                let s0 = col(subs[is]);
+                fused_pass(acc, o, |i| -w(s0[i]));
+            }
+            _ => *dst = *acc,
+        }
+        if last {
+            break;
+        }
+        ia += ra.min(2);
+        is += rs.min(2);
     }
 }
 
@@ -500,6 +592,22 @@ pub mod tests {
         random_bytes(seed, NET_BYTES, INPUTS * HIDDEN + HIDDEN)
     }
 
+    /// A random network both ways: as made (first-layer weights within
+    /// -50..50, so the updates read one-byte columns) and with its
+    /// first-layer weights six times as large (-300..300: they do not fit
+    /// in a byte, so the updates read the two-byte columns).
+    fn both_kinds(seed: u64) -> [Box<Network>; 2] {
+        let small = random_net_bytes(seed);
+        let mut large = small.clone();
+        for c in large[..2 * KING_BUCKETS * INPUTS * HIDDEN].chunks_exact_mut(2) {
+            let v = i16::from_le_bytes([c[0], c[1]]) * 6;
+            c.copy_from_slice(&v.to_le_bytes());
+        }
+        let nets = [Network::from_bytes(&small).unwrap(), Network::from_bytes(&large).unwrap()];
+        assert!(nets[0].one_byte() && !nets[1].one_byte());
+        nets
+    }
+
     fn random_bytes(seed: u64, size: usize, out_start: usize) -> Vec<u8> {
         let mut s = seed;
         let mut next = || {
@@ -546,7 +654,12 @@ pub mod tests {
 
     #[test]
     fn incremental_matches_refresh_and_reference() {
-        let net = Network::from_bytes(&random_net_bytes(0x5eed)).unwrap();
+        for net in both_kinds(0x5eed) {
+            incremental_matches(&net);
+        }
+    }
+
+    fn incremental_matches(net: &Network) {
         let fens = [
             "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
             "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
@@ -558,14 +671,14 @@ pub mod tests {
         ];
         for fen in fens {
             let b = Board::from_fen(fen).unwrap();
-            let pair = AccPair::from_board(&net, &b);
+            let pair = AccPair::from_board(net, &b);
             for &m in legal_moves(&b).iter() {
                 let child = b.make_move(m);
-                let inc = pair.update(&net, &b, &child, m);
-                let fresh = AccPair::from_board(&net, &child);
+                let inc = pair.update(net, &b, &child, m);
+                let fresh = AccPair::from_board(net, &child);
                 assert!(inc.acc[0].vals == fresh.acc[0].vals && inc.acc[1].vals == fresh.acc[1].vals, "{fen} {m}");
-                let q = evaluate(&net, &inc, &child) as f64;
-                let r = reference_eval(&net, &child);
+                let q = evaluate(net, &inc, &child) as f64;
+                let r = reference_eval(net, &child);
                 assert!((q - r).abs() <= 2.0 + r.abs() * 0.01, "quantised {q} vs reference {r}");
             }
         }
@@ -574,10 +687,15 @@ pub mod tests {
     /// One cache reused across a long random game stays exact.
     #[test]
     fn refresh_cache_stays_exact() {
-        let net = Network::from_bytes(&random_net_bytes(0xcafe)).unwrap();
-        let mut cache = RefreshCache::new(&net);
+        for net in both_kinds(0xcafe) {
+            cache_stays_exact(&net);
+        }
+    }
+
+    fn cache_stays_exact(net: &Network) {
+        let mut cache = RefreshCache::new(net);
         let mut b = Board::from_fen("r3k2r/pppq1ppp/2npbn2/4p3/4P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1").unwrap();
-        let mut pair = AccPair::from_board(&net, &b);
+        let mut pair = AccPair::from_board(net, &b);
         let mut seed = 12345u64;
         for _ in 0..300 {
             let moves = legal_moves(&b);
@@ -591,8 +709,8 @@ pub mod tests {
             let m = pool[(seed >> 33) as usize % pool.len()];
             let child = b.make_move(m);
             let mut next = pair;
-            pair.update_into(&mut next, &net, &mut cache, &b, &child, m);
-            let fresh = AccPair::from_board(&net, &child);
+            pair.update_into(&mut next, net, &mut cache, &b, &child, m);
+            let fresh = AccPair::from_board(net, &child);
             assert!(next.acc[0].vals == fresh.acc[0].vals && next.acc[1].vals == fresh.acc[1].vals, "{m}");
             b = child;
             pair = next;
