@@ -46,8 +46,8 @@ on:
         description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300"
         default: "10+0.1"
       rounds:
-        description: "Rounds per opponent on each machine (a round is 2 games; 40 makes 400 games per build on each machine at 10+0.1, about 4 hours)"
-        default: "40"
+        description: "Rounds per opponent on each machine (a round is 2 games; against the five rated engines 100 makes 1,000 games per build on each machine at 10+0.1, about 4.5 hours by the trial of 23 December; a job is stopped at 5 hours 50)"
+        default: "100"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""

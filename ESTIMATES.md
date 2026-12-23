@@ -1843,6 +1843,30 @@ network, and the second week merged nothing):
   ON THE PC TODAY: the log's last line is "08:21 SLEEP (nothing
   queued can start now; wake timer set for 21:00)"; nothing has
   started since his "trinity away".
+  2026-12-23, 9:37 am (Session): THE POOL TEST'S MACHINERY WORKS ON
+  GITHUB'S WINDOWS MACHINES. Two trials with no outside program
+  (main as candidate and as base, against release 1.0.0 as the
+  stand-in opponent, 10+0.1, not measurements of anything):
+  run #1, 5 rounds a machine: 15 of 15 machines, 150 games a build;
+  its fault count was empty because Windows writes the match
+  program's logs in another text format; the adding-up tool was
+  corrected. Run #2, 20 rounds a machine: 15 of 15 machines; base
+  W 212 / L 23 / D 365, candidate W 231 / L 21 / D 348, 600 games a
+  build; the same build against itself reads +13.7 with 22.0 either
+  way (paired; 23.3 apart), so inside its margin of zero, as it
+  must; 1,200 games with no game lost on time, no illegal move, no
+  crash or stall; both builds give bench 945755 there, the PC's
+  number. The machines are 4-processor ones, 3 games at a time; a
+  machine played 80 games in about ten and a half minutes, so 100
+  rounds against five opponents (1,000 games a build on each
+  machine, 15,000 a build in all) should take about four and a
+  half hours and read a difference to about +/- 4. Pairing
+  narrowed the margin by 6% in run #2 (forecast 0% to 15%). The
+  results cannot be fetched into this chat's environment (the
+  download host is not allowed), so they are read from the saved
+  file test-results/pool-N.txt and the machines' logs. NEXT: the
+  three known answers against the rated engines, which need
+  Ayman's private repository and key.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
