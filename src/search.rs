@@ -22,6 +22,7 @@ use crate::cycle;
 use crate::eval;
 use crate::movegen;
 use crate::nnue::{self, AccPair, Network, RefreshCache};
+use crate::shelf;
 use crate::tt::*;
 use crate::tune;
 use crate::types::*;
@@ -228,6 +229,8 @@ fn history_bonus(depth: i32) -> i32 {
 fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2]) {
     let (nb, nd) = (f64::from(tune::LMR_NOISY_BASE()) / 100.0, f64::from(tune::LMR_NOISY_DIV()) / 100.0);
     let (qb, qd) = (f64::from(tune::LMR_QUIET_BASE()) / 100.0, f64::from(tune::LMR_QUIET_DIV()) / 100.0);
+    // Shelf idea lmr-180: the divisor 1.80 in place of 2.25.
+    let qd = if shelf::on(shelf::LMR_180) { 1.80 } else { qd };
     for d in 1..64 {
         for m in 1..64 {
             let l = (d as f64).ln() * (m as f64).ln();
@@ -765,7 +768,7 @@ impl Searcher {
             // Upcoming repetition: with a draw in hand the side to move
             // need not be searched for anything less. (Not in the search
             // that leaves one move out: that move may be the one.)
-            if alpha < 0 && excluded.is_none() && self.upcoming_repetition(b, ply) {
+            if shelf::on(shelf::UPCOMING_REP) && alpha < 0 && excluded.is_none() && self.upcoming_repetition(b, ply) {
                 alpha = 0;
                 if alpha >= beta {
                     return alpha;
@@ -1337,6 +1340,14 @@ impl Searcher {
                     1.0
                 };
                 let score_scale = (1.0 + f64::from(score_drop) * 0.01).clamp(0.75, 1.5);
+                // Shelf idea tm-ahead: a pawn or more ahead on her own
+                // scale, neither sign may cut the think short (Scout, 11
+                // December 2026).
+                let (node_scale, score_scale) = if shelf::on(shelf::TM_AHEAD) && score >= 100 {
+                    (node_scale.max(1.0), score_scale.max(1.0))
+                } else {
+                    (node_scale, score_scale)
+                };
                 let scale = stability_scale * node_scale * score_scale;
                 if !limits.infinite && self.elapsed_ms() as f64 >= self.soft_ms as f64 * scale * 0.6 {
                     break;
