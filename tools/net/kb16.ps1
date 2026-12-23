@@ -44,6 +44,7 @@ param(
     [int]$Minutes = 0,
     [switch]$MoreData,                # also the second Leela file's parts (second-<n>.data), interleaved as in newdata.ps1 (Scout, 20 November)                # time this job has (the runner sets it for -Resume runs): train what fits, then pause (exit code 3)
     [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
+    [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip)
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
 )
 
@@ -56,7 +57,12 @@ param(
 # 2048-neuron network with 8 king buckets, for the teacher of
 # teacher-student (-Hidden 2048 -Branch net-teacher2048). A branch that is
 # not listed here is refused.
-$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc" }
+# net-wide-clip (23 December): net-teacher2048 with one change in the
+# trainer: with -L0Clip 0.249 the first-layer weights are kept small enough
+# to fit in one byte each (Speed #5 on GitHub's machines: the wide build
+# with one-byte columns ran 11% to 19% more positions a second). Its
+# engine is net-teacher2048's, unchanged.
+$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc"; "net-wide-clip" = "78ea42c415" }
 
 # Complete checkpoints of a run (its tag), oldest first: folders
 # trinity-<yyyyMMdd>-<HHmm>-<tag>-<N> whose optimiser state and network were
@@ -85,6 +91,7 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
     $env:TRINITY_HIDDEN = "$Hidden"
     $env:TRINITY_KING_BUCKETS = "$KingBuckets"
     if ($Seed) { $env:TRINITY_SEED = $Seed }
+    if ($L0Clip) { $env:TRINITY_L0_CLIP = $L0Clip }
     Push-Location $InDir
     try {
         $old = $ErrorActionPreference
@@ -98,7 +105,20 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
         Remove-Item Env:TRINITY_HIDDEN -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_KING_BUCKETS -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_SEED -ErrorAction SilentlyContinue
+        Remove-Item Env:TRINITY_L0_CLIP -ErrorAction SilentlyContinue
     }
+}
+
+# Smallest and largest of the first $Count two-byte numbers of a saved
+# network (its first-layer weights).
+function Get-FirstLayerRange([string]$File, [int]$Count) {
+    $bytes = [IO.File]::ReadAllBytes($File)
+    if ($bytes.Length -lt 2 * $Count) { Stop-WithMessage "$File is too short to hold $Count first-layer weights." }
+    $vals = New-Object 'int16[]' $Count
+    [Buffer]::BlockCopy($bytes, 0, $vals, 0, 2 * $Count)
+    $min = [int16]::MaxValue; $max = [int16]::MinValue
+    foreach ($v in $vals) { if ($v -lt $min) { $min = $v }; if ($v -gt $max) { $max = $v } }
+    return [pscustomobject]@{ Min = [int]$min; Max = [int]$max }
 }
 
 # Mean training loss of one superbatch, from a checkpoint's log.txt
@@ -130,8 +150,18 @@ try {
     # Only the engine of net-teacher2048 loads a network wider than 1024,
     # and only 2048 neurons with 8 king buckets: refuse anything else now,
     # not after the training.
-    if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or $Branch -ne "net-teacher2048")) {
-        Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 (the only engine that loads one)."
+    if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or @("net-teacher2048", "net-wide-clip") -notcontains $Branch)) {
+        Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 or net-wide-clip (the only engines that load one)."
+    }
+    # One-byte first layer: only the trainer of net-wide-clip knows the
+    # limit (an older trainer would train without it and say nothing), and
+    # only a limit of at most 0.249 makes every saved weight fit in a byte.
+    if ($L0Clip) {
+        if ($Branch -ne "net-wide-clip") { Stop-WithMessage "-L0Clip needs -Branch net-wide-clip (the only trainer that knows it)." }
+        if ($L0Clip -notmatch '^0\.\d{1,4}$') { Stop-WithMessage "-L0Clip must be a number such as 0.249." }
+        $clipValue = [double]::Parse($L0Clip, [Globalization.CultureInfo]::InvariantCulture)
+        if ($clipValue -le 0 -or $clipValue -gt 0.249) { Stop-WithMessage "-L0Clip must be above 0 and at most 0.249 (two parts of 0.249 times 255 is 127, the largest number a byte holds)." }
+        if ($From) { Stop-WithMessage "-L0Clip and -From cannot be used together (the other run's weights were not limited)." }
     }
     $target = if ($StopAt -gt 0) { $StopAt } else { $Superbatches }
     if ($target -lt 1 -or $Superbatches -lt 1) { Stop-WithMessage "-Superbatches and -StopAt must be at least 1." }
@@ -341,6 +371,16 @@ try {
     $expected = 2 * ($KingBuckets * 768 * $Hidden + $Hidden + 8 * (2 * $Hidden + 1))
     $size = (Get-Item -LiteralPath $final).Length
     if ($size -lt $expected -or $size -ge $expected + 64) { Stop-WithMessage "The saved network has $size bytes; a $Hidden-neuron network with $KingBuckets king buckets has $expected (plus up to 63 bytes of padding)." }
+    $clipNote = ""
+    if ($L0Clip) {
+        # The point of the limit: every first-layer weight of the saved
+        # network must fit in one byte. They are the file's first
+        # KingBuckets x 768 x Hidden numbers of two bytes each.
+        $range = Get-FirstLayerRange $final ($KingBuckets * 768 * $Hidden)
+        $clipNote = "first-layer weights limited to +/- $L0Clip; in the saved network they run from $($range.Min) to $($range.Max)"
+        Write-Host "One-byte check: $clipNote"
+        if ($range.Min -lt -127 -or $range.Max -gt 127) { Stop-WithMessage "The saved network's first-layer weights run from $($range.Min) to $($range.Max): they do not all fit in one byte (-127 to 127), so the limit did not work." }
+    }
 
     # 3. Load it in the engine of the branch (it picks the 16-bucket layout
     #    from the file's size) and run the bench: proves the file and the
@@ -378,6 +418,7 @@ try {
     $netBranch = "net-$Tag-$stamp"
     $seedNote = if ($Seed) { ", weight seed $Seed" } else { "" }
     if ($Rescored) { $seedNote += ", scores re-scored by the 2048 network (teacher-student)" }
+    if ($clipNote) { $seedNote += ", $clipNote" }
     $howNote = if ($From) { "continued from run $From at superbatch $done to $target (plan $Superbatches, final rate past it)" } else { "from scratch, $Superbatches superbatches" }
     $commit = Publish-NetBranch $Branch $netBranch $final `
         "Network $netId ($Hidden neurons, $KingBuckets king buckets; $howNote on $positions billion Leela positions, LR $LearningRate cosine, WDL $Wdl$seedNote)"
