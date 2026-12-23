@@ -121,6 +121,18 @@ function Get-FirstLayerRange([string]$File, [int]$Count) {
     return [pscustomobject]@{ Min = [int]$min; Max = [int]$max }
 }
 
+# One-byte first layer (-L0Clip): every first-layer weight of a saved
+# network must fit in one byte. They are the file's first KingBuckets x
+# 768 x Hidden numbers of two bytes each. Returns a line for the reports;
+# stops the job if a weight is outside -127..127 (the limit did not work).
+function Test-OneByte([string]$File) {
+    $range = Get-FirstLayerRange $File ($KingBuckets * 768 * $Hidden)
+    $note = "first-layer weights limited to +/- $L0Clip; in the saved network they run from $($range.Min) to $($range.Max)"
+    Write-Host "One-byte check: $note"
+    if ($range.Min -lt -127 -or $range.Max -gt 127) { Stop-WithMessage "The saved network's first-layer weights run from $($range.Min) to $($range.Max): they do not all fit in one byte (-127 to 127), so the limit did not work." }
+    return $note
+}
+
 # Mean training loss of one superbatch, from a checkpoint's log.txt
 # (lines "superbatch,batch,loss" of the part that saved it).
 function Get-SuperbatchLoss([string]$CheckpointDir, [int]$Number) {
@@ -214,6 +226,7 @@ try {
     $positions = [Math]::Round((($files | ForEach-Object { (Get-Item -LiteralPath $_).Length } | Measure-Object -Sum).Sum) / 32 / 1e9, 2)
     $keepAwake = Start-KeepAwake
     $started = Get-Date
+    $clipNote = ""
     $resultsDir = Get-OutDir "results"
     $ckptDir = Join-Path $workDir "checkpoints"
     # Checkpoints another run (-From) may come from: this script's own, and
@@ -340,6 +353,10 @@ try {
         }
         $final = Join-Path $finalDir "quantised.bin"
         if (-not (Test-Path $final)) { Stop-WithMessage "Training finished but $final was not found." }
+        # Checked at the end of every part, so that a limit that does not
+        # work stops the run at its first pause, not after its last
+        # superbatch.
+        if ($L0Clip) { $clipNote = Test-OneByte $final }
         if ($target -lt $Superbatches -and $done -ge $target) {
             Write-Good "Nothing to do: $netId is already at superbatch $done (this part ends at $target)."
             return
@@ -354,6 +371,7 @@ try {
                 "Started $(& $fmt $started); finished $(& $fmt (Get-Date)) ($([Math]::Round(((Get-Date) - $started).TotalHours, 1)) hours)",
                 "Last lines of the trainer's log:"
             ) + @(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 4 })
+            if ($clipNote) { $part = @($part[0], "One-byte check: $clipNote") + @($part[1..($part.Count - 1)]) }
             Set-Content -Path (Join-Path $resultsDir "$Tag-$stamp-part-$target.txt") -Value ($part -join "`n")
             if ($env:TRINITY_RESULTS_DIR) {
                 Publish-ToResultsRepo "Network $Tag-${stamp}: part to superbatch $target" @{ "nets/net-$Tag-$stamp-part-$target.txt" = ($part -join "`n") }
@@ -371,16 +389,7 @@ try {
     $expected = 2 * ($KingBuckets * 768 * $Hidden + $Hidden + 8 * (2 * $Hidden + 1))
     $size = (Get-Item -LiteralPath $final).Length
     if ($size -lt $expected -or $size -ge $expected + 64) { Stop-WithMessage "The saved network has $size bytes; a $Hidden-neuron network with $KingBuckets king buckets has $expected (plus up to 63 bytes of padding)." }
-    $clipNote = ""
-    if ($L0Clip) {
-        # The point of the limit: every first-layer weight of the saved
-        # network must fit in one byte. They are the file's first
-        # KingBuckets x 768 x Hidden numbers of two bytes each.
-        $range = Get-FirstLayerRange $final ($KingBuckets * 768 * $Hidden)
-        $clipNote = "first-layer weights limited to +/- $L0Clip; in the saved network they run from $($range.Min) to $($range.Max)"
-        Write-Host "One-byte check: $clipNote"
-        if ($range.Min -lt -127 -or $range.Max -gt 127) { Stop-WithMessage "The saved network's first-layer weights run from $($range.Min) to $($range.Max): they do not all fit in one byte (-127 to 127), so the limit did not work." }
-    }
+    if ($L0Clip -and -not $clipNote) { $clipNote = Test-OneByte $final }
 
     # 3. Load it in the engine of the branch (it picks the 16-bucket layout
     #    from the file's size) and run the bench: proves the file and the
