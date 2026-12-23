@@ -5112,6 +5112,11 @@ tools: measurements/2026-12-08-endings/README.md.
   the private repository trinity-opponents, double-click
   C:\Trinity\21-Upload-Opponents.bat, then store a read-only key for
   it as the secret OPPONENTS_TOKEN of the trinity repository.
+  STILL WAITING, 10:55 am (Session): Ayman pressed the button "All three
+  done" by mistake and corrected it at once: "sorry i have not .. will
+  do today at 3pm". Nothing is approved, uploaded or stored yet; the
+  runner's log still shows the approved commit 72b0a47d6d, and no job
+  that needs the new options is queued.
 - THE FOUR QUESTIONS BELOW ARE ANSWERED: YES TO ALL FOUR (Ayman, 23
   December, 8:24 am, the button "Yes to all four"). Done the same
   morning: the bundle is merged (main 1109af7, bench 945755), with the
