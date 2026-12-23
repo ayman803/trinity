@@ -1,0 +1,32 @@
+All in reach: 233 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 29, within 0.10 204, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 232, -0.30 or less 1   (+0.15 or more 1, -0.15 or less 3; of 233 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 76, -0.30 or less at some point in 113
+Before move 40: 74 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 5, within 0.10 69, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 74, -0.30 or less 0   (+0.15 or more 1, -0.15 or less 2; of 74 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 17, -0.30 or less at some point in 22
+Move 40 and later: 159 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 24, within 0.10 135, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 158, -0.30 or less 1   (+0.15 or more 0, -0.15 or less 1; of 159 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 59, -0.30 or less at some point in 91
+Against Bread: 49 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 0, within 0.10 49, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 48, -0.30 or less 1   (+0.15 or more 0, -0.15 or less 1; of 49 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 9, -0.30 or less at some point in 26
+Against Hobbes: 28 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 0, within 0.10 28, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 28, -0.30 or less 0   (+0.15 or more 0, -0.15 or less 0; of 28 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 6, -0.30 or less at some point in 10
+Against Patricia: 46 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 28, within 0.10 18, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 46, -0.30 or less 0   (+0.15 or more 1, -0.15 or less 0; of 46 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 22, -0.30 or less at some point in 25
+Against Prune: 58 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 1, within 0.10 57, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 58, -0.30 or less 0   (+0.15 or more 0, -0.15 or less 1; of 58 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 17, -0.30 or less at some point in 27
+Against akimbo: 52 draws
+   opponent's own last printed score: above +0.10 (it thought itself better) 0, within 0.10 52, below -0.10 (it thought itself worse) 0
+   referee at the end, her view: +0.30 or more 0, between 52, -0.30 or less 0   (+0.15 or more 0, -0.15 or less 1; of 52 with a referee score)
+   referee earlier in the game: she had +0.30 or more at some point in 22, -0.30 or less at some point in 25

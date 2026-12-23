@@ -1,0 +1,8 @@
+the PC's games: 826 ; she W152 D628 L46
+step                                   she                    her opponents (same games)
+edges for                              443 of 826 (54%)       328 of 826 (40%)      
+edge grows to winning size             187 of 443 (42%)       84 of 328 (26%)       
+winning size is won                    152 of 187 (81%)       46 of 84 (55%)        
+edges against                          328 of 826 (40%)       443 of 826 (54%)      
+edge against grows to winning size     84 of 328 (26%)        187 of 443 (42%)      
+winning size against is lost           46 of 84 (55%)         152 of 187 (81%)      

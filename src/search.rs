@@ -139,6 +139,40 @@ const CORR_GRAIN: i32 = 256;
 const CORR_WEIGHT_SCALE: i32 = 256;
 const CORR_MAX: i32 = CORR_GRAIN * 32;
 
+/// ProbCut (test #148, shelf bundle of 22 December 2026): tried from this
+/// depth on (its check search is 4 plies less deep), a capture must stay
+/// this far above beta.
+const PROBCUT_MIN_DEPTH: i32 = 5;
+const PROBCUT_MARGIN: i32 = 150;
+
+/// Second-search depth (test #157, shelf bundle): the second search after a
+/// reduced one came back above alpha goes one ply deeper when it came back above by
+/// more than SECOND_DEEP, and stops one ply short of full depth when above
+/// by SECOND_SHORT or less after a reduction of three plies or more
+/// (Scout's counts, 6 December 2026).
+const SECOND_DEEP: i32 = 150;
+const SECOND_SHORT: i32 = 20;
+
+/// Ending scale (test #145, shelf bundle). With 13 pieces or fewer, shrink a SMALL
+/// evaluation and leave a large one alone: e' = e * (k + (1 - k) * min(|e|,
+/// W) / W). Shape and numbers are Scout's, fitted on Trinity's own games
+/// (scout/2026-12-03.md, scout/ending-scale-fit.py): with few pieces a plus
+/// under about +1.4 wins far less often than the same number in the
+/// middlegame, while a large plus wins as often. The published principle,
+/// an evaluation weighted by how much material is left: Chess Programming
+/// Wiki, Tapered Eval (https://www.chessprogramming.org/Tapered_Eval).
+#[inline(always)]
+fn ending_scale(e: i32, pieces: u32) -> i32 {
+    let (k, w) = match pieces {
+        0..=5 => (25, 600),
+        6..=9 => (25, 300),
+        10..=13 => (35, 200),
+        _ => return e,
+    };
+    let a = e.abs().min(w);
+    e * (k * w + (100 - k) * a) / (100 * w)
+}
+
 /// Table for the PRINTED score in endings: (LOW, HIGH) factors in
 /// hundredths by the pawns of the side the score favours (none, 1, 2, 3,
 /// 4 or more).
@@ -234,6 +268,10 @@ fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2]) {
 /// written for existing moves, so nothing is cleared up front.
 /// Ordering score of a quiet move not scored yet (see `score_moves`).
 const QUIET_PENDING: i32 = 600_000_000;
+/// Lazy scoring (test #40, shelf bundle): ordering score of every move but
+/// the hash move until the hash move has been searched (most nodes with one
+/// end right there).
+const REST_PENDING: i32 = 1_500_000_000;
 
 struct ScoredMoves {
     list: MoveList,
@@ -457,6 +495,7 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        let raw = ending_scale(raw, b.occupied().count_ones());
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
@@ -601,14 +640,14 @@ impl Searcher {
     /// the placeholder `QUIET_PENDING` (below killers, above bad captures);
     /// `score_quiets` replaces it once the first of them is picked, so
     /// nodes that cut off earlier never pay for their history lookups.
-    fn score_moves(&self, b: &Board, moves: &mut ScoredMoves, tt_move: Move, ply: usize, lazy: bool) {
+    fn score_moves(&self, b: &Board, moves: &mut ScoredMoves, tt_move: Move, ply: usize, lazy: bool, from: usize) {
         let counter = if ply > 0 {
             let f = self.frames[ply - 1];
             if f.piece != NO_PIECE { self.counters[f.piece as usize][f.mv.to()] } else { Move::NONE }
         } else {
             Move::NONE
         };
-        for i in 0..moves.len() {
+        for i in from..moves.len() {
             let m = moves.list[i];
             let score = if m == tt_move {
                 2_000_000_000
@@ -784,7 +823,14 @@ impl Searcher {
         // "Unsure" node: the learned correction moves the network's opinion
         // a lot here, so the evaluation is less trustworthy; reduce less.
         let unsure = raw_eval > -INF && (static_eval - raw_eval).abs() >= 12;
-        let improving = !in_check && ply >= 2 && static_eval > self.frames[ply - 2].static_eval;
+        // Improving: better than our last static eval, two plies ago, or
+        // four plies ago if we were in check then and have no eval to
+        // compare (test #96, shelf bundle).
+        let mut before = if ply >= 2 { self.frames[ply - 2].static_eval } else { -INF };
+        if before == -INF && ply >= 4 {
+            before = self.frames[ply - 4].static_eval;
+        }
+        let improving = !in_check && ply >= 2 && static_eval > before;
         self.killers[ply + 1] = [Move::NONE; 2];
 
         if !pv_node && !in_check && excluded.is_none() {
@@ -822,6 +868,45 @@ impl Searcher {
                     return if score >= TB_BOUND { beta } else { score };
                 }
             }
+
+            // ProbCut (M. Buro, 1994; test #148, shelf bundle): the result
+            // of a shallow search is a good estimate of a deep one. If a
+            // capture, searched four plies less deep, still beats beta by a
+            // wide margin, the full search would very likely fail high as
+            // well: cut here. Only captures that win the missing material by
+            // exchange are tried, and each must first hold in the
+            // quiescence search.
+            let pc_beta = beta + PROBCUT_MARGIN;
+            if depth >= PROBCUT_MIN_DEPTH
+                && beta.abs() < TB_BOUND
+                && !tt_entry.is_some_and(|e| {
+                    i32::from(e.depth) >= depth - 3 && score_from_tt(i32::from(e.score), ply) < pc_beta
+                })
+            {
+                let mut caps = ScoredMoves::new(MoveList::new());
+                movegen::generate(b, &mut caps.list, true);
+                self.score_moves(b, &mut caps, tt_move, ply, false, 0);
+                for i in 0..caps.len() {
+                    let m = caps.pick(i);
+                    if !b.see_ge(m, pc_beta - static_eval) {
+                        continue;
+                    }
+                    let child = self.make(b, m, ply);
+                    let mut score = -self.qsearch(&child, -pc_beta, -pc_beta + 1, ply + 1);
+                    if score >= pc_beta {
+                        score = -self.negamax(&child, -pc_beta, -pc_beta + 1, depth - 4, ply + 1, !cut_node, Move::NONE);
+                    }
+                    self.unmake();
+                    if self.stopped() {
+                        return 0;
+                    }
+                    if score >= pc_beta {
+                        // True of a search three plies less deep than this node.
+                        self.shared.tt.store(b.hash, m, score_to_tt(score, ply), raw_eval, depth - 3, BOUND_LOWER);
+                        return if score >= TB_BOUND { beta } else { score - (pc_beta - beta) };
+                    }
+                }
+            }
         }
 
         // Internal iterative reduction: without a hash move our ordering is
@@ -836,7 +921,16 @@ impl Searcher {
         if moves.list.is_empty() {
             return if in_check { -MATE + ply as i32 } else { self.contempt_for(b) };
         }
-        self.score_moves(b, &mut moves, tt_move, ply, true);
+        if !tt_move.is_none() && moves.list.contains(tt_move) {
+            // Lazy scoring (test #40, shelf bundle): search the hash move
+            // first; score the rest only if needed, with the history its
+            // search has just updated.
+            for j in 0..moves.len() {
+                moves.scores[j].write(if moves.list[j] == tt_move { 2_000_000_000 } else { REST_PENDING });
+            }
+        } else {
+            self.score_moves(b, &mut moves, tt_move, ply, true, 0);
+        }
 
         let orig_alpha = alpha;
         let mut best_score = -INF;
@@ -849,6 +943,10 @@ impl Searcher {
         let mut i = 0;
         while i < moves.len() {
             let mut m = moves.pick(i);
+            if moves.score(i) == REST_PENDING {
+                self.score_moves(b, &mut moves, tt_move, ply, true, i);
+                m = moves.pick(i);
+            }
             if moves.score(i) == QUIET_PENDING {
                 // First quiet move reached. If the pruning below would skip
                 // it, it skips every quiet move, so don't score them.
@@ -948,7 +1046,20 @@ impl Searcher {
                 }
                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
                 if score > alpha && r > 0 {
-                    score = -self.negamax(&child, -alpha - 1, -alpha, new_depth, ply + 1, !cut_node, Move::NONE);
+                    // Second-search depth (test #157, shelf bundle): the
+                    // second search's depth follows the margin: a move that
+                    // came back far above alpha gets one ply more, a move
+                    // that came back above by a hair after a deep reduction
+                    // one ply less than full depth.
+                    let margin = score - alpha;
+                    let second_depth = if margin > SECOND_DEEP {
+                        new_depth + 1
+                    } else if margin <= SECOND_SHORT && r >= 3 {
+                        new_depth - 1
+                    } else {
+                        new_depth
+                    };
+                    score = -self.negamax(&child, -alpha - 1, -alpha, second_depth, ply + 1, !cut_node, Move::NONE);
                 }
                 if score > alpha && pv_node {
                     score = -self.negamax(&child, -beta, -alpha, new_depth, ply + 1, false, Move::NONE);
@@ -1083,7 +1194,7 @@ impl Searcher {
         let mut moves = ScoredMoves::new(MoveList::new());
         movegen::generate(b, &mut moves.list, !in_check);
         let tt_move = tt_entry.map_or(Move::NONE, |e| e.mv);
-        self.score_moves(b, &mut moves, tt_move, ply, false);
+        self.score_moves(b, &mut moves, tt_move, ply, false, 0);
 
         let mut best_move = Move::NONE;
         let mut searched = 0;

@@ -1,0 +1,29 @@
+Trinity: 826 games, W 152 / D 628 / L 46
+
+1. Her draws by the way they ended
+   stopped by the match program      362   57.6% of draws   middle length 72 moves
+   repetition                        221   35.2% of draws   middle length 46 moves
+   bare material                      30    4.8% of draws   middle length 81 moves
+   fifty-move                         12    1.9% of draws   middle length 131 moves
+   stalemate                           3    0.5% of draws   middle length 76 moves
+   by opponent (draws; repetition / fifty-move / stopped / other):
+     Bread                   114 of 160 games: 47 (41%) / 2 / 63 (55%) / 2
+     Hobbes                  133 of 160 games: 28 (21%) / 0 / 100 (75%) / 5
+     Patricia                119 of 160 games: 46 (39%) / 0 / 67 (56%) / 6
+     Prune                   140 of 160 games: 58 (41%) / 0 / 70 (50%) / 12
+     akimbo                  122 of 186 games: 42 (34%) / 10 / 62 (51%) / 8
+   by move number:
+     before move 40     74: repetition 74
+     40 to 59          189: stopped by the match program 98, repetition 88, bare material 3
+     60 and later      365: stopped by the match program 264, repetition 59, bare material 27, fifty-move 12, stalemate 3
+   repetition draws before move 40: 74 = 11.8% of draws
+
+2. Reach (ended by repetition or the fifty-move rule, own last printed score within 0.10 of zero)
+   Trinity        in reach 233 = 28.2% of the 826 games ; such draws with the last score above +0.10: 0, below -0.10: 0
+   her opponents  in reach 204 = 24.7% of the 826 games ; such draws with the last score above +0.10: 29, below -0.10: 0
+   of hers, before move 40: 74
+   hers by opponent: Bread 49 of 160 (31%), Hobbes 28 of 160 (18%), Patricia 46 of 160 (29%), Prune 58 of 160 (36%), akimbo 52 of 186 (28%)
+
+3. Draws stopped by the match program: the side's own last 8 printed scores
+   Trinity        none exactly 0.00 175 (48%), some 0.00, some not 97 (27%), all eight exactly 0.00 90 (25%) ; of 362
+   her opponents  all eight exactly 0.00 220 (61%), some 0.00, some not 76 (21%), none exactly 0.00 66 (18%) ; of 362

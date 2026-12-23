@@ -1,0 +1,27 @@
+Her rating moved by -30 and +30 (300 resamples each); the lines that change:
+== her rating -30
+step                                   cases  hers   curve    diff  95% range         99% range           pts/44
+edges for                                162    88    78.8    +9.2    -3.4 to  +23.2    -6.9 to  +25.8    +0.27
+edge grows to winning size                88    28    26.2    +1.8    -6.0 to   +9.4    -9.8 to  +13.0    +0.17
+winning size is won                       28    21    23.2    -2.2    -8.0 to   +2.1   -10.9 to   +3.7    -0.22
+edges against (fewer is better)          162    73    82.7    -9.7   -23.2 to   +3.0   -29.0 to   +5.6    +0.35
+edge against grows to winning size (fewer is better)    73    18    24.7    -6.7   -13.2 to   +0.2   -15.2 to   +1.2    +0.81
+winning size against is lost (fewer is better)    18    13    14.8    -1.8    -5.5 to   +0.7    -6.1 to   +1.3    +0.37
+
+Points per 44 games against the curve
+  the three 'for' steps together (wins from winning size)    +0.48  (95%: -0.63 to +1.51)
+  the three 'against' steps together (losses avoided)        +1.22  (95%: +0.40 to +2.08)
+  wins by this chain: hers 21, the curve 17.4 ; losses: hers 13, the curve 22.0
+== her rating 30
+step                                   cases  hers   curve    diff  95% range         99% range           pts/44
+edges for                                162    88    86.0    +2.0   -10.9 to  +16.1   -14.1 to  +18.9    +0.10
+edge grows to winning size                88    28    39.1   -11.1   -19.0 to   -3.5   -22.8 to   -1.3    -1.21
+winning size is won                       28    21    25.6    -4.6   -10.8 to   -0.4   -13.6 to   +1.5    -0.76
+edges against (fewer is better)          162    73    75.3    -2.3   -17.0 to  +11.0   -21.1 to  +13.8    +0.04
+edge against grows to winning size (fewer is better)    73    18    14.8    +3.2    -3.3 to  +10.5    -4.7 to  +11.8    -0.30
+winning size against is lost (fewer is better)    18    13    12.8    +0.2    -3.2 to   +3.3    -4.8 to   +4.0    -0.02
+
+Points per 44 games against the curve
+  the three 'for' steps together (wins from winning size)    -1.42  (95%: -2.53 to -0.37)
+  the three 'against' steps together (losses avoided)        -0.37  (95%: -1.22 to +0.52)
+  wins by this chain: hers 21, the curve 31.4 ; losses: hers 13, the curve 10.3

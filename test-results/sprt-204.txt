@@ -1,0 +1,14 @@
+SPRT test #204, finished 2026-12-22 18:09 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51113180044 (run id 51113180044)
+Continues run id 51093588367; the totals below include it.
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished (plus an earlier run)
+Test: shelf-bundle (bench 945755) vs base-1222 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 18000, Wins: 4309, Losses: 4189, Draws: 9502, Points: 9060.0 (50.33 %)
+Ptnml(0-2): [76, 2115, 4479, 2273, 57]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 2.32 +/- 2.65, nElo: 4.43 +/- 5.08
+LLR: 1.44 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): shelf-bundle won 2159 / 0; base-1222 won 2132 / 1; draws 2646 / 2062
+Continues by itself: the next run starts now (cap 36000 games; played so far 18000).

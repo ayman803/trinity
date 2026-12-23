@@ -846,7 +846,7 @@ since 9 October is hard to read.
 | # | Branch | Test | Prediction (written before) | Status |
 |---|---|---|---|---|
 | T1 | net-wide2048-20261015-0709 (commit 028a643, main merged in on 16 October UTC; bench 781681; 2048 neurons; builds and passes the tests; about 31% fewer nodes per second than main here) | SPRT vs main at 8+0.08, bounds [0, 5] | self-play +15 to +45 (central +30); CCRL-scale +5 to +25; about 70% to pass | FAILED (#23): -29.8 +/- 4.2 after 9000 games, 0 time losses. Prediction badly wrong; post-mortem in section 4 |
-| T2 | same | 3000 games at 30+0.3 (the owner's condition 2 reads this result: -5 to +5 means one SPSA re-tune first; clearly negative closes the width path) | after #23: -20 to -35 (the 1024 network scored the same at both clocks); clearly negative, about 90% likely | running (#24, started by the Session 16 October) |
+| T2 | same | 3000 games at 30+0.3 (the owner's condition 2 reads this result: -5 to +5 means one SPSA re-tune first; clearly negative closes the width path) | after #23: -20 to -35 (the 1024 network scored the same at both clocks); clearly negative, about 90% likely | FINISHED (#24): -19.71 +/- 6.61 over 3,000 games at 30+0.3; clearly negative, as predicted; the width path was closed on 16 October (ESTIMATES.md, Changes, 15 October). This line still read "running" until 23 December 2026 (Scout's note) |
 
 Then, if it passes: v2 check, calibration, SPSA re-tune (CLAUDE.md,
 Coder 2 rule 4). The loss comparison (N3) runs on the PC meanwhile and

@@ -39,6 +39,17 @@ rule governs how fully each one works.)
 
 ## Standing rules (set by the owner, October 2026)
 
+(Owner, 22 December 2026, 5:54 pm: "you agents take my \"rules\" too
+seriously! im flexible if breaking or bending a rule makes her better".)
+How to read the rules below: they serve one aim, making Trinity
+stronger. When bending a process rule (what joins the round, gates,
+dates, order of jobs, schedules) is likely to make her better, propose
+it plainly to Ayman as a "Decision needed" with the reason, rather than
+letting the rule block the idea. Not bent without his explicit word:
+the originality rule and the fence (no copying code, ever; Ayman, 20
+December: "we will never copy code"), the guard on main, network
+merges, releases and contact with CCRL (rule 6).
+
 1. Goal: CCRL top 100 (about 3455) within one year, starting October 2026.
    Stop rule: if it is clearly off track, say so plainly.
    (Owner, 17 November 2026, after CCRL's first rating of release 1.0.0,
@@ -96,6 +107,22 @@ rule governs how fully each one works.)
    planned: there Ayman judges whether the shelf work is helping, and
    only then decides whether to wait for it (moving the date) or not.
    Until 11 January the shelf work goes ahead as planned.
+   (Owner, 22 December 2026, 5:54 pm, "yes", to the advisor's question
+   whether to build a contempt version and test it on the PC right after
+   the wide network's pairs:) a fourth part joins the round: "contempt"
+   (she scores a draw as slightly bad for herself, so she avoids early
+   trades and repetitions when level; published idea: Chess Programming
+   Wiki, "Contempt Factor"). It is measured like the wide network: same-
+   night pairs against main on the PC against the rated engines, judged
+   by the same +10 line, its forecast logged before any game. If its
+   pairs end after 11 January, the review waits for them as for the
+   other parts (no last date; the daily drift check applies).
+   (Owner, 22 December 2026, 5:56 pm: "Jan 11 is an mirage .. it can be
+   changed .. not set in stone".) 11 January is a working target, not a
+   deadline: no test is rushed, shortened or dropped to meet it, and
+   Ayman moves the review to whatever day suits once the round's results
+   are in. The daily drift check stays, so the round does not run on
+   without notice.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it

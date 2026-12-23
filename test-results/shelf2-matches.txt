@@ -1,0 +1,17 @@
+# The second shelf's sixteen matches (Scout's method, scout/2026-12-20-3.md;
+# ESTIMATES.md, Changes, row "shelf2", 23 December 2026), for
+#   python3 scout/yardstick_shelf.py read test-results/shelf2-matches.txt lmr-180 tm-ahead upcoming-rep
+# One line per FINISHED match: <match number 0-15> <result file>.
+# Both sides are the second shelf build (branch shelf2, 31ae484); side A is
+# the first-named side of the result file. Switch numbers, side A then side B
+# (bit 0 = lmr-180, bit 1 = tm-ahead, bit 2 = upcoming-rep):
+#   0: 7 0    1: 6 1    2: 5 2    3: 4 3
+#   4: 3 4    5: 2 5    6: 1 6    7: 0 7
+#   8: 7 0    9: 6 1   10: 5 2   11: 4 3
+#  12: 3 4   13: 2 5   14: 1 6   15: 0 7
+# With three ideas the table is the eight ways to share them out, each played
+# twice; matches 4 to 7 are matches 3 to 0 with the sides exchanged.
+# Each result file names its switch numbers in its last line; a line is
+# added here only when that line agrees with the table above.
+# The 600-game trial of match 0 is NOT counted. Nothing is read apart until
+# all sixteen are in.

@@ -1,0 +1,14 @@
+SPRT test #205, finished 2026-12-22 19:36 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51132225745 (run id 51132225745)
+Continues run id 51113180044; the totals below include it.
+SPRT RESULT: PASSED - 'shelf-bundle' is stronger than 'base-1222'
+Where: GitHub Actions, 15 of 15 jobs finished (plus an earlier run)
+Test: shelf-bundle (bench 945755) vs base-1222 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 27000, Wins: 6498, Losses: 6251, Draws: 14251, Points: 13623.5 (50.46 %)
+Ptnml(0-2): [112, 3165, 6689, 3432, 102]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 3.18 +/- 2.18, nElo: 6.05 +/- 4.14
+LLR: 3.97 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): shelf-bundle won 2189 / 0; base-1222 won 2060 / 2; draws 2721 / 2028
+Does not continue by itself: the test is decided.
