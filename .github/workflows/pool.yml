@@ -1,0 +1,223 @@
+# Pool test: two Trinity builds, each against the rated engines, on 15
+# GitHub-hosted Windows machines (Ayman, 23 December 2026, "Yes to all
+# four", question 3; Scout's idea of the same day; the advisor's note of
+# 8:00 am: use the very programs the PC uses, on Windows machines).
+#
+# What it measures: the candidate's score against the rated engines minus
+# the base's score against the same engines, on the same openings. The
+# self-play test (sprt.yml) only says "better than the last version";
+# this says how much of that is left against other engines.
+#
+# How: every machine runs the PC's own calibration script
+# (scripts/calibrate.ps1) twice, once for each build, with the same
+# openings number, so both builds meet each opponent on the same openings
+# in the same order; the last job adds the machines up
+# (measure/pool_sum.py) and saves test-results/pool-<number>.txt.
+#
+# The opponents' programs are NOT in this repository and are not fetched
+# from anyone else's page: they are the files of C:\Trinity\sprt\opponents
+# on Ayman's PC, kept in a private repository of his own
+# (ayman803/trinity-opponents) and read with the key stored as the secret
+# OPPONENTS_TOKEN. No source code of another engine is fetched or built
+# here: the job stops if a program is missing.
+#
+# "Stand-in" (for trying the machinery without any outside program): the
+# name of a Trinity branch or tag; it is built here and both builds play
+# it instead of the rated engines.
+#
+# Ratings printed by the machines are not CCRL figures and not comparable
+# with the PC's (other processors, no tablebases); only the difference
+# between the two builds is read.
+
+name: Pool test
+
+run-name: Pool ${{ inputs.branch }} vs ${{ inputs.base }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || 'rated engines' }}, ${{ inputs.tc }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Candidate branch (for example contempt)"
+        required: true
+      base:
+        description: "Base branch it is compared with"
+        default: "main"
+      tc:
+        description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300"
+        default: "10+0.1"
+      rounds:
+        description: "Rounds per opponent on each machine (a round is 2 games; 40 makes 400 games per build on each machine at 10+0.1, about 4 hours)"
+        default: "40"
+      stand_in:
+        description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  play:
+    name: machine ${{ matrix.machine }}
+    runs-on: windows-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      CAND: ${{ inputs.branch }}
+      BASE: ${{ inputs.base }}
+      TC: ${{ inputs.tc }}
+      ROUNDS: ${{ inputs.rounds }}
+      STAND_IN: ${{ inputs.stand_in }}
+      MACHINE: ${{ matrix.machine }}
+      RUN_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Check the inputs
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          foreach ($ref in @($env:CAND, $env:BASE) + @($env:STAND_IN | Where-Object { $_ })) {
+            if ($ref -notmatch '^[A-Za-z0-9._/-]+$') { throw "Not a valid branch name: $ref" }
+            git rev-parse --verify --quiet "origin/$ref" | Out-Null
+            if ($LASTEXITCODE -ne 0) {
+              git rev-parse --verify --quiet "refs/tags/$ref" | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw "No branch or tag called '$ref' on GitHub." }
+            }
+          }
+          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "Time control must look like 10+0.1 or 40/300." }
+          if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
+
+      # The machines are thrown away after the job: nothing here outlives it.
+      - name: Prepare the machine
+        shell: powershell
+        run: |
+          # The virus scanner reading every engine file makes clocks jumpy.
+          try { Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE -ErrorAction Stop } catch { Write-Host "No scanner exclusion set: $($_.Exception.Message)" }
+          # The calibration script asks a person before it runs with a
+          # Windows restart pending; nobody is here to answer.
+          foreach ($key in @("HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired",
+                             "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending")) {
+            if (Test-Path $key) { try { Remove-Item -Path $key -Recurse -Force -ErrorAction Stop; Write-Host "Cleared: $key" } catch { Write-Host "Could not clear $key" } }
+          }
+          New-Item -ItemType Directory -Force -Path "sprt\opponents", "out" | Out-Null
+          Write-Host "Processors: $([Environment]::ProcessorCount)"
+
+      - name: Get the rated engines (Ayman's own copies)
+        if: inputs.stand_in == ''
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          token: ${{ secrets.OPPONENTS_TOKEN }}
+          path: opponents-private
+
+      - name: Put the rated engines in place
+        if: inputs.stand_in == ''
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $need = @("akimbo-1.0.0.exe", "Patricia.exe", "Bread.exe", "Prune.exe", "Hobbes.exe")
+          foreach ($f in $need) {
+            $src = Get-ChildItem -Path "opponents-private" -Recurse -Filter $f | Select-Object -First 1
+            if (-not $src) { throw "The private repository has no $f. Nothing is built from source here." }
+            Copy-Item -LiteralPath $src.FullName -Destination (Join-Path "sprt\opponents" $f) -Force
+            Write-Host ("{0}  {1}" -f (Get-FileHash -Algorithm SHA256 -LiteralPath $src.FullName).Hash.Substring(0, 16), $f)
+          }
+          Remove-Item -Recurse -Force "opponents-private"
+
+      - name: Build the stand-in opponent
+        if: inputs.stand_in != ''
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          . .\scripts\common.ps1
+          $ref = $env:STAND_IN
+          git rev-parse --verify --quiet "origin/$ref" | Out-Null
+          $full = if ($LASTEXITCODE -eq 0) { "origin/$ref" } else { "refs/tags/$ref" }
+          $exe = Build-Trinity $full
+          Copy-Item -LiteralPath $exe -Destination "sprt\opponents\StandIn.exe" -Force
+          Write-Host "Stand-in built from $full."
+
+      # Both builds on this machine, one after the other, on the same
+      # openings. Odd machines play the base first, even ones the candidate,
+      # so that "first" and "second" favour neither.
+      - name: Play
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $seed = [int]$env:RUN_NUMBER * 100 + [int]$env:MACHINE
+          $order = if ([int]$env:MACHINE % 2 -eq 1) { @("base", "cand") } else { @("cand", "base") }
+          foreach ($side in $order) {
+            $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
+            $more = @()
+            if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
+            Write-Host "===== $side : $ref (openings number $seed) ====="
+            & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 -Ref $ref -TC $env:TC -Rounds $env:ROUNDS `
+                -Hash 16 -Concurrency 3 -Seed $seed -NoPublish -NoUpdate @more
+            if ($LASTEXITCODE -ne 0) { throw "The calibration script failed for $side ($ref)." }
+            $latest = if ($env:STAND_IN) { "sprt\results\LATEST-MATCH.txt" } else { "sprt\results\LATEST-CALIBRATION.txt" }
+            Copy-Item -LiteralPath $latest -Destination "out\machine-$($env:MACHINE)-$side.txt" -Force
+            # The match program's own logs, for the count of faults.
+            New-Item -ItemType Directory -Force -Path "out\logs-$side" | Out-Null
+            Get-ChildItem "sprt\results" -Filter "*_calibration_*.log" | Move-Item -Destination "out\logs-$side" -Force
+            Get-ChildItem "sprt\results" -Filter "*_calibration_*.pgn" | Remove-Item -Force
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: machine-${{ matrix.machine }}
+          path: out
+          if-no-files-found: ignore
+          retention-days: 30
+
+  sum:
+    name: Pool result
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CAND: ${{ inputs.branch }}
+      BASE: ${{ inputs.base }}
+      TC: ${{ inputs.tc }}
+      ROUNDS: ${{ inputs.rounds }}
+      STAND_IN: ${{ inputs.stand_in }}
+      NUMBER: ${{ github.run_number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - name: Add the machines up
+        run: |
+          python3 measure/pool_sum.py results > result.txt || { echo "The machines' results could not be added up." >> result.txt; }
+          {
+            echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "Run: $RUN_URL (run id ${{ github.run_id }})"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || echo "the five rated engines"), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine"
+            cat result.txt
+          } > pool.txt
+          { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the result in the repository
+        run: |
+          out="test-results/pool-$NUMBER.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp pool.txt /tmp/pool.txt
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -B save origin/main
+            mkdir -p test-results && cp /tmp/pool.txt "$out"
+            git add "$out"
+            git commit -q -m "Pool result #$NUMBER: $CAND vs $BASE [skip ci]" || break
+            git push -q origin HEAD:main && break
+            sleep $((attempt * 5))
+          done
+          cat "$out"
