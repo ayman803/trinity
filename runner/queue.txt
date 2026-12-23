@@ -283,5 +283,8 @@
 2026-12-22-02 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-23-01 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-23-02 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256
+2026-12-23-05 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle
+2026-12-23-06 | pc | scripts/speedcheck.ps1 | -Ref x-wide-i8
+2026-12-23-07 | pc | scripts/speedcheck.ps1 | -Ref wide-speed
 2026-12-23-03 | pc | scripts/calibrate.ps1 | -Ref main | with-next
 2026-12-23-04 | pc | scripts/calibrate.ps1 | -Ref contempt
