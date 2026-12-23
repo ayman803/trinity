@@ -435,6 +435,25 @@ before any code (with the advisor's and Scout's additions):
    is judged by its length when it has no history (0.5 minute per
    superbatch with 8 king buckets, 0.7 with 16, plus 10% and 20 minutes),
    not by its script's 9-hour limit.
+   (Owner with the advisor, 23 December 2026, 10:52 am, "Yes" with the
+   referee's condition: a wide network is trained in daytime slots and
+   "it never displaces a night pair".) Two additions, for resumable
+   training and resumable tuning alike: (a) jobs that cannot pause are
+   chosen first, whatever their place in the queue file; resumable jobs
+   fill what they leave, in their own file order. So a pair added to the
+   file after a training line still starts before it. (b) By day, while
+   a long job that cannot pause is waiting for the 9 pm start and would
+   fit there, a resumable job has to end by 9 pm instead of 6:55 am
+   (before this, training started on an idle afternoon was given up to
+   8.5 hours, ran past 9 pm, and the pair behind it no longer fitted
+   before 6:55 am). At night nothing changes: training may fill what is
+   left after the pair. For a 2048-neuron network a keyboard or mouse
+   stop loses up to an hour (50 superbatches at 72 seconds), so a
+   Back-by time is the tidy way to end a part. (runner/runner.ps1;
+   needs the runner reinstalled, and no approval. Checked in the cloud
+   with a stand-in clock: 35 new situations and the 39 of 21 December,
+   all as intended; the first day on the PC is the live check, read
+   from the runner's log.)
 The Session adds jobs to `runner/queue.txt`; it never gets a connection
 into the PC.
 

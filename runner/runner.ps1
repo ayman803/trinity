@@ -407,6 +407,7 @@ function Invoke-Job($Job, $Hours, [string]$Commit) {
 function Invoke-Cycle {
     $script:NothingFits = $false
     $script:NextStart = $null
+    $script:EveningHold = $null
     if (Test-Path -LiteralPath (Join-Path $RunnerDir "STOP")) { Write-Note "Stopped by the STOP switch; starting nothing new."; return $false }
     if (Test-RestartPending) { Write-Note "Waiting: Windows wants to restart; restart the machine when convenient."; return $false }
     if ((Get-FreeGB) -lt $MinFreeStartGB) { Write-Note "Waiting: under $MinFreeStartGB GB free on the disk."; return $false }
@@ -421,6 +422,12 @@ function Invoke-Cycle {
     # The first queued job that can finish before the morning deadline
     # (the hello test always fits); later resumable tuning may fill the gap.
     if (Test-MorningQuiet) { Write-Note "Waiting: the PC is Ayman's from $MorningDeadline to $MorningBack."; return $false }
+    # Jobs that cannot pause go first, whatever the order of the queue
+    # file; resumable tuning and training fill what they leave (advisor
+    # and owner, 23 December 2026: training by day never takes a night
+    # pair's place, also when a pair is added to the file after it).
+    $script:EveningHold = Get-EveningHold $pending $approval.Limits
+    $pending = @(Get-ChoosingOrder $pending)
     $next = $null
     $heldBack = @{}
     foreach ($job in $pending) {
@@ -554,6 +561,51 @@ function Get-JobDeadline($At = $null) {
     return $deadline
 }
 
+# Resumable jobs (tuning with -Tune, training with -Resume) never take the
+# place of a job that cannot pause (advisor and owner, 23 December 2026: a
+# wide network is trained in daytime slots, and "it never displaces a night
+# pair"). Two parts. (1) Get-ChoosingOrder: when choosing, the jobs that
+# cannot pause come first, in the order of the queue file, then the
+# resumable ones in theirs; so a pair added to the file after a training
+# line still starts before it. (2) Get-EveningHold: by day, while a long
+# job that cannot pause is waiting for the evening start and would fit
+# there, a resumable job has to end by the evening start instead of the
+# morning deadline (before this, training started on an idle afternoon was
+# given up to 8.5 hours and ran past 9 pm, and the pair behind it no
+# longer fitted before 6:55 am).
+function Test-ResumableJob($Job) {
+    return ($Job.Args -contains "-Tune" -or (Test-ResumableTraining $Job))
+}
+
+function Get-ChoosingOrder($Pending) {
+    return @(@($Pending | Where-Object { -not (Test-ResumableJob $_) }) + @($Pending | Where-Object { Test-ResumableJob $_ }))
+}
+
+# Today's evening start, when it is day now and a queued long job that
+# cannot pause could start there; otherwise $null.
+function Get-EveningHold($Pending, $Limits) {
+    $now = Get-Date
+    if (Test-Evening $now) { return $null }
+    $e = [DateTime]::ParseExact($EveningStart, "HH:mm", $null)
+    $t = $now.Date.AddHours($e.Hour).AddMinutes($e.Minute)
+    if ($t -le $now) { return $null }
+    foreach ($job in $Pending) {
+        if ($job.Script -eq "runner/jobs/hello.ps1" -or (Test-ResumableJob $job)) { continue }
+        $hours = if ($Limits.ContainsKey($job.Script)) { [double]$Limits[$job.Script] } else { 8 }
+        if ((Get-ExpectedMinutes $job $hours) -gt $LongJobMinutes -and (Test-JobFits $job $hours $t)) { return $t }
+    }
+    return $null
+}
+
+# The time a resumable job started now must end by: the job deadline, or
+# sooner the evening hold found for this cycle. For a later start ($At)
+# only the ordinary deadline counts.
+function Get-ResumableDeadline($At = $null) {
+    $deadline = Get-JobDeadline $At
+    if ($null -eq $At -and $null -ne $script:EveningHold -and $script:EveningHold -lt $deadline) { $deadline = $script:EveningHold }
+    return $deadline
+}
+
 # A pair (the wide network's same-night pairs, December 2026) is two runs
 # that count only when played one after the other in one sitting. With a
 # "Back by" time in force, the first half is started only if both halves
@@ -588,8 +640,9 @@ function Test-MorningQuiet {
 function Test-JobFits($Job, [double]$LimitHours, $At = $null) {
     $now = if ($null -ne $At) { [DateTime]$At } else { Get-Date }
     $left = ((Get-JobDeadline $At) - $now).TotalMinutes
-    if ($Job.Args -contains "-Tune") { return ($left - 20 -ge 30) }
-    if (Test-ResumableTraining $Job) { return ($left - 25 -ge 60) }
+    $leftResumable = ((Get-ResumableDeadline $At) - $now).TotalMinutes
+    if ($Job.Args -contains "-Tune") { return ($leftResumable - 20 -ge 30) }
+    if (Test-ResumableTraining $Job) { return ($leftResumable - 25 -ge 60) }
     $expected = Get-ExpectedMinutes $Job $LimitHours
     $away = if ($null -ne $At) { $false } else { Test-Away }
     if ($expected -gt $LongJobMinutes -and -not (Test-Evening $now) -and -not $away) { return $false }
@@ -635,12 +688,12 @@ function Test-Evening($At = $null) {
 function Get-FittedArgs($Job, [double]$LimitHours = 9) {
     if (Test-ResumableTraining $Job) {
         # Until the deadline, and within the job's own time limit.
-        $left = [Math]::Floor(((Get-JobDeadline) - (Get-Date)).TotalMinutes) - 25   # builds, bench, publishing
+        $left = [Math]::Floor(((Get-ResumableDeadline) - (Get-Date)).TotalMinutes) - 25   # builds, bench, publishing
         $left = [Math]::Min($left, [Math]::Floor($LimitHours * 60) - 30)
         return @(@($Job.Args | Where-Object { $_ -ne "-Minutes" }) + @("-Minutes", "$left"))
     }
     if ($Job.Args -notcontains "-Tune") { return $Job.Args }
-    $left = [Math]::Floor(((Get-JobDeadline) - (Get-Date)).TotalMinutes) - 20   # build time and the last step
+    $left = [Math]::Floor(((Get-ResumableDeadline) - (Get-Date)).TotalMinutes) - 20   # build time and the last step
     $out = @(); $skip = $false; $minutes = $left
     for ($i = 0; $i -lt $Job.Args.Count; $i++) {
         if ($skip) { $skip = $false; continue }
@@ -712,6 +765,7 @@ function Set-Awake([bool]$On) {
 $script:JobSinceSleep = $false
 $script:NothingFits = $false
 $script:NextStart = $null
+$script:EveningHold = $null   # set in every cycle (Get-EveningHold)
 $script:WokeAt = $null
 $script:StartedAt = Get-Date   # the runner starts when Windows starts
 function Initialize-Sleeper {
