@@ -3,6 +3,7 @@
 mod attacks;
 mod bench;
 mod board;
+mod cycle;
 mod datagen;
 mod eval;
 mod forensics;

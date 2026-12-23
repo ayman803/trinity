@@ -16,7 +16,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Instant;
 
+use crate::attacks;
 use crate::board::Board;
+use crate::cycle;
 use crate::eval;
 use crate::movegen;
 use crate::nnue::{self, AccPair, Network, RefreshCache};
@@ -523,6 +525,47 @@ impl Searcher {
         false
     }
 
+    /// Upcoming repetition: can the side to move, with one quiet move,
+    /// bring back a position that already stood on the board? Then it has
+    /// a draw in hand. Earlier positions with the other side to move lie
+    /// an odd number of plies back (three at least: one ply back differs
+    /// by the opponent's own move). Counted as in `is_repetition`: inside
+    /// the line being searched once is enough; a position from before the
+    /// search began must have been there twice already. The rule: Chess
+    /// Programming Wiki, Repetitions (a draw may be claimed when the
+    /// position "will occur after an intended move"); see `cycle`.
+    fn upcoming_repetition(&self, b: &Board, ply: usize) -> bool {
+        let n = self.keys.len();
+        let limit = (b.halfmove as usize).min(n);
+        let mut i = 3;
+        while i <= limit {
+            let earlier = self.keys[n - i];
+            if let Some((piece, x, y)) = cycle::find(b.hash ^ earlier) {
+                // Our piece stands on one of the two squares; the other
+                // square and everything between them is empty.
+                let (from, to) = if b.piece_at(x) == piece { (x, y) } else { (y, x) };
+                if piece_color(piece) == b.stm
+                    && b.piece_at(from) == piece
+                    && b.piece_at(to) == NO_PIECE
+                    && attacks::between(from, to) & b.occupied() == 0
+                {
+                    if i <= ply {
+                        return true;
+                    }
+                    let mut j = i + 2;
+                    while j <= limit {
+                        if self.keys[n - j] == earlier {
+                            return true;
+                        }
+                        j += 2;
+                    }
+                }
+            }
+            i += 2;
+        }
+        false
+    }
+
     #[inline(always)]
     fn make(&mut self, b: &Board, m: Move, ply: usize) -> Board {
         self.shared.tt.prefetch(b.approx_key_after(m));
@@ -718,6 +761,15 @@ impl Searcher {
             beta = beta.min(MATE - ply as i32 - 1);
             if alpha >= beta {
                 return alpha;
+            }
+            // Upcoming repetition: with a draw in hand the side to move
+            // need not be searched for anything less. (Not in the search
+            // that leaves one move out: that move may be the one.)
+            if alpha < 0 && excluded.is_none() && self.upcoming_repetition(b, ply) {
+                alpha = 0;
+                if alpha >= beta {
+                    return alpha;
+                }
             }
         }
 
@@ -1506,6 +1558,36 @@ mod tests {
                 last = s;
             }
         }
+    }
+
+    #[test]
+    fn upcoming_repetition_sees_the_step_back() {
+        // 1. Nf3 Nf6 2. Ng1: Black can play Ng8 and the first position is back.
+        let start = Board::startpos();
+        let mut b = start;
+        let mut keys = Vec::new();
+        for mv in ["g1f3", "g8f6", "f3g1"] {
+            keys.push(b.hash);
+            b = b.make_move(b.parse_uci_move(mv).unwrap());
+        }
+        let mut s = Searcher::new(Shared::new(1), 0);
+        s.keys = keys.clone();
+        // Inside the line being searched (all three plies): a draw in hand.
+        assert!(s.upcoming_repetition(&b, 3));
+        // The first position was only on the board before the search began
+        // (the search started one ply ago): once is not enough.
+        assert!(!s.upcoming_repetition(&b, 1));
+        // After 2... Ng8 3. Nf3 Nf6 4. Ng1 it has been there twice: enough.
+        for mv in ["f6g8", "g1f3", "g8f6", "f3g1"] {
+            keys.push(b.hash);
+            b = b.make_move(b.parse_uci_move(mv).unwrap());
+        }
+        s.keys = keys;
+        assert!(s.upcoming_repetition(&b, 1));
+        // A fresh position has nothing to step back into.
+        s.keys = vec![start.hash];
+        let after = start.make_move(start.parse_uci_move("g1f3").unwrap());
+        assert!(!s.upcoming_repetition(&after, 1));
     }
 
     #[test]
