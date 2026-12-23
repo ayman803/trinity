@@ -208,6 +208,29 @@ merges, releases and contact with CCRL (rule 6).
    November: tm-floor2 needs its 40/10 test). A network that passes is never
    merged by the routine: its calibration, v2 check and SPSA re-tune come
    first, and the merge waits for Ayman's OK.
+   HOURLY (Ayman, 23 December 2026, 1:56 pm: "i dont want 3 hours to
+   pass without action"; "loop me in for 1 minute per day .. i use the
+   pc 7am every morning ... and use it again around 4pm"): the pace
+   routine now runs every hour at :11, from 7:11 am to 10:11 pm Pacific.
+   This text wins over the routine's stored instructions where they
+   differ. The 7:11 am run is the full daily routine. Every other run
+   starts with a quick check: has anything changed since the routine's
+   previous run (new commits on trinity main or trinity-results, a
+   GitHub test run that finished, a new scout file or "For the Session"
+   item, a new or changed advisor note, a new runner log line)? If
+   nothing has, it replies "Nothing new." and stops: no commits, and no
+   "Search lane status" line (one dated line a day is enough). If
+   something has, it acts on that within these rules (continue or start
+   tests, merge what rule 5 allows, queue PC jobs, act on notes), so no
+   result waits more than an hour. It never starts a second copy of work
+   in progress, and it keeps the next PC job queued before the current
+   one ends, so a lent PC is never idle for want of a job. Ayman is not
+   messaged during the day: every "Decision needed" goes into ESTIMATES.md
+   as a dated line, and any step he must do at the PC is written there
+   as concrete steps; both reach him once a day in the advisor's 3:41 pm
+   update (his one-minute list, read before he is at the PC at about
+   4 pm), besides the 7:43 am phone summary. A week after this change
+   (30 December) the advisor reports how many runs found something.
 6. When Trinity is near top-100 strength, prepare a release for the CCRL
    testers. (Owner, 23 October: 1.0.0 stays with the CCRL tester; newer
    versions are offered only after 1.0.0 is rated and Ayman decides. Do
