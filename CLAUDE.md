@@ -117,6 +117,12 @@ merges, releases and contact with CCRL (rule 6).
    by the same +10 line, its forecast logged before any game. If its
    pairs end after 11 January, the review waits for them as for the
    other parts (no last date; the daily drift check applies).
+   (Owner, 22 December 2026, 5:56 pm: "Jan 11 is an mirage .. it can be
+   changed .. not set in stone".) 11 January is a working target, not a
+   deadline: no test is rushed, shortened or dropped to meet it, and
+   Ayman moves the review to whatever day suits once the round's results
+   are in. The daily drift check stays, so the round does not run on
+   without notice.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it
