@@ -1757,6 +1757,52 @@ network, and the second week merged nothing):
   Back-by verdict: the box has not been seen refusing a job on the
   PC (22 December by day nothing started, but the published log
   cannot say whether the typed time did it).
+  2026-12-23, 7:57 am (pace routine, second part):
+  CONTEMPT'S SANITY MATCH (cloud, 5+0.05, against main; only for
+  faults): 200 games, no crash, no illegal move, no game lost on
+  time, no warning; W 58 / L 56 / D 86, which means nothing at that
+  size. The match program still stops level games as drawn (58 of
+  the 86 draws), as intended with the value 8. Branch contempt
+  (cb4dd54) is pushed. Not queued on the PC yet (advisor's note
+  marked with the reason; Decisions needed, questions 2 and 3).
+  THE SECOND SHELF IS RUNNING ON GITHUB (Changes, row "shelf2"):
+  three small ideas that never had a game test, on the bundle as
+  base: lmr-180 (Scout's reduction setting), tm-ahead (no early stop
+  when a pawn ahead) and upcoming-rep (a repetition seen one move
+  earlier; written today). Each switch checked against its own
+  clean build. The 600-game trial (#206, not counted): 15 of 15
+  machines, W 148 / L 128 / D 324, 0 games lost on time, 0 illegal
+  moves, 0 crashes, the switch numbers named in the file, no warning
+  about the option. MATCH 0 started at 7:57 am as run #207 with the
+  other fifteen queued behind it; all sixteen should be in by about
+  6:40 am tomorrow. For the check-in and the phone summary: each
+  "SPRT shelf2 vs shelf2" result is one match of the sixteen, not a
+  candidate's test; it reads "not decided yet" by itself, is not
+  continued and not judged; nothing is read apart until all sixteen
+  are in (test-results/shelf2-matches.txt).
+  WHY NOT EACH ALONE (the advisor's list asked for upcoming
+  repetition alone): a gain of about +1 fails a test at [0, 5] six
+  times in seven and would then be closed for good; together each
+  is read to about +/- 0.94. What a pick leads to is in the row:
+  the two small ones are kept on the shelf until the kept ideas add
+  up to +4; lmr-180 needs a slow-clock test first, because by
+  Scout's own numbers its gain is gone above half a million nodes a
+  move and her CCRL moves search millions.
+  FROM THE ADVISOR'S LIST AND SCOUT'S PART A, NOT STARTED, each with
+  its reason: A1 (one build with the bundle and the wide network),
+  A5 (the same openings for both runs of a night) and the pool-test
+  wait for Ayman (Decisions needed). A2 (two small layers behind the
+  network): three to five days of code and two training nights; it
+  needs Ayman's word first, as the plan said, and is raised when the
+  four open questions are answered. A3 (her thread search): for the
+  4-core entry only; it needs the test workflow to play on four
+  threads; next after the second shelf. A6 (re-tune): due when the
+  bundle is merged. A8 (speed profile): Scout takes it (said in the
+  advisor's notes). A10, A11, A12: after the above. NETWORK.md's old
+  line (the 2048 network's second test "running") is corrected.
+  No sign of drift in the tests themselves; the drift Scout names
+  (twenty PC nights queued for answers known beforehand) is with
+  Ayman as questions 2 and 3.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2880,6 +2926,13 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 23 December, 7:57 am (pace routine): week of 21 December so
+  far: 7 builds written (shelf; shelf-bundle; contempt; lmr-180,
+  tm-ahead, upcoming-rep and their switch build shelf2); tested to an
+  end: 1 (shelf-bundle: PASSED, +3.18 +/- 2.18, waiting for Ayman's
+  merge yes); merged 0. The first shelf's sixteen matches read (5 of
+  8 picked, 3 closed); the second shelf's sixteen are running. Wide
+  network: 6 pairs of 10 in. 4-core measurement: finished and read.
   Updated 22 December, 7:20 am (pace routine): week of 21 December so
   far: 2 builds written (shelf; shelf-bundle, the one candidate), 0
   tested to an end, 0 merged; the shelf's sixteen matches finished
@@ -3626,6 +3679,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-22 7:20 am PST (pace routine, Session): the log ends at "2026-12-22 06:05 SLEEP (the night's work is done; no queued job fits before 06:55)". Pair 5 of the wide network is in (Changes, net-wide-main). QUEUED pair 6, main first this time: 2026-12-22-01 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256, with the mark "with-next") and 2026-12-22-02 (the same with -Ref net-wide-main). The approved version 72b0a47d6d has every parameter used. Timing: the last three runs of this kind took 261, 278 and 248 minutes, so the runner allows 311 minutes for each; both fit before 6:55 am if the first starts by about 9 pm (9 pm by itself, or sooner after an evening Trinity Away). By day: if Ayman clicks Trinity Away and types a return time, the pair (622 minutes by the runner's estimate) cannot fit before it and must not start; that is the first live check of the Back-by box, read from this log tomorrow. If he leaves the box blank by day, the pair may start by day as before.
 - 2026-12-22 7:56 am PST (Session; Ayman at 7:48 am: "trinity away .. im back on pc at 4pm today"): checked before answering, as the advisor's note of 21 December, 5:15 pm, asks. The log's new line: "2026-12-22 07:55 SLEEP (the night's work is done; no queued job fits before 06:55)". So NOTHING STARTED BY DAY: pair 6 (2026-12-22-01 main, marked "with-next", and -02 wide) was not begun between 7:30 and 7:55 am, and the PC went to sleep after 30 minutes without use (his last key press was therefore at about 7:25 am). That is what the Back-by box should do with "4pm" typed (the pair needs 622 minutes by the runner's estimate, 4 pm was about 8 hours away); it is also what happens if Trinity Away was not clicked at all, and the published log cannot tell the two apart (the runner's waiting notes stay on the PC). To close the live check, Ayman is asked for one screenshot of "Trinity Runner-Status" when he is back. The PC is free for him at 4 pm; pair 6 plays tonight after his evening Trinity Away, or from 9 pm by itself.
 - 2026-12-23 6:21 am PST: read up to "2026-12-23 02:24 SLEEP (the night's work is done; no queued job fits before 06:55)". Wide network pair 6: main (2026-12-22-01) DONE 10:08 pm, about 3556; wide build (2026-12-22-02) DONE 2:24 am, about 3562; pair gap +6; six pairs +29, +15, -8, -6, +16, +6, mean +8.7 (960 games each: wide 55.3%, main 54.2%); 0 games lost on time; the with-next pair ran in full. GitHub, last 24 hours: #202, shelf match 15 (switches 240 and 15, as its table expects): the sixteen matches are complete (read by the Session). shelf-bundle PASSED: #205 at 27,000 games, +3.18 +/- 2.18, LLR 3.97, 0 crashes, 0 illegal moves (#203 and #204 its earlier runs); forecasts right (Session +3.2, Scout +3.5). Its merge and its PC pairs are the Session's. No approval pending (72b0a47d6d). Queue: empty after pair 6; the next pair is the pace routine's. Round status: wide network 6 pairs in; 4-core complete; shelf read, bundle passed on GitHub. No sign of drift.
+- 2026-12-23 7:57 am PST (pace routine, Session): the log ends at "2026-12-23 02:24 SLEEP (the night's work is done; no queued job fits before 06:55)". Pair 6 of the wide network is in (Changes, net-wide-main); its first run, marked "with-next", started at 6:13 pm on 22 December after Ayman's evening Trinity Away and the pair ran in full. QUEUED pair 7, the wide build first: 2026-12-23-01 (scripts/calibrate.ps1 -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256, marked "with-next") and 2026-12-23-02 (the same with -Ref main). The approved version 72b0a47d6d has every parameter used. The last three runs of this kind took 248, 235 and 255 minutes, so the runner allows 286 minutes for each; both fit before 6:55 am if the first starts by about 9:20 pm. Nothing else is queued on the PC: contempt's pairs and the bundle's wait for Ayman's answers (Decisions needed, 23 December). Still not seen on the PC: a typed Back-by time holding a job back (no Runner-Status screenshot came on 22 December).
 
 ## Lessons so far
 
