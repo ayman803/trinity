@@ -59,7 +59,10 @@ def faults(folder):
              ("crash or stall", r"(White|Black)(?: disconnects|'s connection stalls)"))
     count, games = {}, 0
     for log in glob.glob(os.path.join(folder, "*", "logs-*", "*.log")):
-        for line in open(log, encoding="utf-8", errors="replace"):
+        raw = open(log, "rb").read()
+        # Windows PowerShell writes these logs as UTF-16.
+        text = raw.decode("utf-16", errors="replace") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8", errors="replace")
+        for line in text.splitlines():
             m = re.match(r"Finished game \d+ \((.+?) vs (.+?)\): \S+ \{(.*)\}", line)
             if not m:
                 continue
