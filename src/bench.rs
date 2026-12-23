@@ -58,10 +58,16 @@ const POSITIONS: &[&str] = &[
 ];
 
 pub fn run(depth: i32) {
+    run_with(depth, crate::search::CONTEMPT_DEFAULT);
+}
+
+/// The bench with a given Contempt (the UCI `bench` command passes the
+/// option's value; 0 gives the number of a build without contempt).
+pub fn run_with(depth: i32, contempt: i32) {
     let shared = Shared::new(16);
     let mut searcher = Searcher::new(shared.clone(), 0);
     searcher.silent = true;
-    let limits = Limits { depth: Some(depth), ..Limits::default() };
+    let limits = Limits { depth: Some(depth), contempt, ..Limits::default() };
     let mut total_nodes = 0u64;
     let start = Instant::now();
     for fen in POSITIONS {

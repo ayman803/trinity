@@ -51,6 +51,35 @@ pub struct Limits {
     /// Print the score the search plays by, not the ending-corrected one
     /// (UCI option RawScore).
     pub raw_score: bool,
+    /// Contempt (UCI option Contempt): how bad a draw seen in the search
+    /// counts for the side to move at the root, in her own centipawns.
+    /// 0, the default of this struct, is off (bench depth runs through the
+    /// UCI default instead; data generation keeps 0).
+    pub contempt: i32,
+}
+
+/// The UCI default of the option Contempt. A draw she can see inside her
+/// search (a repetition, the fifty-move rule, bare material, stalemate)
+/// counts as slightly bad for her and slightly good for her opponent, so
+/// that with the game level she plays on instead of taking the draw. The
+/// published idea: Chess Programming Wiki, Contempt Factor
+/// (https://www.chessprogramming.org/Contempt_Factor): "assigned as draw
+/// score to avoid (early) draws". Written from that description.
+/// Why 8: her last printed score was within 0.10 in every game she drew by
+/// repetition (Scout's count of 826 games, 23 December 2026), so a small
+/// value already decides those choices; and with the +/- 1 the draw score
+/// carries it stays inside the 0.10 at which the match programs stop a
+/// level game as drawn, so games get no longer for it.
+pub const CONTEMPT_DEFAULT: i32 = 8;
+
+/// Contempt by the number of pieces left: full with 14 or more, fading to
+/// nothing at 6. The page's one warning from practice is that avoiding a
+/// draw late (by the fifty-move rule) can be dangerous for the stronger
+/// program, and with a handful of pieces a draw is the position's nature,
+/// not a choice (the tablebases answer from 5 down).
+#[inline(always)]
+fn contempt_at(value: i32, pieces: u32) -> i32 {
+    value * (pieces.clamp(6, 14) as i32 - 6) / 8
 }
 
 /// State shared by all search threads.
@@ -283,6 +312,8 @@ pub struct Searcher {
     /// Sudden death with the clock under 10 increments: keep a reserve.
     low_clock: bool,
     root_depth: i32,
+    /// The side to move at the root: the side contempt is held for.
+    us: usize,
 
     history: Box<History>,
     cont_hist: Box<ContHistory>,
@@ -326,6 +357,7 @@ impl Searcher {
             low_clock: false,
             hard_ms: u64::MAX,
             root_depth: 0,
+            us: WHITE,
             history: zeroed_box(),
             cont_hist: zeroed_box(),
             capt_hist: zeroed_box(),
@@ -482,6 +514,15 @@ impl Searcher {
             i += 2;
         }
         false
+    }
+
+    /// What a draw is worth to the side to move in `b`: minus the contempt
+    /// if that is the root's side, plus it for her opponent (0 when the
+    /// option is 0 or few pieces are left).
+    #[inline(always)]
+    fn contempt_for(&self, b: &Board) -> i32 {
+        let c = contempt_at(self.limits.contempt, b.occupied().count_ones());
+        if b.stm == self.us { -c } else { c }
     }
 
     #[inline(always)]
@@ -669,7 +710,7 @@ impl Searcher {
         if !root {
             if b.halfmove >= 100 || b.insufficient_material() || self.is_repetition(b, ply) {
                 // Tiny randomisation helps avoid repetition blindness.
-                return 1 - (self.nodes & 2) as i32;
+                return self.contempt_for(b) + 1 - (self.nodes & 2) as i32;
             }
             if ply >= MAX_PLY - 1 {
                 return if in_check { 0 } else { self.evaluate(b, ply) };
@@ -793,7 +834,7 @@ impl Searcher {
         let mut moves = ScoredMoves::new(MoveList::new());
         movegen::generate(b, &mut moves.list, false);
         if moves.list.is_empty() {
-            return if in_check { -MATE + ply as i32 } else { 0 };
+            return if in_check { -MATE + ply as i32 } else { self.contempt_for(b) };
         }
         self.score_moves(b, &mut moves, tt_move, ply, true);
 
@@ -1100,6 +1141,7 @@ impl Searcher {
         self.setup_time(stm_time);
         self.nodes = 0;
         self.unflushed = 0;
+        self.us = root.stm;
         self.keys.clear();
         self.keys.extend_from_slice(history);
         self.frames = [Frame::default(); MAX_PLY + 2];
@@ -1395,6 +1437,27 @@ mod tests {
                 last = s;
             }
         }
+    }
+
+    #[test]
+    fn contempt_is_bad_for_the_root_side_and_fades_late() {
+        // Full with 14 pieces or more, nothing at 6 or fewer, in between.
+        assert_eq!(contempt_at(8, 32), 8);
+        assert_eq!(contempt_at(8, 14), 8);
+        assert_eq!(contempt_at(8, 10), 4);
+        assert_eq!(contempt_at(8, 6), 0);
+        assert_eq!(contempt_at(8, 3), 0);
+        assert_eq!(contempt_at(0, 32), 0);
+        let mut s = Searcher::new(Shared::new(1), 0);
+        let start = Board::startpos();
+        // Off: a draw is level for both sides.
+        s.us = WHITE;
+        assert_eq!(s.contempt_for(&start), 0);
+        // On: bad for the side that moves at the root, good for the other.
+        s.limits.contempt = 8;
+        assert_eq!(s.contempt_for(&start), -8);
+        s.us = BLACK;
+        assert_eq!(s.contempt_for(&start), 8);
     }
 
     #[test]
