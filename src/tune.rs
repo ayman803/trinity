@@ -72,7 +72,7 @@ tunables! {
     LMR_NOISY_BASE = 19, 0, 80, 5;
     LMR_NOISY_DIV = 340, 200, 500, 15;
     LMR_QUIET_BASE = 80, 30, 150, 6;
-    LMR_QUIET_DIV = 225, 150, 350, 10;
+    LMR_QUIET_DIV = 180, 150, 350, 10;
     LMR_HIST_DIV = 7860, 4000, 16000, 600;
     // Quiescence search futility margin.
     QS_FUTILITY = 171, 50, 300, 12;
