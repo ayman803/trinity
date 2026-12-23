@@ -58,11 +58,22 @@ pub struct Accumulator {
     pub vals: [i16; HIDDEN],
 }
 
+/// EXPERIMENT ONLY (x-wide-i8, 23 December 2026): one column of first-layer
+/// weights cut to one byte a number, to measure how much of the wide
+/// network's cost is the memory its columns take. The evaluation is NOT
+/// the network's own (2.1% of its weights do not fit): never a candidate.
+#[derive(Clone, Copy)]
+#[repr(C, align(64))]
+pub struct Column8 {
+    pub vals: [i8; HIDDEN],
+}
+
 #[repr(C)]
 pub struct Network {
     /// One column of `HIDDEN` weights per input feature and king bucket
     /// (quantised by QA).
     feature_weights: [Accumulator; INPUTS * KING_BUCKETS],
+    feature_weights8: [Column8; INPUTS * KING_BUCKETS],
     feature_bias: Accumulator,
     /// Per bucket: the first `HIDDEN` weights apply to the side to move,
     /// the rest to the other side (quantised by QB).
@@ -125,6 +136,11 @@ impl Network {
         for col in net.feature_weights[..king_buckets * INPUTS].iter_mut() {
             for v in col.vals[..hidden].iter_mut() {
                 *v = vals.next().unwrap();
+            }
+        }
+        for c in 0..king_buckets * INPUTS {
+            for i in 0..hidden {
+                net.feature_weights8[c].vals[i] = net.feature_weights[c].vals[i].clamp(-127, 127) as i8;
             }
         }
         for v in net.feature_bias.vals[..hidden].iter_mut() {
@@ -266,25 +282,25 @@ impl AccPair {
             }
             let src = &self.acc[persp].vals;
             let dst = &mut out.acc[persp].vals;
-            let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
+            let col = |(p, sq): (Piece, Square)| &net.feature_weights8[feature(persp, v, p, sq)].vals;
             // One fused pass per case: dst = src + adds - subs.
             match (na, ns) {
                 (1, 1) => {
                     let (a0, s0) = (col(adds[0]), col(subs[0]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i];
+                        dst[i] = src[i] + i16::from(a0[i]) - i16::from(s0[i]);
                     }
                 }
                 (1, 2) => {
                     let (a0, s0, s1) = (col(adds[0]), col(subs[0]), col(subs[1]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] - s0[i] - s1[i];
+                        dst[i] = src[i] + i16::from(a0[i]) - i16::from(s0[i]) - i16::from(s1[i]);
                     }
                 }
                 _ => {
                     let (a0, a1, s0, s1) = (col(adds[0]), col(adds[1]), col(subs[0]), col(subs[1]));
                     for i in 0..HIDDEN {
-                        dst[i] = src[i] + a0[i] + a1[i] - s0[i] - s1[i];
+                        dst[i] = src[i] + i16::from(a0[i]) + i16::from(a1[i]) - i16::from(s0[i]) - i16::from(s1[i]);
                     }
                 }
             }
@@ -297,9 +313,9 @@ fn refresh(net: &Network, b: &Board, perspective: usize) -> Accumulator {
     let v = view(net, b, perspective);
     let mut acc = net.feature_bias;
     for sq in Bits(b.occupied()) {
-        let col = &net.feature_weights[feature(perspective, v, b.piece_at(sq), sq)].vals;
+        let col = &net.feature_weights8[feature(perspective, v, b.piece_at(sq), sq)].vals;
         for (a, w) in acc.vals.iter_mut().zip(col) {
-            *a += *w;
+            *a += i16::from(*w);
         }
     }
     acc
@@ -337,15 +353,15 @@ impl RefreshCache {
                 let then = e.colors[color] & e.pieces[pt];
                 let piece = make_piece(color, pt);
                 for sq in Bits(now & !then) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
+                    let col = &net.feature_weights8[feature(perspective, v, piece, sq)].vals;
                     for (a, w) in e.acc.vals.iter_mut().zip(col) {
-                        *a += *w;
+                        *a += i16::from(*w);
                     }
                 }
                 for sq in Bits(then & !now) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
+                    let col = &net.feature_weights8[feature(perspective, v, piece, sq)].vals;
                     for (a, w) in e.acc.vals.iter_mut().zip(col) {
-                        *a -= *w;
+                        *a -= i16::from(*w);
                     }
                 }
             }
