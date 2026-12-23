@@ -222,6 +222,30 @@ function Get-ThinkingSeconds([string]$PgnPath) {
     return $total
 }
 
+# Trinity's result in every game of a match, by round: for each round two
+# letters, her game as White and then her game as Black (W win, D draw,
+# L loss, - not played). Printed only for runs on fixed openings, so that
+# two runs on the same openings can be compared game by game.
+function Get-RoundResults([string]$PgnPath) {
+    $byRound = @{}
+    $text = Get-Content -LiteralPath $PgnPath -Raw
+    foreach ($game in ("$text" -split '(?m)^(?=\[Event )')) {
+        if ($game -notmatch '\[Result "([^"]+)"\]') { continue }
+        $result = $Matches[1]
+        if ($game -notmatch '\[Round "(\d+)') { continue }
+        $round = [int]$Matches[1]
+        $white = $game -match '\[White "Trinity"\]'
+        $letter = "-"
+        if ($result -eq "1/2-1/2") { $letter = "D" }
+        elseif ($result -eq "1-0") { $letter = if ($white) { "W" } else { "L" } }
+        elseif ($result -eq "0-1") { $letter = if ($white) { "L" } else { "W" } }
+        if (-not $byRound.ContainsKey($round)) { $byRound[$round] = @("-", "-") }
+        $slot = if ($white) { 0 } else { 1 }
+        $byRound[$round][$slot] = $letter
+    }
+    return (@($byRound.Keys | Sort-Object | ForEach-Object { "$($byRound[$_][0])$($byRound[$_][1])" }) -join " ")
+}
+
 function Build-Opponent($Opp) {
     $dir = Join-Path $script:Work "opponents"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -543,6 +567,9 @@ try {
                 $lines += ("vs {0}: Elo difference {1:+0;-0;0} +/- {2:0} (Trinity's point of view)" -f
                     $o.Name, [Math]::Round($diff), $margin)
                 if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
+                if ($openingSeed -gt 0 -and (Test-Path $pgn)) {
+                    try { $lines += "   By round (Trinity as White, then as Black; W win, D draw, L loss): $(Get-RoundResults $pgn)" } catch { }
+                }
                 if ($oppNote) { $lines += "   NOTE: $oppNote" }
                 if ($matchNote) { $lines += "   $matchNote" }
                 if ($coresNote) { $lines += "   $coresNote" }
@@ -561,6 +588,9 @@ try {
             $lines += "vs ${label}: no usable result (too few games, or one side won everything)"
         }
         if ($gamesLine) { $lines += "   $("$gamesLine".Trim())" }
+        if ($openingSeed -gt 0 -and (Test-Path $pgn)) {
+            try { $lines += "   By round (Trinity as White, then as Black; W win, D draw, L loss): $(Get-RoundResults $pgn)" } catch { }
+        }
         if ($timeLosses -gt 0) { $lines += "   Games lost on time (either side): $timeLosses" }
         if ($threaded -and (Test-Path $pgn)) {
             $illegal = @(Select-String -Path $pgn -Pattern "illegal move" -SimpleMatch).Count
