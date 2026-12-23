@@ -168,6 +168,16 @@ impl Network {
                 *v = vals.next().unwrap();
             }
         }
+        // EXPERIMENT ONLY (x-wide-onebyte, 23 December 2026), never a
+        // candidate: the larger first-layer weights are cut so that this
+        // build reads one-byte columns, to time that path on GitHub's
+        // machines before a network that fits exists. Not the network's
+        // own evaluation; no game is played with this build.
+        for col in net.feature_weights.iter_mut() {
+            for w in col.vals.iter_mut() {
+                *w = (*w).clamp(-127, 127);
+            }
+        }
         net.one_byte = net.feature_weights.iter().all(|col| col.vals.iter().all(|w| (-127..=127).contains(w)));
         if net.one_byte {
             for f in 0..INPUTS * KING_BUCKETS {
