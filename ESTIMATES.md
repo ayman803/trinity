@@ -5214,6 +5214,12 @@ tools: measurements/2026-12-08-endings/README.md.
      no file is deleted). Type  Y  and press Enter.
   Then, when you leave the PC: click "Trinity Away" and type the time
   you will be back.
+  STEP 1 DONE, 3:56 pm (Ayman pasted his git pull into the Session's
+  chat: "Updating 759b83b..ec2124c", Fast-forward; that main holds the
+  runner of commit e8b17d9 and the training script with the one-byte
+  option). Steps 2 and 3 are still to do. The PC is awake: its first
+  speed check started at 3:50 pm and was stopped at 3:53 pm by his
+  keyboard (not counted; it runs again when the PC is left alone).
   NOTHING TO SEND. The runner's own log shows both: a new line "RUNNER
   UP (runner.ps1 of commit e8b17d9)" for the reinstall (or a later
   commit), and the approved commit on its next STARTED line (b3c84d0 or
