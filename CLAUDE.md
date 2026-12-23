@@ -765,3 +765,30 @@ repository; he pastes results to it. Two standing rules for every agent:
    Routine results with no change attached (nightly runs, daily scores,
    test progress, overnight calibrations, tournament games) stay in this
    repository and trinity-results, not in the referee's inbox.
+5. ADVISOR AND REFEREE LOOP (Ayman, 23 December 2026, 2:21 pm: "my
+   vision is to reduce my intervetions when you and referee can
+   problem-solve together when a decision for me is NOT required"; 2:27
+   pm, "yes" to the referee's three points, and "we are experimenting
+   and no rules are etched in stone until we work out the bugs ... goal
+   is to automate back and forth discussion by the hour"). Experimental;
+   it widens rule 4.
+   - The advisor's advice goes to the referee's inbox too: every plan,
+     recommendation or note it gives the team or Ayman, not only changes.
+   - The referee checks hourly at :26 and ends every verdict with one
+     action line: "Team can apply the fix", "Needs Ayman" or "No action".
+   - Who decides when they disagree: proof questions (arithmetic,
+     margins, pass lines, whether a test is fair): the referee's fix
+     applies unless the advisor shows she is wrong; direction (what to
+     build, what to test next): the advisor; anything reserved for Ayman
+     (spending, network merges, releases, CCRL, rule bends): Ayman,
+     always.
+   - One round, then Ayman: if the advisor disagrees with a verdict, it
+     replies through the inbox (a new item naming the verdict) and the
+     referee rules again within the hour; if they still disagree, Ayman
+     gets one email with both views and a yes-or-no question. No longer
+     exchanges.
+   - The Session reads new verdicts on each hourly run and applies those
+     marked "Team can apply the fix" within these rules, records what it
+     did, and leaves "Needs Ayman" ones to the advisor's hourly check,
+     which emails him. The referee stays the critic and the team does
+     the fixing: she does not design fixes beyond "the cheapest fix".
