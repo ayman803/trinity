@@ -35,7 +35,24 @@ param(
     # files are named "<ref>-t<N>v<M>", so they are never taken for a
     # normal calibration. With both at 1 nothing changes.
     [ValidateRange(1, 16)][int]$Threads = 1,
-    [ValidateRange(1, 16)][int]$OppThreads = 1
+    [ValidateRange(1, 16)][int]$OppThreads = 1,
+    # The same openings for two runs (Ayman, 23 December 2026, "Yes to all
+    # four"; Scout's idea of 18 October). Without either option the openings
+    # are drawn by chance for every run, as before. Two runs that play the
+    # same openings in the same order against each opponent share that part
+    # of the luck, so the difference between two builds is read more
+    # narrowly.
+    # -SameOpenings: the openings follow from the date of the sitting. The
+    #   "day" changes at 7:15 am, when no job runs, so the two runs of a
+    #   pair, by night or by day, get the same openings, and every sitting
+    #   gets other ones.
+    # -Seed N: the openings follow from the number N (GitHub's machines:
+    #   each machine its own number, the same for both builds).
+    [switch]$SameOpenings,
+    [ValidateRange(0, 999999999)][long]$Seed = 0,
+    # Leave the summary and the games in sprt\results and publish nothing
+    # (GitHub's own machines collect them there).
+    [switch]$NoPublish
 )
 
 . (Join-Path $PSScriptRoot "common.ps1")
@@ -363,6 +380,11 @@ try {
     $results = Join-Path $script:Work "results"
     New-Item -ItemType Directory -Force -Path $results | Out-Null
     $stamp = Get-Date -Format "yyyy-MM-dd_HH-mm"
+    # The number the openings follow from (0 = drawn by chance).
+    $openingSeed = $Seed
+    if ($openingSeed -le 0 -and $SameOpenings) {
+        $openingSeed = [long](Get-Date).AddMinutes(-435).ToString("yyyyMMdd")
+    }
 
     Write-Step "Calibration of '$Ref' ($($built.Count) opponents x $(2 * $Rounds) games, $TC, $Concurrency games at a time)"
     Write-Host "This takes about 30 minutes per opponent. To stop early, press Ctrl+C."
@@ -376,10 +398,15 @@ try {
             "Processor use: Trinity kept $($busy.ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)) cores busy when started alone with Threads=$Threads"
         }
     }
+    if ($openingSeed -gt 0) {
+        $lines += "Openings: number $openingSeed (every run with this number plays the same openings in the same order against each opponent)"
+    }
     $pgnFiles = @()
     $sumW = 0.0; $sumWR = 0.0
+    $oppIndex = 0
     foreach ($pair in $built) {
         $o = $pair[0]; $oppExe = $pair[1]
+        $oppIndex++
         $name = "${stamp}_calibration_$($runLabel -replace '[^A-Za-z0-9._-]', '_')_vs_$($o.Name)"
         $log = Join-Path $results "$name.log"
         $pgn = Join-Path $results "$name.pgn"
@@ -430,6 +457,9 @@ try {
             "-ratinginterval", "50",
             "-pgnout", "file=$pgn"
         )
+        # Each opponent its own number, so that the opponents do not all
+        # get the same openings.
+        if ($openingSeed -gt 0) { $fcArgs += @("-srand", "$($openingSeed * 100 + $oppIndex)") }
         Write-Step "Trinity vs $($o.Name) $($o.Version) (CCRL $($o.Rating))"
         # Threaded runs: while the match plays, a helper notes every 10
         # seconds how much processor time each engine's programs have used
@@ -570,10 +600,14 @@ try {
 
     # Publish the summary and Trinity's lost games in the repository
     # (test-results/ and games/), so the advisor and Scout can study them.
-    try {
-        Publish-CalibrationRecord $stamp $runLabel $summaryText $pgnFiles
-    } catch {
-        Write-Warn "Could not save the games and summary on GitHub: $($_.Exception.Message)"
+    if ($NoPublish) {
+        Write-Host "Not published (-NoPublish): the summary and the games stay in sprt\results."
+    } else {
+        try {
+            Publish-CalibrationRecord $stamp $runLabel $summaryText $pgnFiles
+        } catch {
+            Write-Warn "Could not save the games and summary on GitHub: $($_.Exception.Message)"
+        }
     }
 
     Write-Host ""

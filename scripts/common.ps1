@@ -428,9 +428,34 @@ function Invoke-Housekeeping([switch]$Training) {
 # separate repository trinity-results instead: $env:TRINITY_RESULTS_DIR is
 # a clone of it kept by the runner, whose key cannot write to trinity.
 # $Files maps paths to text, $Copies maps paths to files to copy.
+# A git command that talks to GitHub, tried up to four times with a pause
+# between. Two results were played and then not saved in December 2026
+# because one such command met "Connection was reset".
+function Invoke-GitOnline([string[]]$GitArgs, [string[]]$BeforeRetry = @()) {
+    for ($try = 1; ; $try++) {
+        $old = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+            & git @GitArgs | Out-Host
+            $code = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $old
+        }
+        if ($code -eq 0) { return }
+        if ($try -ge 4) { Stop-WithMessage "'git $($GitArgs -join ' ')' failed four times (exit code $code)." }
+        Write-Warn "GitHub did not take 'git $($GitArgs[2..($GitArgs.Count - 1)] -join ' ')' (try $try of 4). Trying again in $(20 * $try) seconds."
+        Start-Sleep -Seconds (20 * $try)
+        if ($BeforeRetry.Count -gt 0) {
+            # For a push: someone else may have saved in between.
+            $ErrorActionPreference = "Continue"
+            try { & git @BeforeRetry | Out-Host } finally { $ErrorActionPreference = $old }
+        }
+    }
+}
+
 function Publish-ToResultsRepo([string]$Message, [hashtable]$Files, [hashtable]$Copies = @{}) {
     $dir = $env:TRINITY_RESULTS_DIR
-    Invoke-Native git @("-C", $dir, "pull", "-q", "--rebase", "origin", "main")
+    Invoke-GitOnline @("-C", $dir, "pull", "-q", "--rebase", "origin", "main")
     foreach ($path in $Files.Keys) {
         $full = Join-Path $dir $path
         New-Item -ItemType Directory -Force -Path (Split-Path $full) | Out-Null
@@ -444,7 +469,7 @@ function Publish-ToResultsRepo([string]$Message, [hashtable]$Files, [hashtable]$
         Invoke-Native git @("-C", $dir, "add", $path)
     }
     Invoke-Native git ($script:CommitIdentity + @("-C", $dir, "commit", "-q", "-m", $Message))
-    Invoke-Native git @("-C", $dir, "push", "-q", "origin", "HEAD:main")
+    Invoke-GitOnline @("-C", $dir, "push", "-q", "origin", "HEAD:main") @("-C", $dir, "pull", "-q", "--rebase", "origin", "main")
     Write-Good "Saved in trinity-results: $(@($Files.Keys) + @($Copies.Keys) -join ', ')"
 }
 
