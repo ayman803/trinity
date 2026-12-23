@@ -15,3 +15,7 @@
 # added here only when that line agrees with the table above.
 # The 600-game trial of match 0 is NOT counted. Nothing is read apart until
 # all sixteen are in.
+0 test-results/sprt-207.txt
+1 test-results/sprt-208.txt
+2 test-results/sprt-209.txt
+3 test-results/sprt-210.txt

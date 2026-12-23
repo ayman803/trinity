@@ -902,6 +902,21 @@ foreach ($id in @($status.Keys)) {
         Publish-Log "INTERRUPTED $id (the runner stopped while it ran)"
     }
 }
+# One published line whenever the runner starts (Session, 23 December 2026):
+# which runner.ps1 is installed, taken from the installer's version.txt
+# (the commit only). A reinstall then shows in trinity-results by itself,
+# and nobody has to send a screenshot of it (CLAUDE.md, No relay).
+try {
+    $installed = ""
+    $versionFile = Join-Path $RunnerDir "version.txt"
+    if (Test-Path -LiteralPath $versionFile) {
+        $found = [regex]::Match((Get-Content -LiteralPath $versionFile -Raw), 'runner\.ps1 last changed in ([0-9a-f]{7,40})')
+        if ($found.Success) { $installed = $found.Groups[1].Value }
+    }
+    $what = if ($installed) { "runner.ps1 of commit $installed" } else { "installed version not known" }
+    Write-Log "RUNNER UP ($what)"
+    Publish-Log "RUNNER UP ($what)"
+} catch { Write-Log "Could not publish the start line: $($_.Exception.Message)" }
 while ($true) {
     $ran = $false
     try { $ran = Invoke-Cycle } catch { Write-Log "Cycle error: $($_.Exception.Message)" }
