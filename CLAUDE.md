@@ -231,6 +231,30 @@ merges, releases and contact with CCRL (rule 6).
    update (his one-minute list, read before he is at the PC at about
    4 pm), besides the 7:43 am phone summary. A week after this change
    (30 December) the advisor reports how many runs found something.
+   NEEDS AYMAN (Ayman, 23 December 2026, 2:13 pm: "sometimes i open
+   session's chat and he is waiting for me to approve something - he
+   should send me an email immediately, and then you and referee review
+   whats going on and come up with ways of implementing what needs to be
+   done in the moment .. disregard usage right now since i will check
+   twice a day and put an end to the idea if costly"). This replaces "Ayman
+   is not messaged during the day" above. The Session never waits
+   silently. The moment it needs Ayman (a decision, an approval, a step
+   at the PC), it (1) writes the dated "Decision needed" line in
+   ESTIMATES.md, any PC step as concrete steps; (2) opens a GitHub issue
+   on ayman803/trinity labelled "needs-ayman", titled "Needs Ayman:
+   <short question>", with the same text (GitHub emails Ayman about a new
+   issue at once); (3) drops an item in the referee's inbox when the
+   decision is a change (Visiting Referee rule 4: a decision Ayman is
+   asked counts); (4) carries on with any work that does not depend on
+   the answer. When he answers (in its chat, in the issue, or through
+   another agent), it records the answer and closes the issue. The
+   referee looks at her inbox every hour at :26 (8:26 am to 10:26 pm),
+   and the advisor's hourly check at :41 (7:41 am to 10:41 pm) emails
+   Ayman "Trinity: needs you" with the question, the advisor's
+   recommendation and the referee's verdict, and flags a Session that
+   seems stuck in its own chat (no commit for 2 hours while new work
+   waits for it). The 3:41 pm one-minute list and the 7:43 am summary
+   stay.
 6. When Trinity is near top-100 strength, prepare a release for the CCRL
    testers. (Owner, 23 October: 1.0.0 stays with the CCRL tester; newer
    versions are offered only after 1.0.0 is rated and Ayman decides. Do
