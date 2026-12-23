@@ -1911,6 +1911,26 @@ network, and the second week merged nothing):
    with its forecast of +0.7. A first try by wall clock and node
    counts could not show it: this chat's machine is too uneven (the
    level control position differed in 7 of 17 runs).
+   2026-12-23, 2:14 pm (hourly routine, its first run under Ayman's
+   rule of 1:56 pm; what changed since 11:54 am: four matches of the
+   second shelf finished, Scout added a measurement, the rule itself).
+   SECOND SHELF: matches 0 to 3 are in (runs #207 to #210, 9,000 games
+   each, 0 crashes, 0 illegal moves, 0 games lost on time; their
+   switch lines agree with the table) and listed in
+   test-results/shelf2-matches.txt; match 4 (#211) is running; nothing
+   is read apart before all sixteen, expected about 1 pm on 24
+   December at an hour and a half a match. SCOUT (scout/2026-12-23-2.md,
+   section 8, "who gets the first edge"): a measurement, nothing for
+   the Session in it. PC: no new log line since "08:21 SLEEP"; it
+   sleeps until Ayman wakes it or 9 pm, with the three speed checks
+   and tonight's pair queued. FOR NO RELAY: Ayman's steps at the PC
+   are now written out in Decisions needed (2:14 pm), and the runner
+   will publish a line "RUNNER UP (runner.ps1 of commit ...)" at every
+   start, so the reinstall shows in its log without a screenshot;
+   the hourly run that sees that line with commit e8b17d9 or later,
+   and the approved commit b3c84d0 or later on a STARTED line, queues
+   wide-clip's dry run and training. Not started: speed-steps' test
+   (the second shelf has the machines until tomorrow).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5148,6 +5168,59 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-23, 2:14 pm (Session, the 2:11 pm run of the hourly routine;
+  for the advisor's 3:41 pm list). STEPS FOR AYMAN AT THE PC, no
+  question in them. PART 1 is what the new training waits for (about 10
+  minutes); PART 2 is for the pool test and can be done any day.
+  PART 1, three steps, in this order:
+  1. Click the Start button, type cmd, press Enter. In the black
+     window type  cd C:\Trinity  and press Enter, then type  git pull
+     and press Enter. You will see the word "Fast-forward" and a list
+     of files.
+  2. In File Explorer open the folder C:\Trinity\runner and
+     double-click Install-Runner.bat. When Windows asks "Do you want to
+     allow this app to make changes?", click Yes. When the window asks
+     for the machine, type  pc  and press Enter. It ends with a green
+     line: INSTALLED on 'pc'.
+  3. On the desktop double-click "Trinity Approve-Scripts". The window
+     lists 3 changed files and two yellow lines, both expected:
+     [GIT PUSH] scripts/common.ps1 (the upload of results, now with
+     retries) and [DELETE] tools/net/kb16.ps1: Remove-Item
+     Env:TRINITY_L0_CLIP (it clears a setting the script itself made;
+     no file is deleted). Type  Y  and press Enter.
+  Then, when you leave the PC: click "Trinity Away" and type the time
+  you will be back.
+  NOTHING TO SEND. The runner's own log shows both: a new line "RUNNER
+  UP (runner.ps1 of commit e8b17d9)" for the reinstall (or a later
+  commit), and the approved commit on its next STARTED line (b3c84d0 or
+  later). The hourly routine reads the log and then queues the
+  10-minute dry run and the training of wide-clip by itself. If a
+  window shows something else than described, a screenshot to any
+  agent.
+  PART 2, the pool test (unchanged since this morning):
+  4. In the browser open github.com/new. Repository name:
+     trinity-opponents. Choose "Private". Click "Create repository".
+  5. In File Explorer open C:\Trinity and double-click
+     21-Upload-Opponents.bat. It lists the five programs and ends with a
+     green line: DONE. (It refuses if the repository can be read
+     without signing in.)
+  6. The key. In the browser: your picture at the top right, Settings,
+     then at the bottom of the left list "Developer settings", then
+     "Personal access tokens", "Fine-grained tokens", "Generate new
+     token". Token name: trinity-opponents-read. Repository access:
+     "Only select repositories", and pick trinity-opponents.
+     Permissions, "Repository permissions", the line "Contents": choose
+     "Read-only". Click "Generate token" and copy the long text it
+     shows (it starts with github_pat_). Do not send that text to
+     anyone, the agents included.
+  7. Open github.com/ayman803/trinity/settings/secrets/actions/new.
+     Name: OPPONENTS_TOKEN. Secret: paste the text. Click "Add secret".
+  NOTHING TO SEND here either. The agents cannot see whether the key
+  is stored (GitHub does not show them that page), so each morning's
+  7:11 am routine starts the first known answer of the pool test once:
+  without the key that run stops in its first minute and nothing is
+  lost; with it the three known answers begin. A word to any agent
+  ("key done") starts it the same hour instead.
 - 2026-12-23, 11:40 am (Session). ONE QUESTION, yes or no, from the
   referee's two verdicts of this morning (verdicts/2026-12-23-trinity-
   bundle-merged-and-four-rule-changes and ...-contempt-built-second-

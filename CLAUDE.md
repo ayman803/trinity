@@ -477,6 +477,13 @@ before any code (with the advisor's and Scout's additions):
    with a stand-in clock: 35 new situations and the 39 of 21 December,
    all as intended; the first day on the PC is the live check, read
    from the runner's log.)
+   (Session, 23 December 2026, 2:14 pm, for "No relay" and the hourly
+   routine: from the same reinstall the runner publishes one line
+   whenever it starts, "RUNNER UP (runner.ps1 of commit <h>)", the
+   commit taken from the installer's version.txt. A reinstall then
+   shows in trinity-results by itself; nobody has to send a screenshot
+   of the installer. A job that needs a new runner rule is queued only
+   after that line shows the commit that holds the rule.)
 The Session adds jobs to `runner/queue.txt`; it never gets a connection
 into the PC.
 
