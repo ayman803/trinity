@@ -253,8 +253,17 @@ merges, releases and contact with CCRL (rule 6).
    Ayman "Trinity: needs you" with the question, the advisor's
    recommendation and the referee's verdict, and flags a Session that
    seems stuck in its own chat (no commit for 2 hours while new work
-   waits for it). The 3:41 pm one-minute list and the 7:43 am summary
-   stay.
+   waits for it). The 7:43 am summary stays.
+   (Ayman, 23 December 2026, 2:29 pm: "turn off overlapping schedules
+   that seem redundant".) Turned off the same day: "Trinity: wake the PC"
+   (8:52 am; the runner's own wake timers and Sleep: Never do its job,
+   and the hourly check flags a stalled PC queue); the 3:41 pm daily
+   one-minute list (decisions now reach Ayman within the hour by the
+   hourly check's email), which became the advisor's weekly update,
+   Sundays at 3:41 pm (rule 7's weekly report and question). Kept: the
+   6:20 am check-in, Scout at 6:44 am, the hourly pace routine, the
+   7:43 am phone summary, the hourly referee and advisor checks, and the
+   two scoreboard refreshes (7:14 and 7:27 am, different data).
 6. When Trinity is near top-100 strength, prepare a release for the CCRL
    testers. (Owner, 23 October: 1.0.0 stays with the CCRL tester; newer
    versions are offered only after 1.0.0 is rated and Ayman decides. Do
