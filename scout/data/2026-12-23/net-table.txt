@@ -1,0 +1,35 @@
+Network follow-up by method A, read on 23 December 2026 with the frozen settings (207.4 own Elo per doubling of nodes).
+
+== scale 2.07 (frozen; the size line is judged on this) ==
+ #  change                full test        speed ratio       own Elo           as full-test Elo   pairs  W / L / D
+31  net-big-20261009-1900  +80.02 +/- 4.27  0.8218 +/- 0.0030   +69.95 +/- 4.01   +33.79 +/- 1.94   10584  9190 / 4985 / 6993
+32  net-kb-20261005-1802  +16.26 +/- 4.38  0.9409 +/- 0.0029    +1.03 +/- 4.06    +0.50 +/- 1.96   10584  7322 / 7259 / 6587
+33  net-wdl25x12-main      +8.91 +/- 3.79  0.9931 +/- 0.0030   +10.93 +/- 3.80    +5.28 +/- 1.84   10584  6618 / 5952 / 8598
+34  net-long900-main       +5.65 +/- 2.73  0.9972 +/- 0.0033    +1.95 +/- 3.74    +0.94 +/- 1.81   10584  6202 / 6083 / 8883
+35  net-wdl25-900s2-main   +7.84 +/- 3.79  0.9995 +/- 0.0030   +12.41 +/- 3.79    +6.00 +/- 1.83   10584  6572 / 5816 / 8780
+36  net-control-20261018-1702   -9.67 +/- 4.92  0.9960 +/- 0.0029    -5.29 +/- 3.84    -2.55 +/- 1.85   10584  6391 / 6713 / 8064
+37  net-long900-main2      +7.03 +/- 3.90  1.0042 +/- 0.0019    +2.76 +/- 3.70    +1.33 +/- 1.79   10584  6299 / 6131 / 8738
+38  net-long900s2-main     +4.81 +/- 2.71  1.0049 +/- 0.0017    +5.76 +/- 3.67    +2.78 +/- 1.77   10584  6352 / 6001 / 8815
+39  net-kb16-20261018-0919   +4.46 +/- 2.87  1.0416 +/- 0.0039   +14.88 +/- 3.91    +7.19 +/- 1.89   10584  6962 / 6056 / 8150
+
+Rule 1, direction: 9 of 9 items with a known direction read with the same sign
+Rule 2, order: 15 of 19 pairs of items in a known order are ordered the same ; wrong: net-kb-20261005-1802 / net-long900-main, net-kb-20261005-1802 / net-long900-main2, net-kb-20261005-1802 / net-long900s2-main, net-kb-20261005-1802 / net-kb16-20261018-0919
+Rank agreement over 9 items (Spearman): +0.33
+Size: 4 of 9 readings within the two margins combined of the full test's result (about 95% expected of a perfect yardstick)
+
+== scale 1.28 (reported as well) ==
+ #  change                full test        speed ratio       own Elo           as full-test Elo   pairs  W / L / D
+31  net-big-20261009-1900  +80.02 +/- 4.27  0.8218 +/- 0.0030   +69.95 +/- 4.01   +54.65 +/- 3.14   10584  9190 / 4985 / 6993
+32  net-kb-20261005-1802  +16.26 +/- 4.38  0.9409 +/- 0.0029    +1.03 +/- 4.06    +0.81 +/- 3.17   10584  7322 / 7259 / 6587
+33  net-wdl25x12-main      +8.91 +/- 3.79  0.9931 +/- 0.0030   +10.93 +/- 3.80    +8.54 +/- 2.97   10584  6618 / 5952 / 8598
+34  net-long900-main       +5.65 +/- 2.73  0.9972 +/- 0.0033    +1.95 +/- 3.74    +1.53 +/- 2.93   10584  6202 / 6083 / 8883
+35  net-wdl25-900s2-main   +7.84 +/- 3.79  0.9995 +/- 0.0030   +12.41 +/- 3.79    +9.70 +/- 2.96   10584  6572 / 5816 / 8780
+36  net-control-20261018-1702   -9.67 +/- 4.92  0.9960 +/- 0.0029    -5.29 +/- 3.84    -4.13 +/- 3.00   10584  6391 / 6713 / 8064
+37  net-long900-main2      +7.03 +/- 3.90  1.0042 +/- 0.0019    +2.76 +/- 3.70    +2.15 +/- 2.89   10584  6299 / 6131 / 8738
+38  net-long900s2-main     +4.81 +/- 2.71  1.0049 +/- 0.0017    +5.76 +/- 3.67    +4.50 +/- 2.87   10584  6352 / 6001 / 8815
+39  net-kb16-20261018-0919   +4.46 +/- 2.87  1.0416 +/- 0.0039   +14.88 +/- 3.91   +11.62 +/- 3.05   10584  6962 / 6056 / 8150
+
+Rule 1, direction: 9 of 9 items with a known direction read with the same sign
+Rule 2, order: 15 of 19 pairs of items in a known order are ordered the same ; wrong: net-kb-20261005-1802 / net-long900-main, net-kb-20261005-1802 / net-long900-main2, net-kb-20261005-1802 / net-long900s2-main, net-kb-20261005-1802 / net-kb16-20261018-0919
+Rank agreement over 9 items (Spearman): +0.33
+Size: 4 of 9 readings within the two margins combined of the full test's result (about 95% expected of a perfect yardstick)

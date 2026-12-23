@@ -1,0 +1,10 @@
+# item | dev ref | base ref | bench dev | bench base   (network follow-up, scout/2026-12-22.md section 6)
+31-net-big|origin/net-big-20261009-1900|origin/net-big-20261009-1900^|626889|637984
+32-net-kb|origin/net-kb-20261005-1802|origin/net-fresh-20261004-1752|550859|735643
+33-net-wdl25x12-c2|origin/net-wdl25x12-main|origin/net-control2-main2|959021|924692
+34-net-long900|origin/net-long900-main|origin/net-control2-main|991226|924692
+35-net-wdl25-900s2|origin/net-wdl25-900s2-main|origin/net-long900s2-main|908037|1073582
+36-net-control|origin/net-control-20261018-1702|b4003df|846777|780879
+37-net-long900-main2|origin/net-long900-main2|origin/base-1104|991226|982007
+38-net-long900s2|origin/net-long900s2-main|origin/net-control-s2-main|1073582|1159767
+39-net-kb16|origin/net-kb16-20261018-0919|origin/net-control-20261018-1702|928782|846777

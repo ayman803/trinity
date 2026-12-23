@@ -1,0 +1,12 @@
+Network follow-up by method A (scout/2026-12-22.md, section 6): one line per item, as printed by
+scout/yardstick_key.py (A = the change, B = its base; own Elo without the speed margin; pairs 0-2 = pairs by
+the change's points).
+31 net-big-20261009-1900: speed 0.8218 ; pairs 10584 (games 21168): A W9190 L4985 D6993 ; 59.93% ; Elo +69.95 +/- 3.91 ; pairs 0-2 [556, 1580, 3472, 3055, 1921] ; draws 33% ; search seconds A 10800 B 10449 (A/B 1.0337) ; plies/game 92
+32 net-kb-20261005-1802: speed 0.9409 ; pairs 10584 (games 21168): A W7322 L7259 D6587 ; 50.15% ; Elo +1.03 +/- 3.97 ; pairs 0-2 [1235, 2166, 3693, 2281, 1209] ; draws 31% ; search seconds A 12544 B 12077 (A/B 1.0386) ; plies/game 91
+33 net-wdl25x12-main: speed 0.9931 ; pairs 10584 (games 21168): A W6618 L5952 D8598 ; 51.57% ; Elo +10.93 +/- 3.69 ; pairs 0-2 [819, 2353, 3740, 2687, 985] ; draws 41% ; search seconds A 12527 B 12609 (A/B 0.9935) ; plies/game 93
+34 net-long900-main: speed 0.9972 ; pairs 10584 (games 21168): A W6202 L6083 D8883 ; 50.28% ; Elo +1.95 +/- 3.61 ; pairs 0-2 [835, 2440, 3907, 2575, 827] ; draws 42% ; search seconds A 13681 B 13706 (A/B 0.9982) ; plies/game 94
+35 net-wdl25-900s2-main: speed 0.9995 ; pairs 10584 (games 21168): A W6572 L5816 D8780 ; 51.79% ; Elo +12.41 +/- 3.68 ; pairs 0-2 [770, 2342, 3829, 2648, 995] ; draws 41% ; search seconds A 14429 B 14429 (A/B 1.0000) ; plies/game 94
+36 net-control-20261018-1702: speed 0.9960 ; pairs 10584 (games 21168): A W6391 L6713 D8064 ; 49.24% ; Elo -5.29 +/- 3.74 ; pairs 0-2 [1025, 2512, 3712, 2430, 905] ; draws 38% ; search seconds A 14116 B 13817 (A/B 1.0216) ; plies/game 95
+37 net-long900-main2: speed 1.0042 ; pairs 10584 (games 21168): A W6299 L6131 D8738 ; 50.40% ; Elo +2.76 +/- 3.66 ; pairs 0-2 [826, 2460, 3884, 2548, 866] ; draws 41% ; search seconds A 12556 B 12527 (A/B 1.0023) ; plies/game 93
+38 net-long900s2-main: speed 1.0049 ; pairs 10584 (games 21168): A W6352 L6001 D8815 ; 50.83% ; Elo +5.76 +/- 3.63 ; pairs 0-2 [799, 2487, 3774, 2612, 912] ; draws 42% ; search seconds A 13356 B 13295 (A/B 1.0045) ; plies/game 93
+39 net-kb16-20261018-0919: speed 1.0416 ; pairs 10584 (games 21168): A W6962 L6056 D8150 ; 52.14% ; Elo +14.88 +/- 3.73 ; pairs 0-2 [816, 2271, 3782, 2621, 1094] ; draws 39% ; search seconds A 16035 B 15280 (A/B 1.0494) ; plies/game 95

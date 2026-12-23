@@ -1,0 +1,11 @@
+Network follow-up by method A: measured speed ratio of each change against its base
+(100 positions, 180,000 nodes, one core, rounds until +/- 0.003 or 60 rounds; 95% margin).
+31 net-big-20261009-1900: speed 0.8218 +/- 0.0030
+32 net-kb-20261005-1802: speed 0.9409 +/- 0.0029
+33 net-wdl25x12-main: speed 0.9931 +/- 0.0030
+34 net-long900-main: speed 0.9972 +/- 0.0033
+35 net-wdl25-900s2-main: speed 0.9995 +/- 0.0030
+36 net-control-20261018-1702: speed 0.9960 +/- 0.0029
+37 net-long900-main2: speed 1.0042 +/- 0.0019
+38 net-long900s2-main: speed 1.0049 +/- 0.0017
+39 net-kb16-20261018-0919: speed 1.0416 +/- 0.0039

@@ -1,0 +1,255 @@
+spin: 4 counting loops for 5000 ms: clock 5.05 s, processor time 19.83 s, busy 3.93 of 4; taken by other tenants meanwhile 0.02 s
+  clock   0.01 s  processor   0.02 s  busy 3.85  depth   6  nodes         730  knps     140  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 3.05  depth   5  nodes         786  knps     240  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.90  depth   5  nodes         671  knps     194  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.00 s  busy 0.00  depth   4  nodes         446  knps     113  others took 0.00 s  new threads 0  each busy 
+  clock   0.01 s  processor   0.02 s  busy 3.69  depth   8  nodes        6710  knps    1238  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.31  depth   6  nodes        5048  knps    1167  others took 0.00 s  new threads 0  each busy 
+  clock   0.01 s  processor   0.01 s  busy 1.93  depth   7  nodes        8370  knps    1614  others took 0.00 s  new threads 0  each busy 
+  clock   0.01 s  processor   0.02 s  busy 3.12  depth   8  nodes       12809  knps    1996  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 5.01  depth   4  nodes         128  knps      64  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.39  depth   7  nodes        4793  knps    1145  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 3.40  depth   5  nodes         742  knps     252  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.02 s  busy 4.13  depth   8  nodes        8766  knps    1812  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 3.25  depth   6  nodes         966  knps     314  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.59  depth   7  nodes        4681  knps    1213  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.00 s  busy 0.00  depth   5  nodes         558  knps     195  others took 0.00 s  new threads 0  each busy 
+  clock   0.01 s  processor   0.01 s  busy 1.80  depth   8  nodes        9246  knps    1665  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.02 s  busy 5.02  depth  10  nodes        4610  knps    1157  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.00 s  busy 0.00  depth   5  nodes         271  knps     116  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 3.97  depth   5  nodes         462  knps     183  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.00 s  busy 0.00  depth   4  nodes         475  knps     182  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.34  depth   7  nodes        4910  knps    1150  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.06  depth   7  nodes        8480  knps    1748  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.00 s  busy 0.00  depth   6  nodes        4148  knps    1299  others took 0.00 s  new threads 0  each busy 
+  clock   0.00 s  processor   0.01 s  busy 2.52  depth   6  nodes        4588  knps    1155  others took 0.00 s  new threads 0  each busy 
+TOTAL threads 4  movetime 20 ms  hash 256  positions 24: clock 0.09 s, processor 0.24 s, busy 2.546 of 4 (63.7%), nodes 93394, knps 991, taken by other tenants 0.00 s (0.0% of 4 processors)
+  clock   0.07 s  processor   0.28 s  busy 3.91  depth  11  nodes      113709  knps    1589  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.95  depth  13  nodes      197949  knps    2796  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.29 s  busy 4.04  depth  11  nodes      217494  knps    3033  others took 0.00 s  new threads 4  each busy 0.94
+  clock   0.07 s  processor   0.28 s  busy 3.93  depth  10  nodes      168182  knps    2358  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.94  depth  11  nodes      179404  knps    2524  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.96  depth  12  nodes      223236  knps    3156  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.92  depth  12  nodes      215582  knps    3015  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.29 s  busy 4.05  depth  16  nodes      182664  knps    2552  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.27 s  busy 3.80  depth  12  nodes      157469  knps    2215  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.29 s  busy 4.08  depth  12  nodes      152941  knps    2153  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.27 s  busy 3.82  depth  14  nodes      215889  knps    3053  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.90  depth  16  nodes      293297  knps    4088  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.92  depth  11  nodes      175854  knps    2464  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.90  depth  11  nodes      137194  knps    1912  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.29 s  busy 4.02  depth  12  nodes      151819  knps    2106  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.92  depth  14  nodes      196979  knps    2758  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.96  depth  21  nodes      203395  knps    2876  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.93  depth  10  nodes      117638  knps    1650  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.92  depth  10  nodes      114676  knps    1604  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.88  depth  11  nodes      153173  knps    2121  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.95  depth  11  nodes      107667  knps    1520  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.93  depth  11  nodes      115476  knps    1620  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.29 s  busy 4.04  depth  12  nodes      233117  knps    3246  others took 0.00 s  new threads 4  each busy 
+  clock   0.07 s  processor   0.28 s  busy 3.93  depth  12  nodes      157645  knps    2211  others took 0.00 s  new threads 4  each busy 
+TOTAL threads 4  movetime 100 ms  hash 256  positions 24: clock 1.71 s, processor 6.75 s, busy 3.942 of 4 (98.5%), nodes 4182449, knps 2442, taken by other tenants 0.00 s (0.0% of 4 processors)
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  19  nodes     2931506  knps    3018  others took 0.01 s  new threads 4  each busy 0.99 0.99 0.99 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  18  nodes     2847159  knps    2930  others took 0.00 s  new threads 4  each busy 0.99 1.00 1.00 1.00
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  16  nodes     1903640  knps    1959  others took 0.01 s  new threads 4  each busy 1.00 0.99 0.99 0.99
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  15  nodes     1826369  knps    1879  others took 0.00 s  new threads 4  each busy 0.99 0.99 1.00 0.99
+  clock   0.97 s  processor   3.66 s  busy 3.77  depth  17  nodes     2654354  knps    2731  others took 0.00 s  new threads 4  each busy 0.97 0.89 0.92 0.94
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  23  nodes     3062724  knps    3152  others took 0.03 s  new threads 4  each busy 1.00 1.00 1.00 0.98
+  clock   0.97 s  processor   3.83 s  busy 3.94  depth  16  nodes     1335972  knps    1376  others took 0.01 s  new threads 4  each busy 0.99 0.98 0.99 1.00
+  clock   0.97 s  processor   3.54 s  busy 3.64  depth  22  nodes     1626641  knps    1673  others took 0.00 s  new threads 4  each busy 0.79 0.96 0.93 0.91
+  clock   0.97 s  processor   3.88 s  busy 3.99  depth  21  nodes     1786424  knps    1837  others took 0.00 s  new threads 4  each busy 1.01 1.00 1.00 1.00
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  15  nodes     1928875  knps    1984  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  21  nodes     1910294  knps    1966  others took 0.01 s  new threads 4  each busy 0.99 0.99 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  27  nodes      747438  knps     769  others took 0.01 s  new threads 4  each busy 1.00 0.99 0.99 0.98
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  16  nodes     1856631  knps    1911  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.99  depth  15  nodes     1621255  knps    1670  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  17  nodes     1420903  knps    1463  others took 0.00 s  new threads 4  each busy 1.01 1.01 1.01 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.99  depth  22  nodes     1717064  knps    1768  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  28  nodes     2117014  knps    2178  others took 0.01 s  new threads 4  each busy 0.99 0.98 0.99 0.99
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  16  nodes     2659805  knps    2739  others took 0.01 s  new threads 4  each busy 0.99 0.99 0.99 0.98
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  14  nodes     2272306  knps    2339  others took 0.01 s  new threads 4  each busy 1.00 1.00 0.99 0.99
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  16  nodes     1540962  knps    1587  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  18  nodes     2251668  knps    2316  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  16  nodes     2354942  knps    2425  others took 0.01 s  new threads 4  each busy 0.99 0.99 0.99 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  15  nodes      671611  knps     691  others took 0.00 s  new threads 4  each busy 0.99 1.00 0.99 0.99
+  clock   0.97 s  processor   3.88 s  busy 4.00  depth  15  nodes     1726141  knps    1778  others took 0.01 s  new threads 4  each busy 1.00 0.99 1.00 0.99
+TOTAL threads 4  movetime 1000 ms  hash 256  positions 24: clock 23.32 s, processor 92.18 s, busy 3.953 of 4 (98.8%), nodes 46771698, knps 2006, taken by other tenants 0.15 s (0.2% of 4 processors)
+  clock   4.97 s  processor  19.82 s  busy 3.99  depth  25  nodes    12699379  knps    2554  others took 0.02 s  new threads 4  each busy 1.00 0.99 1.00 1.00
+  clock   4.97 s  processor  19.80 s  busy 3.98  depth  23  nodes    12094779  knps    2433  others took 0.03 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+  clock   4.97 s  processor  19.77 s  busy 3.98  depth  21  nodes    10558083  knps    2124  others took 0.01 s  new threads 4  each busy 1.00 0.99 0.99 0.99
+  clock   4.97 s  processor  19.63 s  busy 3.95  depth  20  nodes     6463749  knps    1300  others took 0.02 s  new threads 4  each busy 0.98 1.00 1.00 0.98
+  clock   4.97 s  processor  19.78 s  busy 3.98  depth  27  nodes    17371383  knps    3494  others took 0.01 s  new threads 4  each busy 0.99 1.00 0.99 1.00
+  clock   4.97 s  processor  19.77 s  busy 3.98  depth  27  nodes    10731445  knps    2159  others took 0.02 s  new threads 4  each busy 0.98 1.00 1.00 0.99
+  clock   4.97 s  processor  19.63 s  busy 3.95  depth  21  nodes    10575507  knps    2127  others took 0.03 s  new threads 4  each busy 0.99 0.99 0.97 0.99
+  clock   4.97 s  processor  19.66 s  busy 3.95  depth  31  nodes    10145476  knps    2041  others took 0.03 s  new threads 4  each busy 0.98 0.99 1.00 0.99
+  clock   4.97 s  processor  19.78 s  busy 3.98  depth  25  nodes     8610147  knps    1732  others took 0.05 s  new threads 4  each busy 0.99 1.00 0.99 1.00
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  23  nodes    14074844  knps    2831  others took 0.02 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+  clock   4.97 s  processor  19.50 s  busy 3.92  depth  25  nodes    11676091  knps    2348  others took 0.03 s  new threads 4  each busy 0.99 0.99 0.96 0.98
+  clock   4.97 s  processor  19.80 s  busy 3.98  depth  40  nodes    25258346  knps    5080  others took 0.02 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 236.75 s, busy 3.968 of 4 (99.2%), nodes 150259229, knps 2519, taken by other tenants 0.29 s (0.1% of 4 processors)
+  clock  19.97 s  processor  79.47 s  busy 3.98  depth  31  nodes    54720168  knps    2740  others took 0.07 s  new threads 4  each busy 0.99 1.00 0.99 1.00
+  clock  19.97 s  processor  79.42 s  busy 3.98  depth  26  nodes    42122528  knps    2109  others took 0.13 s  new threads 4  each busy 0.99 0.99 0.99 1.00
+  clock  19.97 s  processor  79.61 s  busy 3.99  depth  29  nodes    50750207  knps    2541  others took 0.06 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+  clock  19.97 s  processor  79.62 s  busy 3.99  depth  26  nodes    40124172  knps    2009  others took 0.06 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock  19.97 s  processor  79.59 s  busy 3.99  depth  30  nodes    62189187  knps    3114  others took 0.07 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+  clock  19.97 s  processor  79.62 s  busy 3.99  depth  34  nodes    56651841  knps    2837  others took 0.05 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+TOTAL threads 4  movetime 20000 ms  hash 256  positions 6: clock 119.83 s, processor 477.33 s, busy 3.983 of 4 (99.6%), nodes 306558103, knps 2558, taken by other tenants 0.44 s (0.1% of 4 processors)
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  17  nodes      724918  knps     746  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      552727  knps     569  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      572993  knps     590  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      423989  knps     436  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      741685  knps     764  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      542820  knps     559  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      621929  knps     641  others took 0.00 s  new threads 1  each busy 0.99
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  21  nodes      667872  knps     687  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.96 s  busy 0.99  depth  18  nodes      651658  knps     671  others took 0.00 s  new threads 1  each busy 1.01
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      334980  knps     345  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  17  nodes      701324  knps     721  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.98 s  busy 1.01  depth  24  nodes      636064  knps     655  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      572690  knps     589  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.96 s  busy 0.99  depth  15  nodes      615995  knps     634  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      473515  knps     487  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  19  nodes      433642  knps     446  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  26  nodes      596823  knps     614  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      579885  knps     597  others took 0.00 s  new threads 1  each busy 0.99
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      628656  knps     647  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      278736  knps     287  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  18  nodes      701884  knps     723  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.98 s  busy 1.01  depth  15  nodes      354566  knps     365  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.96 s  busy 0.99  depth  15  nodes      631259  knps     650  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.98 s  busy 1.01  depth  14  nodes      454972  knps     468  others took 0.00 s  new threads 1  each busy 1.00
+TOTAL threads 1  movetime 1000 ms  hash 256  positions 24: clock 23.32 s, processor 23.28 s, busy 0.998 of 1 (99.8%), nodes 13495582, knps 579, taken by other tenants 0.05 s (0.2% of 1 processors)
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  23  nodes     3587345  knps     722  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  21  nodes     2943780  knps     592  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  19  nodes     2505363  knps     504  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  19  nodes     2012186  knps     405  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  19  nodes     2899655  knps     583  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.98 s  busy 1.00  depth  24  nodes     2910434  knps     585  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  19  nodes     2659221  knps     535  others took 0.02 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  29  nodes     3630404  knps     730  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  24  nodes     3346747  knps     673  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  19  nodes     3621815  knps     729  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  22  nodes     2325011  knps     468  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  36  nodes     4941524  knps     994  others took 0.01 s  new threads 1  each busy 1.00
+TOTAL threads 1  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 59.59 s, busy 0.999 of 1 (99.9%), nodes 37383485, knps 627, taken by other tenants 0.08 s (0.1% of 1 processors)
+spin: 4 counting loops for 5000 ms: clock 5.03 s, processor time 20.03 s, busy 3.98 of 4; taken by other tenants meanwhile 0.02 s
+SMPDONE
+
+== 23 December, later runs: speed to the last finished depth (plain helper build), with my scoring job paused ==
+spin: 4 counting loops for 3000 ms: clock 3.02 s, processor time 12.05 s, busy 3.99 of 4; taken by other tenants meanwhile 0.00 s
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  17  nodes      724918  at    926 ms  knps     783  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      552727  at    724 ms  knps     763  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      572993  at    792 ms  knps     723  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      423989  at    599 ms  knps     708  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      741685  at    936 ms  knps     792  others took 0.01 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  17  nodes      746292  at    947 ms  knps     788  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      621929  at    877 ms  knps     709  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  21  nodes      667872  at    838 ms  knps     797  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  18  nodes      651658  at    813 ms  knps     802  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      334980  at    450 ms  knps     744  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  17  nodes      701324  at    896 ms  knps     783  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  24  nodes      636064  at    620 ms  knps    1026  others took 0.00 s  new threads 1  each busy 0.99
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      572690  at    776 ms  knps     738  others took 0.00 s  new threads 1  each busy 0.99
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      615995  at    813 ms  knps     758  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.96 s  busy 0.99  depth  15  nodes      473515  at    914 ms  knps     518  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  19  nodes      433642  at    595 ms  knps     729  others took 0.00 s  new threads 1  each busy 1.01
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  26  nodes      596823  at    769 ms  knps     776  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  16  nodes      579885  at    734 ms  knps     790  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      628656  at    881 ms  knps     714  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  14  nodes      278736  at    377 ms  knps     739  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.98 s  busy 1.01  depth  18  nodes      701884  at    912 ms  knps     770  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      354566  at    494 ms  knps     718  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.96 s  busy 0.99  depth  15  nodes      631259  at    819 ms  knps     771  others took 0.00 s  new threads 1  each busy 1.00
+  clock   0.97 s  processor   0.97 s  busy 1.00  depth  15  nodes      694286  at    944 ms  knps     735  others took 0.00 s  new threads 1  each busy 1.00
+TOTAL threads 1  movetime 1000 ms  hash 256  positions 24: clock 23.32 s, processor 23.27 s, busy 0.998 of 1 (99.8%), nodes 13938368 in 18.45 s to the last finished depth, knps 756, taken by other tenants 0.01 s (0.0% of 1 processors)
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  16  nodes     1423068  at    729 ms  knps    1952  others took 0.01 s  new threads 4  each busy 1.00 1.00 0.99 1.00
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  17  nodes     1644765  at    846 ms  knps    1944  others took 0.00 s  new threads 4  each busy 1.00 1.00 0.99 0.99
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  14  nodes      967839  at    507 ms  knps    1909  others took 0.00 s  new threads 4  each busy 0.99 0.99 1.01 0.99
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  14  nodes      840550  at    467 ms  knps    1800  others took 0.02 s  new threads 4  each busy 0.99 1.00 1.00 0.98
+  clock   0.97 s  processor   3.85 s  busy 3.96  depth  16  nodes     1496193  at    590 ms  knps    2536  others took 0.01 s  new threads 4  each busy 0.99 0.99 0.99 0.99
+  clock   0.97 s  processor   3.86 s  busy 3.98  depth  24  nodes     2611087  at    936 ms  knps    2790  others took 0.01 s  new threads 4  each busy 1.01 1.01 0.99 0.99
+  clock   0.97 s  processor   3.88 s  busy 3.99  depth  16  nodes     1046846  at    533 ms  knps    1964  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  21  nodes     1858560  at    804 ms  knps    2312  others took 0.01 s  new threads 4  each busy 0.99 1.01 0.99 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  21  nodes     1512603  at    557 ms  knps    2716  others took 0.00 s  new threads 4  each busy 1.00 1.01 1.01 1.00
+  clock   0.97 s  processor   3.86 s  busy 3.97  depth  15  nodes     1009980  at    518 ms  knps    1950  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.98
+  clock   0.97 s  processor   3.86 s  busy 3.98  depth  19  nodes     2121884  at    799 ms  knps    2656  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  36  nodes     2308648  at    753 ms  knps    3066  others took 0.00 s  new threads 4  each busy 0.99 0.99 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  17  nodes     1469961  at    752 ms  knps    1955  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  15  nodes     1142104  at    575 ms  knps    1986  others took 0.00 s  new threads 4  each busy 1.01 1.01 1.01 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  17  nodes     1832413  at    816 ms  knps    2246  others took 0.00 s  new threads 4  each busy 1.01 1.00 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  20  nodes     2115376  at    833 ms  knps    2539  others took 0.00 s  new threads 4  each busy 0.99 0.99 0.99 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  24  nodes      991919  at    482 ms  knps    2058  others took 0.01 s  new threads 4  each busy 0.99 0.99 0.99 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  16  nodes     1873238  at    902 ms  knps    2077  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   0.97 s  processor   3.88 s  busy 3.99  depth  15  nodes     2238320  at    936 ms  knps    2391  others took 0.00 s  new threads 4  each busy 0.99 0.99 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.99  depth  17  nodes     2141544  at    876 ms  knps    2445  others took 0.00 s  new threads 4  each busy 0.99 0.99 1.01 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  17  nodes     1472731  at    560 ms  knps    2630  others took 0.00 s  new threads 4  each busy 1.01 1.00 1.01 1.00
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  15  nodes     1121711  at    441 ms  knps    2544  others took 0.01 s  new threads 4  each busy 1.00 1.01 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.98  depth  19  nodes     2397966  at    917 ms  knps    2615  others took 0.00 s  new threads 4  each busy 1.00 0.99 1.00 0.99
+  clock   0.97 s  processor   3.87 s  busy 3.99  depth  16  nodes     1465191  at    559 ms  knps    2621  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.01 1.00
+TOTAL threads 4  movetime 1000 ms  hash 256  positions 24: clock 23.33 s, processor 92.81 s, busy 3.979 of 4 (99.5%), nodes 39104497 in 16.69 s to the last finished depth, knps 2343, taken by other tenants 0.09 s (0.1% of 4 processors)
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  23  nodes     3587345  at   4920 ms  knps     729  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  21  nodes     2943780  at   4135 ms  knps     712  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  19  nodes     2505363  at   3632 ms  knps     690  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.95 s  busy 1.00  depth  19  nodes     2012186  at   2885 ms  knps     697  others took 0.02 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  19  nodes     2899655  at   3660 ms  knps     792  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  24  nodes     2910434  at   3764 ms  knps     773  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  19  nodes     2659221  at   4013 ms  knps     663  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  29  nodes     3630404  at   4801 ms  knps     756  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  24  nodes     3346747  at   4397 ms  knps     761  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  18  nodes     2460480  at   3496 ms  knps     704  others took 0.01 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.97 s  busy 1.00  depth  22  nodes     2325011  at   3082 ms  knps     754  others took 0.00 s  new threads 1  each busy 1.00
+  clock   4.97 s  processor   4.96 s  busy 1.00  depth  36  nodes     4941524  at   4449 ms  knps    1111  others took 0.00 s  new threads 1  each busy 1.00
+TOTAL threads 1  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 59.58 s, busy 0.999 of 1 (99.9%), nodes 36222150 in 47.23 s to the last finished depth, knps 767, taken by other tenants 0.08 s (0.1% of 1 processors)
+  clock   4.97 s  processor  19.78 s  busy 3.98  depth  23  nodes     9148904  at   3593 ms  knps    2546  others took 0.03 s  new threads 4  each busy 0.99 1.00 0.99 1.00
+  clock   4.97 s  processor  19.80 s  busy 3.98  depth  22  nodes     6937985  at   2734 ms  knps    2538  others took 0.01 s  new threads 4  each busy 1.00 0.99 1.00 0.99
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  23  nodes     9061585  at   4036 ms  knps    2245  others took 0.00 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.80 s  busy 3.98  depth  21  nodes     7006733  at   3117 ms  knps    2248  others took 0.02 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  23  nodes     9426257  at   3668 ms  knps    2570  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.82 s  busy 3.99  depth  28  nodes     9559537  at   4233 ms  knps    2258  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  19  nodes     7992246  at   3962 ms  knps    2017  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.82 s  busy 3.99  depth  30  nodes    10589147  at   4164 ms  knps    2543  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  26  nodes     6506642  at   2493 ms  knps    2610  others took 0.01 s  new threads 4  each busy 1.00 0.99 1.00 1.00
+  clock   4.97 s  processor  19.81 s  busy 3.98  depth  21  nodes    12344840  at   4581 ms  knps    2695  others took 0.02 s  new threads 4  each busy 1.00 1.00 1.00 0.99
+  clock   4.97 s  processor  19.82 s  busy 3.99  depth  25  nodes    13336775  at   4237 ms  knps    3148  others took 0.01 s  new threads 4  each busy 1.00 1.00 1.00 1.00
+  clock   4.97 s  processor  19.79 s  busy 3.98  depth  39  nodes    16619049  at   3930 ms  knps    4229  others took 0.04 s  new threads 4  each busy 1.00 0.99 1.00 1.00
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.68 s, busy 3.984 of 4 (99.6%), nodes 118529700 in 44.75 s to the last finished depth, knps 2649, taken by other tenants 0.18 s (0.1% of 4 processors)
+SMP2DONE
+
+== control: four separate one-thread copies at once (plain build, Hash 64 each), then one copy alone, then four threads, Hash 64 ==
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.28 s, busy 0.994 of 1 (99.4%), nodes 35353285 in 48.88 s to the last finished depth, knps 723, taken by other tenants 0.23 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.06 s, busy 0.990 of 1 (99.0%), nodes 35353285 in 48.27 s to the last finished depth, knps 732, taken by other tenants 0.23 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.25 s, busy 0.993 of 1 (99.3%), nodes 38582534 in 50.59 s to the last finished depth, knps 763, taken by other tenants 0.23 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.24 s, busy 0.993 of 1 (99.3%), nodes 37581512 in 50.70 s to the last finished depth, knps 741, taken by other tenants 0.23 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.57 s, busy 0.998 of 1 (99.8%), nodes 36072154 in 48.02 s to the last finished depth, knps 751, taken by other tenants 0.12 s (0.2% of 1 processors)
+TOTAL threads 4  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 237.65 s, busy 3.983 of 4 (99.6%), nodes 125986595 in 46.87 s to the last finished depth, knps 2688, taken by other tenants 0.20 s (0.1% of 4 processors)
+
+== AVX2 builds of main f566131 (bench 945755): base = main; priv = experiment, each thread its own quarter of the hash table; 5 s x 12 positions, Hash 256 ==
+== base, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.60 s, busy 3.982 of 4 (99.6%), nodes 154528171 in 41.88 s to the last finished depth, knps 3690, taken by other tenants 0.19 s (0.1% of 4 processors)
+== priv, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.55 s, busy 3.982 of 4 (99.5%), nodes 168453370 in 50.08 s to the last finished depth, knps 3364, taken by other tenants 0.22 s (0.1% of 4 processors)
+== base, threads 1
+TOTAL threads 1  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 59.60 s, busy 0.999 of 1 (99.9%), nodes 50115314 in 48.87 s to the last finished depth, knps 1026, taken by other tenants 0.07 s (0.1% of 1 processors)
+== priv, threads 1
+TOTAL threads 1  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 59.57 s, busy 0.999 of 1 (99.9%), nodes 50115314 in 48.98 s to the last finished depth, knps 1023, taken by other tenants 0.07 s (0.1% of 1 processors)
+== priv, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.71 s, busy 3.985 of 4 (99.6%), nodes 163515109 in 47.49 s to the last finished depth, knps 3443, taken by other tenants 0.14 s (0.1% of 4 processors)
+== base, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.56 s, busy 3.982 of 4 (99.5%), nodes 163853735 in 47.66 s to the last finished depth, knps 3438, taken by other tenants 0.23 s (0.1% of 4 processors)
+
+== AVX2 builds: align = experiment, each thread's searcher on its own cache lines; then four separate copies of base ==
+== align, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.36 s, busy 3.978 of 4 (99.5%), nodes 162039429 in 51.57 s to the last finished depth, knps 3142, taken by other tenants 0.23 s (0.1% of 4 processors)
+== base, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.38 s, busy 3.979 of 4 (99.5%), nodes 154969878 in 50.85 s to the last finished depth, knps 3047, taken by other tenants 0.34 s (0.1% of 4 processors)
+== align, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.55 s, busy 3.982 of 4 (99.5%), nodes 143955182 in 48.08 s to the last finished depth, knps 2994, taken by other tenants 0.14 s (0.1% of 4 processors)
+== base, threads 4
+TOTAL threads 4  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 237.48 s, busy 3.981 of 4 (99.5%), nodes 156912973 in 51.20 s to the last finished depth, knps 3065, taken by other tenants 0.23 s (0.1% of 4 processors)
+== align, threads 1
+TOTAL threads 1  movetime 5000 ms  hash 256  positions 12: clock 59.66 s, processor 59.53 s, busy 0.998 of 1 (99.8%), nodes 49385885 in 50.20 s to the last finished depth, knps 984, taken by other tenants 0.14 s (0.2% of 1 processors)
+== four separate copies of base, 1 thread each, hash 64
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.14 s, busy 0.991 of 1 (99.1%), nodes 36409789 in 51.61 s to the last finished depth, knps 705, taken by other tenants 0.26 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 58.96 s, busy 0.988 of 1 (98.8%), nodes 36451713 in 45.56 s to the last finished depth, knps 800, taken by other tenants 0.26 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.11 s, busy 0.991 of 1 (99.1%), nodes 35911356 in 50.52 s to the last finished depth, knps 711, taken by other tenants 0.26 s (0.4% of 1 processors)
+TOTAL threads 1  movetime 5000 ms  hash 64  positions 12: clock 59.66 s, processor 59.10 s, busy 0.991 of 1 (99.1%), nodes 35878049 in 47.31 s to the last finished depth, knps 758, taken by other tenants 0.26 s (0.4% of 1 processors)
