@@ -261,7 +261,7 @@ impl AccPair {
         for persp in [WHITE, BLACK] {
             let v = view(net, before, persp);
             if persp == us && piece_type(moved) == KING && view(net, after, persp) != v {
-                out.acc[persp] = cache.refresh(net, after, persp);
+                cache.refresh_into(net, after, persp, &mut out.acc[persp]);
                 continue;
             }
             let src = &self.acc[persp].vals;
@@ -328,31 +328,106 @@ impl RefreshCache {
         Box::new(RefreshCache { entries: [[empty; 2 * KING_BUCKETS]; 2] })
     }
 
-    fn refresh(&mut self, net: &Network, b: &Board, perspective: usize) -> Accumulator {
+    /// Bring the entry for `perspective`'s king bucket in `b` up to date and
+    /// write the result to `out`. The pieces that differ are gathered first
+    /// and then added and removed up to four at a time in one pass each
+    /// (as a move's update is), and the last pass writes the entry and
+    /// `out` together, so nothing is copied afterwards. Same sums as one
+    /// pass a piece: integer additions in another order.
+    fn refresh_into(&mut self, net: &Network, b: &Board, perspective: usize, out: &mut Accumulator) {
         let v = view(net, b, perspective);
         let e = &mut self.entries[perspective][v.0 / INPUTS * 2 + usize::from(v.1 != 0)];
+        // At most 32 pieces stand on the board now and at most 32 stood there then.
+        let mut adds = [0usize; 32];
+        let mut subs = [0usize; 32];
+        let (mut na, mut ns) = (0, 0);
         for color in [WHITE, BLACK] {
             for pt in 0..6 {
                 let now = b.colors[color] & b.pieces[pt];
                 let then = e.colors[color] & e.pieces[pt];
                 let piece = make_piece(color, pt);
                 for sq in Bits(now & !then) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
-                    for (a, w) in e.acc.vals.iter_mut().zip(col) {
-                        *a += *w;
-                    }
+                    adds[na] = feature(perspective, v, piece, sq);
+                    na += 1;
                 }
                 for sq in Bits(then & !now) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
-                    for (a, w) in e.acc.vals.iter_mut().zip(col) {
-                        *a -= *w;
-                    }
+                    subs[ns] = feature(perspective, v, piece, sq);
+                    ns += 1;
                 }
             }
         }
         e.pieces = b.pieces;
         e.colors = b.colors;
-        e.acc
+        let col = |f: usize| &net.feature_weights[f].vals;
+        let acc = &mut e.acc.vals;
+        let dst = &mut out.vals;
+        let (mut ia, mut is) = (0, 0);
+        loop {
+            let (ra, rs) = (na - ia, ns - is);
+            // The pass that uses up what is left also writes `out`.
+            let last = ra <= 2 && rs <= 2;
+            let o = if last { Some(&mut *dst) } else { None };
+            match (ra.min(2), rs.min(2)) {
+                (2, 2) => {
+                    let (a0, a1, s0, s1) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]), col(subs[is + 1]));
+                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i] - s1[i]);
+                }
+                (2, 1) => {
+                    let (a0, a1, s0) = (col(adds[ia]), col(adds[ia + 1]), col(subs[is]));
+                    fused_pass(acc, o, |i| a0[i] + a1[i] - s0[i]);
+                }
+                (1, 2) => {
+                    let (a0, s0, s1) = (col(adds[ia]), col(subs[is]), col(subs[is + 1]));
+                    fused_pass(acc, o, |i| a0[i] - s0[i] - s1[i]);
+                }
+                (1, 1) => {
+                    let (a0, s0) = (col(adds[ia]), col(subs[is]));
+                    fused_pass(acc, o, |i| a0[i] - s0[i]);
+                }
+                (2, 0) => {
+                    let (a0, a1) = (col(adds[ia]), col(adds[ia + 1]));
+                    fused_pass(acc, o, |i| a0[i] + a1[i]);
+                }
+                (0, 2) => {
+                    let (s0, s1) = (col(subs[is]), col(subs[is + 1]));
+                    fused_pass(acc, o, |i| -s0[i] - s1[i]);
+                }
+                (1, 0) => {
+                    let a0 = col(adds[ia]);
+                    fused_pass(acc, o, |i| a0[i]);
+                }
+                (0, 1) => {
+                    let s0 = col(subs[is]);
+                    fused_pass(acc, o, |i| -s0[i]);
+                }
+                _ => *dst = *acc,
+            }
+            if last {
+                break;
+            }
+            ia += ra.min(2);
+            is += rs.min(2);
+        }
+    }
+}
+
+/// One pass over an accumulator: add `delta(i)` to every number, and write
+/// the result to `out` as well when one is given.
+#[inline(always)]
+fn fused_pass(acc: &mut [i16; HIDDEN], out: Option<&mut [i16; HIDDEN]>, delta: impl Fn(usize) -> i16) {
+    match out {
+        Some(dst) => {
+            for i in 0..HIDDEN {
+                let x = acc[i] + delta(i);
+                acc[i] = x;
+                dst[i] = x;
+            }
+        }
+        None => {
+            for i in 0..HIDDEN {
+                acc[i] += delta(i);
+            }
+        }
     }
 }
 

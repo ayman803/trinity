@@ -339,6 +339,10 @@ pub struct Searcher {
     net: Option<&'static Network>,
     /// Accumulators for each ply of the current search path.
     acc: Box<[AccPair; MAX_PLY + 2]>,
+    /// Which slot of `acc` holds the accumulators of the node at each ply:
+    /// its own slot after a move, the parent's slot after a null move (the
+    /// pieces have not changed, so nothing is copied).
+    acc_slot: [usize; MAX_PLY + 2],
     /// Accumulators kept per king bucket, for cheap rebuilds.
     refresh_cache: Option<Box<RefreshCache>>,
     lmr: Box<[[[i32; 64]; 64]; 2]>,
@@ -377,6 +381,7 @@ impl Searcher {
             pv_len: [0; MAX_PLY + 1],
             net,
             acc: zeroed_box(),
+            acc_slot: [0; MAX_PLY + 2],
             refresh_cache: net.map(RefreshCache::new),
             lmr,
             root_nodes: zeroed_box(),
@@ -460,7 +465,7 @@ impl Searcher {
         let raw = match self.net {
             // The network's output in hundredths (wdl25: its evals are about
             // 15% smaller than Control2's, so 120; tuned by SPSA).
-            Some(net) => nnue::evaluate(net, &self.acc[ply], b) * tune::EVAL_SCALE() / 100,
+            Some(net) => nnue::evaluate(net, &self.acc[self.acc_slot[ply]], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
         let raw = ending_scale(raw, b.occupied().count_ones());
@@ -532,7 +537,8 @@ impl Searcher {
         let child = b.make_move(m);
         if let (Some(net), Some(cache)) = (self.net, self.refresh_cache.as_deref_mut()) {
             let (done, rest) = self.acc.split_at_mut(ply + 1);
-            done[ply].update_into(&mut rest[0], net, cache, b, &child, m);
+            done[self.acc_slot[ply]].update_into(&mut rest[0], net, cache, b, &child, m);
+            self.acc_slot[ply + 1] = ply + 1;
         }
         child
     }
@@ -815,9 +821,9 @@ impl Searcher {
                 self.keys.push(b.hash);
                 self.frames[ply].mv = Move::NONE;
                 self.frames[ply].piece = NO_PIECE;
-                if self.net.is_some() {
-                    self.acc[ply + 1] = self.acc[ply];
-                }
+                // The null move changes no piece: the child reads this
+                // node's accumulators where they are.
+                self.acc_slot[ply + 1] = self.acc_slot[ply];
                 let score = -self.negamax(&nb, -beta, -beta + 1, depth - r, ply + 1, !cut_node, Move::NONE);
                 self.keys.pop();
                 if self.stopped() {
@@ -1217,6 +1223,7 @@ impl Searcher {
         *self.root_nodes = [[0; 64]; 64];
         if let Some(net) = self.net {
             self.acc[0] = AccPair::from_board(net, root);
+            self.acc_slot[0] = 0;
         }
         // Control for branch tm-unsure: think 12% longer on every move, the
         // average extra time tm-unsure gives (measured: mean multiplier 1.12).
