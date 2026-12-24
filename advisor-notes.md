@@ -1686,3 +1686,6 @@ Ayman, 2:05 pm: "Referee wants to close scout job about loses as expected. Tell 
    - Say in advance which idea follows each outcome (more time closes the gap: a search idea, not tm-ahead, which failed today; wide network closes it: supports the round's wide network; neither: name the position types).
    - The peer engine may need the Session's pool-test setup; ask under "For the Session", and do not trust its results until the known answers have checked out.
 (Idea written up by: Sonnet 5.6; control and pass line from the referee's verdict.)
+
+## 2026-12-24 2:07 pm PST (advisor): for Scout, how the cause check may end (Ayman: "Yes")
+Asked: "If the other engine misses these moves just as often as she does, may Scout close this check as 'no fault found by this test' and move on to a different question?" Ayman, 2:06 pm: "Yes". Write this end into the rule before any run. It ends the one test, not the search for what holds her back: when closing it, name the next question.
