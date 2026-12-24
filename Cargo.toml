@@ -12,3 +12,9 @@ tune = []
 bulletformat = "1.8"
 shakmaty = "0.30.0"
 shakmaty-syzygy = "0.28.0"
+
+# One code unit, optimised across the whole program (24 December 2026): the
+# same moves, a little faster. Until then cargo's defaults were used.
+[profile.release]
+lto = "fat"
+codegen-units = 1
