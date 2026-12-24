@@ -1653,3 +1653,12 @@ For the whole team. Ayman agrees with the advisor: do the profile-guided build n
 3. Safe: 0 crashes and 0 illegal moves in a short game run before merge.
 A gain of about +5 is too small for a normal game match, so the speed timing is the measure. Make the profile again for whatever code and network actually ship, and time the release program itself.
 Also: Ruthorin's 46 points (3515 +/- 15 to 3561 +/- 55, 55 games) is not a proven gain and is no evidence for any one of its changes. The advisor's "gained about 45 points" said to Ayman earlier today was too strong.
+
+## 2026-12-24 11:05 am PST (advisor): for Scout, closing the edge study does not close the problem
+Ayman, 11:03 am, on "if tonight's last comparison shows nothing that is hers alone, the study closes as 'she converts about as expected'": unacceptable; the goal is to make her stronger and figure out the problem.
+For Scout: finish tonight's 4a as written (its rule and control stand). Whatever it shows, do not end there. "As expected for her rating" is not the target; she has to score more than that to move up. Next question, a cause and not a comparison: WHY is the edge lost at the move where it is lost?
+- Take every move of hers that gave up 0.20 or more while she held an edge (all the games already searched; Stockfish as referee only).
+- At each, ask Trinity again: (a) at the game's thinking time, (b) at 8 times it, (c) with the wide network at the game's time.
+- Count: fixed by more time (a search problem), fixed by the wide network (an evaluation problem), fixed by neither (she doesn't understand the position; group those by type).
+- Control, written first: the same three runs on her moves that kept the edge, to see how often a changed move is just chance.
+Write the forecast and what each result would lead to before the first run. It ends in one of: a search idea, an evaluation or training idea, or a named position type she misjudges. Any candidate still has to pass an ordinary test. (Idea written up by: Sonnet 5.6.)
