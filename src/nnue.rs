@@ -345,7 +345,7 @@ fn move_changes(before: &Board, m: Move) -> ([(Piece, Square); 2], [(Piece, Squa
 /// the measurements of 24 December 2026; 0 switches the request off.
 const PREFETCH_LINES: usize = match option_env!("TRINITY_PREFETCH_LINES") {
     Some(text) => parse_small(text),
-    None => 2,
+    None => 8,
 };
 
 const fn parse_small(text: &str) -> usize {
