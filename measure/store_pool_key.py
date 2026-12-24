@@ -17,12 +17,16 @@ What it does, and nothing else:
   3. makes a new key pair on this PC (ssh-keygen, which comes with Git);
   4. puts the PUBLIC half on trinity-opponents as a READ-ONLY "deploy key"
      (it can read that one repository and nothing else; it cannot change
-     it), replacing an older one this tool made;
+     it);
   5. stores the PRIVATE half as the secret OPPONENTS_DEPLOY_KEY of the
      trinity repository, encrypted on this PC for GitHub (GitHub accepts a
      secret only in that form), so that only the pool test's workflow can
      use it;
-  6. deletes its temporary files.
+  6. only then removes an older deploy key this tool made (so until the
+     new pair works, an older pair that worked is left as it was);
+  7. deletes its temporary files.
+If GitHub refuses step 5, the deploy key of step 4 is removed again, so a
+failed run leaves nothing behind (referee's verdict of 23 December 2026).
 It needs the Python package PyNaCl for step 5 and offers to install it if
 it is missing. It downloads nothing else and changes nothing else.
 """
@@ -50,11 +54,27 @@ def step(text):
 
 
 def stop(text):
-    """A plain message and the end; nothing is left half done that matters
-    (a deploy key without its secret is harmless and is replaced next time)."""
+    """A plain message and the end. Callers undo their own half-done step
+    first (see take_back), so that "nothing else was changed" is true."""
     print(f"\n{RED}PROBLEM: {text}{PLAIN}")
-    print("Nothing else was changed. Send this window to Claude as a screenshot.")
+    print((HALF_DONE[0] or "Nothing else was changed.") + " Send this window to Claude as a screenshot.")
     sys.exit(1)
+
+
+# Set while a deploy key has been added and its secret is not stored yet,
+# so that a stop in between (the internet dropping, say) says what is left.
+HALF_DONE = [""]
+
+
+def take_back(api, private, key_id):
+    """Removes the deploy key this run added, when the step after it failed.
+    Returns the sentence to show."""
+    s, _ = api.call("DELETE", f"/repos/{private}/keys/{key_id}", ok=(204,))
+    if s == 204:
+        HALF_DONE[0] = ""
+        return "The deploy key this run added was removed again."
+    return (f"The deploy key this run added could NOT be removed again (answer {s}); it is read-only "
+            "and useless without the secret, and the next run removes it.")
 
 
 class Api:
@@ -62,7 +82,8 @@ class Api:
         self.base, self.token = base.rstrip("/"), token
 
     def call(self, method, path, body=None, ok=(200,)):
-        """Returns (status, parsed JSON or None). Stops on any status not in `ok`."""
+        """Returns (status, parsed JSON or None). A status not in `ok` comes
+        back with GitHub's message; only a failed connection stops here."""
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(self.base + path, data=data, method=method)
         req.add_header("Authorization", "Bearer " + self.token)
@@ -209,37 +230,47 @@ def main():
         if status != 200:
             stop(f"GitHub refused to list the deploy keys of {private} (answer {status}: {keys.get('message', '')}). "
                  "The stored sign-in may not be allowed to manage this repository.")
-        for k in keys:
-            if k.get("title") == TITLE:
-                s, _ = api.call("DELETE", f"/repos/{private}/keys/{k['id']}", ok=(204,))
-                if s != 204:
-                    stop(f"GitHub refused to remove this tool's older deploy key (answer {s}).")
-                print("Removed this tool's older key.")
+        # Older keys of this tool are removed only at the end, once the new
+        # pair works: a run that fails must leave a working older pair alone.
+        older = [k["id"] for k in keys if k.get("title") == TITLE]
         status, made = api.call("POST", f"/repos/{private}/keys",
                                 {"title": TITLE, "key": public_half, "read_only": True}, ok=(201,))
         if status != 201:
             stop(f"GitHub refused the new deploy key (answer {status}: {made.get('message', '')}).")
+        HALF_DONE[0] = ("The deploy key this run added is still on the repository (read-only, useless without "
+                        "the secret; the next run removes it). Nothing else was changed.")
         if not made.get("read_only"):
-            api.call("DELETE", f"/repos/{private}/keys/{made['id']}", ok=(204,))
-            stop("GitHub did not mark the new key read-only; it was removed again.")
+            stop("GitHub did not mark the new key read-only. " + take_back(api, private, made["id"]))
         print("Added, read-only.")
 
         step(f"The secret {SECRET} of {public_repo}")
         status, pk = api.call("GET", f"/repos/{public_repo}/actions/secrets/public-key")
         if status != 200:
             stop(f"GitHub refused the first step of storing a secret in {public_repo} (answer {status}: "
-                 f"{pk.get('message', '')}). The deploy key added above is harmless without it.")
+                 f"{pk.get('message', '')}). {take_back(api, private, made['id'])}")
         sealed = public.SealedBox(public.PublicKey(pk["key"].encode(), encoding.Base64Encoder)).encrypt(private_half.encode())
         status, put = api.call("PUT", f"/repos/{public_repo}/actions/secrets/{SECRET}",
                                {"encrypted_value": base64.b64encode(sealed).decode(), "key_id": pk["key_id"]},
                                ok=(201, 204))
         if status not in (201, 204):
             stop(f"GitHub refused to store the secret (answer {status}: {put.get('message', '')}). "
-                 "The deploy key added above is harmless without it.")
+                 f"{take_back(api, private, made['id'])}")
         status, seen = api.call("GET", f"/repos/{public_repo}/actions/secrets/{SECRET}")
         if status != 200 or seen.get("name") != SECRET:
-            stop(f"The secret was sent but GitHub does not list it (answer {status}).")
+            # GitHub accepted the secret, so the new deploy key is its other
+            # half and stays; the older key stays too. Said as it is.
+            HALF_DONE[0] = "The new deploy key was left in place, and so was any older one."
+            stop(f"The secret was sent and accepted, but GitHub does not list it (answer {status}).")
+        HALF_DONE[0] = ""
         print(f"Stored (GitHub shows its name, {seen['name']}, and never its contents).")
+
+        for kid in older:
+            s, _ = api.call("DELETE", f"/repos/{private}/keys/{kid}", ok=(204,))
+            if s == 204:
+                print("Removed this tool's older key (the new one has taken its place).")
+            else:
+                print(f"This tool's older key could not be removed (answer {s}). It is read-only and no longer "
+                      "used; nothing depends on it.")
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

@@ -135,6 +135,10 @@ jobs:
           repository: ayman803/trinity-opponents
           ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
           path: opponents-private
+          # The key is taken off the machine as soon as the files are
+          # fetched, before any engine is built or run (referee's verdict
+          # of 23 December 2026 on the key's exposure).
+          persist-credentials: false
 
       - name: Get the rated engines (Ayman's own copies, with the token)
         if: inputs.stand_in == '' && env.HAVE_DEPLOY_KEY != 'true'
@@ -143,6 +147,7 @@ jobs:
           repository: ayman803/trinity-opponents
           token: ${{ secrets.OPPONENTS_TOKEN }}
           path: opponents-private
+          persist-credentials: false
 
       - name: Put the rated engines in place
         if: inputs.stand_in == ''
@@ -234,7 +239,10 @@ jobs:
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Only when at least one machine played: a run that stopped at the
+      # key check (or lost every machine) leaves no result file on main.
       - name: Save the result in the repository
+        if: hashFiles('results/**/machine-*.txt') != ''
         run: |
           out="test-results/pool-$NUMBER.txt"
           git config user.name "github-actions[bot]"

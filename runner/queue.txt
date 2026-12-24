@@ -287,4 +287,4 @@
 2026-12-23-08 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Branch net-wide-clip -Tag wideclip -L0Clip 0.249 -DryRun
 2026-12-23-01 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-23-02 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256
-2026-12-23-09 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-wide-clip -Tag wideclip -Wdl 0.25 -L0Clip 0.249 -Resume
+2026-12-23-10 | pc | runner/jobs/hello.ps1
