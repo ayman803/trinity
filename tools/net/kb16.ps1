@@ -44,7 +44,8 @@ param(
     [int]$Minutes = 0,
     [switch]$MoreData,                # also the second Leela file's parts (second-<n>.data), interleaved as in newdata.ps1 (Scout, 20 November)                # time this job has (the runner sets it for -Resume runs): train what fits, then pause (exit code 3)
     [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
-    [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip)
+    [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip or net-wide-clip2)
+    [int]$SaveEvery = 0,              # save the run every this many superbatches, 5 to 50 (needs -Branch net-wide-clip2); 0 = the trainer's own 50
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
 )
 
@@ -62,7 +63,12 @@ param(
 # to fit in one byte each (Speed #5 on GitHub's machines: the wide build
 # with one-byte columns ran 11% to 19% more positions a second). Its
 # engine is net-teacher2048's, unchanged.
-$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc"; "net-wide-clip" = "78ea42c415" }
+# net-wide-clip2 (23 December, the referee's fix): net-wide-clip with one
+# more change in the trainer: -SaveEvery sets how often the run is saved
+# (every 50 superbatches before; at 60 to 80 seconds a superbatch a stop by
+# the keyboard could lose over an hour). The same run may be continued
+# under either branch: the saved files are the same.
+$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc"; "net-wide-clip" = "78ea42c415"; "net-wide-clip2" = "975e9a805b" }
 
 # Complete checkpoints of a run (its tag), oldest first: folders
 # trinity-<yyyyMMdd>-<HHmm>-<tag>-<N> whose optimiser state and network were
@@ -92,6 +98,7 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
     $env:TRINITY_KING_BUCKETS = "$KingBuckets"
     if ($Seed) { $env:TRINITY_SEED = $Seed }
     if ($L0Clip) { $env:TRINITY_L0_CLIP = $L0Clip }
+    if ($SaveEvery -gt 0) { $env:TRINITY_SAVE_EVERY = "$SaveEvery" }
     Push-Location $InDir
     try {
         $old = $ErrorActionPreference
@@ -106,6 +113,7 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
         Remove-Item Env:TRINITY_KING_BUCKETS -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_SEED -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_L0_CLIP -ErrorAction SilentlyContinue
+        Remove-Item Env:TRINITY_SAVE_EVERY -ErrorAction SilentlyContinue
     }
 }
 
@@ -162,14 +170,20 @@ try {
     # Only the engine of net-teacher2048 loads a network wider than 1024,
     # and only 2048 neurons with 8 king buckets: refuse anything else now,
     # not after the training.
-    if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or @("net-teacher2048", "net-wide-clip") -notcontains $Branch)) {
-        Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 or net-wide-clip (the only engines that load one)."
+    if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or @("net-teacher2048", "net-wide-clip", "net-wide-clip2") -notcontains $Branch)) {
+        Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048, net-wide-clip or net-wide-clip2 (the only engines that load one)."
+    }
+    # The save interval: only the trainer of net-wide-clip2 knows it (an
+    # older trainer would save every 50 and say nothing).
+    if ($SaveEvery -ne 0) {
+        if ($Branch -ne "net-wide-clip2") { Stop-WithMessage "-SaveEvery needs -Branch net-wide-clip2 (the only trainer that knows it)." }
+        if ($SaveEvery -lt 5 -or $SaveEvery -gt 50) { Stop-WithMessage "-SaveEvery must be between 5 and 50 superbatches." }
     }
     # One-byte first layer: only the trainer of net-wide-clip knows the
     # limit (an older trainer would train without it and say nothing), and
     # only a limit of at most 0.249 makes every saved weight fit in a byte.
     if ($L0Clip) {
-        if ($Branch -ne "net-wide-clip") { Stop-WithMessage "-L0Clip needs -Branch net-wide-clip (the only trainer that knows it)." }
+        if (@("net-wide-clip", "net-wide-clip2") -notcontains $Branch) { Stop-WithMessage "-L0Clip needs -Branch net-wide-clip or net-wide-clip2 (the only trainers that know it)." }
         if ($L0Clip -notmatch '^0\.\d{1,4}$') { Stop-WithMessage "-L0Clip must be a number such as 0.249." }
         $clipValue = [double]::Parse($L0Clip, [Globalization.CultureInfo]::InvariantCulture)
         if ($clipValue -le 0 -or $clipValue -gt 0.249) { Stop-WithMessage "-L0Clip must be above 0 and at most 0.249 (two parts of 0.249 times 255 is 127, the largest number a byte holds)." }
