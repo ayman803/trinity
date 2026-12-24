@@ -289,28 +289,7 @@ impl AccPair {
     ) {
         let us = before.stm;
         let moved = before.piece_at(m.from());
-        let mut adds: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
-        let mut subs: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
-        let (mut na, mut ns) = (0, 0);
-
-        subs[ns] = (moved, m.from());
-        ns += 1;
-        let placed = if m.is_promotion() { make_piece(us, m.promo_piece()) } else { moved };
-        adds[na] = (placed, m.to());
-        na += 1;
-        if m.is_capture() {
-            let cap_sq = if m.is_ep() { m.to() ^ 8 } else { m.to() };
-            subs[ns] = (before.piece_at(cap_sq), cap_sq);
-            ns += 1;
-        } else if m.is_castle() {
-            let (rf, rt) =
-                if m.flag() == FLAG_KING_CASTLE { (m.to() + 1, m.to() - 1) } else { (m.to() - 2, m.to() + 1) };
-            let rook = make_piece(us, ROOK);
-            subs[ns] = (rook, rf);
-            ns += 1;
-            adds[na] = (rook, rt);
-            na += 1;
-        }
+        let (adds, subs, na, ns) = move_changes(before, m);
 
         for persp in [WHITE, BLACK] {
             let v = view(net, before, persp);
@@ -329,6 +308,92 @@ impl AccPair {
             }
         }
     }
+}
+
+/// The pieces a move puts on the board (`adds`) and takes off it (`subs`),
+/// one or two of each, with how many of each.
+#[inline(always)]
+fn move_changes(before: &Board, m: Move) -> ([(Piece, Square); 2], [(Piece, Square); 2], usize, usize) {
+    let us = before.stm;
+    let moved = before.piece_at(m.from());
+    let mut adds: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
+    let mut subs: [(Piece, Square); 2] = [(NO_PIECE, 0); 2];
+    let (mut na, mut ns) = (0, 0);
+
+    subs[ns] = (moved, m.from());
+    ns += 1;
+    let placed = if m.is_promotion() { make_piece(us, m.promo_piece()) } else { moved };
+    adds[na] = (placed, m.to());
+    na += 1;
+    if m.is_capture() {
+        let cap_sq = if m.is_ep() { m.to() ^ 8 } else { m.to() };
+        subs[ns] = (before.piece_at(cap_sq), cap_sq);
+        ns += 1;
+    } else if m.is_castle() {
+        let (rf, rt) = if m.flag() == FLAG_KING_CASTLE { (m.to() + 1, m.to() - 1) } else { (m.to() - 2, m.to() + 1) };
+        let rook = make_piece(us, ROOK);
+        subs[ns] = (rook, rf);
+        ns += 1;
+        adds[na] = (rook, rt);
+        na += 1;
+    }
+    (adds, subs, na, ns)
+}
+
+/// How many 64-byte lines at the start of each column are asked for early
+/// (a two-byte column of 1,024 weights is 32 lines). Set at build time for
+/// the measurements of 24 December 2026; 0 switches the request off.
+const PREFETCH_LINES: usize = match option_env!("TRINITY_PREFETCH_LINES") {
+    Some(text) => parse_small(text),
+    None => 2,
+};
+
+const fn parse_small(text: &str) -> usize {
+    let b = text.as_bytes();
+    let (mut i, mut n) = (0, 0usize);
+    while i < b.len() {
+        assert!(b[i] >= b'0' && b[i] <= b'9', "TRINITY_PREFETCH_LINES must be a number");
+        n = n * 10 + (b[i] - b'0') as usize;
+        i += 1;
+    }
+    n
+}
+
+/// Tells the processor which first-layer columns the update after `m`
+/// will read, before the board move itself is made, the way the hash table
+/// entry is asked for early (Scout's idea of 24 December 2026, from her
+/// own profile: fetching the columns is a third of her time). It only
+/// asks; the moves played cannot change. When the mover's king changes
+/// its bucket, that side is rebuilt instead and its request is wasted.
+#[inline(always)]
+pub fn prefetch_columns(net: &Network, before: &Board, m: Move) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        use std::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
+        if PREFETCH_LINES == 0 {
+            return;
+        }
+        let (adds, subs, na, ns) = move_changes(before, m);
+        let (bytes, low) = if net.one_byte { (HIDDEN, true) } else { (2 * HIDDEN, false) };
+        let lines = if PREFETCH_LINES < bytes / 64 { PREFETCH_LINES } else { bytes / 64 };
+        for persp in [WHITE, BLACK] {
+            let v = view(net, before, persp);
+            for &(piece, sq) in adds[..na].iter().chain(subs[..ns].iter()) {
+                let f = feature(persp, v, piece, sq);
+                let start = if low {
+                    net.feature_low[f].vals.as_ptr() as *const i8
+                } else {
+                    net.feature_weights[f].vals.as_ptr() as *const i8
+                };
+                for line in 0..lines {
+                    // Within the column: `lines` never exceeds its length.
+                    unsafe { _mm_prefetch::<_MM_HINT_T0>(start.add(64 * line)) };
+                }
+            }
+        }
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = (net, before, m);
 }
 
 /// The accumulator of `perspective` for `b`, computed from scratch.

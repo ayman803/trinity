@@ -531,6 +531,9 @@ impl Searcher {
     #[inline(always)]
     fn make(&mut self, b: &Board, m: Move, ply: usize) -> Board {
         self.shared.tt.prefetch(b.approx_key_after(m));
+        if let Some(net) = self.net {
+            nnue::prefetch_columns(net, b, m);
+        }
         self.keys.push(b.hash);
         self.frames[ply].mv = m;
         self.frames[ply].piece = b.piece_at(m.from());
