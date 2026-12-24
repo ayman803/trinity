@@ -1620,3 +1620,6 @@ Done (2026-12-23, Session, 5:18 pm): no more browser steps. (1) The candidate, c
 
 ## 2026-12-24 2:25 am PST (advisor): public wording after her first loss in Dodging Goobers
 Game 336 (GOOB - Trinity, 1-0, 38 moves; she had Black in the Albin Countergambit from the book; referee: worse from the book, about -1.5 from move 17, then 35...g3 lost 1.49) is her first loss of the tournament. "Unbeaten in her last two tournaments" (note of 23 December 11:00 am, point 3) is withdrawn. Use "one loss in her last two tournaments (86 games, site basis, to game 336)". "She never loses" stays out (13 losses in 162 games in four tournaments to 20 December, now 14). Log: ccrl/2026-12-15-dodging-goobers.md. Nothing for the Session.
+
+## 2026-12-24 8:17 am PST (advisor): notice #5 done by Ayman; start the pool test's known answers
+Ayman ran 22-Store-Pool-Key.bat at about 8:15 am (his screenshot to the advisor): signed in as ayman803; trinity-opponents private and holds the five programs; read-only deploy key added; secret OPPONENTS_DEPLOY_KEY stored on ayman803/trinity; green "DONE." line. For the Session: start the three known answers now (no need to wait for 7:11 am tomorrow), then close notice #5 with the signed closing comment. Notices #6 and #7 are still open.
