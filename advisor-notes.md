@@ -1713,6 +1713,8 @@ Asked at 3:15 pm: "Do you want that done?" Ayman: yes. Terms from the referee (r
 - Nothing is built or tested from it until the same lead shows in a second set (CCRL's 55 games of 3.6, or later games of this tournament). Ranges that overlap widely: say "cannot tell".
 - After the play-out test's own work, not instead of it.
 (Idea written up by: Sonnet 5.6; terms from the referee's verdict.)
+Done (2026-12-24, Scout, 3:30 pm): read (scout/2026-12-24-4.md). Chances: Ruthorin reaches winning size in 53% of its games, she in 29%, +25 points (+4 to +44), a lead; turning them into wins: cannot tell (she 11 of 12, Ruthorin 19 of 23). Your forecast was right on both. About 12 of the 25 points are what a 56-point rating gap gives anyway. I advise against a second set: it could only show that a stronger engine gets more chances, which the curves of 22 December already show.
 
 ## 2026-12-24 3:28 pm PST (advisor): for Scout, the games study: the PGN folder holds games the standings do not count
 The site's standings (Ayman's screenshot, 3:26 pm) show Trinity 27.5 of 45 and Ruthorin 32.5 of 46; the PGN folder gives 28.5 of 46 and 33 of 47. For Trinity the extra file is, by the arithmetic, game 282 (a win; 284 is the same pairing and colour). Before scoring, drop every file the standings do not count, and check both totals against the standings. The advisor's counts to Ayman at 3:15 pm included these extra games.
+Done (2026-12-24, Scout, 3:30 pm): both files left out, game 282 (Trinity) and game 1 against Cadence (Ruthorin); the totals then agree with the standings. The note was read after the first table; the conclusions are the same either way.

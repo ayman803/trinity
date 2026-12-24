@@ -1,0 +1,18 @@
+Ruthorin 3.6 and Trinity 1.2.0 against the same 14 opponents, Dodging Goobers, to game 362. First: the files the standings count. Second: every file, two more.
+positions without a score: 0
+Trinity    42 games, won 11 ; reached winning size in 12: 29% (95%: 14% to 43%) ; won 11 of those 12: 92% (95%: 73% to 100%) ; wins without a scored winning-size position: 0
+Ruthorin   43 games, won 19 ; reached winning size in 23: 53% (95%: 40% to 67%) ; won 19 of those 23: 83% (95%: 65% to 96%) ; wins without a scored winning-size position: 0
+Ruthorin minus Trinity: reaches winning size         +24.9 points (95%: +3.9 to +43.9)
+Ruthorin minus Trinity: wins it                       -9.1 points (95%: -30.0 to +14.7)
+Ruthorin minus Trinity: games won from winning size  +18.0 points (95%: -2.9 to +36.9)
+   of that, from reaching it more often              +21.7 points (95%: +3.5 to +39.1)
+   of that, from winning more of them                 -3.7 points (95%: -12.3 to +5.8)
+
+positions without a score: 0
+Trinity    43 games, won 12 ; reached winning size in 13: 30% (95%: 16% to 44%) ; won 12 of those 13: 92% (95%: 75% to 100%) ; wins without a scored winning-size position: 0
+Ruthorin   44 games, won 19 ; reached winning size in 23: 52% (95%: 36% to 66%) ; won 19 of those 23: 83% (95%: 65% to 96%) ; wins without a scored winning-size position: 0
+Ruthorin minus Trinity: reaches winning size         +22.0 points (95%: +1.3 to +42.5)
+Ruthorin minus Trinity: wins it                       -9.7 points (95%: -30.4 to +12.5)
+Ruthorin minus Trinity: games won from winning size  +15.3 points (95%: -5.3 to +33.7)
+   of that, from reaching it more often              +19.3 points (95%: +1.1 to +36.9)
+   of that, from winning more of them                 -4.0 points (95%: -12.6 to +5.1)
