@@ -159,6 +159,14 @@ try {
     if ($script:OnWindows -and -not $env:CUDA_PATH) {
         Stop-WithMessage "The NVIDIA CUDA Toolkit is not installed (or this window was opened before installing it)."
     }
+    if ($script:OnWindows) {
+        # At the start of every part, so the log also shows that the driver stayed.
+        $smiLines = @()
+        try { $smiLines = @(& nvidia-smi 2>$null) } catch { }
+        $driverCheck = Test-CudaDriver $smiLines $env:CUDA_PATH
+        if ($driverCheck.State -eq "old") { Stop-WithMessage $driverCheck.Text }
+        Write-Host $driverCheck.Text
+    }
     Invoke-Native git @("-C", $script:Root, "fetch", "--prune", "origin")
     if (-not $PinnedBranches.ContainsKey($Branch)) {
         Stop-WithMessage "Branch $Branch is not one this script was approved for ($(($PinnedBranches.Keys | Sort-Object) -join ', '))."
