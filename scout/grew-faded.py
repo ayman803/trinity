@@ -17,7 +17,12 @@ looked at. Asked in the advisor's note of 24 December, 8:55 am.)
   report  python3 scout/grew-faded.py report <a Trinity build> <extra folder> \
               [ratings=<file>] [draws=<file>] [only=<file of game file names>] \
               [episodes=<out file>] [resamples=<n, default 2000>] \
+              [json=<out file: every comparison's number and range>] \
+              [check=<json of the search set> [codes=2a,3a]] \
               <name>=<scores.jsonl>=<list of game files> [...]
+          check:   only the comparisons that stood out in the search set (or the
+                   ones named in codes) are computed and read by the rule's
+                   lines; nothing else of the set is shown.
           ratings: lines "engine as named in the games | list entry | rating | ..."
           draws:   lines "engine | games | draws" (from the draws command); without
                    it the opponent's draw share is taken from its other games in
@@ -428,6 +433,94 @@ SPLITS = [("2a", "pieces traded in the ten moves after the edge", lambda e: e["t
           ("6a", "the opponent's share of draws in its other games", lambda e: e["opp_draws"], "%+.1f pts", 100, None)]
 
 
+def plain_size(s):
+    gm, fm = mean([e["size"] for e in s if e["group"] == "GREW"]), mean([e["size"] for e in s if e["group"] == "FADED"])
+    return ((gm - fm) if gm is not None and fm is not None else None,)
+
+
+def registry():
+    """Every comparison of the rule: code -> (label, function of her edges giving the number first, kind, how to print it)."""
+    reg = {}
+    for code, label, attr in KINDS:
+        reg[code] = (label + ": leak rate against her other moves", (lambda s, attr=attr: move_rate(s, attr)), "move",
+                     lambda x: "%+.1f pts" % (100 * x))
+    reg["4a"] = ("seconds on her leaks against her other moves (ratio)", time_rel, "move", lambda x: "%.2f times" % math.exp(x))
+    reg["5a"] = ("the size of the edge when it appears", plain_size, "plain", lambda x: "%+.3f" % (x / 100))
+    for code, label, key, fmt, unit, who in SPLITS:
+        reg[code] = (label, (lambda s, key=key: banded(s, key)), "banded", lambda x, fmt=fmt, unit=unit: fmt % (x * unit))
+    return reg
+
+
+def results(hers, gf, n):
+    """The number and its 95% range for each comparison, hers."""
+    out = {}
+    for code, (label, fn, kind, show) in registry().items():
+        src = hers if kind == "move" else gf
+        v = fn(src)[0]
+        lo, hi = (None, None) if v is None else boot(src, fn, n)
+        out[code] = dict(label=label, value=v, lo=lo, hi=hi, clear=bool(lo is not None and (lo > 0 or hi < 0)))
+    return out
+
+
+def shuffled(src, kind, rnd):
+    """The same edges with the thing compared shuffled: group labels (within a size band), or the moves' losses (within a game)."""
+    if kind == "move":
+        out = []
+        for e in src:
+            mine = [m for m in e["moves"] if m["mine"]]
+            ds = [m["d"] for m in mine]
+            rnd.shuffle(ds)
+            out.append(dict(e, moves=[dict(m, d=d) for m, d in zip(mine, ds)]))
+        return out
+    out = []
+    groups = [None] if kind == "plain" else list(range(len(BANDS)))
+    for k in groups:
+        es = [e for e in src if k is None or band_of(e["size"]) == k]
+        labels = [e["group"] for e in es]
+        rnd.shuffle(labels)
+        out += [dict(e, group=l) for e, l in zip(es, labels)]
+    return out
+
+
+def check(hers, gf, others_gf, search, codes, n):
+    """The rule of scout/2026-12-24-2.md, section 2.4: each standout of the search set, computed again here."""
+    reg = registry()
+    for code in codes:
+        label, fn, kind, show = reg[code]
+        s = search[code]
+        src = hers if kind == "move" else gf
+        v = fn(src)[0]
+        print("\n%s %s" % (code, label))
+        print("  search set: %s (95%%: %s to %s)" % (show(s["value"]), show(s["lo"]), show(s["hi"])))
+        if v is None:
+            print("  check set: too few to say")
+            continue
+        lo, hi = boot(src, fn, n)
+        print("  check set:  %s (95%%: %s)" % (show(v), "too few" if lo is None else "%s to %s" % (show(lo), show(hi))))
+        if kind != "move" and others_gf and code != "3a":
+            ov = fn(others_gf)[0]
+            if ov is not None:
+                olo, ohi = boot(others_gf, fn, max(200, n // 4))
+                print("  the other engines in the same list's games (background): %s (95%%: %s to %s)" % (show(ov), show(olo), show(ohi)))
+        same = v * s["value"] > 0
+        rnd = random.Random(7)
+        hits = tries = 0
+        for _ in range(n):
+            d = fn(shuffled(src, kind, rnd))[0]
+            if d is not None:
+                tries += 1
+                hits += d * s["value"] > 0 and abs(d) >= abs(s["value"]) / 2
+        luck = hits / tries if tries else None
+        strict = same and lo is not None and (lo > 0 or hi < 0)
+        weak = same and abs(v) >= abs(s["value"]) / 2
+        print("  same direction: %s ; clear of zero: %s ; at least half the search set's size: %s" %
+              ("yes" if same else "no", "yes" if strict else "no", "yes" if weak else "no"))
+        if luck is not None:
+            print("  chance of \"same direction and at least half the size\" by luck alone (shuffled %d times): %.1f%%" % (tries, 100 * luck))
+        print("  READING: " + ("REAL (same direction, clear of zero)" if strict else
+                               "REAL BY THE WEAKER LINE (same direction, at least half the size, not clear of zero)" if weak else "LUCK"))
+
+
 def report(args):
     ek = load("ek", "edge-keeping.py")
     engine, extra = args[0], args[1]
@@ -489,6 +582,15 @@ def report(args):
         by_t.setdefault(e["t"], []).append(e["group"])
     print("  by set: " + " ; ".join("%s G%d F%d O%d" % (t, v.count("GREW"), v.count("FADED"), v.count("OPEN")) for t, v in sorted(by_t.items())))
     gf = [e for e in hers if e["group"] in ("GREW", "FADED")]
+    if "json" in opts:
+        json.dump(results(hers, gf, n), open(opts["json"], "w"), indent=1)
+    if "check" in opts:
+        search = json.load(open(opts["check"]))
+        codes = opts["codes"].split(",") if "codes" in opts else [c for c in search if search[c]["clear"]]
+        mv = [m for e in hers for m in e["moves"] if m["mine"]]
+        print("her moves while ahead with a score before and after: %d" % len(mv))
+        check(hers, gf, [e for e in others if e["group"] in ("GREW", "FADED")], search, codes, n)
+        return
 
     print("\n1. Where the edge leaks: her moves while ahead (GREW, FADED and OPEN together)")
     mv = [m for e in hers for m in e["moves"] if m["mine"]]
