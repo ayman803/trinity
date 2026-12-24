@@ -23,3 +23,4 @@
 # (no game result, no engine fault). Counted as it is (ESTIMATES.md, shelf2 row).
 4 test-results/sprt-211.txt
 5 test-results/sprt-212.txt
+6 test-results/sprt-213.txt
