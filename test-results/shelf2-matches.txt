@@ -26,3 +26,9 @@
 6 test-results/sprt-213.txt
 7 test-results/sprt-214.txt
 8 test-results/sprt-215.txt
+9 test-results/sprt-216.txt
+10 test-results/sprt-217.txt
+11 test-results/sprt-218.txt
+12 test-results/sprt-219.txt
+13 test-results/sprt-220.txt
+14 test-results/sprt-221.txt
