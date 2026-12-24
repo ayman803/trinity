@@ -1,0 +1,6 @@
+Dodging_Goobers            games  214, also in CCRL's files   12 ; hers  26, also in CCRL's files  10
+Funplex                    games  264, also in CCRL's files    5 ; hers  44, also in CCRL's files   5
+Heimdall_And_The_Rarog     games  296, also in CCRL's files   52 ; hers  47, also in CCRL's files  43
+Hobnobbing_With_Royalty    games  482, also in CCRL's files   65 ; hers  59, also in CCRL's files  55
+her CCRL games that are tournament games: 113 of 564 (1.0.0 55, 1.2.0 58)
+written: every game once 2932 (hers 627) ; CCRL's games without her tournament games: hers 451

@@ -1,0 +1,249 @@
+# Engine as named in CCRL's game files | CCRL 40/15 complete list entry (list dated 18 December 2026) | rating | games on the list
+Alexandria 9.0.0 64-bit | Alexandria 9.0.0 64-bit | 3606 | 2869
+Alexandria 9.1.0 64-bit | Alexandria 9.1.0 64-bit | 3606 | 1234
+Anvil 3.15.5 64-bit | Anvil 3.15.5 64-bit | 3537 | 456
+Aqueval 1.1.0 64-bit | Aqueval 1.1.0 64-bit | 3207 | 12
+Arabica 0.14.4 64-bit | Arabica 0.14.4 64-bit | 3415 | 88
+Arasan 23.5 64-bit | Arasan 23.5 64-bit | 3428 | 1692
+Arasan 25.0 64-bit | Arasan 25.0 64-bit | 3505 | 1600
+Arasan 26.0 64-bit | Arasan 26.0 64-bit | 3536 | 637
+Arasan 26.1 64-bit | Arasan 26.1 64-bit | 3554 | 517
+Askaig 20261003 64-bit | Askaig 20261003 64-bit | 3398 | 186
+Astra 7.0 64-bit | Astra 7.0 64-bit | 3593 | 2149
+Avalanche 5.0.0 64-bit | Avalanche 5.0.0 64-bit | 3537 | 568
+Ayano 0.11.0 64-bit | Ayano 0.11.0 64-bit | 3547 | 393
+Berserk 10 64-bit | Berserk 10 64-bit | 3516 | 2175
+Berserk 13 64-bit | Berserk 13 64-bit | 3585 | 9357
+Berserk 14 64-bit | Berserk 14 64-bit | 3601 | 2266
+Berserk 4.7.0 64-bit | Berserk 4.7.0 64-bit | 3441 | 817
+Berserk 8.5.1 64-bit | Berserk 8.5.1 64-bit | 3486 | 2215
+Berserk 9 64-bit | Berserk 9 64-bit | 3510 | 2159
+Bitfox 3.0.0 64-bit | Bitfox 3.0.0 64-bit | 3447 | 673
+Booot 7.4 64-bit | Booot 7.4 64-bit | 3545 | 1938
+Bread 3.1.0 64-bit | Bread 3.1.0 64-bit | 3487 | 961
+Bread 4.0.0 64-bit | Bread 4.0.0 64-bit | 3519 | 848
+Cadence 0.7.1 64-bit | Cadence 0.7.1 64-bit | 3333 | 201
+Caipora 3.8 64-bit | Caipora 3.8 64-bit | 3513 | 726
+Caissa 1.14.1 64-bit | Caissa 1.14.1 64-bit | 3542 | 1749
+Caissa 1.16 64-bit | Caissa 1.16 64-bit | 3563 | 2064
+Caissa 1.23 64-bit | Caissa 1.23 64-bit | 3583 | 2109
+Caissa 1.24 64-bit | Caissa 1.24 64-bit | 3592 | 2294
+Caissa 1.26 64-bit | Caissa 1.26 64-bit | 3588 | 1089
+Caissa 2.0 64-bit | Caissa 2.0 64-bit | 3598 | 1048
+Carp 3.0.1 64-bit | Carp 3.0.1 64-bit | 3453 | 2197
+Cataphract 1.5 64-bit | Cataphract 1.5 64-bit | 3523 | 881
+Cataphract 1.5.1 64-bit | Cataphract 1.5.1 64-bit | 3543 | 828
+Celeris 2.0 64-bit | Celeris 2.0 64-bit | 3413 | 1196
+CeylonDemon 3.3 64-bit | CeylonDemon 3.3 64-bit | 3393 | 702
+Chess System Tal 3.00 64-bit | Chess System Tal 3.00 64-bit | 3582 | 715
+Cinder 0.5.2 64-bit | Cinder 0.5.2 64-bit | 3600 | 1314
+Cinder 0.6.1 64-bit | Cinder 0.6.1 64-bit | 3607 | 1721
+Clarity 8.0.0 64-bit | Clarity 8.0.0 64-bit | 3530 | 1643
+Clever Girl 2.1 64-bit | Clever Girl 2.1 64-bit | 3582 | 229
+Clover 9.1 64-bit | Clover 9.1 64-bit | 3584 | 3607
+Coda 0.9.2 64-bit | Coda 0.9.2 64-bit | 3604 | 855
+Coda 0.9.4 64-bit | Coda 0.9.4 64-bit | 3612 | 1472
+Coda 0.9.5 64-bit | Coda 0.9.5 64-bit | 3612 | 946
+Crownd 1.0 64-bit | Crownd 1.0 64-bit | 3608 | 625
+Crustik 0.5.0 64-bit | Crustik 0.5.0 64-bit | 3429 | 484
+Cwtch 7.1 64-bit | Cwtch 7.1 64-bit | 3538 | 530
+Deep Sjeng 3.6 a107 64-bit | Deep Sjeng 3.6 a107 64-bit | 3558 | 390
+Deep Sjeng 3.6a86 64-bit | Deep Sjeng 3.6a86 64-bit | 3542 | 439
+Devre 7.0 64-bit | Devre 7.0 64-bit | 3582 | 882
+Dolphin 2.8 64-bit | Dolphin 2.8 64-bit | 3438 | 496
+Dragon by Komodo 2.5 64-bit | Dragon by Komodo 2.5 64-bit | 3558 | 1604
+Dragon by Komodo 2.6 64-bit | Dragon by Komodo 2.6 64-bit | 3569 | 1554
+Dragon by Komodo 3 64-bit | Dragon by Komodo 3 64-bit | 3578 | 1705
+Dragon by Komodo 3.1 64-bit | Dragon by Komodo 3.1 64-bit | 3585 | 1908
+Dragon by Komodo 3.3 64-bit | Dragon by Komodo 3.3 64-bit | 3598 | 9302
+Dragon by Komodo 64-bit | Dragon by Komodo 64-bit | 3527 | 2277
+Dragon of MORS 0.2.0 64-bit | Dragon of MORS 0.2.0 64-bit | 3467 | 534
+Eeternal RS 0.4.0 64-bit | Eeternal RS 0.4.0 64-bit | 3503 | 46
+Eleanor 4.1 64-bit | Eleanor 4.1 64-bit | 3496 | 1000
+Elixir 3.0 64-bit | Elixir 3.0 64-bit | 3496 | 1703
+Ember 1.4.0 64-bit | Ember 1.4.0 64-bit | 3378 | 725
+Endspiel 2.0.0 64-bit | Endspiel 2.0.0 64-bit | 3439 | 616
+Endspiel 2.4.0 64-bit | Endspiel 2.4.0 64-bit | 3460 | 496
+Eonego 0.1.0 64-bit | Eonego 0.1.0 64-bit | 3494 | 1254
+Erebus 2.2.7 64-bit | Erebus 2.2.7 64-bit | 3460 | 871
+Ethereal 14.25 64-bit | Ethereal 14.25 64-bit | 3564 | 6775
+EveAnn 9.0 64-bit | EveAnn 9.0 64-bit | 3433 | 599
+Farzin 0.5.2 64-bit | Farzin 0.5.2 64-bit | 3453 | 102
+Fat Fritz 2 64-bit | Fat Fritz 2 64-bit | 3560 | 5982
+Fire 10 64-bit | Fire 10 64-bit | 3495 | 1330
+Fritz 21 64-bit | Fritz 21 64-bit | 3575 | 1395
+FunComp 3.1 64-bit | FunComp 3.1 64-bit | 3532 | 132
+GOOB 3.0.0 64-bit | GOOB 3.0.0 64-bit | 3518 | 72
+Gaia 4.3.2 64-bit | Gaia 4.3.2 64-bit | 3604 | 1033
+Gaia 4.4.3 64-bit | Gaia 4.4.3 64-bit | 3621 | 1150
+Grail 3.0.0 64-bit | Grail 3.0.0 64-bit | 3421 | 663
+Grail 3.1.1 64-bit | Grail 3.1.1 64-bit | 3442 | 544
+Gyatso 1.6.0 64-bit | Gyatso 1.6.0 64-bit | 3492 | 655
+Halogen 15 64-bit | Halogen 15 64-bit | 3568 | 1470
+Halogen 16 64-bit | Halogen 16 64-bit | 3592 | 2688
+Heimdall 1.3.0 64-bit | Heimdall 1.3.0 64-bit | 3421 | 1243
+Heimdall 1.4.1 64-bit | Heimdall 1.4.1 64-bit | 3512 | 1453
+Heimdall 1.5.0 64-bit | Heimdall 1.5.0 64-bit | 3553 | 1758
+Heimdall 1.5.1 64-bit | Heimdall 1.5.1 64-bit | 3554 | 991
+Heimdall 1.5.2 64-bit | Heimdall 1.5.2 64-bit | 3566 | 484
+Hobbes 2.1 64-bit | Hobbes 2.1 64-bit | 3584 | 1331
+Hobbes 3.0 64-bit | Hobbes 3.0 64-bit | 3601 | 1679
+Hobbes 4.0 64-bit | Hobbes 4.0 64-bit | 3610 | 1072
+Horsie 1.1 64-bit | Horsie 1.1 64-bit | 3578 | 3121
+Icarus 1.1.1 64-bit | Icarus 1.1.1 64-bit | 3564 | 978
+Igel 3.7.0 64-bit | Igel 3.7.0 64-bit | 3575 | 989
+Igel 3.8.0 64-bit | Igel 3.8.0 64-bit | 3594 | 699
+Igel 3.9.0 64-bit | Igel 3.9.0 64-bit | 3602 | 686
+Integral v8 64-bit | Integral v8 64-bit | 3611 | 1682
+JustBot 0.3.0 64-bit | JustBot 0.3.0 64-bit | 3419 | 338
+JustBot 0.4.0 64-bit | JustBot 0.4.0 64-bit | 3518 | 509
+JustBot 0.5.0 64-bit | JustBot 0.5.0 64-bit | 3574 | 774
+JustBot 0.6.0 64-bit | JustBot 0.6.0 64-bit | 3596 | 596
+Kestrel 6.0 64-bit | Kestrel 6.0 64-bit | 3496 | 106
+Kociolek 2.1 64-bit | Kociolek 2.1 64-bit | 3412 | 1458
+Kociolek 2.2 64-bit | Kociolek 2.2 64-bit | 3448 | 754
+Kociolek 2.3 64-bit | Kociolek 2.3 64-bit | 3463 | 1301
+Lambergar 1.5 64-bit | Lambergar 1.5 64-bit | 3434 | 988
+Leorik 3.2 64-bit | Leorik 3.2 64-bit | 3403 | 1573
+Lucerna 2.0 64-bit | Lucerna 2.0 64-bit | 3458 | 55
+Luminex 6.7.0 64-bit | Luminex 6.7.0 64-bit | 3575 | 78
+Lunar 0.4.0 64-bit | Lunar 0.4.0 64-bit | 3435 | 1275
+Minic 3.46 64-bit | Minic 3.46 64-bit | 3462 | 875
+Minke 5.0.0 64-bit | Minke 5.0.0 64-bit | 3458 | 1286
+Minke 7.0.0 64-bit | Minke 7.0.0 64-bit | 3576 | 810
+Mittens CCRL 64-bit | Mittens CCRL 64-bit | 3352 | 108
+Motor 0.8.0 64-bit | Motor 0.8.0 64-bit | 3558 | 2136
+Motor 0.9.0 64-bit | Motor 0.9.0 64-bit | 3570 | 2707
+Mr Bob 2.0.0 64-bit | Mr Bob 2.0.0 64-bit | 3455 | 699
+Mythos 1.0.0 64-bit | Mythos 1.0.0 64-bit | 3409 | 323
+Mythos 2.0.0 64-bit | Mythos 2.0.0 64-bit | 3487 | 62
+NARC Genesys 5.1 64-bit | NARC Genesys 5.1 64-bit | 3425 | 140
+NARC Singularity 6.1 64-bit | NARC Singularity 6.1 64-bit | 3535 | 11
+NGN 0.3.0 64-bit | NGN 0.3.0 64-bit | 3430 | 235
+NGN 0.5.0 64-bit | NGN 0.5.0 64-bit | 3548 | 56
+Obsidian 15.0 64-bit | Obsidian 15.0 64-bit | 3592 | 1805
+Obsidian 16.0 64-bit | Obsidian 16.0 64-bit | 3604 | 4676
+Onslaught 2.1 64-bit | Onslaught 2.1 64-bit | 3443 | 546
+Oxide 3.0.0 64-bit | Oxide 3.0.0 64-bit | 3473 | 792
+PZChessBot 7.1 64-bit | PZChessBot 7.1 64-bit | 3583 | 1251
+PZChessBot 8.0 64-bit | PZChessBot 8.0 64-bit | 3603 | 568
+Pachetron 1.0 64-bit | Pachetron 1.0 64-bit | 3501 | 91
+Panda 2.0 64-bit | Panda 2.0 64-bit | 3435 | 930
+Patricia 4.0 64-bit | Patricia 4.0 64-bit | 3412 | 2361
+Patricia 5.0 64-bit | Patricia 5.0 64-bit | 3459 | 1219
+Patricia 5.1 64-bit | Patricia 5.1 64-bit | 3487 | 689
+Pea 10.0.0 64-bit | Pea 10.0.0 64-bit | 3450 | 574
+Peacekeeper 2.40 64-bit | Peacekeeper 2.40 64-bit | 3442 | 2206
+Peras 3.6.0 64-bit | Peras 3.6.0 64-bit | 3587 | 831
+PlentyChess 6.0.0 64-bit | PlentyChess 6.0.0 64-bit | 3597 | 1875
+PlentyChess 8.0.0 64-bit | PlentyChess 8.0.0 64-bit | 3617 | 2579
+Prelude 2.1 64-bit | Prelude 2.1 64-bit | 3402 | 734
+Prune 4.0.1 64-bit | Prune 4.0.1 64-bit | 3543 | 1047
+Pseudo 1.2 64-bit | Pseudo 1.2 64-bit | 3524 | 760
+Pseudo 1.3 64-bit | Pseudo 1.3 64-bit | 3564 | 682
+Pseudo 1.4 64-bit | Pseudo 1.4 64-bit | 3570 | 563
+Quanticade Cronus 3.0 64-bit | Quanticade Cronus 3.0 64-bit | 3587 | 2628
+Quirky 3.0 64-bit | Quirky 3.0 64-bit | 3470 | 1091
+Raphael 3.1 64-bit | Raphael 3.1 64-bit | 3407 | 1067
+Raphael 3.3 64-bit | Raphael 3.3 64-bit | 3552 | 811
+Raphael 4.2 64-bit | Raphael 4.2 64-bit | 3589 | 2177
+Rarog 2.8.0 64-bit | Rarog 2.8.0 64-bit | 3442 | 88
+Ravager 3.0 64-bit | Ravager 3.0 64-bit | 3593 | 539
+Rebel 16 64-bit | Rebel 16 64-bit | 3471 | 1463
+Rebel 16.5 64-bit | Rebel 16.5 64-bit | 3529 | 649
+Rebel 17.0 64-bit | Rebel 17.0 64-bit | 3562 | 784
+Reckless 0.8.0 64-bit | Reckless 0.8.0 64-bit | 3606 | 2777
+Reckless 0.9.0 64-bit | Reckless 0.9.0 64-bit | 3620 | 3491
+Renegade 1.1.0 64-bit | Renegade 1.1.0 64-bit | 3463 | 1817
+Renegade 1.3.1 64-bit | Renegade 1.3.1 64-bit | 3574 | 1168
+Revenge 4.0 64-bit | Revenge 4.0 64-bit | 3537 | 1539
+Rice 8.0.0 64-bit | Rice 8.0.0 64-bit | 3430 | 1431
+Rodent V 1.2 64-bit | Rodent V 1.2 64-bit | 3469 | 598
+Rose 1.0.1 64-bit | Rose 1.0.1 64-bit | 3464 | 731
+Rose 1.1.0 64-bit | Rose 1.1.0 64-bit | 3516 | 101
+RubiChess 20240817 64-bit | RubiChess 20240817 64-bit | 3567 | 4291
+Ruthorin 1.9.9 64-bit | Ruthorin 1.9.9 64-bit | 3515 | 808
+Ruthorin 3.6 64-bit | Ruthorin 3.6 64-bit | 3561 | 55
+SSSimpler 2.0.0 64-bit | SSSimpler 2.0.0 64-bit | 3535 | 769
+Sapling 2.1.0 64-bit | Sapling 2.1.0 64-bit | 3432 | 398
+Scazzatron 1.1 64-bit | Scazzatron 1.1 64-bit | 3440 | 100
+Schoenemann 0.5.0 64-bit | Schoenemann 0.5.0 64-bit | 3407 | 1850
+Seer 2.8.0 64-bit | Seer 2.8.0 64-bit | 3542 | 6051
+Seer 2.9.0 64-bit | Seer 2.9.0 64-bit | 3554 | 460
+Shadow 0.3 64-bit | Shadow 0.3 64-bit | 3404 | 753
+ShashChess 15.0 64-bit | ShashChess 15.0 64-bit | 3546 | 2434
+ShashChess 19.3 64-bit | ShashChess 19.3 64-bit | 3562 | 1194
+ShashChess 22 64-bit | ShashChess 22 64-bit | 3588 | 1362
+ShashChess GZ 64-bit | ShashChess GZ 64-bit | 3606 | 1998
+Shredder 14 64-bit | Shredder 14 64-bit | 3512 | 984
+SimpleChess 3.5.0 64-bit | SimpleChess 3.5.0 64-bit | 3484 | 560
+SimpleChess 3.7.0 64-bit | SimpleChess 3.7.0 64-bit | 3495 | 50
+Sirius 9.0 64-bit | Sirius 9.0 64-bit | 3442 | 1453
+SlowChess Blitz 2.9 64-bit | SlowChess Blitz 2.9 64-bit | 3487 | 5308
+SparkFish 4.0 64-bit | SparkFish 4.0 64-bit | 3515 | 11
+Stardust Quasar 1.1.0 64-bit | Stardust Quasar 1.1.0 64-bit | 3411 | 44
+StockDory Barracuda 0.4 64-bit | StockDory Barracuda 0.4 64-bit | 3492 | 332
+StockDory Koi 0.3 64-bit | StockDory Koi 0.3 64-bit | 3441 | 480
+Stockfish 10 64-bit | Stockfish 10 64-bit | 3442 | 5527
+Stockfish 11 64-bit | Stockfish 11 64-bit | 3491 | 1847
+Stockfish 12 64-bit | Stockfish 12 64-bit | 3542 | 1899
+Stockfish 13 64-bit | Stockfish 13 64-bit | 3570 | 1047
+Stockfish 14 64-bit | Stockfish 14 64-bit | 3570 | 1219
+Stockfish 14.1 64-bit | Stockfish 14.1 64-bit | 3576 | 1958
+Stockfish 15.1 64-bit | Stockfish 15.1 64-bit | 3611 | 3320
+Stockfish 16 64-bit | Stockfish 16 64-bit | 3617 | 4673
+Stockfish 19 64-bit | Stockfish 19 64-bit | 3628 | 1759
+Stockfish 9 64-bit | Stockfish 9 64-bit | 3421 | 2767
+Stormphrax 8.0.0 64-bit | Stormphrax 8.0.0 64-bit | 3607 | 3143
+Strong Malt 2.0 64-bit | Strong Malt 2.0 64-bit | 3483 | 939
+SugaR NN 310719 64-bit | SugaR NN 310719 64-bit | 3468 | 1515
+Superultra 2.1 64-bit | Superultra 2.1 64-bit | 3454 | 1554
+Sykora 4.0 64-bit | Sykora 4.0 64-bit | 3455 | 817
+Sykora 4.1 64-bit | Sykora 4.1 64-bit | 3490 | 196
+Sykora 4.2 64-bit | Sykora 4.2 64-bit | 3540 | 428
+Tarnished 6.0-Eternal 64-bit | Tarnished 6.0-Eternal 64-bit | 3598 | 1722
+Tcheran 10.0 64-bit | Tcheran 10.0 64-bit | 3457 | 1685
+Tcheran 13.0 64-bit | Tcheran 13.0 64-bit | 3559 | 896
+Tcheran 14.0 64-bit | Tcheran 14.0 64-bit | 3564 | 626
+Thrawn 3.2 64-bit | Thrawn 3.2 64-bit | 3524 | 612
+Thrawn 3.3 64-bit | Thrawn 3.3 64-bit | 3529 | 517
+Tiki 0.0.9 64-bit | Tiki 0.0.9 64-bit | 3530 | 134
+Titan 1.1.0 64-bit | Titan 1.1.0 64-bit | 3545 | 4885
+Tony 2.1 64-bit | Tony 2.1 64-bit | 3600 | 172
+Torch v4 64-bit | Torch v4 64-bit | 3611 | 2306
+Torch v4d 64-bit | Torch v4d 64-bit | 3620 | 3044
+Trinity 1.0.0 64-bit | Trinity 1.0.0 64-bit | 3514 | 504
+Trinity 1.2.0 64-bit | Trinity 1.2.0 64-bit | 3505 | 60
+Triumviratus 6.0 64-bit | Triumviratus 6.0 64-bit | 3605 | 1104
+Triumviratus 7.0 64-bit | Triumviratus 7.0 64-bit | 3606 | 1166
+Triumviratus 8.0 64-bit | Triumviratus 8.0 64-bit | 3630 | 1127
+Tucano 12.00 64-bit | Tucano 12.00 64-bit | 3432 | 2134
+Turbulence 0.0.7 64-bit | Turbulence 0.0.7 64-bit | 3449 | 1321
+Turbulence 0.0.8 64-bit | Turbulence 0.0.8 64-bit | 3471 | 1763
+Uralochka 3.42a 64-bit | Uralochka 3.42a 64-bit | 3573 | 2436
+Ursus 1.0.1 64-bit | Ursus 1.0.1 64-bit | 3444 | 736
+Ursus 1.1.0 64-bit | Ursus 1.1.0 64-bit | 3474 | 687
+Ursus 2.0.0 64-bit | Ursus 2.0.0 64-bit | 3551 | 464
+Valkand 1.1 64-bit | Valkand 1.1 64-bit | 3423 | 104
+Veloce 0.4.0 64-bit | Veloce 0.4.0 64-bit | 3402 | 12
+Viridithas 19.0.1 64-bit | Viridithas 19.0.1 64-bit | 3596 | 2274
+Viridithas 20.0.0 64-bit | Viridithas 20.0.0 64-bit | 3610 | 3060
+Wasp 7.00 64-bit | Wasp 7.00 64-bit | 3439 | 1572
+Willow 4.0 64-bit | Willow 4.0 64-bit | 3443 | 1826
+Winter 4.0 64-bit | Winter 4.0 64-bit | 3435 | 1792
+Winter 5.0 64-bit | Winter 5.0 64-bit | 3467 | 890
+Ynode 0213 64-bit | Ynode 0213 64-bit | 3461 | 748
+Ynode 0234 64-bit | Ynode 0234 64-bit | 3476 | 840
+Yukari 2025.11.1 64-bit | Yukari 2025.11.1 64-bit | 3450 | 1261
+Zangdar 7.0 64-bit | Zangdar 7.0 64-bit | 3544 | 902
+Zangdar 8.0 64-bit | Zangdar 8.0 64-bit | 3594 | 34
+ZigQueen 6.4.0 64-bit | ZigQueen 6.4.0 64-bit | 3565 | 498
+ZigQueen 6.6.0 64-bit | ZigQueen 6.6.0 64-bit | 3600 | 626
+Zoomies 5.2 64-bit | Zoomies 5.2 64-bit | 3506 | 630
+chess.cpp 4.10 64-bit | chess.cpp 4.10 64-bit | 3428 | 2096
+clrsrc 1.4.0 64-bit | clrsrc 1.4.0 64-bit | 3496 | 352
+pawn 4.0 64-bit | pawn 4.0 64-bit | 3465 | 1388
+pawnocchio 1.6.1 64-bit | pawnocchio 1.6.1 64-bit | 3516 | 732
+pawnocchio 1.8.1 64-bit | pawnocchio 1.8.1 64-bit | 3564 | 1139
+pawnocchio 2.0.1 64-bit | pawnocchio 2.0.1 64-bit | 3611 | 3024
+rofChade 3.1 64-bit | rofChade 3.1 64-bit | 3525 | 3829

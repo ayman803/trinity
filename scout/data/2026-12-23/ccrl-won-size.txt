@@ -1,0 +1,46 @@
+
+she: reached winning size in 82 games
+  by the highest score reached
+   1.00 to 1.49                     18: won    0 (0%), drawn  16, lost 2
+   1.50 to 2.99                     16: won   14 (88%), drawn   2, lost 0
+   3.00 or more                     48: won   48 (100%), drawn   0, lost 0
+  by the move at which 1.00 was first reached
+   by move 25                       45: won   32 (71%), drawn  11, lost 2
+   moves 26 to 45                   22: won   17 (77%), drawn   5, lost 0
+   after move 45                    15: won   13 (87%), drawn   2, lost 0
+  the 20 not won: at the last scored position the score was 1.00 or more in 0, between 0.30 and 0.99 in 0, under 0.30 in 20 ; it fell under 0.30 at some point after reaching 1.00 in 20
+  the not won: highest score reached, median 1.21 ; length of game, median 91 moves
+
+the other engines: reached winning size in 725 games
+  by the highest score reached
+   1.00 to 1.49                    125: won    3 (2%), drawn 121, lost 1
+   1.50 to 2.99                    165: won  136 (82%), drawn  28, lost 1
+   3.00 or more                    435: won  433 (100%), drawn   2, lost 0
+  by the move at which 1.00 was first reached
+   by move 25                      334: won  248 (74%), drawn  85, lost 1
+   moves 26 to 45                  264: won  221 (84%), drawn  43, lost 0
+   after move 45                   127: won  103 (81%), drawn  23, lost 1
+  the 153 not won: at the last scored position the score was 1.00 or more in 2, between 0.30 and 0.99 in 8, under 0.30 in 143 ; it fell under 0.30 at some point after reaching 1.00 in 149
+  the not won: highest score reached, median 1.19 ; length of game, median 82 moves
+
+her games not won from winning size (file, opponent, peak, move of 1.00, last score, moves, result):
+   ccrl       h120_0050.pgn          Lucerna 2.0 64-bit           peak  +2.31 at move  26, last  +0.00,  91 moves, draw
+   ccrl       h120_0011.pgn          Mythos 2.0.0 64-bit          peak  +1.57 at move  28, last  -0.18, 158 moves, draw
+   ccrl       h100_0381.pgn          clrsrc 1.4.0 64-bit          peak  +1.38 at move  10, last  +0.00,  85 moves, draw
+   ccrl       h100_0023.pgn          Caipora 3.8 64-bit           peak  +1.34 at move  30, last  +0.04,  73 moves, draw
+   ccrl       h100_0032.pgn          Kociolek 2.2 64-bit          peak  +1.31 at move  16, last  -2.07,  52 moves, LOST
+   ccrl       h100_0365.pgn          Onslaught 2.1 64-bit         peak  +1.31 at move  24, last  +0.00,  97 moves, draw
+   ccrl       h120_0016.pgn          Lucerna 2.0 64-bit           peak  +1.28 at move  58, last  +0.00, 127 moves, draw
+   ccrl       h120_0045.pgn          Rarog 2.8.0 64-bit           peak  +1.28 at move  20, last  +0.00,  79 moves, draw
+   ccrl       h100_0452.pgn          Valkand 1.1 64-bit           peak  +1.27 at move  30, last  +0.00, 144 moves, draw
+   ccrl       h100_0171.pgn          Minic 3.46 64-bit            peak  +1.21 at move  10, last  +0.03, 102 moves, draw
+   ccrl       h100_0087.pgn          Alexandria 9.1.0 64-bit      peak  +1.19 at move  20, last  +0.00,  42 moves, draw
+   ccrl       h100_0177.pgn          Tcheran 14.0 64-bit          peak  +1.18 at move  12, last  +0.00,  79 moves, draw
+   ccrl       h100_0285.pgn          clrsrc 1.4.0 64-bit          peak  +1.15 at move  14, last  +0.00,  56 moves, draw
+   ccrl       h100_0289.pgn          Eonego 0.1.0 64-bit          peak  +1.15 at move  10, last  +0.00,  89 moves, draw
+   ccrl       h100_0036.pgn          Minic 3.46 64-bit            peak  +1.14 at move  20, last  +0.00,  74 moves, draw
+   ccrl       h100_0460.pgn          CeylonDemon 3.3 64-bit       peak  +1.13 at move 112, last  -0.11, 178 moves, draw
+   ccrl       h100_0379.pgn          Berserk 10 64-bit            peak  +1.11 at move  20, last  -0.24, 112 moves, draw
+   Dodging_Go 172_trinity_1.2.0_vs_bitfox_3.0.0.pgn Bitfox 3.0.0                 peak  +1.11 at move  20, last  -0.04,  99 moves, draw
+   ccrl       h100_0447.pgn          ZigQueen 6.6.0 64-bit        peak  +1.04 at move  12, last  -3.19,  63 moves, LOST
+   ccrl       h100_0267.pgn          Minic 3.46 64-bit            peak  +1.00 at move  40, last  +0.00, 154 moves, draw

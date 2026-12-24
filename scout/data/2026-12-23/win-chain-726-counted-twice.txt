@@ -1,0 +1,56 @@
+games with both engines rated and scored: 2888 (left out: {'Funplex': 45, 'Heimdall_And_The_Rarog': 72, 'Hobnobbing_With_Royalty': 61})
+her games: 726 (Dodging_Goobers 26, Funplex 40, Heimdall_And_The_Rarog 41, Hobnobbing_With_Royalty 55, ccrl 564); other engines' game-sides: 5050
+her rating by tournament: {'Dodging_Goobers': 3505, 'Funplex': 3505, 'Heimdall_And_The_Rarog': 3505, 'Hobnobbing_With_Royalty': 3514, 'ccrl': 3514} ; target rating 3578
+her average gap to her opponents: -5 ; her result: W72 D567 L87 (49.0%)
+
+The six steps: her count against the curve of the other engines (an engine of her rating in her games)
+step                                   cases  hers   curve    diff  95% range         99% range           pts/44
+edges for                                726   351   349.0    +2.0   -26.0 to  +30.3   -33.9 to  +37.6    +0.01
+edge grows to winning size               351    98    97.6    +0.4   -14.7 to  +16.6   -20.8 to  +21.8    +0.01
+winning size is won                       98    72    81.2    -9.2   -18.0 to   -0.5   -20.8 to   +1.5    -0.24
+edges against (fewer is better)          726   345   356.2   -11.2   -41.7 to  +17.6   -51.1 to  +26.3    +0.07
+edge against grows to winning size (fewer is better)   345   111    94.2   +16.8    -0.8 to  +34.1    -6.8 to  +41.4    -0.40
+winning size against is lost (fewer is better)   111    87    83.8    +3.2    -5.5 to  +11.4    -8.4 to  +13.7    -0.09
+slope of each curve (change in log-odds per 100 rating points): +0.31, +1.35, +1.55, -0.34, -1.41, -1.49
+
+Points per 44 games against the curve
+  the three 'for' steps together (wins from winning size)    +0.06  (95%: -0.39 to +0.51)
+  the three 'against' steps together (losses avoided)        -0.36  (95%: -0.90 to +0.19)
+  wins by this chain: hers 72, the curve 70.0 ; losses: hers 87, the curve 75.0
+  'against' minus 'for': -0.42 (95%: -1.07 to +0.20)
+
+An engine rated 3578 against her opponents, by the same curves (her rating +65)
+  edges for                              curve at her rating  48.1% ; at 3578  53.0%
+  edge grows to winning size             curve at her rating  23.8% ; at 3578  39.0%
+  winning size is won                    curve at her rating  60.4% ; at 3578  77.7%
+  edges against                          curve at her rating  49.1% ; at 3578  43.6%
+  edge against grows to winning size     curve at her rating  25.4% ; at 3578  13.0%
+  winning size against is lost           curve at her rating  62.4% ; at 3578  43.5%
+  extra points per 44 games: from more wins +2.07, from fewer losses +1.45, together +3.52
+  share from the 'for' side: 59% (95%: 56% to 61%)
+
+Second looks (exploratory)
+a. trades: pieces other than pawns and kings on the board (both sides), her games against the other games (weighted to her tournaments)
+   after move 20: hers 10.13, the others 10.48, difference -0.36 (95%: -0.54 to -0.17)
+   after move 30: hers 7.52, the others 7.65, difference -0.13 (95%: -0.37 to +0.11)
+   after move 40: hers 5.58, the others 5.56, difference +0.02 (95%: -0.22 to +0.27)
+   both queens still on after move 30: hers 59%, the others 61%, difference -2 points (95%: -7 to +3)
+   (games that reached move 30: hers 96%, the others 95%)
+b. the move at which the first edge (+0.30) appears, games with an edge only
+   hers: median move 8 (n 351), by move 25: 90% ; the others: median move 8 (n 2472), by move 25: 92%
+   moves after the end of the book: hers median 0, the others 0
+c. drawn games in which neither side ever reached 0.30 at a scored position, as a share of drawn games
+   Dodging_Goobers          hers 0 of 19 (0%) ; the others 0 of 125 (0%)
+   Funplex                  hers 7 of 34 (21%) ; the others 29 of 134 (22%)
+   Heimdall_And_The_Rarog   hers 3 of 32 (9%) ; the others 21 of 135 (16%)
+   Hobnobbing_With_Royalty  hers 5 of 43 (12%) ; the others 33 of 248 (13%)
+   ccrl                     hers 90 of 439 (21%) ; the others 122 of 1059 (12%)
+   all, weighted to her tournaments: hers 18%, the others 12%, difference +6 points (95%: +3 to +10)
+   length of drawn games (moves): hers 70, the others 65
+
+By tournament: her counts (cases/hers/curve) for the six steps
+   Dodging_Goobers          (26 games, W7 D19 L0) 26/16/15.5  16/8/7.5  8/7/6.8  26/12/13.2  12/0/2.4  0/0/0.0
+   Funplex                  (40 games, W6 D34 L0) 40/22/20.2  22/6/10.7  6/6/5.3  40/14/16.9  14/0/2.0  0/0/0.0
+   Heimdall_And_The_Rarog   (41 games, W4 D32 L5) 41/24/19.1  24/8/5.6  8/4/7.1  41/19/20.8  19/5/6.1  5/5/4.2
+   Hobnobbing_With_Royalty  (55 games, W4 D43 L8) 55/26/27.8  26/6/8.7  6/4/5.5  55/28/27.7  28/13/8.2  13/8/9.5
+   ccrl                     (564 games, W51 D439 L74) 564/263/266.4  263/70/65.1  70/51/56.5  564/272/277.7  272/93/75.5  93/74/70.1

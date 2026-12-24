@@ -1,0 +1,36 @@
+sides: hers 564, her opponents' 564, the comparison games' 2492
+
+A. her rating minus the opponent's: min -107, quarter -80, median -23, three quarters 52, max 298 ; within 50: 221 of 564 ; within 100: 503
+   comparison games, size of the gap: median 22, three quarters 46, max 205
+
+B. drawn games by the size of the rating gap (no model)
+   gap under 25     hers 100 of 116 drawn (86%) ; the comparison games 601 of 668 (90%)
+   gap 25 to 49     hers  65 of  79 drawn (82%) ; the comparison games 240 of 286 (84%)
+   gap 50 to 99     hers 236 of 308 drawn (77%) ; the comparison games 168 of 213 (79%)
+   gap 100 or more  hers  38 of  61 drawn (62%) ; the comparison games  50 of  79 (63%)
+   her draws 439 ; the comparison games' rates at her mix of gaps give 452.2
+   by a curve in the size of the gap: her draws 439, the curve 445.9, difference -6.9 (95%: -33.1 to +18.4)
+
+C. the book's part
+   hers                   564 games ; the book ends with an edge of 0.30 or more: 355 (63%) ; level at the book's end: 209, of which no edge ever: 90 (43%) ; drawn 439 (78%)
+   the comparison games  1246 games ; the book ends with an edge of 0.30 or more: 977 (78%) ; level at the book's end: 269, of which no edge ever: 122 (45%) ; drawn 1059 (85%)
+   her games level at the book's end: first edge hers 56 (winning size 12, won 11), the opponent's 63 (winning size 18, won by the opponent 13)
+   comparison games level at the book's end: first edges 147, reached winning size 20 (14%), won 18 (12%)
+   the book's edge was hers                          175 ; reached winning size  44 (25%) ; won  30 (17%) ; lost 5
+   the book's edge was the opponent's                180 ; reached winning size  63 (35%) ; won  53 (29%) ; lost 10
+   comparison games, the side with the book's edge   977 ; reached winning size 214 (22%) ; won 150 (15%) ; lost 16
+
+D. the six steps with the curve fitted on the comparison games alone (her opponents' sides left out of the fit)
+   edges for                              cases 564 hers 263 curve  265.1 diff   -2.1  95%:  -25.0 to  +21.8  99%:  -34.3 to  +29.1
+   edge grows to winning size             cases 263 hers  70 curve   64.3 diff   +5.7  95%:   -7.2 to  +18.9  99%:  -13.4 to  +23.2
+   winning size is won                    cases  70 hers  51 curve   57.4 diff   -6.4  95%:  -14.2 to   +1.0  99%:  -16.8 to   +3.1
+   edges against                          cases 564 hers 272 curve  280.1 diff   -8.1  95%:  -32.1 to  +15.3  99%:  -38.5 to  +27.6
+   edge against grows to winning size     cases 272 hers  93 curve   78.2 diff  +14.8  95%:   -1.0 to  +32.8  99%:   -5.3 to  +38.8
+   winning size against is lost           cases  93 hers  74 curve   72.5 diff   +1.5  95%:   -6.7 to   +8.8  99%:   -9.9 to  +11.1
+   wins by the chain: hers 51, the curve 48.4 ; losses: hers 74, the curve 68.2 ; for44 +0.10 against44 -0.23
+   rank 50: from more wins +2.45, from fewer losses +1.84 ; share from the 'for' side 57%
+
+E. pieces other than pawns and kings after move 20, by release
+   1.0.0                 move 20: 10.11 (n 498, +/- 0.19) ; move 30: 7.46
+   1.2.0                 move 20: 10.05 (n 60, +/- 0.50) ; move 30: 7.90
+   the comparison games  move 20: 10.57 (n 1242, +/- 0.11) ; move 30: 7.72

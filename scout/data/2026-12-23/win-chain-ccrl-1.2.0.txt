@@ -1,0 +1,48 @@
+games with both engines rated and scored: 1306 (left out: {})
+her games: 60 (ccrl 60); other engines' game-sides: 2552
+her rating by tournament: {'ccrl': 3505} ; target rating 3578
+her average gap to her opponents: +1 ; her result: W7 D46 L7 (50.0%)
+
+The six steps: her count against the curve of the other engines (an engine of her rating in her games)
+step                                   cases  hers   curve    diff  95% range         99% range           pts/44
+edges for                                 60    36    29.0    +7.0    -0.3 to  +14.5    -2.4 to  +16.6    +0.59
+edge grows to winning size                36    11    10.6    +0.4    -4.5 to   +5.4    -5.9 to   +6.9    +0.10
+winning size is won                       11     7     9.5    -2.5    -6.2 to   +0.4    -7.3 to   +0.9    -0.64
+edges against (fewer is better)           60    27    29.2    -2.2   -10.1 to   +5.4   -11.8 to   +7.7    +0.18
+edge against grows to winning size (fewer is better)    27     7     7.5    -0.5    -4.4 to   +3.6    -5.8 to   +5.0    +0.15
+winning size against is lost (fewer is better)     7     7     6.0    +1.0    +0.2 to   +2.0    +0.1 to   +2.6    -0.32
+slope of each curve (change in log-odds per 100 rating points): +0.43, +1.74, +2.14, -0.47, -1.71, -2.00
+
+Points per 44 games against the curve
+  the three 'for' steps together (wins from winning size)    +0.14  (95%: -1.42 to +1.93)
+  the three 'against' steps together (losses avoided)        -0.21  (95%: -2.06 to +1.42)
+  wins by this chain: hers 7, the curve 6.6 ; losses: hers 7, the curve 6.4
+  'against' minus 'for': -0.35 (95%: -2.79 to +1.98)
+
+An engine rated 3578 against her opponents, by the same curves (her rating +73)
+  edges for                              curve at her rating  48.3% ; at 3578  56.0%
+  edge grows to winning size             curve at her rating  23.6% ; at 3578  43.5%
+  winning size is won                    curve at her rating  56.0% ; at 3578  80.1%
+  edges against                          curve at her rating  48.6% ; at 3578  40.4%
+  edge against grows to winning size     curve at her rating  24.4% ; at 3578   9.7%
+  winning size against is lost           curve at her rating  59.3% ; at 3578  34.7%
+  extra points per 44 games: from more wins +2.88, from fewer losses +1.80, together +4.68
+  share from the 'for' side: 62% (95%: 52% to 70%)
+
+Second looks (exploratory)
+a. trades: pieces other than pawns and kings on the board (both sides), her games against the other games (weighted to her tournaments)
+   after move 20: hers 10.05, the others 10.57, difference -0.52 (95%: -1.03 to -0.04)
+   after move 30: hers 7.90, the others 7.72, difference +0.18 (95%: -0.46 to +0.79)
+   after move 40: hers 6.24, the others 5.61, difference +0.63 (95%: -0.11 to +1.34)
+   both queens still on after move 30: hers 63%, the others 62%, difference +1 points (95%: -12 to +14)
+   (games that reached move 30: hers 100%, the others 96%)
+b. the move at which the first edge (+0.30) appears, games with an edge only
+   hers: median move 8 (n 36), by move 25: 92% ; the others: median move 8 (n 1231), by move 25: 94%
+   moves after the end of the book: hers median 0, the others 0
+c. drawn games in which neither side ever reached 0.30 at a scored position, as a share of drawn games
+   ccrl                     hers 4 of 46 (9%) ; the others 122 of 1059 (12%)
+   all, weighted to her tournaments: hers 9%, the others 12%, difference -3 points (95%: -10 to +6)
+   length of drawn games (moves): hers 71, the others 65
+
+By tournament: her counts (cases/hers/curve) for the six steps
+   ccrl                     (60 games, W7 D46 L7) 60/36/29.0  36/11/10.6  11/7/9.5  60/27/29.2  27/7/7.5  7/7/6.0
