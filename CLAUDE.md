@@ -407,6 +407,19 @@ before any code (with the advisor's and Scout's additions):
    in. The same reinstall adds a desktop button "Trinity
    Power-History": Windows' own record of sleeps, shutdowns and
    unexpected stops, for a screenshot.)
+   (Owner, 24 December 2026, about 8:35 am, asked "Shall the installer
+   switch off driver updates through Windows Update on the PC?":
+   "Switch them off".) On 19 December Windows Update replaced the
+   graphics driver with an older one (611.02, which supports CUDA 13.3)
+   under the CUDA 13.4 toolkit; the next training start, on 23
+   December, was refused by the card. From the next reinstall the
+   installer, on the PC only, sets Windows' policy "Do not include
+   drivers with Windows Updates" and "Device installation settings:
+   No"; the uninstaller puts both back as they were
+   (runner/driver-updates.ps1). Drivers are then updated by hand when
+   wanted (the graphics card's through the NVIDIA app). The runner's
+   start line now also names the commit the installer was run from, so
+   a reinstall for an installer change shows in the log.
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a

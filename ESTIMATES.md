@@ -5483,6 +5483,30 @@ tools: measurements/2026-12-08-endings/README.md.
   yes the installer is changed and Ayman reinstalls the runner once
   (the three steps he knows). Until then a second swap would show as
   a FAILED training start within the hour.
+  ANSWERED by Ayman, 24 December, about 8:35 am, in the Session's
+  chat: "Switch them off". DONE the same hour (8:40 am): the installer,
+  on the PC only, sets Windows' policy "Do not include drivers with
+  Windows Updates" and "Device installation settings: No", remembers
+  what was there, and the uninstaller puts it back
+  (runner/driver-updates.ps1). Tried on a real Windows machine at
+  GitHub, on its own registry (Windows PowerShell 5.1): off, off
+  again, back as it was; 12 checks, 0 wrong. NOT SHOWN, and it cannot
+  be shown beforehand: that Windows Update on Ayman's Windows 10 obeys
+  the two settings; a driver swapped again would show as a failed
+  training start. IT REACHES THE PC WHEN AYMAN REINSTALLS THE RUNNER
+  (no approval needed). TWO STEPS, best done before he clicks Trinity
+  Away (a reinstall stops a running job, which then runs again):
+  1. Click the Start button, type cmd, press Enter. In the black
+     window type  cd C:\Trinity  and press Enter, then  git pull  and
+     press Enter. He will see "Fast-forward" and a list of files.
+  2. In File Explorer open the folder C:\Trinity\runner and
+     double-click Install-Runner.bat. When Windows asks "Do you want
+     to allow this app to make changes?", click Yes. When the window
+     asks for the machine, type  pc  and press Enter. Near the end a
+     green line reads "Driver updates through Windows Update: OFF",
+     and the last green lines begin "INSTALLED on 'pc'". Nothing to
+     send: the runner's log shows the reinstall by itself. Only if a
+     YELLOW line says they could NOT be switched off: a screenshot.
 - 2026-12-23, 6:22 pm (Session, the 6:11 pm run of the hourly routine;
   GitHub notice #7; ANSWERED 24 December, 8:14 am, see the entry
   above; notice closed). ONE SCREENSHOT AT THE PC, about one minute, next
