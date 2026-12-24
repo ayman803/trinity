@@ -2156,6 +2156,14 @@ network, and the second week merged nothing):
    first bug): taken; no inbox item is sent for a "No action", and no
    notice is reworded again unless a verdict marked "Team can apply
    the fix" or Ayman asks.
+   2026-12-24, 8:12 am (Session, the 8:11 am run). PC: the hello job
+   ran at 7:56 am under the OLD approval (a5d697a4df), so it has no
+   driver line; a short speed check started at 7:58 am and was
+   stopped at 8:02 am by the keyboard (Ayman at the PC; it runs again
+   by itself). No approval, screenshot or comment yet. One more hello
+   job queued (2026-12-24-08, a minute): if the approval comes this
+   morning, it is the first job to show it and prints the driver's
+   version.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
