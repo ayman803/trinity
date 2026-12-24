@@ -35,6 +35,9 @@
 //!       (1%) learning rate (the lowlr-tail experiment).
 //!   trinity-trainer compare <checkpoint a> <checkpoint b>
 //!       How far apart two checkpoints' weights are (checks a resumed run).
+//! With the environment variable TRINITY_SAVE_EVERY (for example 10) a
+//! from-scratch or resumable run is saved that often instead of every 50
+//! superbatches.
 //! With the environment variable TRINITY_L0_CLIP (for example 0.249) the
 //! first-layer weights are kept small enough to fit in one byte each
 //! (see the comment where the optimiser is set up).
@@ -491,7 +494,11 @@ fn main() {
                 final_lr: start_lr * 0.01,
                 final_superbatch: superbatches,
             },
-            save_rate: 50,
+            // Saved every 50 superbatches unless TRINITY_SAVE_EVERY says
+            // otherwise (23 December 2026: a wide network takes over a
+            // minute a superbatch, so a stop by the keyboard could lose
+            // more than an hour of training).
+            save_rate: std::env::var("TRINITY_SAVE_EVERY").ok().and_then(|v| v.parse().ok()).unwrap_or(50),
         };
         let data_loader = loader::DirectSequentialDataLoader::new(&files);
         trainer.run(&schedule, &settings, &data_loader);
@@ -539,7 +546,11 @@ fn main() {
                 final_lr: start_lr * 0.01,
                 final_superbatch: planned,
             },
-            save_rate: 50,
+            // Saved every 50 superbatches unless TRINITY_SAVE_EVERY says
+            // otherwise (23 December 2026: a wide network takes over a
+            // minute a superbatch, so a stop by the keyboard could lose
+            // more than an hour of training).
+            save_rate: std::env::var("TRINITY_SAVE_EVERY").ok().and_then(|v| v.parse().ok()).unwrap_or(50),
         };
         let data_loader = loader::DirectSequentialDataLoader::new(&files);
         trainer.run(&schedule, &settings, &data_loader);
