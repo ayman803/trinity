@@ -28,9 +28,13 @@ Write-Host "CUDA_PATH: $env:CUDA_PATH"
 function Show-Line([string]$Text) { Write-Host ($Text -replace '\\Users\\[^\\;]+', '\Users\<user>') }
 if ($smi) {
     try {
-        $head = @(& nvidia-smi 2>&1 | Where-Object { "$_" -match 'Driver Version' } | Select-Object -First 1)
+        # The table's top line names the tool and the versions. Its wording
+        # differs by driver ("Driver Version ... CUDA Version" on some,
+        # "KMD Version ... CUDA UMD Version" on 611.02, Ayman's screenshot of
+        # 24 December 2026), so the line is found by the tool's own name.
+        $head = @(& nvidia-smi 2>&1 | Where-Object { "$_" -match 'NVIDIA-SMI\s+\d' } | Select-Object -First 1)
         if ($head.Count -gt 0) { Write-Host ("GPU driver: " + ((("$($head[0])" -replace '[|]', ' ') -replace '\s+', ' ').Trim())) }
-        else { Write-Host "GPU driver: nvidia-smi printed no line with 'Driver Version'" }
+        else { Write-Host "GPU driver: nvidia-smi printed no line with its versions" }
     } catch { Write-Host "GPU driver: not readable by this account ($($_.Exception.Message))" }
 }
 try {
