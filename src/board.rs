@@ -310,6 +310,27 @@ impl Board {
             || (attacks::bishop(sq, occ) & (self.pieces[BISHOP] | self.pieces[QUEEN]) & them) != 0
     }
 
+    /// Every square that colour `by` attacks (its own pieces' squares
+    /// included when they are defended).
+    #[inline(always)]
+    pub fn attacked_by(&self, by: usize) -> Bitboard {
+        let occ = self.occupied();
+        let mut all = attacks::king(self.king_sq(by));
+        for sq in Bits(self.piece_bb(by, PAWN)) {
+            all |= attacks::pawn(by, sq);
+        }
+        for sq in Bits(self.piece_bb(by, KNIGHT)) {
+            all |= attacks::knight(sq);
+        }
+        for sq in Bits(self.piece_bb(by, BISHOP) | self.piece_bb(by, QUEEN)) {
+            all |= attacks::bishop(sq, occ);
+        }
+        for sq in Bits(self.piece_bb(by, ROOK) | self.piece_bb(by, QUEEN)) {
+            all |= attacks::rook(sq, occ);
+        }
+        all
+    }
+
     /// Piece captured by `m` (the pawn for en passant), or NO_PIECE.
     #[inline(always)]
     pub fn captured_piece(&self, m: Move) -> Piece {
@@ -502,5 +523,29 @@ impl Board {
         s.push_str("    a b c d e f g h\n\n");
         s.push_str(&format!("FEN: {}\nKey: {:016x}\n", self.to_fen(), self.hash));
         s
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The map of attacked squares agrees with the square-by-square test.
+    #[test]
+    fn attacked_by_agrees_with_is_attacked() {
+        for fen in [
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+            "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+            "1r1q1rk1/1p1b1ppp/p3p3/8/Pn1pPP2/1B1P3P/1P4P1/R2Q1RNK w - - 0 20",
+        ] {
+            let b = Board::from_fen(fen).unwrap();
+            for by in [WHITE, BLACK] {
+                let map = b.attacked_by(by);
+                for sq in 0..64 {
+                    assert_eq!(map >> sq & 1 == 1, b.is_attacked(sq, by, b.occupied()), "{fen} {by} {sq}");
+                }
+            }
+        }
     }
 }
