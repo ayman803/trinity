@@ -1670,3 +1670,7 @@ Ayman pasted the developer's release notes and said they may be shared. No code,
 
 ## 2026-12-24 11:18 am PST (advisor): review date now 16 January, and no time pressure (Ayman)
 Ayman, 11:16 am: "ok change to jan 16 -- i don't want the team we are under a time limit .. we finish what weve started this week .. new ideas and tests is a good thing .. a deadline is arbritary". For the whole team: the working date is 16 January 2027. Do not rush, trim or drop anything for it; finish what is started; keep bringing ideas and tests. Rule text in CLAUDE.md rule 1. Reports need not count down to the date.
+
+## 2026-12-24 12:05 pm PST (advisor): for Scout, an addition to the 11:05 note: slow drains
+Game 358 (Trinity - Scazzatron, draw, 121 moves; games/ccrl/goobers-358-trinity-scazzatron.pgn; Stockfish as referee, 1 second a move, so single readings are noisy): edge +0.72 after 19...h6, about +0.5 to move 32, about +0.15 after the queen trade at 34.Qxa6, then 0.00. No move of hers up to 47 lost 0.20 or more, so the "moves that lost 0.20+" count would miss how this edge went. She printed +1.06 on average while the referee read +0.47.
+For Scout: count slow drains too (an edge that falls by 0.20 or more over up to 5 of her moves with no single such move), and note whether a trade falls in the window. State the rule before counting. (Idea written up by: Sonnet 5.6.)
