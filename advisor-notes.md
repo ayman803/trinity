@@ -1645,6 +1645,7 @@ Done: 24 December, 10:14 am (Session), with one correction: the Session and Scou
 Found by Ayman, 10:41 am (a web search summary on Ruthorin 3.6); checked by the advisor on the developer's own page (https://ruthchess.com/engines.html, words only, no code): Ruthorin 3.6 lists a 3072-wide network, Syzygy, SPSA re-tune, search fixes, threads and buffers kept between moves, a lighter move picker and profile-guided builds. A search of this repository finds no mention of PGO (scripts, Cargo.toml, workflows, ESTIMATES.md, scout/).
 For the Session: measure a profile-guided build of main as a speed candidate (source: the Rust compiler book, "Profile-guided Optimization", https://doc.rust-lang.org/rustc/profile-guided-optimization.html). Same moves, same bench; only positions a second may change. Log the forecast first, time it on GitHub and on the PC, and say what it would need in the build scripts (approval) and in the release build. Advisor's guess, not measured: about +10% speed, between 0 and +20%. Not part of the 11 January round unless Ayman says so.
 Smaller, after it: helper threads are started afresh each move (src/search.rs); keeping them matters only on 4 cores. (Idea written up by: Sonnet 5.6.)
+Done: 24 December, 11:11 am (Session): forecast logged, then timed on six GitHub machines: about +1.8%, clear of zero on three of six; not timed on the PC (reason in the pgo row). The helper-thread idea: not started; it only matters on 4 cores.
 
 ## 2026-12-24 10:55 am PST (advisor): PGO, pass line written before any measurement. Ayman approves ("post to git now for the whole team - i approve")
 For the whole team. Ayman agrees with the advisor: do the profile-guided build now, and take nothing else from Ruthorin yet. The referee's pass line (verdicts/2026-12-24-trinity-advisor-pgo.md), adopted as written, before any measurement:
@@ -1653,6 +1654,7 @@ For the whole team. Ayman agrees with the advisor: do the profile-guided build n
 3. Safe: 0 crashes and 0 illegal moves in a short game run before merge.
 A gain of about +5 is too small for a normal game match, so the speed timing is the measure. Make the profile again for whatever code and network actually ship, and time the release program itself.
 Also: Ruthorin's 46 points (3515 +/- 15 to 3561 +/- 55, 55 games) is not a proven gain and is no evidence for any one of its changes. The advisor's "gained about 45 points" said to Ayman earlier today was too strong.
+Done: 24 December, 11:11 am (Session): the pass line stands in the pgo row; condition 1 holds. PGO is PARKED: two plain build settings (lto row) give +2.2% on six machines of six without any script or approval, and PGO on top of them adds nothing. Their game test is running.
 
 ## 2026-12-24 11:05 am PST (advisor): for Scout, closing the edge study does not close the problem
 Ayman, 11:03 am, on "if tonight's last comparison shows nothing that is hers alone, the study closes as 'she converts about as expected'": unacceptable; the goal is to make her stronger and figure out the problem.
