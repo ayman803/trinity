@@ -288,3 +288,8 @@
 2026-12-23-01 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-23-02 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256
 2026-12-23-10 | pc | runner/jobs/hello.ps1
+2026-12-23-11 | pc | scripts/sprt.ps1 | -Dev speed-steps -Base base-1223 -Rounds 1000 -TestId speedsteps
+2026-12-23-12 | pc | scripts/sprt.ps1 | -Dev speed-steps -Base base-1223 -Rounds 1000 -TestId speedsteps
+2026-12-23-13 | pc | scripts/sprt.ps1 | -Dev speed-steps -Base base-1223 -Rounds 1000 -TestId speedsteps
+2026-12-23-14 | pc | scripts/sprt.ps1 | -Dev speed-steps -Base base-1223 -Rounds 1000 -TestId speedsteps
+2026-12-23-15 | pc | scripts/sprt.ps1 | -Dev speed-steps -Base base-1223 -Rounds 1000 -TestId speedsteps
