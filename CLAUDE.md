@@ -349,6 +349,13 @@ merges, releases and contact with CCRL (rule 6).
    not the answer. Watch: Opus 5.6 screens requests about research on
    training AI language models; chess-network training is not that,
    but a refused training step would most likely have that cause.
+   (Session, 24 December 2026, 10:14 am, a correction of fact, before any
+   trial result: the model BEFORE the switch was not Opus 5.5 for the
+   Session and Scout. Their commits name "Claude Fable 5.2": all 310
+   of the Session's on main from 23 November to 24 December, and
+   Scout's of 24 December. So their earlier ideas and rows are
+   labelled "Fable 5.2", new ones "Opus 5.6". The Session's first run
+   on Opus 5.6 was 10:11 am, not 11:11. The pass line is unchanged.)
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
