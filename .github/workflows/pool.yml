@@ -52,6 +52,9 @@ on:
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
+      plant_on:
+        description: "Guard trial only (leave empty; works only together with a stand-in): the number of ONE machine, 1 to 15, on which two harmless test files are put in the upload folder, to show that the guard before the upload stops them"
+        default: ""
 
 permissions:
   contents: read
@@ -73,6 +76,7 @@ jobs:
       STAND_IN: ${{ inputs.stand_in }}
       MACHINE: ${{ matrix.machine }}
       RUN_NUMBER: ${{ github.run_number }}
+      PLANT_ON: ${{ inputs.plant_on }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,6 +97,10 @@ jobs:
           }
           if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "Time control must look like 10+0.1 or 40/300." }
           if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
+          if ($env:PLANT_ON) {
+            if ($env:PLANT_ON -notmatch '^([1-9]|1[0-5])$') { throw "plant_on must be one machine number, 1 to 15." }
+            if (-not $env:STAND_IN) { throw "plant_on is for a machinery trial only: give a stand-in as well." }
+          }
 
       # The machines are thrown away after the job: nothing here outlives it.
       - name: Prepare the machine
@@ -200,6 +208,23 @@ jobs:
             Get-ChildItem "sprt\results" -Filter "*_calibration_*.log" | Move-Item -Destination "out\logs-$side" -Force
             Get-ChildItem "sprt\results" -Filter "*_calibration_*.pgn" | Remove-Item -Force
           }
+
+      # A trial of the guard below (referee's verdict of 23 December 2026,
+      # 7:27 pm: on GitHub the guard had only ever been seen to let files
+      # through). On the one machine named, two harmless TEXT files are put
+      # in the upload folder: one with a program's ending, one that begins
+      # with a program's first two letters. The guard must stop that machine
+      # and upload nothing from it. Never in a real test (see the inputs' check).
+      - name: Plant two harmless test files (guard trial only)
+        if: inputs.plant_on != ''
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:PLANT_ON -ne $env:MACHINE) { Write-Host "Not this machine (the files go on machine $env:PLANT_ON)."; exit 0 }
+          New-Item -ItemType Directory -Force -Path "out" | Out-Null
+          Set-Content -LiteralPath "out\planted.exe" -Value "A harmless text file with a program's ending, planted to try the guard." -Encoding ASCII
+          Set-Content -LiteralPath "out\planted.txt" -Value "MZ: a harmless text file that begins with a program's first two letters, planted to try the guard." -Encoding ASCII
+          Write-Host "Planted out\planted.exe and out\planted.txt on machine $env:MACHINE."
 
       # Nothing but result text and the match program's logs may leave the
       # machine: this repository is public, so whatever is uploaded can be
