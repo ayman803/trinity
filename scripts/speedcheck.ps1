@@ -12,12 +12,20 @@
 # the engine's own count (the "nps" of its last info line); the report gives
 # the median over the positions. Double-click 20-Speed-Check.bat (about 10
 # minutes; leave the PC alone meanwhile), or queue it for the runner.
+#
+# -Copies N (Scout's load-check, 24 December 2026): the PC's tests play 14
+# games at once on 10 cores that share one fast memory, and this check
+# times one engine alone. With -Copies N, N engines are busy at once: the
+# timed one, and N - 1 copies of this PC's own build of the same version
+# searching the same position beside it (same Hash each). -Copies 1, the
+# default, is the check as it always was.
 
 param(
     [string]$Ref = "main",
     [int]$Hash = 256,
     [int]$Seconds = 8,
     [string]$Release = "",        # for example 1.0.0: also measure that release's Windows files
+    [int]$Copies = 1,             # engines busy at once: the timed one and Copies - 1 beside it
     [switch]$NoUpdate
 )
 
@@ -80,6 +88,40 @@ function Measure-Position($Engine, [string]$Fen, [int]$Ms) {
     return @{ Nps = $nps; Depth = $depth; Hashfull = $full }
 }
 
+# A copy that only makes load. Nobody reads what it prints: its output is
+# poured away as it comes, so that a full pipe can never make it wait.
+function Start-LoadCopy([string]$Path, [int]$HashMb) {
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = $Path
+    $info.UseShellExecute = $false
+    $info.RedirectStandardInput = $true
+    $info.RedirectStandardOutput = $true
+    $info.CreateNoWindow = $true
+    $proc = [System.Diagnostics.Process]::Start($info)
+    $null = $proc.StandardOutput.BaseStream.CopyToAsync([System.IO.Stream]::Null)
+    $proc.StandardInput.WriteLine("uci")
+    $proc.StandardInput.WriteLine("setoption name Hash value $HashMb")
+    $proc.StandardInput.WriteLine("setoption name Threads value 1")
+    $proc.StandardInput.WriteLine("isready")
+    return @{ Process = $proc; Name = "load copy" }
+}
+
+# All load copies start on a position and search until told to stop.
+function Start-Load($LoadCopies, [string]$Fen) {
+    foreach ($c in $LoadCopies) {
+        if ($c.Process.HasExited) { throw "A load copy stopped by itself." }
+        $c.Process.StandardInput.WriteLine("ucinewgame")
+        $c.Process.StandardInput.WriteLine("position fen $Fen")
+        $c.Process.StandardInput.WriteLine("go infinite")
+    }
+    if ($LoadCopies.Count -gt 0) { Start-Sleep -Milliseconds 400 }
+}
+
+function Stop-Load($LoadCopies) {
+    foreach ($c in $LoadCopies) { $c.Process.StandardInput.WriteLine("stop") }
+    if ($LoadCopies.Count -gt 0) { Start-Sleep -Milliseconds 200 }
+}
+
 function Stop-Uci($Engine) {
     try {
         $Engine.Process.StandardInput.WriteLine("quit")
@@ -102,6 +144,8 @@ try {
     if (-not $NoUpdate) { Update-Repository }
     if ($Seconds -lt 1 -or $Seconds -gt 60) { Stop-WithMessage "-Seconds must be between 1 and 60." }
     if ($Release -and $Release -notmatch '^\d+\.\d+\.\d+$') { Stop-WithMessage "-Release must look like 1.0.0." }
+    $threads = [Environment]::ProcessorCount
+    if ($Copies -lt 1 -or $Copies -gt $threads) { Stop-WithMessage "-Copies must be between 1 and $threads (this machine's processor threads)." }
 
     $builds = [ordered]@{}
     $builds["$Ref, AVX2 file (x86-64-v3)"] = Build-Trinity "origin/$Ref" -Cpu "x86-64-v3"
@@ -125,13 +169,21 @@ try {
     Write-Step "Speed check: $($builds.Count) builds, $($positions.Count) positions, $Seconds s each, Hash $Hash MB (about $([Math]::Ceiling($builds.Count * $positions.Count * $Seconds / 60.0)) minutes)"
     $names = @($builds.Keys)
     foreach ($k in $names) { $running += , (Start-Uci $builds[$k] $Hash) }
+    $load = @()
+    if ($Copies -gt 1) {
+        Write-Step "Load: $($Copies - 1) copies of this PC's own build search beside the timed engine ($Copies busy at once of $threads processor threads)"
+        for ($c = 1; $c -lt $Copies; $c++) { $one = Start-LoadCopy $builds["$Ref, this PC's own build"] $Hash; $load += , $one; $running += , $one }
+        Start-Sleep -Seconds 3
+    }
     $nps = @{}; $depth = @{}; $full = @{}
     foreach ($k in $names) { $nps[$k] = @(); $depth[$k] = @(); $full[$k] = @() }
     for ($i = 0; $i -lt $positions.Count; $i++) {
         for ($j = 0; $j -lt $names.Count; $j++) {
             # A different engine goes first each round.
             $e = ($i + $j) % $names.Count
+            Start-Load $load $positions[$i]
             $r = Measure-Position $running[$e] $positions[$i] (1000 * $Seconds)
+            Stop-Load $load
             $nps[$names[$e]] += [long]$r.Nps; $depth[$names[$e]] += [long]$r.Depth; $full[$names[$e]] += [long]$r.Hashfull
         }
         Write-Host ("Position {0} of {1} done." -f ($i + 1), $positions.Count)
@@ -144,6 +196,11 @@ try {
     $summary = @(
         "SPEED CHECK of '$Ref' (bench $bench) on $(Get-MachineLabel)",
         "One thread, Hash $Hash MB, $($positions.Count) middlegame positions, $Seconds s each; median positions per second (the engine's own count)")
+    if ($Copies -gt 1) {
+        $summary += "UNDER LOAD: $Copies engines busy at once of $threads processor threads (the timed one and $($Copies - 1) copies of this PC's own build searching the same position, Hash $Hash MB each)"
+    } else {
+        $summary += "Alone: no other engine was searching beside the timed one"
+    }
     foreach ($k in $names) {
         $m = Get-Median $nps[$k]
         $lo = ($nps[$k] | Measure-Object -Minimum).Minimum
