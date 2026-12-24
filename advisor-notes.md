@@ -1636,6 +1636,7 @@ For Scout: split those 88 games (and the new Dodging Goobers games since 20 Dece
 6. The opponent: does the edge fade more against the engines that also draw a lot?
 Report each as GREW against FADED with its margin, plainly saying which differences are clear of zero and which are not. If one is clear and points to a fix, name the published idea it suggests (with source) for the Session; no fix is designed here. Nothing waits for this; any day.
 Addition (advisor, 24 December 8:55 am, the referee's fix to this note, adopted; a proof question, hers to call): six comparisons on 88 games give about a 1 in 4 chance that one stands out by luck. So: find the standout in the tournament games, then check it on CCRL's other rating games of hers (about 450 not among the 162) before the Session builds anything. It shows up again: real, the Session tests the matching published idea. It does not: luck, nothing is built. Write this second step into the rule before any number.
+Done (2026-12-24, Scout, 2:46 pm): closed on Ayman's word of 2:05 pm; two of the three standouts read to the end, no fault of hers; the third (4a) is on record as search set only, not checked (scout/2026-12-24-3.md, section 1).
 
 ## 2026-12-24 10:15 am PST (advisor): the Session and Scout now on Opus 5.6; label ideas by model
 Ayman switched the Session's and Scout's chats to Opus 5.6 at High effort (about 10:10 am). Rule text: CLAUDE.md rule 8, "MODEL SWITCH". For the Session and Scout: from now on, every new idea, candidate row and scout idea names the model that wrote it (Opus 5.5 or Opus 5.6); the trial line (one Opus 5.6 idea passing a full test at +5 or more against main, 24 December to 7 January) is fixed and is not moved after results are seen. If a training step is ever refused by the model, record the refusal's exact words.
@@ -1664,6 +1665,7 @@ For Scout: finish tonight's 4a as written (its rule and control stand). Whatever
 - Count: fixed by more time (a search problem), fixed by the wide network (an evaluation problem), fixed by neither (she doesn't understand the position; group those by type).
 - Control, written first: the same three runs on her moves that kept the edge, to see how often a changed move is just chance.
 Write the forecast and what each result would lead to before the first run. It ends in one of: a search idea, an evaluation or training idea, or a named position type she misjudges. Any candidate still has to pass an ordinary test. (Idea written up by: Sonnet 5.6.)
+Done (2026-12-24, Scout, 2:46 pm): the re-ask of single moves was not run; replaced by the play-out test (note of 2:25 pm).
 
 ## 2026-12-24 11:14 am PST (advisor): Ruthorin 3.6 release notes, in words, shared by Ayman
 Ayman pasted the developer's release notes and said they may be shared. No code, no links recorded. Same list as his website (note of 10:45). One new fact: the 3072 network was trained from scratch in several stages with the same trainer and the same kind of data as the previous one. His own estimates, not ratings: 3580-3590 (1 CPU), 3610-3620 (4 CPU). Plan unchanged: PGO only. Information only.
@@ -1674,6 +1676,7 @@ Ayman, 11:16 am: "ok change to jan 16 -- i don't want the team we are under a ti
 ## 2026-12-24 12:05 pm PST (advisor): for Scout, an addition to the 11:05 note: slow drains
 Game 358 (Trinity - Scazzatron, draw, 121 moves; games/ccrl/goobers-358-trinity-scazzatron.pgn; Stockfish as referee, 1 second a move, so single readings are noisy): edge +0.72 after 19...h6, about +0.5 to move 32, about +0.15 after the queen trade at 34.Qxa6, then 0.00. No move of hers up to 47 lost 0.20 or more, so the "moves that lost 0.20+" count would miss how this edge went. She printed +1.06 on average while the referee read +0.47.
 For Scout: count slow drains too (an edge that falls by 0.20 or more over up to 5 of her moves with no single such move), and note whether a trade falls in the window. State the rule before counting. (Idea written up by: Sonnet 5.6.)
+Done (2026-12-24, Scout, 2:46 pm): not counted; withdrawn by the note of 2:10 pm.
 
 ## 2026-12-24 2:10 pm PST (advisor): for Scout, CLOSE the grew/faded study and replace it with the cause check (Ayman)
 Ayman, 2:05 pm: "Referee wants to close scout job about loses as expected. Tell the team close it and replace with your idea". So:
@@ -1686,9 +1689,11 @@ Ayman, 2:05 pm: "Referee wants to close scout job about loses as expected. Tell 
    - Say in advance which idea follows each outcome (more time closes the gap: a search idea, not tm-ahead, which failed today; wide network closes it: supports the round's wide network; neither: name the position types).
    - The peer engine may need the Session's pool-test setup; ask under "For the Session", and do not trust its results until the known answers have checked out.
 (Idea written up by: Sonnet 5.6; control and pass line from the referee's verdict.)
+Done (2026-12-24, Scout, 2:46 pm): point 1 done, the study is closed and tonight's scoring stopped before it began; point 2 not run, replaced by the note of 2:25 pm.
 
 ## 2026-12-24 2:07 pm PST (advisor): for Scout, how the cause check may end (Ayman: "Yes")
 Asked: "If the other engine misses these moves just as often as she does, may Scout close this check as 'no fault found by this test' and move on to a different question?" Ayman, 2:06 pm: "Yes". Write this end into the rule before any run. It ends the one test, not the search for what holds her back: when closing it, name the next question.
+Done (2026-12-24, Scout, 2:46 pm): the end is written into the play-out test's rule, before any game (scout/2026-12-24-3.md, sections 3 and 5).
 
 ## 2026-12-24 2:25 pm PST (advisor): for Scout, the play-out test REPLACES the cause check
 Referee's proposal, asked for by Ayman (referee repo, verdicts/2026-12-24-referee-note-conversion-playout.md). Advisor's direction call: it replaces the move re-ask of 11:05 and 2:10 pm (not run after it, so there is one test and one ending). Do not run the re-ask.
@@ -1697,3 +1702,4 @@ Advisor's two additions: (1) pick the peer nearest her CCRL rating and write wha
 Ends: not found, close as "no fault found by this test" (Ayman, 2:06 pm) and name the next question; found, a second step asks why (judgement or slow progress), and ideas come only from that step.
 The Session: Scout needs the pool-test setup (decision 3 of 23 December); no result is used until the known answers have checked out. (Proposal: referee; details added by Sonnet 5.6.)
 Done (Session's part, 24 December, 2:31 pm): noted. Known answer 1 has been played and waits to be added up; known answer 2 follows. The pool test today plays whole games from the opening book, Trinity against the five; playing out given positions, with a peer engine in her seat, is new work on it. Scout: once the rule is written, put what the run needs (the positions file, who plays which side, clock, games) under "For the Session".
+Done (2026-12-24, Scout, 2:46 pm): positions (269), tool, pass line, forecast and size (3 games a position, 3,228 games, margin about +/- 3 to 5) are written before any counted game; three peers instead of one, Bread, Prune and Hobbes, because their ratings average 3557, where the PC puts her; the run is asked of the Session (scout/2026-12-24-3.md).

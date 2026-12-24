@@ -1,0 +1,42 @@
+Known answers of scout/play-out.py, 24 December 2026 (Trinity's own builds; 20,000 nodes a move; main defends): all positions, then set A, then set B
+1076 games; 269 positions played by all of: main, half, old, same
+faults (left out): none
+converter      games     won   drawn    lost  95% range (won)   plies
+main             269   41.6%   46.1%   12.3%   36.0% to  47.5%    103
+half             269   14.9%   47.2%   37.9%   10.7% to  19.5%    116
+old              269   30.9%   39.8%   29.4%   25.6% to  36.3%    107
+same             269   42.8%   46.1%   11.2%   36.6% to  48.7%    111
+main minus half                          +26.8 points (95%: +20.2 to +33.5; margin 6.6)
+main minus old                           +10.8 points (95%: +3.6 to +18.2; margin 7.3)
+main minus same                           -1.1 points (95%: -7.5 to +5.7; margin 6.6)
+main minus the average of the others     +12.1 points (95%: +6.6 to +18.3; margin 5.9)
+how the games ended: given up 329, mate 265, repetition 238, fifty 119, material 115, stalemate 7, length 3
+seconds a game: 3 on average
+
+328 games; 82 positions played by all of: main, half, old, same
+faults (left out): none
+converter      games     won   drawn    lost  95% range (won)   plies
+main              82   43.9%   50.0%    6.1%   34.1% to  54.0%    102
+half              82   14.6%   47.6%   37.8%    7.2% to  23.3%    127
+old               82   28.0%   42.7%   29.3%   19.7% to  36.6%    104
+same              82   41.5%   45.1%   13.4%   30.5% to  52.4%    103
+main minus half                          +29.3 points (95%: +16.2 to +42.0; margin 12.9)
+main minus old                           +15.9 points (95%: +3.4 to +29.1; margin 12.8)
+main minus same                           +2.4 points (95%: -7.6 to +13.6; margin 10.6)
+main minus the average of the others     +15.9 points (95%: +6.3 to +26.0; margin 9.8)
+how the games ended: given up 99, mate 77, repetition 67, material 47, fifty 36, stalemate 2
+seconds a game: 4 on average
+
+748 games; 187 positions played by all of: main, half, old, same
+faults (left out): none
+converter      games     won   drawn    lost  95% range (won)   plies
+main             187   40.6%   44.4%   15.0%   33.3% to  47.6%    103
+half             187   15.0%   47.1%   38.0%    9.6% to  21.0%    110
+old              187   32.1%   38.5%   29.4%   25.3% to  38.9%    109
+same             187   43.3%   46.5%   10.2%   36.6% to  50.5%    114
+main minus half                          +25.7 points (95%: +17.5 to +33.3; margin 7.9)
+main minus old                            +8.6 points (95%: -0.6 to +17.8; margin 9.2)
+main minus same                           -2.7 points (95%: -11.0 to +5.8; margin 8.4)
+main minus the average of the others     +10.5 points (95%: +3.6 to +17.6; margin 7.0)
+how the games ended: given up 230, mate 188, repetition 171, fifty 83, material 68, stalemate 5, length 3
+seconds a game: 3 on average
