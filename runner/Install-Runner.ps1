@@ -277,6 +277,15 @@ try {
     New-Item -Path $ux -Force | Out-Null
     New-ItemProperty -Path $ux -Name "ActiveHoursStart" -Value 6 -PropertyType DWord -Force | Out-Null
     New-ItemProperty -Path $ux -Name "ActiveHoursEnd" -Value 0 -PropertyType DWord -Force | Out-Null
+    # Windows Update may not install device drivers by itself on the PC
+    # (Ayman, 24 December 2026: "Switch them off"): on 19 December it put
+    # an older graphics driver under the trainer. Only on the PC, which
+    # trains; the reasons and the two settings are in driver-updates.ps1.
+    if ($machine -eq "pc") {
+        . (Join-Path $PSScriptRoot "driver-updates.ps1")
+        $drivers = Set-DriverUpdatesOff $saved
+        Write-Host $drivers.Text -ForegroundColor $(if ($drivers.Ok) { "Green" } else { "Yellow" })
+    }
     Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     # Also stop anything the old runner left running (a job, git).
     Get-Process -IncludeUserName -ErrorAction SilentlyContinue | Where-Object { $_.UserName -like "*\$Account" } | Stop-Process -Force -ErrorAction SilentlyContinue

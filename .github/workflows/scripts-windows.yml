@@ -44,6 +44,48 @@ jobs:
           }
           Write-Host "$count scripts read, $problems problem(s)."
           if ($problems -gt 0) { exit 1 }
+      # The installer's switch for driver updates (Ayman, 24 December 2026),
+      # tried for real on this machine's own registry: off, off again, and
+      # back as it was. GitHub throws the machine away after the job.
+      - name: Driver updates through Windows Update, off and back
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          . .\runner\driver-updates.ps1
+          $bad = 0
+          function Check([string]$What, $Got, $Want) {
+            $ok = ("$Got" -eq "$Want")
+            if (-not $ok) { $script:bad++ }
+            Write-Host ("{0} {1}: '{2}'" -f $(if ($ok) { "ok " } else { "BAD" }), $What, $Got)
+          }
+          $before = @((Get-DriverUpdateValue $WuPolicyKey "ExcludeWUDriversInQualityUpdate"), (Get-DriverUpdateValue $DriverSearchKey "SearchOrderConfig"))
+          Write-Host "Before: policy '$($before[0])', device setting '$($before[1])'"
+          $saved = Join-Path $env:RUNNER_TEMP "settings-before-install.txt"
+          Set-Content -LiteralPath $saved -Value @("sleep_ac_seconds=0", "no_auto_reboot=")
+          $r = Set-DriverUpdatesOff $saved
+          Write-Host $r.Text
+          Check "switched off: says so" $r.Ok "True"
+          Check "the policy reads" (Get-DriverUpdateValue $WuPolicyKey "ExcludeWUDriversInQualityUpdate") "1"
+          Check "the device setting reads" (Get-DriverUpdateValue $DriverSearchKey "SearchOrderConfig") "0"
+          Check "what was there is remembered" ((Get-Content $saved) -match '^wu_exclude_drivers=|^driver_search_order=').Count "2"
+          $r = Set-DriverUpdatesOff $saved
+          Check "a second install: still off" $r.Ok "True"
+          Check "a second install remembers nothing new" ((Get-Content $saved) -match '^wu_exclude_drivers=|^driver_search_order=').Count "2"
+          Check "the first values are the ones remembered" ((Get-Content $saved) -match '^wu_exclude_drivers=')[0] "wu_exclude_drivers=$($before[0])"
+          $v = @{}
+          foreach ($l in Get-Content -LiteralPath $saved) { $k, $x = $l -split "=", 2; $v[$k] = $x }
+          $r = Restore-DriverUpdates $v
+          Write-Host $r.Text
+          Check "put back: says so" $r.Ok "True"
+          Check "the policy is as before" (Get-DriverUpdateValue $WuPolicyKey "ExcludeWUDriversInQualityUpdate") $before[0]
+          Check "the device setting is as before" (Get-DriverUpdateValue $DriverSearchKey "SearchOrderConfig") $before[1]
+          $r = Restore-DriverUpdates @{ "sleep_ac_seconds" = "0" }
+          Check "an install that never switched them: nothing touched" $r.Text "Driver updates through Windows Update: never changed by this install; left as they are."
+          $r = Set-DriverUpdatesOff (Join-Path $env:RUNNER_TEMP "no-such-file.txt")
+          Check "no settings file: still switched off" $r.Ok "True"
+          Restore-DriverUpdates $v | Out-Null
+          Write-Host "wrong: $bad"
+          if ($bad -gt 0) { exit 1 }
       - name: The runner's test job runs
         shell: powershell
         run: |

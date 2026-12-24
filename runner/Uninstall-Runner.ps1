@@ -72,6 +72,10 @@ if (Test-Path -LiteralPath $saved) {
         if ($v[$key]) { Set-ItemProperty -Path $ux -Name $n -Value ([int]$v[$key]) } else { Remove-ItemProperty -Path $ux -Name $n -ErrorAction SilentlyContinue }
     }
     Write-Host "Sleep and Windows Update settings put back as they were before the install."
+    # Driver updates through Windows Update (switched off on the PC since
+    # 24 December 2026; driver-updates.ps1).
+    . (Join-Path $PSScriptRoot "driver-updates.ps1")
+    Write-Host (Restore-DriverUpdates $v).Text
 } else {
     Write-Host "No saved settings found; sleep and Windows Update settings left as they are." -ForegroundColor Yellow
 }

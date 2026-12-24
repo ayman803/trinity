@@ -910,8 +910,14 @@ try {
     $installed = ""
     $versionFile = Join-Path $RunnerDir "version.txt"
     if (Test-Path -LiteralPath $versionFile) {
-        $found = [regex]::Match((Get-Content -LiteralPath $versionFile -Raw), 'runner\.ps1 last changed in ([0-9a-f]{7,40})')
+        $text = Get-Content -LiteralPath $versionFile -Raw
+        $found = [regex]::Match($text, 'runner\.ps1 last changed in ([0-9a-f]{7,40})')
         if ($found.Success) { $installed = $found.Groups[1].Value }
+        # Also the commit the installer itself was run from (24 December
+        # 2026): a reinstall for a change in the installer alone, such as
+        # a Windows setting, then shows in the log too.
+        $from = [regex]::Match($text, 'at commit ([0-9a-f]{7,40})')
+        if ($found.Success -and $from.Success) { $installed = "$installed; installed from commit $($from.Groups[1].Value)" }
     }
     $what = if ($installed) { "runner.ps1 of commit $installed" } else { "installed version not known" }
     Write-Log "RUNNER UP ($what)"
