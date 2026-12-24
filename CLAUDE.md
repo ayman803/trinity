@@ -356,6 +356,9 @@ merges, releases and contact with CCRL (rule 6).
    Scout's of 24 December. So their earlier ideas and rows are
    labelled "Fable 5.2", new ones "Opus 5.6". The Session's first run
    on Opus 5.6 was 10:11 am, not 11:11. The pass line is unchanged.)
+   (Ayman, 24 December 2026, 10:46 am, "S5.6 is what i meant": the
+   advisor's chat runs on Sonnet 5.6, his choice; ideas written there
+   are labelled "Sonnet 5.6". The trial line is unchanged.)
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
