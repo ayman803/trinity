@@ -256,8 +256,12 @@ merges, releases and contact with CCRL (rule 6).
    at the PC), it (1) writes the dated "Decision needed" line in
    ESTIMATES.md, any PC step as concrete steps; (2) opens a GitHub issue
    on ayman803/trinity labelled "needs-ayman", titled "Needs Ayman:
-   <short question>", with the same text (GitHub emails Ayman about a new
-   issue at once); (3) drops an item in the referee's inbox when the
+   <short question>", with the same text (advisor, 23 December, 4:22 pm:
+   GitHub does NOT email Ayman about these notices, because the agents
+   open them under his own account and GitHub never notifies a person of
+   his own actions; no GitHub email arrived for notices #3 to #6. The
+   notice reaches him by the advisor's hourly check at :41, so within an
+   hour); (3) drops an item in the referee's inbox when the
    decision is a change (Visiting Referee rule 4: a decision Ayman is
    asked counts); (4) carries on with any work that does not depend on
    the answer. When he answers (in its chat, in the issue, or through
