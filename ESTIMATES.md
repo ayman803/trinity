@@ -2309,7 +2309,7 @@ network, and the second week merged nothing):
    seconds each (forecast 86), so about 16 hours are left; every
    first-layer weight inside -127..127. The control chunk before the
    next head-to-head test is no longer needed (load-check row).
-   2026-12-24, 3:20 pm (Session, the 3:11 pm run). SCOUT'S PLAY-OUT
+   2026-12-24, 3:13 pm (Session, the 3:11 pm run). SCOUT'S PLAY-OUT
    TEST (scout/2026-12-24-3.md; "For the Session", point 1): its
    GitHub workflow is written (.github/workflows/play-out.yml: the
    pool test's key handling and upload guard; pieces that continue
