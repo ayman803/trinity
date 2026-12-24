@@ -333,6 +333,22 @@ merges, releases and contact with CCRL (rule 6).
    against main, or (b) Ayman decides he wants to commit to a year of
    steady work on her. When a new Claude model is released, the advisor
    reminds Ayman, and he decides whether to run the one-week trial.
+   (Ayman, 24 December 2026, about 10:08 am: "a smarter ai is here ..
+   Opus 5.6 .. i want to give it to session and scout"; Opus 5.6 was
+   released 21 December. With the referee's three points, 10:12 am:)
+   MODEL SWITCH. The Session runs on Opus 5.6 (High effort) from its
+   11:11 am run of 24 December 2026, Scout from its 6:44 am run of 25
+   December; the morning check-in, phone summary, advisor and referee
+   stay on Opus 5.5. Every new idea and candidate row in ESTIMATES.md
+   and scout/ names the model that wrote it ("Opus 5.5" or "Opus
+   5.6"). Trial, written before any result: from 24 December to 7
+   January 2027, the line is at least one idea written by Opus 5.6
+   passing a full test at +5 or more against main (self-play SPRT,
+   the revive line's measure). Met: "the new model made her
+   stronger" is a recorded fact. Not met: a smarter model alone was
+   not the answer. Watch: Opus 5.6 screens requests about research on
+   training AI language models; chess-network training is not that,
+   but a refused training step would most likely have that cause.
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
