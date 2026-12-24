@@ -1,0 +1,72 @@
+her games read: 195 ; with an edge (+0.30 to +0.99 at its first position): 103 ; first plus already +1.00 or more (left out): 1
+GREW 31 ; FADED 72 ; OPEN 0
+  GREW  results W25 D6 L0 ; middle length of the stretch 14 moves ; mean size at the start +0.53
+  FADED results W1 D70 L1 ; middle length of the stretch 24 moves ; mean size at the start +0.46
+  by set: Dodging_Goobers G12 F15 O0 ; Funplex G6 F17 O0 ; Heimdall_And_The_Rarog G8 F18 O0 ; Hobnobbing_With_Royalty G5 F22 O0
+
+1. Where the edge leaks: her moves while ahead (GREW, FADED and OPEN together)
+  her moves with a score before and after: 2420 ; leaks (lost 0.20 or more): 120 (5.0%)
+  the measure's own noise: her moves that "gained" 0.20 or more (the referee changing its mind): 74 (3.1%)
+  the opponents' moves in the same stretches: 2420 ; lost 0.20 or more: 119 (4.9%) ; "gained" 0.20 or more: 75 (3.1%)
+  1a a capture                    leaks  4.5% of  513 moves ; her other moves  5.1% ; difference -0.6 pts (95%: -2.7 to +1.6) ; not clear
+  1b a pawn move (no capture)     leaks  6.5% of  371 moves ; her other moves  4.7% ; difference +1.8 pts (95%: -0.7 to +4.4) ; not clear
+  1c a repetition                 too few moves
+  1d another quiet piece move     leaks  4.8% of 1536 moves ; her other moves  5.3% ; difference -0.6 pts (95%: -2.3 to +1.2) ; not clear
+  1e ten or more pieces on        leaks  5.0% of 1223 moves ; her other moves  4.9% ; difference +0.1 pts (95%: -1.7 to +2.0) ; not clear
+  1f six to nine pieces on        leaks  4.7% of  676 moves ; her other moves  5.0% ; difference -0.3 pts (95%: -2.4 to +1.9) ; not clear
+  1g five or fewer pieces on      leaks  5.2% of  521 moves ; her other moves  4.9% ; difference +0.3 pts (95%: -2.2 to +2.9) ; not clear
+  GREW  leaks a game 1.39 ; share of her moves 7.5% (572 moves)
+  FADED leaks a game 1.07 ; share of her moves 4.2% (1848 moves)
+  FADED games (description): the fall, start to end, summed over 72 games: 34.45 pawns (scored move by move: 34.45)
+     in pawns: her leaks +23.97 ; the opponent's moves that lost 0.20 or more -15.87 ; all the smaller steps together (hers and the opponent's) +26.35
+     as shares of the fall: her leaks +70% ; the opponent's slips -46% ; the smaller steps +76% (hers alone -1%, the opponent's alone +78%)
+     FADED games with no leak of hers at all: 27 of 72
+  GREW games (description): the rise, start to end, summed over 31 games: 18.01 pawns (scored move by move: 18.01)
+     in pawns: her leaks -13.22 ; the opponent's moves that lost 0.20 or more +21.95 ; all the smaller steps together (hers and the opponent's) +9.28
+     as shares of the rise: her leaks -73% ; the opponent's slips +122% ; the smaller steps +52% (hers alone +99%, the opponent's alone -47%)
+
+4a. Seconds on her leaks against her other moves while ahead (log of seconds over the middle value of her moves within five moves either side)
+  leaks 1.22 times her usual (120 moves) ; other moves 1.05 times ; ratio 1.16 (95%: 1.05 to 1.28) ; CLEAR OF ZERO
+
+5a. The size of the edge when it appears (pawns), GREW minus FADED, plain
+  hers                     GREW +0.53 (n 31) ; FADED +0.46 (n 72) ; difference +0.061 (95%: -0.000 to +0.121) ; not clear
+  the others (background)  GREW +0.54 (n 360) ; FADED +0.49 (n 776) ; difference +0.056 (95%: +0.039 to +0.076) ; CLEAR OF ZERO
+  bands (hers): +0.30 to +0.49: GREW 12, FADED 44 ; +0.50 to +0.69: GREW 16, FADED 23 ; +0.70 to +0.99: GREW 3, FADED 5
+
+GREW minus FADED among edges of like size (the number that counts), the plain difference beside it
+  2a hers   pieces traded in the ten moves after the edge
+       GREW 2.03 (n 31) ; FADED 3.06 (n 72) ; like size: -0.99 (95%: -1.77 to -0.20) ; plain: -1.02 ; CLEAR OF ZERO
+  2a others pieces traded in the ten moves after the edge
+       GREW 2.02 (n 360) ; FADED 2.55 (n 776) ; like size: -0.53 (95%: -0.75 to -0.30) ; plain: -0.53 ; background
+  2b hers   both queens still on ten moves later (edges that begin with both on)
+       GREW 93 pts (n 28) ; FADED 83 pts (n 66) ; like size: +7 pts (95%: -10 pts to +22 pts) ; plain: +10 pts ; not clear
+  2b others both queens still on ten moves later (edges that begin with both on)
+       GREW 90 pts (n 345) ; FADED 83 pts (n 741) ; like size: +6 pts (95%: +2 pts to +10 pts) ; plain: +6 pts ; background
+  3a hers   her printed score minus the referee's, first ten moves (pawns)
+       GREW 0.52 (n 31) ; FADED 0.29 (n 72) ; like size: +0.22 (95%: +0.10 to +0.34) ; plain: +0.23 ; CLEAR OF ZERO
+  4b hers   share of the two engines' thinking time, first ten moves
+       GREW 43.2 pts (n 31) ; FADED 46.3 pts (n 72) ; like size: -2.2 pts (95%: -5.1 pts to +1.0 pts) ; plain: -3.0 pts ; not clear
+  4b others share of the two engines' thinking time, first ten moves
+       GREW 48.8 pts (n 360) ; FADED 51.0 pts (n 773) ; like size: -2.0 pts (95%: -3.1 pts to -0.9 pts) ; plain: -2.2 pts ; background
+  5b hers   pieces on the board when the edge appears
+       GREW 12.39 (n 31) ; FADED 12.60 (n 72) ; like size: -0.53 (95%: -1.44 to +0.38) ; plain: -0.21 ; not clear
+  5b others pieces on the board when the edge appears
+       GREW 12.67 (n 360) ; FADED 12.72 (n 776) ; like size: -0.15 (95%: -0.41 to +0.13) ; plain: -0.05 ; background
+  5c hers   both queens on when the edge appears
+       GREW 90 pts (n 31) ; FADED 92 pts (n 72) ; like size: -4 pts (95%: -19 pts to +9 pts) ; plain: -1 pts ; not clear
+  5c others both queens on when the edge appears
+       GREW 96 pts (n 360) ; FADED 95 pts (n 776) ; like size: -0 pts (95%: -3 pts to +2 pts) ; plain: +0 pts ; background
+  5d hers   the edge is there at the first position out of the book
+       GREW 68 pts (n 31) ; FADED 68 pts (n 72) ; like size: -9 pts (95%: -28 pts to +10 pts) ; plain: -0 pts ; not clear
+  5d others the edge is there at the first position out of the book
+       GREW 73 pts (n 360) ; FADED 77 pts (n 776) ; like size: -7 pts (95%: -12 pts to -2 pts) ; plain: -4 pts ; background
+  5e hers   pawns on the board when the edge appears
+       GREW 14.26 (n 31) ; FADED 14.25 (n 72) ; like size: -0.19 (95%: -1.02 to +0.62) ; plain: +0.01 ; not clear
+  5e others pawns on the board when the edge appears
+       GREW 14.25 (n 360) ; FADED 14.32 (n 776) ; like size: -0.10 (95%: -0.35 to +0.17) ; plain: -0.06 ; background
+  6a hers   the opponent's share of draws in its other games
+       GREW 66.3 pts (n 31) ; FADED 71.3 pts (n 72) ; like size: -4.5 pts (95%: -9.4 pts to +0.1 pts) ; plain: -5.0 pts ; not clear
+  6a others the opponent's share of draws in its other games
+       GREW 66.4 pts (n 360) ; FADED 72.2 pts (n 776) ; like size: -6.0 pts (95%: -7.7 pts to -4.5 pts) ; plain: -5.8 pts ; background
+  pawns on both wings (files a to c and f to h) when the edge appears: 101 of 103 of her edges
+  background, the rating gap to the opponent: GREW +79 ; FADED +17 ; like size +64 (95%: +33 to +92) ; plain +62
