@@ -32,3 +32,4 @@
 12 test-results/sprt-219.txt
 13 test-results/sprt-220.txt
 14 test-results/sprt-221.txt
+15 test-results/sprt-222.txt
