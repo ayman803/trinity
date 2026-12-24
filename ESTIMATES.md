@@ -1954,6 +1954,29 @@ network, and the second week merged nothing):
    pool test's private repository and key). Each is closed with a
    line signed "the Session" when it is answered or done. Second shelf:
    match 4 (#211) still running; PC: no new log line.
+   2026-12-23, 4:01 pm (Session; Ayman at the PC from about 3:50 pm,
+   his pull and two screenshots in this chat). REINSTALLED AND
+   APPROVED: the log shows "15:57 RUNNER UP (runner.ps1 of commit
+   e8b17d9)"; the approval window showed 72b0a47d6d -> a5d697a4df and
+   "Approved." (it counts by rule 10 on the next STARTED line). THE
+   QUEUE, reordered: the three 10-minute speed checks (-05 was started
+   at 3:50 pm when the PC woke and stopped at 3:53 pm by his keyboard,
+   not counted, one of its three tries), then wide-clip's dry run
+   (2026-12-23-08, about 10 to 15 minutes), then tonight's pair 7
+   (-01 wide first, -02 base-1222). The short jobs are now AHEAD of
+   the pair in the file: with Trinity Away the pair would otherwise
+   start at once and the PC's speed reading, which decides the
+   training, would wait until tomorrow. If they have not run by 9 pm
+   they run first then (about 35 minutes together); the pair still
+   fits before 6:55 am (first half 255 minutes at most so far, the
+   second needs 285 by the runner's reckoning and has about 290).
+   TAKEN OUT FOR TONIGHT: the fast-clock day pair of main and contempt
+   (2026-12-23-03 and -04, never started). After the night pair its
+   first half would fit before 6:55 am and its second would not, so
+   half a pair would be played for nothing (the Back-by guard does not
+   cover the morning deadline) and the hours would be lost to the
+   training. The 7:11 am routine puts it back for the day window.
+   Second shelf: match 4 (#211) in and listed; five of sixteen.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5214,6 +5237,17 @@ tools: measurements/2026-12-08-endings/README.md.
      no file is deleted). Type  Y  and press Enter.
   Then, when you leave the PC: click "Trinity Away" and type the time
   you will be back.
+  ALL THREE STEPS DONE, 4:01 pm (Ayman's two screenshots in the
+  Session's chat; GitHub notice #3 closed). The installer ended with
+  "INSTALLED on 'pc'", and the runner's published log has the new line
+  "2026-12-23 15:57 RUNNER UP (runner.ps1 of commit e8b17d9)": the
+  reinstall shows by itself, as intended. Approve-Scripts showed
+  "72b0a47d6d -> a5d697a4df", 3 files, the two expected yellow lines,
+  and "Approved." after his y; by runner rule 10 it counts once the
+  next STARTED line names a5d697a4df. Queued at once, in this order:
+  the three speed checks, wide-clip's dry run (2026-12-23-08), then
+  tonight's pair. The training line follows when the PC's speed
+  reading is in and clears its line (wide-clip row).
   STEP 1 DONE, 3:56 pm (Ayman pasted his git pull into the Session's
   chat: "Updating 759b83b..ec2124c", Fast-forward; that main holds the
   runner of commit e8b17d9 and the training script with the one-byte
