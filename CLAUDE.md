@@ -123,6 +123,14 @@ merges, releases and contact with CCRL (rule 6).
    Ayman moves the review to whatever day suits once the round's results
    are in. The daily drift check stays, so the round does not run on
    without notice.
+   (Owner, 24 December 2026, 11:16 am: "ok change to jan 16 -- i don't
+   want the team we are under a time limit .. we finish what weve started
+   this week .. new ideas and tests is a good thing .. a deadline is
+   arbritary".) The review's working date is now Saturday 16 January
+   2027; wherever this file says 11 January for the review, read that.
+   It is not a time limit: what has been started is finished, nothing is
+   rushed, shortened or dropped for the date, and new ideas and tests are
+   welcome. The +10 line and the daily drift check are unchanged.
    (Owner, 23 December 2026, 8:24 am, "Yes to all four", to the
    Session's four questions of that morning, ESTIMATES.md, Decisions
    needed:) (1) The shelf bundle is merged into main (it passed #205;
