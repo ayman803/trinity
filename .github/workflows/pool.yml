@@ -201,6 +201,36 @@ jobs:
             Get-ChildItem "sprt\results" -Filter "*_calibration_*.pgn" | Remove-Item -Force
           }
 
+      # Nothing but result text and the match program's logs may leave the
+      # machine: this repository is public, so whatever is uploaded can be
+      # downloaded by anyone (referee's verdict of 23 December 2026, 6:27 pm).
+      # A program file in "out", or any file that is not .txt or .log, stops
+      # the job, and the folder is removed so that nothing is uploaded.
+      - name: Nothing but results goes out
+        if: always()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not (Test-Path "out")) { Write-Host "No out folder: nothing to upload."; exit 0 }
+          $root = (Resolve-Path "out").Path
+          $bad = @()
+          foreach ($f in Get-ChildItem -Path $root -Recurse -File) {
+            $head = New-Object byte[] 2
+            $fs = [IO.File]::OpenRead($f.FullName)
+            try { $n = $fs.Read($head, 0, 2) } finally { $fs.Close() }
+            $program = ($n -eq 2 -and $head[0] -eq 0x4D -and $head[1] -eq 0x5A)
+            $plain = @(".txt", ".log") -contains $f.Extension.ToLower()
+            $name = $f.FullName.Substring($root.Length + 1)
+            Write-Host ("{0,10}  {1}" -f $f.Length, $name)
+            if ($program -or -not $plain) { $bad += $name }
+          }
+          if ($bad.Count -gt 0) {
+            Remove-Item -Recurse -Force $root
+            Write-Host "::error::Not a result or a log, so nothing was uploaded from this machine: $($bad -join ', ')"
+            exit 1
+          }
+          Write-Host "Only result text and logs: fine to upload."
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
