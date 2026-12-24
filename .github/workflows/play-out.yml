@@ -1,0 +1,298 @@
+# Play-out test (Scout, 24 December 2026, scout/2026-12-24-3.md; the
+# referee's proposal of that day, the advisor's note of 2:25 pm): from the
+# same winning positions, does Trinity win less often than engines of her
+# strength? Every converter plays the winning side of every position
+# against the same defender (Patricia), on 15 GitHub Windows machines.
+# The games are played and judged by scout/play-out.py; this file only
+# gives it machines.
+#
+# The rated engines come the way they do in the pool test (pool.yml):
+# Ayman's own copies, from his private repository, with the read-only key.
+# Nothing of theirs is built, and only plain text leaves the machines.
+#
+# A run is one piece of the test (a machine starts no game after
+# "minutes"). The next piece is a new run with continue_from set to the
+# last piece's run id and everything else the same: it plays only what is
+# missing. The last job counts games and faults and NEVER prints a share
+# of wins (Scout reads the result once, when the last piece is in); when
+# nothing is missing it saves all games in test-results/.
+
+name: Play-out test
+
+run-name: Play-out ${{ inputs.ref }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || 'rated engines' }}, ${{ inputs.tc }}, ${{ inputs.minutes }} min${{ inputs.continue_from != '' && format(', continues {0}', inputs.continue_from) || '' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Trinity's build: a commit (full or short), branch or tag. The same COMMIT for every piece of one test"
+        required: true
+      positions:
+        description: "The positions file"
+        default: "scout/data/2026-12-24/play-out-positions.json"
+      tc:
+        description: "Clock: 40/300 for the test; a short one such as 5+0.05 for a trial"
+        default: "40/300"
+      games:
+        description: "Games a position for each engine"
+        default: "3"
+      minutes:
+        description: "No game starts after this many minutes (315 at most; a job is stopped at 5 hours 50)"
+        default: "315"
+      continue_from:
+        description: "Run id of the piece before this one (empty for the first piece)"
+        default: ""
+      machines:
+        description: "Which of the 15 shares to play (all of them for the test; a few for a trial)"
+        default: "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
+      stand_in:
+        description: "Machinery trial only (leave empty for the test): a Trinity branch or tag that plays all four other engines' parts"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  play:
+    name: machine ${{ matrix.machine }}
+    runs-on: windows-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(inputs.machines) }}
+    env:
+      REF: ${{ inputs.ref }}
+      POSITIONS: ${{ inputs.positions }}
+      TC: ${{ inputs.tc }}
+      GAMES: ${{ inputs.games }}
+      MINUTES: ${{ inputs.minutes }}
+      FROM: ${{ inputs.continue_from }}
+      STAND_IN: ${{ inputs.stand_in }}
+      MACHINE: ${{ matrix.machine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Check the inputs
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          foreach ($ref in @($env:REF) + @($env:STAND_IN | Where-Object { $_ })) {
+            if ($ref -notmatch '^[A-Za-z0-9][A-Za-z0-9._/-]*$') { throw "Not a valid name: $ref" }
+          }
+          if ($env:POSITIONS -notmatch '^scout/data/[A-Za-z0-9._/-]+\.json$' -or $env:POSITIONS -match '\.\.') { throw "The positions file must be a .json under scout/data." }
+          if (-not (Test-Path -LiteralPath $env:POSITIONS)) { throw "No file $env:POSITIONS here." }
+          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "The clock must look like 40/300 or 5+0.05." }
+          if ($env:GAMES -notmatch '^[1-9]$') { throw "Games must be 1 to 9." }
+          if ($env:MINUTES -notmatch '^[0-9]+$' -or [int]$env:MINUTES -lt 1 -or [int]$env:MINUTES -gt 315) { throw "Minutes must be 1 to 315." }
+          if ($env:FROM -and $env:FROM -notmatch '^[0-9]+$') { throw "continue_from must be a run id (a number)." }
+          if ($env:MACHINE -notmatch '^([1-9]|1[0-5])$') { throw "Machines are numbered 1 to 15." }
+
+      # The machines are thrown away after the job: nothing here outlives it.
+      - name: Prepare the machine
+        shell: powershell
+        run: |
+          # The virus scanner reading every engine file makes clocks jumpy.
+          try { Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE -ErrorAction Stop } catch { Write-Host "No scanner exclusion set: $($_.Exception.Message)" }
+          New-Item -ItemType Directory -Force -Path "sprt\opponents", "out" | Out-Null
+          Write-Host "Processors: $([Environment]::ProcessorCount)"
+
+      # Two ways in, whichever key Ayman has stored: the read-only deploy
+      # key made on his PC by 22-Store-Pool-Key.bat (secret
+      # OPPONENTS_DEPLOY_KEY; advisor's note of 23 December 2026, 4:50 pm:
+      # the browser page for the other key kept failing), or the read-only
+      # token of the first plan (secret OPPONENTS_TOKEN).
+      - name: Which key is stored
+        if: inputs.stand_in == ''
+        shell: bash
+        env:
+          HAVE_DEPLOY_KEY: ${{ secrets.OPPONENTS_DEPLOY_KEY != '' }}
+          HAVE_TOKEN: ${{ secrets.OPPONENTS_TOKEN != '' }}
+        run: |
+          echo "deploy key stored: $HAVE_DEPLOY_KEY; token stored: $HAVE_TOKEN"
+          if [ "$HAVE_DEPLOY_KEY" != "true" ] && [ "$HAVE_TOKEN" != "true" ]; then
+            echo "::error::No key for ayman803/trinity-opponents is stored yet (22-Store-Pool-Key.bat on Ayman's PC stores one)."
+            exit 1
+          fi
+          echo "HAVE_DEPLOY_KEY=$HAVE_DEPLOY_KEY" >> "$GITHUB_ENV"
+
+      - name: Get the rated engines (Ayman's own copies, with the deploy key)
+        if: inputs.stand_in == '' && env.HAVE_DEPLOY_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
+          path: opponents-private
+          # The key is taken off the machine as soon as the files are
+          # fetched, before any engine is built or run (referee's verdict
+          # of 23 December 2026 on the key's exposure).
+          persist-credentials: false
+
+      - name: Get the rated engines (Ayman's own copies, with the token)
+        if: inputs.stand_in == '' && env.HAVE_DEPLOY_KEY != 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          token: ${{ secrets.OPPONENTS_TOKEN }}
+          path: opponents-private
+          persist-credentials: false
+
+      - name: Put the rated engines in place
+        if: inputs.stand_in == ''
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $need = @("akimbo-1.0.0.exe", "Patricia.exe", "Bread.exe", "Prune.exe", "Hobbes.exe")
+          foreach ($f in $need) {
+            $src = Get-ChildItem -Path "opponents-private" -Recurse -Filter $f | Select-Object -First 1
+            if (-not $src) { throw "The private repository has no $f. Nothing is built from source here." }
+            Copy-Item -LiteralPath $src.FullName -Destination (Join-Path "sprt\opponents" $f) -Force
+            Write-Host ("{0}  {1}" -f (Get-FileHash -Algorithm SHA256 -LiteralPath $src.FullName).Hash.Substring(0, 16), $f)
+          }
+          Remove-Item -Recurse -Force "opponents-private"
+
+      - name: Build Trinity
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          . .\scripts\common.ps1
+          function Get-Full([string]$name) {
+            foreach ($full in @("origin/$name", "refs/tags/$name", "$name^{commit}")) {
+              git rev-parse --verify --quiet $full | Out-Null
+              if ($LASTEXITCODE -eq 0) { return (git rev-parse "$full^{commit}") }
+            }
+            throw "No commit, branch or tag called '$name'."
+          }
+          New-Item -ItemType Directory -Force -Path "play" | Out-Null
+          $sha = Get-Full $env:REF
+          $exe = Build-Trinity $sha
+          Copy-Item -LiteralPath $exe -Destination "play\Trinity.exe" -Force
+          Write-Host "Trinity is commit $sha."
+          if ($env:STAND_IN) {
+            $exe = Build-Trinity (Get-Full $env:STAND_IN)
+            foreach ($f in @("Patricia.exe", "Bread.exe", "Prune.exe", "Hobbes.exe")) { Copy-Item -LiteralPath $exe -Destination (Join-Path "sprt\opponents" $f) -Force }
+          }
+
+      # A piece whose machine was lost starts that share again from nothing,
+      # so a missing earlier file must stop the job, not pass unseen.
+      - name: Get this machine's games of the earlier pieces
+        if: inputs.continue_from != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: play-${{ matrix.machine }}
+          path: out
+          run-id: ${{ inputs.continue_from }}
+          github-token: ${{ github.token }}
+
+      - name: Play
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $o = "sprt\opponents"
+          & python scout/play-out.py play $env:POSITIONS "out/play-$($env:MACHINE).txt" "tc=$($env:TC)" hash=64 workers=3 "games=$($env:GAMES)" "part=$($env:MACHINE)/15" "minutes=$($env:MINUTES)" `
+              "defender=Patricia=$o\Patricia.exe" "Trinity=play\Trinity.exe" "Bread=$o\Bread.exe" "Prune=$o\Prune.exe" "Hobbes=$o\Hobbes.exe"
+          if ($LASTEXITCODE -ne 0) { throw "The play-out script failed." }
+
+      # Nothing but result text and the match program's logs may leave the
+      # machine: this repository is public, so whatever is uploaded can be
+      # downloaded by anyone (referee's verdict of 23 December 2026, 6:27 pm).
+      # A program file in "out", or any file that is not .txt or .log, stops
+      # the job, and the folder is removed so that nothing is uploaded.
+      - name: Nothing but results goes out
+        if: always()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not (Test-Path "out")) { Write-Host "No out folder: nothing to upload."; exit 0 }
+          $root = (Resolve-Path "out").Path
+          $bad = @()
+          foreach ($f in Get-ChildItem -Path $root -Recurse -File) {
+            $head = New-Object byte[] 2
+            $fs = [IO.File]::OpenRead($f.FullName)
+            try { $n = $fs.Read($head, 0, 2) } finally { $fs.Close() }
+            $program = ($n -eq 2 -and $head[0] -eq 0x4D -and $head[1] -eq 0x5A)
+            $plain = @(".txt", ".log") -contains $f.Extension.ToLower()
+            $name = $f.FullName.Substring($root.Length + 1)
+            Write-Host ("{0,10}  {1}" -f $f.Length, $name)
+            if ($program -or -not $plain) { $bad += $name }
+          }
+          if ($bad.Count -gt 0) {
+            Remove-Item -Recurse -Force $root
+            Write-Host "::error::Not a result or a log, so nothing was uploaded from this machine: $($bad -join ', ')"
+            exit 1
+          }
+          Write-Host "Only result text and logs: fine to upload."
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: play-${{ matrix.machine }}
+          path: out
+          if-no-files-found: ignore
+          retention-days: 30
+
+  count:
+    name: Games and faults
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      REF: ${{ inputs.ref }}
+      POSITIONS: ${{ inputs.positions }}
+      TC: ${{ inputs.tc }}
+      GAMES: ${{ inputs.games }}
+      STAND_IN: ${{ inputs.stand_in }}
+      NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: play-*
+          path: results
+          merge-multiple: true
+      - name: Count games and faults (no shares)
+        run: |
+          python3 - <<'PY' | tee count.txt
+          import collections, glob, json, os
+          rows = [json.loads(l) for f in sorted(glob.glob("results/play-*.txt")) for l in open(f)]
+          games = {(r["id"], r["c"], r["g"]): r for r in rows}
+          want = 4 * int(os.environ["GAMES"]) * len(json.load(open(os.environ["POSITIONS"])))
+          print(f"Play-out test #{os.environ['NUMBER']}: Trinity {os.environ['REF']}, {os.environ['TC']}" + (f", STAND-IN {os.environ['STAND_IN']} (a machinery trial)" if os.environ["STAND_IN"] else ""))
+          print(f"Games so far: {len(games)} of {want} ({len(rows) - len(games)} written twice)")
+          for c in sorted({k[1] for k in games}):
+              print(f"  {c}: {sum(k[1] == c for k in games)} games")
+          bad = collections.Counter((r["by"], r["why"]) for r in games.values() if r["r"] is None)
+          print("Faults: " + ("; ".join(f"{b} {w} x{n}" for (b, w), n in bad.most_common()) or "none"))
+          if games:
+              t = sorted(r["s"] for r in games.values())
+              print(f"Seconds a game: middle one {t[len(t) // 2]:.0f}, longest {t[-1]:.0f}")
+          if len(games) == want and not os.environ["STAND_IN"]:
+              with open("all.txt", "w") as fh:
+                  for k in sorted(games):
+                      fh.write(json.dumps(games[k]) + "\n")
+              print("All games are in: saved for Scout's one reading.")
+          PY
+          { echo '```'; cat count.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          while read -r line; do echo "::notice title=Play-out::$line"; done < count.txt
+      - name: Save the games when all are in
+        run: |
+          [ -f all.txt ] || { echo "Not all games are in: nothing is saved in the repository."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp all.txt count.txt /tmp/
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -B save origin/main
+            mkdir -p test-results
+            cp /tmp/all.txt "test-results/play-out-$NUMBER-games.txt"; cp /tmp/count.txt "test-results/play-out-$NUMBER.txt"
+            git add test-results
+            git commit -q -m "Play-out test #$NUMBER: all games in [skip ci]" || break
+            git push -q origin HEAD:main && break
+            sleep $((attempt * 5))
+          done
