@@ -1689,3 +1689,10 @@ Ayman, 2:05 pm: "Referee wants to close scout job about loses as expected. Tell 
 
 ## 2026-12-24 2:07 pm PST (advisor): for Scout, how the cause check may end (Ayman: "Yes")
 Asked: "If the other engine misses these moves just as often as she does, may Scout close this check as 'no fault found by this test' and move on to a different question?" Ayman, 2:06 pm: "Yes". Write this end into the rule before any run. It ends the one test, not the search for what holds her back: when closing it, name the next question.
+
+## 2026-12-24 2:25 pm PST (advisor): for Scout, the play-out test REPLACES the cause check
+Referee's proposal, asked for by Ayman (referee repo, verdicts/2026-12-24-referee-note-conversion-playout.md). Advisor's direction call: it replaces the move re-ask of 11:05 and 2:10 pm (not run after it, so there is one test and one ending). Do not run the re-ask.
+For Scout: take the first winning-size position (referee engine) of every game where she reached one, won or not. From each, Trinity plays the winning side, then a peer (Hobbes or Prune) does, both against the same third rated engine, same clock, games and load, on GitHub only (no PC time). Write before any game: the forecast; the pass line ("weakness found" only if Trinity is below the peer with the whole 95% range under zero, ranges from resampling positions); and the margin the run can reach.
+Advisor's two additions: (1) pick the peer nearest her CCRL rating and write what difference the rating gap alone would give, and judge against that, not against zero, if it is not small; (2) size the run to see a 6-point gap (the referee's guess of 4 games a side, about +/- 6, is too blunt: aim for about +/- 4 by more games or a second peer).
+Ends: not found, close as "no fault found by this test" (Ayman, 2:06 pm) and name the next question; found, a second step asks why (judgement or slow progress), and ideas come only from that step.
+The Session: Scout needs the pool-test setup (decision 3 of 23 December); no result is used until the known answers have checked out. (Proposal: referee; details added by Sonnet 5.6.)
