@@ -2,15 +2,19 @@
 """Find the tournament games that are also in CCRL's own rating-game files, so
 that no game is counted twice.
 (Scout, 23 December 2026: 113 of her 564 CCRL rating games turned out to be
-tournament games already counted on 22 December; scout/2026-12-23-2.md.)
+tournament games already counted on 22 December; scout/2026-12-23-2.md.
+Corrected 24 December: 114. Matching by the first word of the name missed one
+game, CCRL's "Eeternal RS" being the tournament's "EeternalRS"; the games'
+exact moves say 114. scout/2026-12-24-2.md, section 7.)
 
   python3 -I scout/twin-games.py <gathered.json> <out prefix>
 
 <gathered.json> (made by "scout/win-chain.py gather") holds the CCRL games
 under the name "ccrl" and the tournaments' games under their own names. Two
-records are the same game when the engines (first word of the name), the
-length and the result agree and the referee's line agrees at 80% or more of
-its positions. Writes <prefix>-all.json (every game once: CCRL's copy kept),
+records are the same game when Trinity's side (or her absence), the length of
+the book, the length of the game and the result agree and the referee's line
+agrees at 80% or more of its positions. The engines' names are not used: the
+two sources write them differently. Writes <prefix>-all.json (every game once: CCRL's copy kept),
 <prefix>-fresh.json (CCRL's games without her tournament games) and
 <prefix>-twins.json (her CCRL games that are tournament games, with the other
 engines' CCRL games for the curve).
@@ -23,8 +27,7 @@ sys.dont_write_bytecode = True
 rows = json.load(open(sys.argv[1]))
 pre = sys.argv[2]
 her = lambda r: r["white"].lower().startswith("trinity") or r["black"].lower().startswith("trinity")
-tok = lambda n: n.lower().split()[0]
-key = lambda r: (tok(r["white"]), tok(r["black"]), r["plies"], r["res"])
+key = lambda r: (r["white"].lower().startswith("trinity"), r["black"].lower().startswith("trinity"), r["first"], r["plies"], r["res"])
 cc = collections.defaultdict(list)
 for r in rows:
     if r["t"] == "ccrl":

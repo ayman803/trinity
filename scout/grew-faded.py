@@ -20,6 +20,8 @@ looked at. Asked in the advisor's note of 24 December, 8:55 am.)
               [json=<out file: every comparison's number and range>] \
               [check=<json of the search set> [codes=2a,3a]] \
               <name>=<scores.jsonl>=<list of game files> [...]
+          second:  second=2c adds the second look of section 5 (her edges against
+                   the other engines' edges); second=only-2c shows nothing else.
           check:   only the comparisons that stood out in the search set (or the
                    ones named in codes) are computed and read by the rule's
                    lines; nothing else of the set is shown.
@@ -521,6 +523,41 @@ def check(hers, gf, others_gf, search, codes, n):
                                "REAL BY THE WEAKER LINE (same direction, at least half the size, not clear of zero)" if weak else "LUCK"))
 
 
+def versus(eps, key):
+    """Her edges minus the other engines' edges among edges of like size (the others weighted to her mix of sizes)."""
+    tot, wsum = 0.0, 0
+    for k in range(len(BANDS)):
+        hs = [key(e) for e in eps if e["her"] and band_of(e["size"]) == k]
+        os_ = [key(e) for e in eps if not e["her"] and band_of(e["size"]) == k]
+        hs, os_ = [x for x in hs if x is not None], [x for x in os_ if x is not None]
+        if hs and os_:
+            tot += len(hs) * (sum(hs) / len(hs) - sum(os_) / len(os_))
+            wsum += len(hs)
+    return (tot / wsum if wsum else None, mean([key(e) for e in eps if e["her"]]), mean([key(e) for e in eps if not e["her"]]))
+
+
+def second_look(hers, others, n):
+    """2c (scout/2026-12-24-2.md, section 5): a second look outside the 18 comparisons, defined before it was computed."""
+    eps = [e for e in hers + others if e["group"] in ("GREW", "FADED")]
+    key = lambda e: e["traded"]
+    d, hm, om = versus(eps, key)
+    print("\n2c (second look, outside the 18). Pieces traded in the ten moves after the edge appears: her edges minus the other engines' edges of like size")
+    if d is None:
+        print("  too few")
+        return
+    lo, hi = boot(eps, lambda s: versus(s, key), n)
+    print("  her edges %.2f (n %d) ; the others' %.2f (n %d) ; like size: %+.2f (95%%: %s) ; %s"
+          % (hm, sum(1 for e in eps if e["her"]), om, sum(1 for e in eps if not e["her"]), d,
+             "too few" if lo is None else "%+.2f to %+.2f" % (lo, hi), flag(lo, hi)))
+    for grp in ("GREW", "FADED"):
+        sub = [e for e in eps if e["group"] == grp]
+        d, hm, om = versus(sub, key)
+        if d is not None:
+            lo, hi = boot(sub, lambda s: versus(s, key), n)
+            print("  %-5s only: hers %.2f, the others' %.2f ; like size %+.2f (95%%: %s)"
+                  % (grp, hm, om, d, "too few" if lo is None else "%+.2f to %+.2f" % (lo, hi)))
+
+
 def report(args):
     ek = load("ek", "edge-keeping.py")
     engine, extra = args[0], args[1]
@@ -590,6 +627,11 @@ def report(args):
         mv = [m for e in hers for m in e["moves"] if m["mine"]]
         print("her moves while ahead with a score before and after: %d" % len(mv))
         check(hers, gf, [e for e in others if e["group"] in ("GREW", "FADED")], search, codes, n)
+        if opts.get("second") == "2c":
+            second_look(hers, others, n)
+        return
+    if opts.get("second") == "only-2c":
+        second_look(hers, others, n)
         return
 
     print("\n1. Where the edge leaks: her moves while ahead (GREW, FADED and OPEN together)")
@@ -698,6 +740,8 @@ def report(args):
             lo, hi = boot(gf, f, n)
             print("  background, the rating gap to the opponent: GREW %+.0f ; FADED %+.0f ; like size %+.0f (95%%: %s) ; plain %+.0f"
                   % (gm, fm, d, "too few" if lo is None else "%+.0f to %+.0f" % (lo, hi), plain))
+    if opts.get("second") == "2c":
+        second_look(hers, others, n)
     if "episodes" in opts:
         with open(opts["episodes"], "w") as f:
             f.write("set/game | group | edge appears at move | ends at move | size at the start | result for her | leaks of hers\n")
