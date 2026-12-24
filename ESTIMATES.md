@@ -2260,6 +2260,21 @@ network, and the second week merged nothing):
    started and shares GitHub's machines with the pool test, so it
    goes slowly until that ends. PC: no job since 9:18 am, for a good
    reason (the PC is in use); everything queued there waits.
+   2026-12-24, 12:08 pm (Session; Ayman: "trinity away now", about
+   three hours). THE PC'S AFTERNOON: the training's trial run (-26,
+   now with the exact trainer that will be used, net-wide-clip2
+   saving every 10); eight load checks (-11 to -14 alone, -21 to -24
+   with 14 engines at once: the two ends that answer the referee's
+   question); then the one-byte training itself (-27, 900
+   superbatches, first part). The training line is queued BEFORE the
+   trial's result, unlike the plan of 24 December, 8:17 am: it cannot
+   start until the load checks are over, the Session watches the
+   trial, and if the trial fails the line is taken out in time.
+   LEFT OUT FOR NOW, to be queued again: the five load checks with 10
+   engines and prefetch-columns' alone and 14 (-15 to -20, -25; about
+   40 minutes), and contempt's first look (-02, -03; six hours for
+   both halves), which would also have gone in front of pair 8
+   tonight. TONIGHT: the wide network's pair 8 (-04, -05).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
