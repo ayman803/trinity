@@ -1,0 +1,10 @@
+D. the six steps with the curve fitted on the comparison games alone (her opponents' sides left out of the fit)
+   edges for                              cases 564 hers 263 curve  265.1 diff   -2.1  95%:  -25.5 to  +22.3  99%:  -34.2 to  +29.1
+   edge grows to winning size             cases 263 hers  70 curve   64.3 diff   +5.7  95%:   -7.5 to  +19.3  99%:  -13.0 to  +23.7
+   winning size is won                    cases  70 hers  51 curve   57.4 diff   -6.4  95%:  -14.4 to   +0.8  99%:  -17.2 to   +3.0
+   edges against                          cases 564 hers 272 curve  280.1 diff   -8.1  95%:  -32.1 to  +14.5  99%:  -38.5 to  +24.5
+   edge against grows to winning size     cases 272 hers  93 curve   78.2 diff  +14.8  95%:   -1.0 to  +32.5  99%:   -5.4 to  +38.8
+   winning size against is lost           cases  93 hers  74 curve   72.5 diff   +1.5  95%:   -6.8 to   +9.0  99%:   -9.6 to  +11.7
+   wins by the chain: hers 51, the curve 48.4 ; losses: hers 74, the curve 68.2 ; for44 +0.10 against44 -0.23
+   rank 50: from more wins +2.45, from fewer losses +1.84 ; share from the 'for' side 57%
+

@@ -1,0 +1,15 @@
+Overlap of CCRL's 564 rating games of hers with her tournament games, matched game by game
+(engines by the first word of the name, length in half-moves, result, and the referee's line
+agreeing at 80% or more of its positions; every match one to one). Scout, 24 December 2026.
+
+her tournament games with both engines on the list (the 162): Funplex 40, Dodging Goobers 26, Heimdall 41, Hobnobbing 55
+her tournament games found in CCRL's files:                   Funplex 5, Dodging Goobers 10, Heimdall 43, Hobnobbing 55 = 113
+  of those, inside the 162:                                   Funplex 5, Dodging Goobers 10, Heimdall 40, Hobnobbing 55 = 110
+  the other 3 (tournament games the 162 left out; the tournament's name for the opponent was not on the list):
+    Heimdall game 139, Clever Girl 2.0 - Trinity 1.2.0, 1-0   = CCRL's "Clever Girl 2.1 64-bit" - "Trinity 1.2.0 64-bit"
+    Heimdall game 179, Clever Girl 2.0 - Trinity 1.2.0, 1-0   = the same names
+    Heimdall game 245, Trinity 1.2.0 - Clever Girl 2.0, draw  = the same names
+a CCRL game matched by more than one tournament game: none ; distinct CCRL games matched: 113
+
+counted twice in the "726" reading: 110 ; every game once: 564 + 162 - 110 = 616
+CCRL games not in the 162-game count: 454 ; CCRL games that are not tournament games: 451

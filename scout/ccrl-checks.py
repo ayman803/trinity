@@ -5,7 +5,7 @@ curve fitted on the comparison games alone, and trades by release.
 (Scout, 23 December 2026; result in scout/2026-12-23-2.md. Exploratory: no
 line was set for any of these.)
 
-  python3 -I scout/ccrl-checks.py <gathered.json> <ratings file>
+  python3 -I scout/ccrl-checks.py <gathered.json> <ratings file> [resamples for part D, default 1000]
 
 <gathered.json> is the file made by "scout/win-chain.py gather". A measuring
 tool only: it changes nothing in the engine or the tests.
@@ -14,6 +14,7 @@ import importlib.util, json, math, os, random, sys
 sys.dont_write_bytecode = True
 here = os.path.dirname(os.path.abspath(__file__))
 gathered, ratings = sys.argv[1], sys.argv[2]
+NBOOT = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
 spec = importlib.util.spec_from_file_location("wc", os.path.join(here, "win-chain.py"))
 wc = importlib.util.module_from_spec(spec); spec.loader.exec_module(wc)
 ek = wc.load("ek", "edge-keeping.py")
@@ -134,7 +135,7 @@ by_game = {}
 for s in ss: by_game.setdefault(s["game"], []).append(s)
 gl = sorted(by_game)
 rng = random.Random(11); boots = []
-for _ in range(1000):
+for _ in range(NBOOT):
     bs = [s for g_ in (rng.choice(gl) for _ in gl) for s in by_game[g_]]
     boots.append(wc.measure([s for s in bs if s["her"]], [s for s in bs if s["game"] not in her_games], tours, tgap))
 for i, (label, risk, did, good) in enumerate(wc.STEPS):
