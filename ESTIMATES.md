@@ -2193,6 +2193,17 @@ network, and the second week merged nothing):
    8:02 am (he is at the keyboard): the approval and the reinstall
    will show there. Next on the PC: the training's trial run, then
    contempt's first look.
+   2026-12-24, 8:47 am (Session; Ayman in the chat). RUNNER
+   REINSTALLED at 8:46 am: driver updates through Windows Update are
+   OFF on the PC (Windows 10 Pro), and the log's new start line names
+   both commits ("runner.ps1 of commit 741c053; installed from commit
+   dcaa38c213"), as intended. Notice #8 closed. FOUND from the
+   installer's window: the runner had been "Waiting" on the first real
+   job in the file while Ayman was at the keyboard, and a hello job
+   further down the file waits behind it; so the hello job
+   2026-12-24-08 is moved to the front (it shows the approval and, for
+   the first time, the new driver lines). After it: the trial run,
+   then contempt's first look.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5525,6 +5536,14 @@ tools: measurements/2026-12-08-endings/README.md.
      and the last green lines begin "INSTALLED on 'pc'". Nothing to
      send: the runner's log shows the reinstall by itself. Only if a
      YELLOW line says they could NOT be switched off: a screenshot.
+  REINSTALLED BY AYMAN, 24 December, 8:46 am (his screenshot of the
+  installer's window, and the PC's published log): the green line
+  "Driver updates through Windows Update: OFF (set by the installer;
+  Microsoft Windows 10 Pro)", "INSTALLED on 'pc'", and in the log
+  "2026-12-24 08:46 RUNNER UP (runner.ps1 of commit 741c053; installed
+  from commit dcaa38c213)". Windows 10 Pro is an edition on which the
+  policy is meant to be obeyed. Notice #8 closed. NOTHING IS LEFT FOR
+  AYMAN from this entry.
 - 2026-12-23, 6:22 pm (Session, the 6:11 pm run of the hourly routine;
   GitHub notice #7; ANSWERED 24 December, 8:14 am, see the entry
   above; notice closed). ONE SCREENSHOT AT THE PC, about one minute, next

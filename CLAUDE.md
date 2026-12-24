@@ -420,6 +420,11 @@ before any code (with the advisor's and Scout's additions):
    wanted (the graphics card's through the NVIDIA app). The runner's
    start line now also names the commit the installer was run from, so
    a reinstall for an installer change shows in the log.
+   (Reinstalled by Ayman on 24 December 2026 at 8:46 am: the installer's
+   window reads "Driver updates through Windows Update: OFF (set by
+   the installer; Microsoft Windows 10 Pro)", and the PC's log
+   "RUNNER UP (runner.ps1 of commit 741c053; installed from commit
+   dcaa38c213)". Whether Windows Update obeys it shows over time.)
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a
