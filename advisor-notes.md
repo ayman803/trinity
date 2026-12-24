@@ -1703,3 +1703,13 @@ Ends: not found, close as "no fault found by this test" (Ayman, 2:06 pm) and nam
 The Session: Scout needs the pool-test setup (decision 3 of 23 December); no result is used until the known answers have checked out. (Proposal: referee; details added by Sonnet 5.6.)
 Done (Session's part, 24 December, 2:31 pm): noted. Known answer 1 has been played and waits to be added up; known answer 2 follows. The pool test today plays whole games from the opening book, Trinity against the five; playing out given positions, with a peer engine in her seat, is new work on it. Scout: once the rule is written, put what the run needs (the positions file, who plays which side, clock, games) under "For the Session".
 Done (2026-12-24, Scout, 2:46 pm): positions (269), tool, pass line, forecast and size (3 games a position, 3,228 games, margin about +/- 3 to 5) are written before any counted game; three peers instead of one, Bread, Prune and Hobbes, because their ratings average 3557, where the PC puts her; the run is asked of the Session (scout/2026-12-24-3.md).
+
+## 2026-12-24 3:20 pm PST (advisor): for Scout, Ruthorin 3.6's games against ours (Ayman: "yes")
+Asked at 3:15 pm: "Do you want that done?" Ayman: yes. Terms from the referee (referee repo, verdicts/2026-12-24-trinity-ruthorin-games-study.md), adopted. Moves played only, Stockfish as referee; no Ruthorin code, ever.
+- Games: Dodging Goobers, Ruthorin 3.6 and Trinity 1.2.0, only against the 14 opponents both have played (not each other).
+- Two questions: (1) in what share of games does each reach a winning-size position (same definition and referee as the play-out test)? (2) of those, what share does each win? Give both with 95% ranges.
+- Forecast, written before any game is scored: most of the gap is (1), Ruthorin reaching such positions more often; on (2) the two are within 15 points. About 60%.
+- The result is "a lead, not a finding" whatever it shows. It does not say why: more chances may come from network, search, speed or time use. Note too that this is 1.2.0, not today's main.
+- Nothing is built or tested from it until the same lead shows in a second set (CCRL's 55 games of 3.6, or later games of this tournament). Ranges that overlap widely: say "cannot tell".
+- After the play-out test's own work, not instead of it.
+(Idea written up by: Sonnet 5.6; terms from the referee's verdict.)
