@@ -1,0 +1,51 @@
+# Checks the PC's PowerShell scripts with the PowerShell the PC itself uses
+# (Windows PowerShell 5.1), before Ayman is asked to approve them
+# (Session, 23 December 2026). The cloud sessions only have PowerShell 7 on
+# Linux, which reads some things differently and has none of Windows' own
+# tools, so a script could parse here and still fail on the PC.
+# 1. Every .ps1 under scripts/, tools/ and runner/ must parse.
+# 2. The runner's harmless test job (runner/jobs/hello.ps1) is run once: it
+#    only reads and prints. On GitHub's machine there is no graphics card,
+#    so the card's lines say so; the Windows parts (update history, starts
+#    and shutdowns, the search path) run for real.
+# Nothing here uses a secret, and nothing is uploaded.
+name: Scripts on Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - "tools/**"
+      - "runner/**"
+      - ".github/workflows/scripts-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Windows PowerShell 5.1
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every script parses
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          Write-Host "PowerShell $($PSVersionTable.PSVersion)"
+          $problems = 0; $count = 0
+          foreach ($f in Get-ChildItem -Path "scripts", "tools", "runner" -Recurse -Filter *.ps1 -File) {
+            $count++
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            foreach ($e in $errors) { $problems++; Write-Host "::error::$($f.Name), line $($e.Extent.StartLineNumber): $($e.Message)" }
+          }
+          Write-Host "$count scripts read, $problems problem(s)."
+          if ($problems -gt 0) { exit 1 }
+      - name: The runner's test job runs
+        shell: powershell
+        run: |
+          & powershell -NoProfile -ExecutionPolicy Bypass -File runner\jobs\hello.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::hello.ps1 ended with exit code $LASTEXITCODE"; exit 1 }
