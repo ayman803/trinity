@@ -297,3 +297,5 @@
 2026-12-24-03 | pc | scripts/calibrate.ps1 | -Ref contempt -SameOpenings
 2026-12-24-04 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-24-05 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-24-06 | pc | scripts/speedcheck.ps1 | -Ref main
+2026-12-24-07 | pc | scripts/speedcheck.ps1 | -Ref prefetch-columns
