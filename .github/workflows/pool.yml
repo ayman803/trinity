@@ -17,8 +17,9 @@
 # The opponents' programs are NOT in this repository and are not fetched
 # from anyone else's page: they are the files of C:\Trinity\sprt\opponents
 # on Ayman's PC, kept in a private repository of his own
-# (ayman803/trinity-opponents) and read with the key stored as the secret
-# OPPONENTS_TOKEN. No source code of another engine is fetched or built
+# (ayman803/trinity-opponents) and read with a read-only key stored as a
+# secret (OPPONENTS_DEPLOY_KEY, or OPPONENTS_TOKEN). No source code of
+# another engine is fetched or built
 # here: the job stops if a program is missing.
 #
 # "Stand-in" (for trying the machinery without any outside program): the
@@ -108,8 +109,35 @@ jobs:
           New-Item -ItemType Directory -Force -Path "sprt\opponents", "out" | Out-Null
           Write-Host "Processors: $([Environment]::ProcessorCount)"
 
-      - name: Get the rated engines (Ayman's own copies)
+      # Two ways in, whichever key Ayman has stored: the read-only deploy
+      # key made on his PC by 22-Store-Pool-Key.bat (secret
+      # OPPONENTS_DEPLOY_KEY; advisor's note of 23 December 2026, 4:50 pm:
+      # the browser page for the other key kept failing), or the read-only
+      # token of the first plan (secret OPPONENTS_TOKEN).
+      - name: Which key is stored
         if: inputs.stand_in == ''
+        shell: bash
+        env:
+          HAVE_DEPLOY_KEY: ${{ secrets.OPPONENTS_DEPLOY_KEY != '' }}
+          HAVE_TOKEN: ${{ secrets.OPPONENTS_TOKEN != '' }}
+        run: |
+          echo "deploy key stored: $HAVE_DEPLOY_KEY; token stored: $HAVE_TOKEN"
+          if [ "$HAVE_DEPLOY_KEY" != "true" ] && [ "$HAVE_TOKEN" != "true" ]; then
+            echo "::error::No key for ayman803/trinity-opponents is stored yet (22-Store-Pool-Key.bat on Ayman's PC stores one)."
+            exit 1
+          fi
+          echo "HAVE_DEPLOY_KEY=$HAVE_DEPLOY_KEY" >> "$GITHUB_ENV"
+
+      - name: Get the rated engines (Ayman's own copies, with the deploy key)
+        if: inputs.stand_in == '' && env.HAVE_DEPLOY_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
+          path: opponents-private
+
+      - name: Get the rated engines (Ayman's own copies, with the token)
+        if: inputs.stand_in == '' && env.HAVE_DEPLOY_KEY != 'true'
         uses: actions/checkout@v4
         with:
           repository: ayman803/trinity-opponents
