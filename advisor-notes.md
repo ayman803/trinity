@@ -1713,3 +1713,6 @@ Asked at 3:15 pm: "Do you want that done?" Ayman: yes. Terms from the referee (r
 - Nothing is built or tested from it until the same lead shows in a second set (CCRL's 55 games of 3.6, or later games of this tournament). Ranges that overlap widely: say "cannot tell".
 - After the play-out test's own work, not instead of it.
 (Idea written up by: Sonnet 5.6; terms from the referee's verdict.)
+
+## 2026-12-24 3:28 pm PST (advisor): for Scout, the games study: the PGN folder holds games the standings do not count
+The site's standings (Ayman's screenshot, 3:26 pm) show Trinity 27.5 of 45 and Ruthorin 32.5 of 46; the PGN folder gives 28.5 of 46 and 33 of 47. For Trinity the extra file is, by the arithmetic, game 282 (a win; 284 is the same pairing and colour). Before scoring, drop every file the standings do not count, and check both totals against the standings. The advisor's counts to Ayman at 3:15 pm included these extra games.
