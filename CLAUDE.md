@@ -359,6 +359,13 @@ merges, releases and contact with CCRL (rule 6).
    (Ayman, 24 December 2026, 10:46 am, "S5.6 is what i meant": the
    advisor's chat runs on Sonnet 5.6, his choice; ideas written there
    are labelled "Sonnet 5.6". The trial line is unchanged.)
+   (24 December, about 10:50 am: Ayman switched the referee's chat to
+   Sonnet 5.6 too; her hourly task is still set to Opus 5.5. Referee's
+   wording of the trial line, a proof question, written before any
+   Opus 5.6 candidate was tested: at least one Opus 5.6 idea passes a
+   full test against main with a FINAL READING of +5.0 or more. This
+   trial records whether the switch helped; it is not the revive
+   line's one-week trial.)
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
