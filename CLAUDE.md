@@ -156,6 +156,13 @@ merges, releases and contact with CCRL (rule 6).
    the main of before the merge (base-1222), so the bundle's own gain
    counts toward it: it asks whether this round's code together beats
    the start of the round.
+   (Referee, 23 December, 4:26 pm, a pass line, applied by the Session
+   at 5:15 pm under the loop rule before any such pair was played:) the
+   four confirming pairs pass if the build's combined score over their
+   games, game by game against its base's, is above 0. Contempt's +10
+   and its first look are measured against main as of 23 December 2026,
+   commit 1109af7 (the main with the bundle merged; pinned as branch
+   base-1223).
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it

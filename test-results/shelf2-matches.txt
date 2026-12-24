@@ -22,3 +22,4 @@
 # Match 4 (#211) has 8,400 games: one of its 15 machines was lost by GitHub
 # (no game result, no engine fault). Counted as it is (ESTIMATES.md, shelf2 row).
 4 test-results/sprt-211.txt
+5 test-results/sprt-212.txt
