@@ -1664,3 +1664,6 @@ For Scout: finish tonight's 4a as written (its rule and control stand). Whatever
 - Count: fixed by more time (a search problem), fixed by the wide network (an evaluation problem), fixed by neither (she doesn't understand the position; group those by type).
 - Control, written first: the same three runs on her moves that kept the edge, to see how often a changed move is just chance.
 Write the forecast and what each result would lead to before the first run. It ends in one of: a search idea, an evaluation or training idea, or a named position type she misjudges. Any candidate still has to pass an ordinary test. (Idea written up by: Sonnet 5.6.)
+
+## 2026-12-24 11:14 am PST (advisor): Ruthorin 3.6 release notes, in words, shared by Ayman
+Ayman pasted the developer's release notes and said they may be shared. No code, no links recorded. Same list as his website (note of 10:45). One new fact: the 3072 network was trained from scratch in several stages with the same trainer and the same kind of data as the previous one. His own estimates, not ratings: 3580-3590 (1 CPU), 3610-3620 (4 CPU). Plan unchanged: PGO only. Information only.
