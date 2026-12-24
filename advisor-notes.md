@@ -1674,3 +1674,15 @@ Ayman, 11:16 am: "ok change to jan 16 -- i don't want the team we are under a ti
 ## 2026-12-24 12:05 pm PST (advisor): for Scout, an addition to the 11:05 note: slow drains
 Game 358 (Trinity - Scazzatron, draw, 121 moves; games/ccrl/goobers-358-trinity-scazzatron.pgn; Stockfish as referee, 1 second a move, so single readings are noisy): edge +0.72 after 19...h6, about +0.5 to move 32, about +0.15 after the queen trade at 34.Qxa6, then 0.00. No move of hers up to 47 lost 0.20 or more, so the "moves that lost 0.20+" count would miss how this edge went. She printed +1.06 on average while the referee read +0.47.
 For Scout: count slow drains too (an edge that falls by 0.20 or more over up to 5 of her moves with no single such move), and note whether a trade falls in the window. State the rule before counting. (Idea written up by: Sonnet 5.6.)
+
+## 2026-12-24 2:10 pm PST (advisor): for Scout, CLOSE the grew/faded study and replace it with the cause check (Ayman)
+Ayman, 2:05 pm: "Referee wants to close scout job about loses as expected. Tell the team close it and replace with your idea". So:
+1. The grew/faded study is closed now. If 4a is not already scored, do not spend on it; record it as "search set only, not checked". Nothing is built from the study. The 12:05 note (slow drains, a new count) is withdrawn: the referee points out the 10-move drain reading already on file (0.00, -0.08 to +0.08).
+2. It is replaced by the cause check of the 11:05 note, with the referee's fixes (verdicts/2026-12-24-trinity-advisor-edge-cause.md), all written before any run:
+   - Positions: her moves that lost 0.20+ while ahead, and her moves that kept the edge.
+   - On each: Trinity again (a) at the game's time, (b) at 8 times it, (c) with the wide network; and (d) one peer engine of her strength (Hobbes or Prune, Ayman's copies) at the game's time.
+   - Compare the peer with Trinity's FRESH run (a), never with the move she played: the bad moves were picked because she erred there, so anyone re-asked looks better than the original.
+   - Pass line: "cause found" only if the peer misses clearly less often than run (a) on the bad moves (95% interval clear of zero), more than any gap on the kept moves, and it holds on a second set of games.
+   - Say in advance which idea follows each outcome (more time closes the gap: a search idea, not tm-ahead, which failed today; wide network closes it: supports the round's wide network; neither: name the position types).
+   - The peer engine may need the Session's pool-test setup; ask under "For the Session", and do not trust its results until the known answers have checked out.
+(Idea written up by: Sonnet 5.6; control and pass line from the referee's verdict.)
