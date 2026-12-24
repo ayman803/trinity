@@ -306,4 +306,12 @@
 2026-12-24-24 | pc | scripts/speedcheck.ps1 | -Ref x-wide-onebyte -Copies 14
 2026-12-24-04 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-24-05 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256
+2026-12-24-31 | pc | scripts/speedcheck.ps1 | -Ref shared-net -Copies 14
+2026-12-24-32 | pc | scripts/speedcheck.ps1 | -Ref x-wide-shared -Copies 14
+2026-12-24-33 | pc | scripts/speedcheck.ps1 | -Ref shared-net
+2026-12-24-34 | pc | scripts/speedcheck.ps1 | -Ref main -Copies 14
+2026-12-24-35 | pc | scripts/speedcheck.ps1 | -Ref x-wide-shared
+2026-12-24-36 | pc | scripts/speedcheck.ps1 | -Ref main -Copies 10
+2026-12-24-37 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle -Copies 10
+2026-12-24-38 | pc | scripts/speedcheck.ps1 | -Ref base-1223 -Copies 10
 2026-12-24-27 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-wide-clip2 -Tag wideclip -Wdl 0.25 -L0Clip 0.249 -SaveEvery 10 -Resume
