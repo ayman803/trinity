@@ -142,6 +142,20 @@ merges, releases and contact with CCRL (rule 6).
    scripts/calibrate.ps1 and one approval); not the wide network's
    pairs, which are in mid-test. Until its last pair the wide network's
    test keeps the old main (base-1222) as its other side.
+   (Owner, 23 December 2026, 4:02 pm, "yes to both", to the Session's
+   question "Shall both of the referee's two rules be adopted?", from
+   her verdicts of that morning:) (1) THREE SHOTS AT ONE LINE. The wide
+   network, the one build and contempt are each judged by the +10 line.
+   Whichever build meets the line plays four fresh same-night pairs
+   before the review counts it. (2) CONTEMPT'S TEN NIGHTS. Written
+   before its first look at the fast clock is played (one same-sitting
+   pair of main and contempt at 10+0.1, 5,000 games a run, not yet
+   started): if that look reads below 0, the ten slow pairs are not
+   played and contempt waits for the pool test; at 0 or above they go
+   ahead as planned. For the one build the +10 line is measured against
+   the main of before the merge (base-1222), so the bundle's own gain
+   counts toward it: it asks whether this round's code together beats
+   the start of the round.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it
