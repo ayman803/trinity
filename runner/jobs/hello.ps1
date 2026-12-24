@@ -16,26 +16,29 @@ if ($smi) { Write-Host "GPU: $((& nvidia-smi -L 2>&1) -join ' ')" } else { Write
 Write-Host "CUDA_PATH: $env:CUDA_PATH"
 
 # The graphics driver, the CUDA toolkit and Windows' own record of driver
-# changes and restarts, as THIS account sees them (added 23 December 2026:
-# the card refused the trainer with "unsupported PTX version" and nobody
-# could see the driver's version from the reports; referee's verdict of
-# 7:27 pm). Everything here only reads. No user or computer name is
-# printed: of nvidia-smi's table only the one line with the versions, of a
-# restart only the program that asked for it.
+# changes, as THIS account sees them (added 23 December 2026: the card
+# refused the trainer with "unsupported PTX version" and nobody could see
+# the driver's version from the reports; referee's verdict of 7:27 pm).
+# Everything here only reads. This job's output is published in the public
+# results repository like every job's, so it holds the driver and toolkit
+# lines ONLY (referee's verdict of 8:27 pm): no user or computer name, of
+# nvidia-smi's table only the one line with the versions, of Windows'
+# update history only entries naming NVIDIA or Display, and nothing about
+# when the PC was started or shut down.
 function Show-Line([string]$Text) { Write-Host ($Text -replace '\\Users\\[^\\;]+', '\Users\<user>') }
 if ($smi) {
     try {
         $head = @(& nvidia-smi 2>&1 | Where-Object { "$_" -match 'Driver Version' } | Select-Object -First 1)
         if ($head.Count -gt 0) { Write-Host ("GPU driver: " + ((("$($head[0])" -replace '[|]', ' ') -replace '\s+', ' ').Trim())) }
         else { Write-Host "GPU driver: nvidia-smi printed no line with 'Driver Version'" }
-    } catch { Write-Host "GPU driver: could not be read ($($_.Exception.Message))" }
+    } catch { Write-Host "GPU driver: not readable by this account ($($_.Exception.Message))" }
 }
 try {
     foreach ($v in @(Get-CimInstance Win32_VideoController -ErrorAction Stop | Where-Object { "$($_.Name)" -match 'NVIDIA' })) {
         $dated = if ($v.DriverDate) { ([datetime]$v.DriverDate).ToString("yyyy-MM-dd") } else { "?" }
         Write-Host "GPU driver, Windows' own record: version $($v.DriverVersion), dated $dated"
     }
-} catch { Write-Host "GPU driver, Windows' own record: could not be read ($($_.Exception.Message))" }
+} catch { Write-Host "GPU driver, Windows' own record: not readable by this account ($($_.Exception.Message))" }
 foreach ($e in @(Get-ChildItem Env: | Where-Object { $_.Name -like "CUDA_PATH*" } | Sort-Object Name)) { Show-Line "toolkit setting $($e.Name): $($e.Value)" }
 $pathDirs = @("$env:PATH" -split ';' | Where-Object { $_ })
 $named = @($pathDirs | Where-Object { $_ -match 'CUDA|NVIDIA' })
@@ -56,24 +59,9 @@ try {
     $rows = @()
     if ($count -gt 0) { $rows = @($searcher.QueryHistory(0, [Math]::Min($count, 400))) }
     $drivers = @($rows | Where-Object { "$($_.Title)" -match 'NVIDIA|Display' } | Sort-Object Date -Descending | Select-Object -First 8)
-    Write-Host "Windows Update history: $($rows.Count) entries read; naming NVIDIA or Display: $($drivers.Count) (newest first; result 2 means installed)"
+    Write-Host "Windows Update history, entries naming NVIDIA or Display only: $($drivers.Count) of $($rows.Count) read (newest first; result 2 means installed)"
     foreach ($r in $drivers) { Write-Host ("  {0}  result {1}  {2}" -f $r.Date.ToLocalTime().ToString("yyyy-MM-dd HH:mm"), [int]$r.ResultCode, $r.Title) }
-    $since = (Get-Date).AddDays(-21)
-    $late = @($rows | Where-Object { $_.Date.ToLocalTime() -ge $since -and "$($_.Title)" -notmatch 'Defender|Security Intelligence|NVIDIA|Display' } | Sort-Object Date -Descending | Select-Object -First 10)
-    Write-Host "Other entries of the last 21 days (not counting the virus scanner's daily ones): $($late.Count) shown"
-    foreach ($r in $late) { Write-Host ("  {0}  result {1}  {2}" -f $r.Date.ToLocalTime().ToString("yyyy-MM-dd HH:mm"), [int]$r.ResultCode, $r.Title) }
-} catch { Write-Host "Windows Update history: could not be read by this account ($($_.Exception.Message))" }
-# Starts, shutdowns and restarts of the last 3 days, in the words of the
-# desktop button "Trinity Power-History" (the same file, read only).
-try {
-    $powerScript = Join-Path (Split-Path -Parent $PSScriptRoot) "Power-History.ps1"
-    if (Test-Path -LiteralPath $powerScript) {
-        . $powerScript
-        $events = @(Get-WinEvent -FilterHashtable @{ LogName = "System"; Id = 12, 13, 41, 86, 109, 1001, 1074, 6005, 6006, 6008; StartTime = (Get-Date).AddDays(-3) } -ErrorAction SilentlyContinue)
-        Write-Host "Starts and shutdowns in the last 3 days (Windows' System log), oldest first:"
-        Show-PowerHistory $events 16
-    } else { Write-Host "Starts and shutdowns: Power-History.ps1 is not beside this job" }
-} catch { Write-Host "Starts and shutdowns: could not be read by this account ($($_.Exception.Message))" }
+} catch { Write-Host "Windows Update history: not readable by this account ($($_.Exception.Message))" }
 # The runner account must NOT be able to write to Ayman's folder, including
 # subfolders that keep their own permissions.
 $writable = 0
