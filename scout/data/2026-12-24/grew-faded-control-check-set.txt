@@ -1,0 +1,17 @@
+her games read: 450 ; with an edge (+0.30 to +0.99 at its first position): 197 ; first plus already +1.00 or more (left out): 4
+GREW 49 ; FADED 148 ; OPEN 0
+  GREW  results W38 D9 L2 ; middle length of the stretch 10 moves ; mean size at the start +0.58
+  FADED results W0 D143 L5 ; middle length of the stretch 20 moves ; mean size at the start +0.46
+  by set: ccrl G49 F148 O0
+
+The control: her opponents' edges against her, in the same games
+  hers            edges 197: GREW 49, FADED 148
+  her opponents'  edges 203: GREW 67, FADED 136
+  2a pieces traded in the ten moves after the edge
+     hers               -0.74 (95%: -1.48 to -0.01) ; CLEAR OF ZERO
+     her opponents'     -0.75 (95%: -1.26 to -0.23) ; CLEAR OF ZERO
+     hers minus theirs  +0.01 (95%: -0.89 to +0.86) ; not clear
+  3a her printed score minus the referee's, first ten moves (pawns)
+     hers               +0.21 (95%: +0.11 to +0.32) ; CLEAR OF ZERO
+     her opponents'     +0.13 (95%: +0.02 to +0.24) ; CLEAR OF ZERO
+     hers minus theirs  +0.08 (95%: -0.07 to +0.23) ; not clear

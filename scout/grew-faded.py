@@ -12,7 +12,10 @@ looked at. Asked in the advisor's note of 24 December, 8:55 am.)
           changed. A stopped run continues.
           REFEREE=<referee program> python3 scout/grew-faded.py score \
               <a Trinity build> <referee nodes> <extra folder> \
+              [sides=both] [count=only] [only=<file>] \
               <name>=<scores.jsonl>=<list of game files> [...]
+          sides=both: her opponents' stretches in the same games too (the
+          control). count=only: say how many positions, score none.
 
   report  python3 scout/grew-faded.py report <a Trinity build> <extra folder> \
               [ratings=<file>] [draws=<file>] [only=<file of game file names>] \
@@ -20,6 +23,8 @@ looked at. Asked in the advisor's note of 24 December, 8:55 am.)
               [json=<out file: every comparison's number and range>] \
               [check=<json of the search set> [codes=2a,3a]] \
               <name>=<scores.jsonl>=<list of game files> [...]
+          control: control=2a,3a shows only the referee's control: those comparisons
+                   for her opponents' edges against her in the same games.
           second:  second=2c adds the second look of section 5 (her edges against
                    the other engines' edges); second=only-2c shows nothing else.
           check:   only the comparisons that stood out in the search set (or the
@@ -204,10 +209,15 @@ def score(args):
         done = set(ref) | tried(out)
         todo = []
         for g in games:
-            ep = episode(ek, g, ref, 1 if is_her(g["white"]) else -1)
-            if ep and ep[0] != "BORN":
-                todo += [(g, p) for p in range(ep[1], ep[2] + 1) if (g["file"], p) not in done]
-        print("%s: positions inside her stretches to score: %d" % (name, len(todo)), flush=True)
+            want = set()
+            for sign in ((1, -1) if opts.get("sides") == "both" else (1 if is_her(g["white"]) else -1,)):
+                ep = episode(ek, g, ref, sign)
+                if ep and ep[0] != "BORN":
+                    want |= set(range(ep[1], ep[2] + 1))
+            todo += [(g, p) for p in sorted(want) if (g["file"], p) not in done]
+        print("%s: positions inside %s stretches to score: %d" % (name, "both sides'" if opts.get("sides") == "both" else "her", len(todo)), flush=True)
+        if opts.get("count") == "only":
+            continue
         run_referee(todo, nodes, out, ek.ch)
         print("%s: done" % name, flush=True)
 
@@ -276,7 +286,7 @@ def build(ek, games, ref, ratings, draw_share, name, hers_only_files=None):
         cache = None
         for sign, me, opp in ((1, g["white"], g["black"]), (-1, g["black"], g["white"])):
             her = is_her(me)
-            if her and hers_only_files is not None and g["file"] not in hers_only_files:
+            if (her or is_her(opp)) and hers_only_files is not None and g["file"] not in hers_only_files:
                 continue
             if her:
                 played += 1
@@ -558,6 +568,40 @@ def second_look(hers, others, n):
                   % (grp, hm, om, d, "too few" if lo is None else "%+.2f to %+.2f" % (lo, hi)))
 
 
+def control(all_eps, codes, n):
+    """The referee's control (scout/2026-12-24-2.md, section 7): the same comparisons for her opponents' small
+    edges against her, in the same games, and hers minus theirs. Games are resampled whole, so both sides move together."""
+    reg = registry()
+    rows = [e for e in all_eps if e["group"] in ("GREW", "FADED") and (e["her"] or is_her(e["opp"]))]
+    games = {}
+    for e in rows:
+        games.setdefault(e["game"], []).append(e)
+    games = list(games.values())
+    print("\nThe control: her opponents' edges against her, in the same games")
+    for who, f in (("hers", True), ("her opponents'", False)):
+        s = [e for e in rows if e["her"] == f]
+        print("  %-15s edges %d: GREW %d, FADED %d" % (who, len(s), sum(e["group"] == "GREW" for e in s), sum(e["group"] == "FADED" for e in s)))
+    for code in codes:
+        label, fn, kind, show = reg[code]
+        if kind == "move" and not any(m["mine"] for e in rows if not e["her"] for m in e["moves"]):
+            print("  %s %s: her opponents' stretches are not scored move by move yet" % (code, label))
+            continue
+        side = lambda s, f: fn([e for e in s if e["her"] == f])[0]
+        a, b = side(rows, True), side(rows, False)
+        rnd, va, vb, vd = random.Random(24), [], [], []
+        for _ in range(n):
+            s = [e for g in (games[rnd.randrange(len(games))] for _ in games) for e in g]
+            x, y = side(s, True), side(s, False)
+            if x is not None and y is not None:
+                va.append(x)
+                vb.append(y)
+                vd.append(x - y)
+        rng = lambda v: (pct(v, 0.025), pct(v, 0.975))
+        print("  %s %s" % (code, label))
+        for who, v, r in (("hers", a, rng(va)), ("her opponents'", b, rng(vb)), ("hers minus theirs", a - b, rng(vd))):
+            print("     %-18s %s (95%%: %s to %s) ; %s" % (who, show(v), show(r[0]), show(r[1]), flag(*r)))
+
+
 def report(args):
     ek = load("ek", "edge-keeping.py")
     engine, extra = args[0], args[1]
@@ -629,6 +673,9 @@ def report(args):
         check(hers, gf, [e for e in others if e["group"] in ("GREW", "FADED")], search, codes, n)
         if opts.get("second") == "2c":
             second_look(hers, others, n)
+        return
+    if "control" in opts:
+        control(eps, opts["control"].split(","), n)
         return
     if opts.get("second") == "only-2c":
         second_look(hers, others, n)

@@ -1,0 +1,17 @@
+her games read: 195 ; with an edge (+0.30 to +0.99 at its first position): 103 ; first plus already +1.00 or more (left out): 1
+GREW 31 ; FADED 72 ; OPEN 0
+  GREW  results W25 D6 L0 ; middle length of the stretch 14 moves ; mean size at the start +0.53
+  FADED results W1 D70 L1 ; middle length of the stretch 24 moves ; mean size at the start +0.46
+  by set: Dodging_Goobers G12 F15 O0 ; Funplex G6 F17 O0 ; Heimdall_And_The_Rarog G8 F18 O0 ; Hobnobbing_With_Royalty G5 F22 O0
+
+The control: her opponents' edges against her, in the same games
+  hers            edges 103: GREW 31, FADED 72
+  her opponents'  edges 86: GREW 22, FADED 64
+  2a pieces traded in the ten moves after the edge
+     hers               -0.99 (95%: -1.78 to -0.16) ; CLEAR OF ZERO
+     her opponents'     -0.16 (95%: -1.18 to +0.93) ; not clear
+     hers minus theirs  -0.83 (95%: -2.08 to +0.47) ; not clear
+  3a her printed score minus the referee's, first ten moves (pawns)
+     hers               +0.22 (95%: +0.10 to +0.34) ; CLEAR OF ZERO
+     her opponents'     +0.00 (95%: -0.23 to +0.23) ; not clear
+     hers minus theirs  +0.21 (95%: -0.05 to +0.49) ; not clear

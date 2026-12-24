@@ -1,0 +1,10 @@
+her games read: 195 ; with an edge (+0.30 to +0.99 at its first position): 103 ; first plus already +1.00 or more (left out): 1
+GREW 31 ; FADED 72 ; OPEN 0
+  GREW  results W25 D6 L0 ; middle length of the stretch 14 moves ; mean size at the start +0.53
+  FADED results W1 D70 L1 ; middle length of the stretch 24 moves ; mean size at the start +0.46
+  by set: Dodging_Goobers G12 F15 O0 ; Funplex G6 F17 O0 ; Heimdall_And_The_Rarog G8 F18 O0 ; Hobnobbing_With_Royalty G5 F22 O0
+
+2c (second look, outside the 18). Pieces traded in the ten moves after the edge appears: her edges minus the other engines' edges of like size
+  her edges 2.75 (n 103) ; the others' 2.39 (n 1136) ; like size: +0.36 (95%: -0.05 to +0.76) ; not clear
+  GREW  only: hers 2.03, the others' 2.02 ; like size +0.03 (95%: -0.57 to +0.70)
+  FADED only: hers 3.06, the others' 2.55 ; like size +0.50 (95%: +0.01 to +1.02)
