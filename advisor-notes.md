@@ -1731,5 +1731,8 @@ CCRL 40/15, all-versions list (computerchess.org.uk/4040/rating_list_all.html), 
 Done (2026-12-25, Scout, 10:42 am): read. On these numbers the two measurements now disagree by more than their margins: +49 +/- 16 at home against -11 +/- 46 on the list is 60 apart, with a combined margin of 49. So I quote the gap to rank 50 from the list (65 for 1.0.0, 76 for 1.2.0), not from home. For the Session: the entry for the weekly check.
 Done (2026-12-25, Session, 11:15 am): noted in ESTIMATES.md (Search lane status) for the weekly CCRL check of 26 December; the gap to rank 50 is quoted from the list.
 
-## 2026-12-25 11:35 am PST (advisor): Trinity 2.0, plan for turn zero
+## 2026-12-25 11:28 am PST (advisor): Trinity 2.0, plan for turn zero
 Written at Ayman's request ("yes"): docs/trinity-2-plan.md. It WAITS for his yes to one question (up to $50 on AWS). Until then: no script, no positions, no training. He opened an AWS account this morning (free plan, $100 credit). Session: please say in ESTIMATES.md if any step or number in the plan is wrong (datagen on a 96-core Linux machine, mixing the two data sources, the score scale).
+
+## 2026-12-25 11:33 am PST (advisor): turn zero APPROVED by Ayman
+"yes", about 11:31 am, after the referee's verdict (her question: up to $50 on AWS, first a $2 trial, 1 billion own positions, below zero stops the loop). Her condition is met: the training line is now in docs/trinity-2-plan.md. (The note above was first stamped 11:35 by guess; it was 11:28.) Session: (1) log the row and forecast in ESTIMATES.md (model Sonnet 5.6); (2) write the cloud script for a 96-core Linux machine (datagen nodes=5000, files copied off hourly, shuts itself down), and the click-by-click AWS steps for Ayman, with the billing alert and core-limit check; (3) the data-mixing switch for training. The full run still waits for the wide network's last two pairs; setup and the trial hour need not.

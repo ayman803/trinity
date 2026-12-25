@@ -1,7 +1,8 @@
 # Trinity 2.0: plan for turn zero (advisor, Sonnet 5.6, 25 December 2026)
 
-Status: WAITING FOR AYMAN'S YES. Nothing is rented, generated or trained
-before it. Asked for by Ayman through the referee (note of 25 December,
+Status: APPROVED by Ayman, 25 December, about 11:31 am ("yes", after
+reading the referee's verdict): up to $50 on AWS, a $2 trial first; a
+reading below zero stops the loop and comes back to him. Asked for by Ayman through the referee (note of 25 December,
 11:03 am).
 
 ## The question turn zero answers
@@ -27,6 +28,17 @@ learned from, make her network better or worse?
 6. Test on GitHub: new network against main, 8+0.08, 18,000 games, fixed
    length (margin about +/- 2.6). No early stop.
 
+## Training line (added on the referee's verdict, before any training)
+Main's recipe (wdl25-900) with the data added and nothing else changed:
+1024 wide, 8 king buckets, weight seed 20261019, 900 superbatches of the
+same size (so the same number of training steps), learning rate 0.001
+cosine, result weight 0.25. The positions are drawn from about 4.65
+billion instead of 3.65. On the PC's RTX 3080, about 8 hours in free day
+slots. If the wide network has become main by then, its recipe is used the
+same way (2048 wide, about 16 to 18 hours), and the test is against it.
+A small plus or minus is not proof either way: two trainings of one recipe
+can differ by a few Elo.
+
 ## Forecast (written before any game)
 Against main: -8 to +4, middle -2. Chance of reading 0 or better: 35%.
 Chance of +5 or better: 8%. Reason: Leela's positions come from a far
@@ -50,7 +62,10 @@ stronger player, and two earlier "more data" tests read -3.3 and -10.9.
 | Calendar time after the wide network's verdict | about 4 to 6 days |
 
 AWS account: opened 25 December, free plan, $100 credit until 25 June 2027.
-The big machine needs the paid plan. NOT YET VERIFIED: that the credit
+The big machine needs the paid plan. Ayman sets up the account and his card
+himself, with a billing alert; rented machines are set to shut themselves
+down. If the credit does not cover spot machines, he pays the $15 to $40
+by card (the first agreed step was about $25; the ceiling is now $50). NOT YET VERIFIED: that the credit
 covers spot machines; the core limit of a new account; how fast a rented
 core is next to the PC's; download cost of about 32 GB (expected free).
 
@@ -61,6 +76,6 @@ Session's time: a cloud script, a data-mixing switch in the training
 script (needs Ayman's approval click).
 
 ## Not used
-GitHub's free machines: its terms limit them to work on the repository's
+GitHub's free machines (do its terms clearly allow this work? No): its terms limit them to work on the repository's
 software and bar disproportionate load; a restriction would stop all
 testing. No agent gets AWS passwords or access keys.
