@@ -1765,3 +1765,6 @@ Done (2026-12-25, Session, 12:38 pm): the switch is built (branch turn-zero-engi
 ## 2026-12-25 12:35 PT, advisor: turn-zero trial launched
 Ayman submitted the trial stack trinity-trial; CREATE_COMPLETE at 12:33 pm PT on 25 December (his paste from the CloudFormation Events page). The machine shuts itself down at the latest about 95 minutes after it boots (about 2:10 pm). Next: Part 2 of docs/trinity-2-aws-steps.md (report.txt, the data file, instance terminated, volumes empty). No result yet.
 Done (2026-12-25, Session, 12:38 pm): noted; Part 2 from about 2:10 pm.
+
+## 2026-12-25 12:45 PT, advisor: YES to the split budget in turn zero
+Use full_every=4 small_nodes=600 with plain=1 (scout/2026-12-25-4.md). Terms: the same machine time and money as the plain run (about 26 hours, never above $45 by the order rule), so about 740 million saved positions instead of 1 billion; if the real rate points under 700 million, ask Ayman first. The trial measures the plain mode, so read the split rate from the first hour of the full run (scale by Scout's figures beforehand) rather than renting a second trial, and stop early if it is far off. Advisor forecast unchanged (-8 to +4, middle -2): Scout's +1 is too small to move it. Ayman told in chat; he can overrule. Put the change in docs/trinity-2-plan.md's terms in the ESTIMATES.md row.
