@@ -1,0 +1,14 @@
+SPRT test #229, finished 2026-12-25 11:06 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51731574800 (run id 51731574800)
+Continues run id 51676211225; the totals below include it.
+SPRT RESULT: PASSED - 'shared-net' is stronger than 'base-1224'
+Where: GitHub Actions, 15 of 15 jobs finished (plus an earlier run)
+Test: shared-net (bench 945755) vs base-1224 (bench 945755), tc 8+0.08, bounds [-4, 1]
+Games: 17400, Wins: 4131, Losses: 3992, Draws: 9277, Points: 8769.5 (50.40 %)
+Ptnml(0-2): [66, 1898, 4630, 2043, 63]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 2.78 +/- 2.61, nElo: 5.49 +/- 5.16
+LLR: 5.03 (-2.94, 2.94) [-4.00, 1.00]
+How this run's games ended (stopped early on the printed scores / played out): shared-net won 2175 / 0; base-1224 won 2066 / 0; draws 2860 / 1899
+Does not continue by itself: the test is decided.
