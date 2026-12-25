@@ -284,6 +284,10 @@ class Engine:
         s.nodes = int(n) if n else None
         s.p = subprocess.Popen([s.path], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
                                cwd=os.path.dirname(os.path.abspath(s.path)))
+        # Plain line ends: on Windows Python would send "\r\n", and an engine
+        # that does not strip the "\r" understands no command (Hobbes, 25
+        # December 2026: 93 games of 93 "no answer"; fixed by the Session).
+        s.p.stdin.reconfigure(newline="\n")
         s.q = queue.Queue()
         threading.Thread(target=s.read, daemon=True).start()
         s.send("uci")
@@ -400,7 +404,7 @@ def parse_tc(t):
 
 def play(args):
     pos, out = json.load(open(args[0])), args[1]
-    opt = dict(games="1", workers="3", hash="64", tc="", nodes="", part="1/1", minutes="0", sets="")
+    opt = dict(games="1", workers="3", hash="64", tc="", nodes="", part="1/1", minutes="0", sets="", redo="")
     conv, dfn = [], None
     for a in args[2:]:
         k, v = a.split("=", 1)
@@ -422,6 +426,13 @@ def play(args):
         pos = [p for p in pos if p["set"] in opt["sets"].split(",")]
     pos = pos[k - 1::n]
     done = set()
+    if os.path.exists(out) and opt["redo"]:
+        # redo=<name>: that engine's "no answer" faults of an earlier piece
+        # were the tool's own; their games are played again.
+        rows = [l for l in open(out) if l.strip()]
+        keep = [l for l in rows if not (json.loads(l).get("why") == "no answer" and json.loads(l).get("by") == opt["redo"])]
+        open(out, "w").writelines(keep)
+        print("%d games of the earlier piece are played again (%s, no answer)" % (len(rows) - len(keep), opt["redo"]), flush=True)
     if os.path.exists(out):
         done = {(r["id"], r["c"], r["g"]) for r in map(json.loads, open(out))}
     todo = [(p, c, g) for g in range(int(opt["games"])) for p in pos for c, _ in conv if (p["id"], c, g) not in done]
