@@ -1777,3 +1777,13 @@ Done (2026-12-25, Session, 2:23 pm): numbers in the turn-zero row; the full run'
 ## 2026-12-25 14:20 PT, advisor: trial file and machine checked
 trial-001.data downloaded by Ayman: 9,616,544 bytes, fingerprint d2a976edab417c1f, both match report.txt. EC2 screenshot: the trial instance (c7a.xlarge) is Terminated. Still to check: Volumes empty, Credits page (26 December).
 Done (2026-12-25, Session, 2:24 pm): noted: the way home for the files is proven; open are the empty list of disks and the Credits page of 26 December.
+
+## 2026-12-25 2:26 pm PT, advisor: news for the team (Ayman asked for it)
+- TOURNAMENT (Dodging Goobers): Trinity 1.2.0 won game 402 as White against EeternalRS 0.4.0, saved in games/ccrl. Standings Ayman pasted at 2:22 pm: Ruthorin 35/50, TRINITY 31.5/51, NARC 30.5/50, Thrawn 30.5/50, GOOB 29/50, Mythos 27/51, Eeternal 27/51. She is second alone; NARC and Thrawn each have a game in hand and need a win to draw level. Her record by my count: 13 wins, 1 loss, 37 draws.
+- Ayman on the game: he thinks Eeternal made a mistake rather than Trinity being smarter. From the engines' own scores (not an engine check): 64...Kg3 is the likely slip, and her score was far ahead of Eeternal's from move 66. Both can be true.
+- AWS TRIAL: passed. 2,102,937 positions in 65 minutes on 4 cores; a downloaded file matches the report (size and fingerprint); machine terminated, volumes empty (Ayman). No strength result: it was a test of the machinery.
+- WAITING ON: Amazon's answer on 96 spot cores (case open, "with internal teams"); the Credits page (26 December); the wide network's pairs 9 and 10 before the full run. Nobody starts the full run before that.
+
+Raw numbers
+- Trial: speed only, no match, so no time control or bounds. 481,221 positions per core per hour, bench 865599, nodes=5000; draws 45-47%, wins about 27%, losses about 27%.
+- Tournament: 31.5/51 (61.8%), 13W 1L 37D; time control not shown.
