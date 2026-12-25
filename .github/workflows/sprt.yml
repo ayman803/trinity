@@ -127,7 +127,8 @@ jobs:
 
       - name: Get fastchess and the opening book
         run: |
-          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o fastchess.tar "$FASTCHESS_URL" && tar -xf fastchess.tar
+          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o fastchess.tar "$FASTCHESS_URL"
+          tar -xf fastchess.tar
           curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o book.zip "$BOOK_URL" && unzip -q book.zip
 
       - name: Play
