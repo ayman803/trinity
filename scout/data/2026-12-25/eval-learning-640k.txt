@@ -1,0 +1,5 @@
+A = evalh:640000:Hash=64 ; B = main:640000:Hash=64 ; 500 pairs planned, 0 already done ; 5292 openings
+pairs 200 (games 400): A W37 L33 D330 ; 50.50% ; Elo +3.47 +/- 12.99 ; pairs 0-2 [2, 20, 151, 26, 1] ; draws 82% ; search seconds A 6751 B 6761 (A/B 0.9985) ; plies/game 88
+pairs 400 (games 800): A W71 L59 D670 ; 50.75% ; Elo +5.21 +/- 9.09 ; pairs 0-2 [2, 41, 304, 49, 4] ; draws 84% ; search seconds A 14271 B 14301 (A/B 0.9979) ; plies/game 91
+FINAL pairs 500 (games 1000): A W85 L70 D845 ; 50.75% ; Elo +5.21 +/- 7.97 ; pairs 0-2 [2, 51, 381, 62, 4] ; draws 84% ; search seconds A 17758 B 17787 (A/B 0.9983) ; plies/game 91
+endings: {'draw-adj': 674, 'resign': 155, 'repetition': 168, 'fifty': 3}
