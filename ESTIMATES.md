@@ -5740,7 +5740,10 @@ tools: measurements/2026-12-08-endings/README.md.
   BROWSER, about 5 minutes, for the trial hour of Trinity 2.0 that Ayman
   approved this morning: docs/trinity-2-aws-steps.md, Part 1; an hour
   and a half later Part 2 (a screenshot of the report). Cost well under
-  $1. Nothing else waits for it today.
+  $1. Nothing else waits for it today. ADDED 12:13 pm (referee, advisor):
+  not before two-step sign-in is on; the machine deletes itself, its
+  disk included; Part 2 shows how to see that it is gone and whether
+  the credit paid.
 - 2026-12-25, 7:20 am (Session, the full daily run; GitHub notice #11).
   ANSWERED: "yes to both" (Ayman, 25 December, 8:49 am).
   The referee's condition is taken over: only at 40/300, only after a

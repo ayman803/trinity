@@ -6,8 +6,18 @@ you never send one to anybody.
 
 **What it does:** AWS rents one small machine (4 cores) for about an hour
 and a quarter. It lets Trinity play herself, saves the positions in a
-private storage box of yours, and switches itself off. **Cost: well under
+private storage box of yours, and deletes itself, its disk included (not just
+switched off: gone). Two separate timers see to that, the later one after
+95 minutes, whatever happens. **Cost: well under
 $1** (at most about 25 cents an hour).
+
+## Before anything: two-step sign-in must be on
+
+The advisor gave you the steps for it. It is on when the AWS page
+**Security credentials** (click your account name at the top right, then
+**Security credentials**) shows one device under **Multi-factor
+authentication (MFA)**. Until then, do not start Part 1: this account can
+charge your card.
 
 ## Part 1: start it
 
@@ -49,5 +59,18 @@ the **Events** tab. Nothing is running then, and nothing costs money.
    **trial-001.data**, and click **Download** above the list. If a file of
    about 10 MB lands in Downloads, the way home for the big run is proven.
    Say "it downloaded"; the file itself is not needed and may be deleted.
+
+4. **See that the machine is gone.** Open
+   https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#Instances:
+   The line `trinity-turn-zero-trial` must say **Terminated** (it vanishes
+   from the list after about an hour, which is just as good). Then open
+   https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#Volumes:
+   The list of disks must be empty. If the machine still says **Running**
+   two hours after the start: tick it, click **Instance state** at the top
+   right, then **Terminate (delete) instance**, and tell me.
+5. **See who paid.** A day later open
+   https://us-east-1.console.aws.amazon.com/billing/home#/credits
+   and send a screenshot: it shows whether the credit covered the trial.
+   The big run is not started before that is known.
 
 If any page looks different from this, stop there and send a screenshot.
