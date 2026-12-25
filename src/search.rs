@@ -220,6 +220,11 @@ fn apply_bonus(entry: &mut i16, bonus: i32) {
     *entry = (e + bonus - e * bonus.abs() / HISTORY_MAX) as i16;
 }
 
+/// What a quiet move's history learns from the change of the evaluation it
+/// brought: this many points for each centipawn, up to a limit.
+const EVAL_LEARNING: i32 = 3;
+const EVAL_LEARNING_MAX: i32 = 400;
+
 #[inline(always)]
 fn history_bonus(depth: i32) -> i32 {
     (tune::HIST_MUL() * depth - tune::HIST_SUB()).min(tune::HIST_MAX())
@@ -800,6 +805,18 @@ impl Searcher {
             }
         }
         self.frames[ply].static_eval = static_eval;
+        // Learn from the quiet move that led here at once, without waiting
+        // for a cut-off: the evaluation rose or fell for the side that
+        // played it, so it was a better or worse move than it looked.
+        if !in_check && excluded.is_none() && ply >= 1 {
+            let f = self.frames[ply - 1];
+            if !f.mv.is_none() && !f.mv.is_noisy() && f.static_eval > -INF {
+                let gain = -static_eval - f.static_eval;
+                let danger = self.danger_of(f.mv, ply - 1);
+                let entry = &mut self.history[b.stm ^ 1][danger][f.mv.from()][f.mv.to()];
+                apply_bonus(entry, (EVAL_LEARNING * gain).clamp(-EVAL_LEARNING_MAX, EVAL_LEARNING_MAX));
+            }
+        }
         // "Unsure" node: the learned correction moves the network's opinion
         // a lot here, so the evaluation is less trustworthy; reduce less.
         let unsure = raw_eval > -INF && (static_eval - raw_eval).abs() >= 12;
