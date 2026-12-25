@@ -7,6 +7,7 @@
 # It gets these settings from the template: BUCKET, ENGINE_COMMIT,
 # EXPECT_BENCH, POSITIONS (in all), CHUNK (positions a file),
 # RUN_MINUTES (no new file is begun after this), NODES (a move), NAME,
+# FLOOR (the least the whole run must promise after its first hour),
 # OPTIONS (more datagen settings, for example "plain=1"; may be empty).
 #
 # The machine switches itself off when the script ends, for whatever
@@ -77,6 +78,14 @@ print("    side to move won %.1f%%, drew %.1f%%, lost %.1f%%; size of the score:
     100 * res.count(2) / len(res), 100 * res.count(1) / len(res), 100 * res.count(0) / len(res), score[len(score) // 2], score[int(len(score) * .9)]))
 PY
   rm -f "$OUT"
+  # Too slow to be worth its money: after an hour, stop if the whole time
+  # would give fewer positions than FLOOR (0 or empty: no such check).
+  GONE=$(( SECONDS - BEGAN ))
+  if [ "${FLOOR:-0}" -gt 0 ] && [ "$GONE" -ge "${FLOOR_AFTER:-3600}" ]; then
+    WOULD=$(( MADE * RUN_MINUTES * 60 / GONE ))
+    say "    at this speed: $WOULD positions in $RUN_MINUTES minutes (at least $FLOOR wanted)"
+    [ "$WOULD" -ge "$FLOOR" ] || finish "STOPPED: too slow, ask Ayman before going on"
+  fi
   save_report
 done
 D=$(( SECONDS - BEGAN ))
