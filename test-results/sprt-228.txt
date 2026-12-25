@@ -1,0 +1,12 @@
+SPRT test #228, finished 2026-12-25 10:56 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51730163623 (run id 51730163623)
+SPRT RESULT: PASSED - 'attack-history' is stronger than 'base-1224'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: attack-history (bench 865599) vs base-1224 (bench 945755), tc 60+0.6, bounds [0, 5]
+Games: 3600, Wins: 885, Losses: 770, Draws: 1945, Points: 1857.5 (51.60 %)
+Ptnml(0-2): [3, 363, 954, 476, 4]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 11.10 +/- 5.55, nElo: 22.71 +/- 11.35
+LLR: 3.01 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): attack-history won 885 / 0; base-1224 won 770 / 0; draws 1390 / 555
