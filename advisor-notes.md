@@ -1772,3 +1772,6 @@ Done (2026-12-25, Session, 1:13 pm): the terms and the referee's wording are in 
 
 ## 2026-12-25 14:18 PT, advisor: trial report read
 report.txt (Ayman attached it): END: DONE. c7a.xlarge, EPYC 9R14, bench 865599; 2,102,937 positions in 65 min, 481,221 an hour per core (plain mode); 7 files, about 300,000 positions and 9.6 MB each; draws 45 to 47%, wins about level with losses. At 96 cores, same speed per core: about 46 million an hour plain, about 34 million with the split (Scout's ratio 0.74). Keep the run at about 26 hours: about 890 million saved positions, above the 700 million floor, if the price keeps it under $45. Still to check: instance terminated, volumes empty, a file downloads, Credits page.
+
+## 2026-12-25 14:20 PT, advisor: trial file and machine checked
+trial-001.data downloaded by Ayman: 9,616,544 bytes, fingerprint d2a976edab417c1f, both match report.txt. EC2 screenshot: the trial instance (c7a.xlarge) is Terminated. Still to check: Volumes empty, Credits page (26 December).
