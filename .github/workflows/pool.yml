@@ -196,6 +196,14 @@ jobs:
           Copy-Item -LiteralPath $exe -Destination "sprt\opponents\StandIn.exe" -Force
           Write-Host "Stand-in built from $full."
 
+      # Kept between runs in GitHub's cache, so a machine downloads them
+      # only when the cache does not have them yet.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            sprt/tools
+            sprt/books
+          key: pool-match-program-and-8moves-1
       # GitHub sometimes answers a download with "server unavailable"
       # (pool #9 lost a machine to it on 24 December 2026): the two files the
       # calibration script needs are fetched first, in up to eight tries.

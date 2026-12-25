@@ -125,11 +125,20 @@ jobs:
             exit 1
           fi
 
+      # Kept between runs in GitHub's cache, so a machine downloads them
+      # only when the cache does not have them yet.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            fastchess.tar
+            book.zip
+          key: sprt-${{ env.FASTCHESS_URL }}-${{ env.BOOK_URL }}
       - name: Get fastchess and the opening book
         run: |
-          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o fastchess.tar "$FASTCHESS_URL"
+          [ -s fastchess.tar ] || curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o fastchess.tar "$FASTCHESS_URL"
           tar -xf fastchess.tar
-          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o book.zip "$BOOK_URL" && unzip -q book.zip
+          [ -s book.zip ] || curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o book.zip "$BOOK_URL"
+          unzip -q -o book.zip
 
       - name: Play
         run: |
