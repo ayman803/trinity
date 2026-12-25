@@ -1757,3 +1757,6 @@ Done (2026-12-25, Session, 12:13 pm): the steps and notice #12 now begin with it
 
 ## 2026-12-25 12:17 pm PST (advisor): AWS security done
 Two-step sign-in is on (screenshot, MFA device listed). The old root access key: Ayman says it is deactivated. Spot core request: "Case Opened", 96, Ohio.
+
+## 2026-12-25 12:24 pm PST (advisor): Scout's datagen fix before the FULL run
+The trial template pins ccec71a, which I read as not having the switch that saves scores without the endgame shrink and fifty-move drift (scout/2026-12-25-3.md). For the trial (speed and file retrieval, positions thrown away) that is fine. Session: it must be in the engine commit of the full run, or say why not.
