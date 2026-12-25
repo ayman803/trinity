@@ -32,13 +32,19 @@ PAIRS_PER_STEP = 6
 CONCURRENCY = 3
 
 
+# This branch tunes only these seven (ESTIMATES.md, row "retune-7").
+ONLY = {"HIST_MUL", "HIST_SUB", "HIST_MAX", "LMR_HIST_DIV", "PROBCUT_MARGIN", "SECOND_DEEP", "SECOND_SHORT"}
+
+
 def settings():
     src = (Path(__file__).resolve().parent.parent / "src" / "tune.rs").read_text()
     out = {}
     for m in re.finditer(r"^\s*([A-Z_]+) = (-?\d+), (-?\d+), (-?\d+), ([\d.]+);", src, re.M):
         name, default, lo, hi, step = m.groups()
+        if name not in ONLY:
+            continue
         out[name] = {"default": int(default), "min": int(lo), "max": int(hi), "step": float(step)}
-    if not out:
+    if set(out) != ONLY:
         raise SystemExit("no settings found in src/tune.rs")
     return out
 

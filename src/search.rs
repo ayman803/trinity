@@ -117,15 +117,12 @@ const CORR_MAX: i32 = CORR_GRAIN * 32;
 /// depth on (its check search is 4 plies less deep), a capture must stay
 /// this far above beta.
 const PROBCUT_MIN_DEPTH: i32 = 5;
-const PROBCUT_MARGIN: i32 = 150;
 
 /// Second-search depth (test #157, shelf bundle): the second search after a
 /// reduced one came back above alpha goes one ply deeper when it came back above by
 /// more than SECOND_DEEP, and stops one ply short of full depth when above
 /// by SECOND_SHORT or less after a reduction of three plies or more
 /// (Scout's counts, 6 December 2026).
-const SECOND_DEEP: i32 = 150;
-const SECOND_SHORT: i32 = 20;
 
 /// Ending scale (test #145, shelf bundle). With 13 pieces or fewer, shrink a SMALL
 /// evaluation and leave a large one alone: e' = e * (k + (1 - k) * min(|e|,
@@ -856,7 +853,7 @@ impl Searcher {
             // well: cut here. Only captures that win the missing material by
             // exchange are tried, and each must first hold in the
             // quiescence search.
-            let pc_beta = beta + PROBCUT_MARGIN;
+            let pc_beta = beta + tune::PROBCUT_MARGIN();
             if depth >= PROBCUT_MIN_DEPTH
                 && beta.abs() < TB_BOUND
                 && !tt_entry.is_some_and(|e| {
@@ -1033,9 +1030,9 @@ impl Searcher {
                     // that came back above by a hair after a deep reduction
                     // one ply less than full depth.
                     let margin = score - alpha;
-                    let second_depth = if margin > SECOND_DEEP {
+                    let second_depth = if margin > tune::SECOND_DEEP() {
                         new_depth + 1
-                    } else if margin <= SECOND_SHORT && r >= 3 {
+                    } else if margin <= tune::SECOND_SHORT() && r >= 3 {
                         new_depth - 1
                     } else {
                         new_depth

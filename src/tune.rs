@@ -85,4 +85,10 @@ tunables! {
     // Network output scale in hundredths (Scout, 14 November: a network's
     // scale set by the tuner, not by each margin compensating).
     EVAL_SCALE = 120, 90, 150, 4;
+    // ProbCut: how far above beta the shallower search must stay.
+    PROBCUT_MARGIN = 150, 50, 300, 15;
+    // The second search of a late move: a ply deeper when the reduced one
+    // came back above by more than DEEP, a ply shorter at SHORT or less.
+    SECOND_DEEP = 150, 40, 400, 15;
+    SECOND_SHORT = 20, 0, 60, 5;
 }
