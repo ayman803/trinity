@@ -1,0 +1,10 @@
+A = evalh:40000:Hash=16 ; B = main:40000:Hash=16 ; 1500 pairs planned, 0 already done ; 5292 openings
+pairs 200 (games 400): A W92 L60 D248 ; 54.00% ; Elo +27.85 +/- 19.35 ; pairs 0-2 [4, 33, 95, 63, 5] ; draws 62% ; search seconds A 486 B 468 (A/B 1.0401) ; plies/game 90
+pairs 400 (games 800): A W187 L115 D498 ; 54.50% ; Elo +31.35 +/- 14.20 ; pairs 0-2 [8, 66, 189, 120, 17] ; draws 62% ; search seconds A 900 B 879 (A/B 1.0237) ; plies/game 92
+pairs 600 (games 1200): A W270 L179 D751 ; 53.79% ; Elo +26.40 +/- 11.44 ; pairs 0-2 [11, 106, 287, 173, 23] ; draws 63% ; search seconds A 1304 B 1281 (A/B 1.0177) ; plies/game 92
+pairs 800 (games 1600): A W365 L223 D1012 ; 54.44% ; Elo +30.92 +/- 9.85 ; pairs 0-2 [12, 134, 389, 230, 35] ; draws 63% ; search seconds A 1711 B 1687 (A/B 1.0143) ; plies/game 92
+pairs 1000 (games 2000): A W452 L293 D1255 ; 53.97% ; Elo +27.68 +/- 8.92 ; pairs 0-2 [16, 177, 486, 274, 47] ; draws 63% ; search seconds A 2140 B 2114 (A/B 1.0124) ; plies/game 93
+pairs 1200 (games 2400): A W538 L360 D1502 ; 53.71% ; Elo +25.82 +/- 8.20 ; pairs 0-2 [24, 213, 576, 335, 52] ; draws 63% ; search seconds A 2546 B 2518 (A/B 1.0111) ; plies/game 93
+pairs 1400 (games 2800): A W620 L420 D1760 ; 53.57% ; Elo +24.86 +/- 7.64 ; pairs 0-2 [29, 253, 669, 387, 62] ; draws 63% ; search seconds A 2942 B 2912 (A/B 1.0103) ; plies/game 93
+FINAL pairs 1500 (games 3000): A W673 L446 D1881 ; 53.78% ; Elo +26.34 +/- 7.38 ; pairs 0-2 [30, 269, 712, 422, 67] ; draws 63% ; search seconds A 3154 B 3123 (A/B 1.0099) ; plies/game 93
+endings: {'draw-adj': 1405, 'resign': 1116, 'repetition': 417, 'material': 27, 'fifty': 30, 'mate': 3, 'stalemate': 2}
