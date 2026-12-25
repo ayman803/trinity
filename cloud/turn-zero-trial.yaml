@@ -1,0 +1,122 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Trinity 2.0, turn zero, TRIAL HOUR. Rents one small machine for about an
+  hour, lets Trinity play herself, saves the positions in a private storage
+  bucket, and switches the machine off by itself. Expected cost well under 1
+  dollar.
+
+# How it is used: docs/trinity-2-aws-steps.md. The machine does what
+# cloud/turn-zero.sh says, at the commit named below. Nobody signs in to
+# it, no door is open from the internet, and it can only ADD files to its
+# own bucket. Two switches turn it off: the script when it ends, and a
+# timer set before anything else (95 minutes). Switched off means ended:
+# nothing goes on costing money but the few files (deleted by themselves
+# after 60 days).
+
+Parameters:
+  MachineSize:
+    Type: String
+    Default: c7a.xlarge
+    AllowedValues: [c7a.xlarge, c6a.xlarge, c7i.xlarge]
+    Description: Leave as it is. (Another one only if AWS says there is no capacity.)
+  Price:
+    Type: String
+    Default: spot
+    AllowedValues: [spot, on-demand]
+    Description: Leave as it is. (on-demand only if spot is refused; about 21 cents an hour.)
+  SystemImage:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Leave as it is.
+
+Conditions:
+  Spot: !Equals [!Ref Price, spot]
+
+Resources:
+  Positions:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: trial-files-go-away
+            Status: Enabled
+            ExpirationInDays: 60
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 2
+
+  MachineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: only-add-files-to-its-own-bucket
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:PutObject, s3:AbortMultipartUpload]
+                Resource: !Sub "${Positions.Arn}/*"
+
+  MachineProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref MachineRole]
+
+  Plan:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        InstanceType: !Ref MachineSize
+        ImageId: !Ref SystemImage
+        IamInstanceProfile: {Arn: !GetAtt MachineProfile.Arn}
+        InstanceInitiatedShutdownBehavior: terminate
+        MetadataOptions: {HttpTokens: required}
+        InstanceMarketOptions: !If
+          - Spot
+          - MarketType: spot
+            SpotOptions:
+              SpotInstanceType: one-time
+              InstanceInterruptionBehavior: terminate
+              MaxPrice: "0.25"
+          - !Ref AWS::NoValue
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs: {VolumeSize: 20, VolumeType: gp3, Encrypted: true, DeleteOnTermination: true}
+        TagSpecifications:
+          - ResourceType: instance
+            Tags: [{Key: Name, Value: trinity-turn-zero-trial}]
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            shutdown -h +95
+            exec > /var/log/turn-zero.log 2>&1
+            dnf -y -q install git
+            export AWS_DEFAULT_REGION=${AWS::Region} BUCKET=${Positions} NAME=trial
+            export SOURCE=/trinity ENGINE_COMMIT=ccec71ab11672869b59e5fba1f59cd715d30bffc EXPECT_BENCH=865599
+            export POSITIONS=3000000 CHUNK=300000 RUN_MINUTES=60 NODES=5000
+            git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 4ec8d805b24316902bf76715ce38cfb9399405a6:cloud/turn-zero.sh > /turn-zero.sh && bash /turn-zero.sh
+            shutdown -h now
+
+  Machine:
+    Type: AWS::EC2::Instance
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref Plan
+        Version: !GetAtt Plan.LatestVersionNumber
+
+Outputs:
+  Files:
+    Description: Click this link after about an hour and a quarter; open the folder "trial", then "report.txt".
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/s3/buckets/${Positions}?region=${AWS::Region}&tab=objects"

@@ -2464,6 +2464,17 @@ network, and the second week merged nothing):
    SELF-LEARNING TO START NOW, as Trinity 2.0 (referee's note, 11:03
    am): the plan is the advisor's; nothing is generated or trained for
    it before Ayman's yes.
+   2026-12-25, 12:08 pm (Session; Ayman: "git news"). TURN ZERO IS
+   APPROVED (his yes, 11:31 am, recorded by the advisor). DONE: its row
+   and forecast; cloud/turn-zero.sh (runs on the rented machine; tried
+   here with stand-ins for AWS, a good and a bad run);
+   cloud/turn-zero-trial.yaml (one file AWS builds everything from; it
+   passes AWS's own format checker, but has NOT met the real AWS yet);
+   the click-by-click steps. TO DO: the data-mixing switch in the
+   training script and the check that both sources' scores have the
+   same size; the big machine's version, sized from the trial.
+   opponent-worse (#237) +1.43 +/- 3.76, goes on (#238); retune-7's
+   first run started at 11:38 am.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5725,6 +5736,11 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-25, 12:08 pm (Session; GitHub notice #12). ONE STEP IN THE
+  BROWSER, about 5 minutes, for the trial hour of Trinity 2.0 that Ayman
+  approved this morning: docs/trinity-2-aws-steps.md, Part 1; an hour
+  and a half later Part 2 (a screenshot of the report). Cost well under
+  $1. Nothing else waits for it today.
 - 2026-12-25, 7:20 am (Session, the full daily run; GitHub notice #11).
   ANSWERED: "yes to both" (Ayman, 25 December, 8:49 am).
   The referee's condition is taken over: only at 40/300, only after a
