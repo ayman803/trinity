@@ -311,7 +311,9 @@
 2026-12-24-33 | pc | scripts/speedcheck.ps1 | -Ref shared-net
 2026-12-24-34 | pc | scripts/speedcheck.ps1 | -Ref main -Copies 14
 2026-12-24-35 | pc | scripts/speedcheck.ps1 | -Ref x-wide-shared
-2026-12-24-36 | pc | scripts/speedcheck.ps1 | -Ref main -Copies 10
+2026-12-25-01 | pc | scripts/calibrate.ps1 | -Ref base-1224b -SameOpenings | with-next
+2026-12-25-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -SameOpenings
+2026-12-24-36 | pc | scripts/speedcheck.ps1 | -Ref base-1224 -Copies 10
 2026-12-24-37 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle -Copies 10
 2026-12-24-38 | pc | scripts/speedcheck.ps1 | -Ref base-1223 -Copies 10
 2026-12-24-27 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-wide-clip2 -Tag wideclip -Wdl 0.25 -L0Clip 0.249 -SaveEvery 10 -Resume
