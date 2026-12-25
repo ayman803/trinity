@@ -282,11 +282,14 @@ class Engine:
         s.label = label
         s.path, _, n = spec.partition("@")
         s.nodes = int(n) if n else None
-        s.p = subprocess.Popen([s.path], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
+        s.p = subprocess.Popen([s.path], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=1,
+                               text=True, encoding="utf-8", errors="replace",
                                cwd=os.path.dirname(os.path.abspath(s.path)))
-        # Plain line ends: on Windows Python would send "\r\n", and an engine
-        # that does not strip the "\r" understands no command (Hobbes, 25
-        # December 2026: 93 games of 93 "no answer"; fixed by the Session).
+        # The text settings are fixed because Windows' own would differ: on
+        # 25 December 2026 a letter in Hobbes's greeting that Windows' table
+        # does not have stopped the reading thread, and all its 93 games
+        # were "no answer" (found and fixed by the Session). The line ends
+        # are plain for the same reason.
         s.p.stdin.reconfigure(newline="\n")
         s.q = queue.Queue()
         threading.Thread(target=s.read, daemon=True).start()
