@@ -45,6 +45,9 @@ on:
       machines:
         description: "Which of the 15 shares to play (all of them for the test; a few for a trial)"
         default: "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
+      also:
+        description: "Counting only: run ids of the newest pieces of the OTHER groups of machines, separated by spaces (when the 15 shares are played in groups, for example five at a time beside an engine test)"
+        default: ""
       stand_in:
         description: "Machinery trial only (leave empty for the test): a Trinity branch or tag that plays all four other engines' parts"
         default: ""
@@ -257,11 +260,19 @@ jobs:
           pattern: play-*
           path: results
           merge-multiple: true
+      - name: Get the other groups' games
+        if: inputs.also != ''
+        env:
+          ALSO: ${{ inputs.also }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$ALSO" =~ ^[0-9]+(\ [0-9]+)*$ ]] || { echo "::error::'also' must be run ids separated by spaces."; exit 1; }
+          for id in $ALSO; do gh run download "$id" -R ayman803/trinity -p 'play-*' -D "results/$id"; done
       - name: Count games and faults (no shares)
         run: |
           python3 - <<'PY' | tee count.txt
           import collections, glob, json, os
-          rows = [json.loads(l) for f in sorted(glob.glob("results/play-*.txt")) for l in open(f)]
+          rows = [json.loads(l) for f in sorted(glob.glob("results/**/play-*.txt", recursive=True)) for l in open(f)]
           games = {(r["id"], r["c"], r["g"]): r for r in rows}
           want = 4 * int(os.environ["GAMES"]) * len(json.load(open(os.environ["POSITIONS"])))
           print(f"Play-out test #{os.environ['NUMBER']}: Trinity {os.environ['REF']}, {os.environ['TC']}" + (f", STAND-IN {os.environ['STAND_IN']} (a machinery trial)" if os.environ["STAND_IN"] else ""))

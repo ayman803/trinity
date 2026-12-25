@@ -2404,6 +2404,19 @@ network, and the second week merged nothing):
    calibration (2026-12-25-02): it would have started before pair 9
    and pushed it out of the night, on another night than its other
    half it says little, and the pool test now gives that gap to +/- 5.
+   2026-12-25, 8:15 am (Session, the 8:11 am run). SCOUT'S SCREEN of
+   eval-learning reads +26.34 +/- 7.38 at 40,000 nodes a move (3,000
+   games); its full test (#234) is playing. Scout's extra line is
+   taken over: if its match at 640,000 nodes reads 0 or below, the
+   60+0.6 reading comes before any merge (it does in any case).
+   PLAY-OUT TEST: the trial with the rated engines is clean (play-out
+   #2: 6 games, about 15 minutes each, no faults; no share was
+   printed or read). THE TEST ITSELF STARTED 8:15 am with Trinity as
+   base-1222 (9d871f7), five machines at a time, so that it uses only
+   the places an engine test leaves free: about 55 hours in all,
+   nothing hurries it. Group A = machines 1 to 5, B = 6 to 10, C = 11
+   to 15; the last run gathers all three and saves the games for
+   Scout's one reading.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
