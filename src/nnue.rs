@@ -56,8 +56,10 @@ pub struct Accumulator {
     pub vals: [i16; HIDDEN],
 }
 
-#[repr(C)]
-pub struct Network {
+/// The network's numbers, laid out as in the network file, so that the
+/// embedded file can be read where it lies (as in main since 25 December).
+#[repr(C, align(64))]
+struct Weights {
     /// One column of `HIDDEN` weights per input feature and king bucket
     /// (quantised by QA).
     feature_weights: [Accumulator; INPUTS * KING_BUCKETS],
@@ -66,6 +68,10 @@ pub struct Network {
     /// the rest to the other side (quantised by QB).
     output_weights: [[i16; 2 * HIDDEN]; OUTPUT_BUCKETS],
     output_bias: [i16; OUTPUT_BUCKETS],
+}
+
+pub struct Network {
+    weights: &'static Weights,
     /// False for networks trained without king buckets: they use bucket 0
     /// and no mirroring, so they evaluate exactly as before.
     bucketed: bool,
@@ -91,7 +97,7 @@ impl Network {
     #[cfg_attr(not(trinity_net), allow(dead_code))]
     /// Parse a network from the raw little-endian i16 layout that bullet
     /// writes to `quantised.bin`. Trailing padding is ignored.
-    pub fn from_bytes(bytes: &[u8]) -> Result<Box<Network>, String> {
+    pub fn from_bytes(bytes: &[u8]) -> Result<Network, String> {
         // bullet pads files to a multiple of 64 bytes.
         let fits = |size: usize| (size..size + 64).contains(&bytes.len());
         let (hidden, buckets, king_buckets, size) = if fits(NET_BYTES) {
@@ -110,16 +116,15 @@ impl Network {
         };
         let mut vals = bytes[..size].chunks_exact(2).map(|c| i16::from_le_bytes([c[0], c[1]]));
         // Allocate zeroed on the heap: the struct is too large for the stack.
-        let mut net: Box<Network> = unsafe {
-            let layout = std::alloc::Layout::new::<Network>();
-            let ptr = std::alloc::alloc_zeroed(layout) as *mut Network;
+        let mut net: Box<Weights> = unsafe {
+            let layout = std::alloc::Layout::new::<Weights>();
+            let ptr = std::alloc::alloc_zeroed(layout) as *mut Weights;
             if ptr.is_null() {
                 std::alloc::handle_alloc_error(layout);
             }
             Box::from_raw(ptr)
         };
         // Anything not read stays zero (unused neurons of a legacy net).
-        net.bucketed = king_buckets > 1;
         for col in net.feature_weights[..king_buckets * INPUTS].iter_mut() {
             for v in col.vals[..hidden].iter_mut() {
                 *v = vals.next().unwrap();
@@ -143,12 +148,36 @@ impl Network {
             net.output_weights[bucket] = net.output_weights[0];
             net.output_bias[bucket] = net.output_bias[0];
         }
-        Ok(net)
+        Ok(Network { weights: Box::leak(net), bucketed: king_buckets > 1 })
     }
 }
 
+/// Puts the embedded file on a 64-byte boundary, as `Weights` needs.
 #[cfg(trinity_net)]
-static EMBEDDED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/net.bin"));
+#[repr(C, align(64))]
+struct Aligned<T: ?Sized>(T);
+
+#[cfg(trinity_net)]
+static EMBEDDED: &Aligned<[u8]> = &Aligned(*include_bytes!(concat!(env!("OUT_DIR"), "/net.bin")));
+
+/// The embedded file read where it lies, if it has the current
+/// architecture. Windows and Linux keep one copy of a program file's
+/// read-only pages for all processes that run it, so engines playing side
+/// by side then share one network, in the processor's shared cache too;
+/// a copy of its own for each of them (as until 24 December 2026) makes
+/// 14 engines compete for that cache with 14 copies of the same numbers.
+#[cfg(trinity_net)]
+fn embedded_weights(bytes: &'static [u8]) -> Option<&'static Weights> {
+    let ptr = bytes.as_ptr() as *const Weights;
+    let current = (NET_BYTES..NET_BYTES + 64).contains(&bytes.len()) && bytes.len() >= std::mem::size_of::<Weights>();
+    if !(current && ptr.is_aligned() && cfg!(target_endian = "little")) {
+        return None;
+    }
+    // SAFETY: the bytes are read-only and live as long as the program,
+    // there are enough of them, they are aligned, and `Weights` is made of
+    // i16 only, for which every bit pattern is valid.
+    Some(unsafe { &*ptr })
+}
 
 static NETWORK: std::sync::OnceLock<Option<&'static Network>> = std::sync::OnceLock::new();
 
@@ -159,10 +188,13 @@ pub fn network() -> Option<&'static Network> {
 
 #[cfg(trinity_net)]
 fn load_embedded() -> Option<&'static Network> {
+    if let Some(weights) = embedded_weights(&EMBEDDED.0) {
+        return Some(Box::leak(Box::new(Network { weights, bucketed: true })));
+    }
     // A mismatched network is a build mistake: fail loudly rather than
     // silently playing with a different evaluation.
-    match Network::from_bytes(EMBEDDED) {
-        Ok(n) => Some(Box::leak(n)),
+    match Network::from_bytes(&EMBEDDED.0) {
+        Ok(n) => Some(Box::leak(Box::new(n))),
         Err(e) => panic!("embedded network is invalid: {e}"),
     }
 }
@@ -264,7 +296,7 @@ impl AccPair {
             }
             let src = &self.acc[persp].vals;
             let dst = &mut out.acc[persp].vals;
-            let col = |(p, sq): (Piece, Square)| &net.feature_weights[feature(persp, v, p, sq)].vals;
+            let col = |(p, sq): (Piece, Square)| &net.weights.feature_weights[feature(persp, v, p, sq)].vals;
             // One fused pass per case: dst = src + adds - subs.
             match (na, ns) {
                 (1, 1) => {
@@ -293,9 +325,9 @@ impl AccPair {
 /// The accumulator of `perspective` for `b`, computed from scratch.
 fn refresh(net: &Network, b: &Board, perspective: usize) -> Accumulator {
     let v = view(net, b, perspective);
-    let mut acc = net.feature_bias;
+    let mut acc = net.weights.feature_bias;
     for sq in Bits(b.occupied()) {
-        let col = &net.feature_weights[feature(perspective, v, b.piece_at(sq), sq)].vals;
+        let col = &net.weights.feature_weights[feature(perspective, v, b.piece_at(sq), sq)].vals;
         for (a, w) in acc.vals.iter_mut().zip(col) {
             *a += *w;
         }
@@ -322,7 +354,7 @@ struct CacheEntry {
 impl RefreshCache {
     /// Every entry starts as the empty board (bias only), which is exact.
     pub fn new(net: &Network) -> Box<RefreshCache> {
-        let empty = CacheEntry { acc: net.feature_bias, pieces: [0; 6], colors: [0; 2] };
+        let empty = CacheEntry { acc: net.weights.feature_bias, pieces: [0; 6], colors: [0; 2] };
         Box::new(RefreshCache { entries: [[empty; 2 * KING_BUCKETS]; 2] })
     }
 
@@ -335,13 +367,13 @@ impl RefreshCache {
                 let then = e.colors[color] & e.pieces[pt];
                 let piece = make_piece(color, pt);
                 for sq in Bits(now & !then) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
+                    let col = &net.weights.feature_weights[feature(perspective, v, piece, sq)].vals;
                     for (a, w) in e.acc.vals.iter_mut().zip(col) {
                         *a += *w;
                     }
                 }
                 for sq in Bits(then & !now) {
-                    let col = &net.feature_weights[feature(perspective, v, piece, sq)].vals;
+                    let col = &net.weights.feature_weights[feature(perspective, v, piece, sq)].vals;
                     for (a, w) in e.acc.vals.iter_mut().zip(col) {
                         *a -= *w;
                     }
@@ -405,11 +437,11 @@ fn output_bucket(b: &Board) -> usize {
 /// Evaluation of `b` (whose accumulators are `pair`) for the side to move.
 pub fn evaluate(net: &Network, pair: &AccPair, b: &Board) -> i32 {
     let bucket = output_bucket(b);
-    let weights = &net.output_weights[bucket];
+    let weights = &net.weights.output_weights[bucket];
     let mut out = screlu_dot(&pair.acc[b.stm].vals, &weights[..HIDDEN])
         + screlu_dot(&pair.acc[b.stm ^ 1].vals, &weights[HIDDEN..]);
     out /= QA;
-    out += i32::from(net.output_bias[bucket]);
+    out += i32::from(net.weights.output_bias[bucket]);
     out * SCALE / (QA * QB)
 }
 
@@ -447,21 +479,21 @@ pub mod tests {
         let mut hidden = [[0f64; HIDDEN]; 2];
         for persp in [WHITE, BLACK] {
             for i in 0..HIDDEN {
-                hidden[persp][i] = f64::from(net.feature_bias.vals[i]) / QA as f64;
+                hidden[persp][i] = f64::from(net.weights.feature_bias.vals[i]) / QA as f64;
             }
             for sq in Bits(b.occupied()) {
                 let f = feature(persp, view(net, b, persp), b.piece_at(sq), sq);
                 for i in 0..HIDDEN {
-                    hidden[persp][i] += f64::from(net.feature_weights[f].vals[i]) / QA as f64;
+                    hidden[persp][i] += f64::from(net.weights.feature_weights[f].vals[i]) / QA as f64;
                 }
             }
         }
         let bucket = (b.occupied().count_ones() as usize - 2) / 4;
-        let mut out = f64::from(net.output_bias[bucket]) / (QA * QB) as f64;
+        let mut out = f64::from(net.weights.output_bias[bucket]) / (QA * QB) as f64;
         for (k, persp) in [b.stm, b.stm ^ 1].into_iter().enumerate() {
             for i in 0..HIDDEN {
                 let v = hidden[persp][i].clamp(0.0, 1.0);
-                out += v * v * f64::from(net.output_weights[bucket][k * HIDDEN + i]) / QB as f64;
+                out += v * v * f64::from(net.weights.output_weights[bucket][k * HIDDEN + i]) / QB as f64;
             }
         }
         out * SCALE as f64
