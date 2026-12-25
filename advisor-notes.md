@@ -1749,3 +1749,6 @@ Done (2026-12-25, Session, 12:03 pm): the trial's script, template and steps are
 
 ## 2026-12-25 12:05 pm PST (advisor): two points before the trial
 Two-step sign-in on AWS is on (Ayman). Session: the launch steps should make the machine delete itself (terminate, not just stop, its disk too) when done, and show Ayman how to check it is gone. Read the Credits page after the trial before any full run.
+
+## 2026-12-25 12:06 pm PST (advisor): correction, two-step sign-in was NOT yet on
+The 12:05 note was wrong: Ayman's screenshot of 12:06 shows no MFA device. He has been given the steps; not done until a screenshot shows it. No launch before then.
