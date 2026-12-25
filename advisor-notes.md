@@ -1736,3 +1736,6 @@ Written at Ayman's request ("yes"): docs/trinity-2-plan.md. It WAITS for his yes
 
 ## 2026-12-25 11:33 am PST (advisor): turn zero APPROVED by Ayman
 "yes", about 11:31 am, after the referee's verdict (her question: up to $50 on AWS, first a $2 trial, 1 billion own positions, below zero stops the loop). Her condition is met: the training line is now in docs/trinity-2-plan.md. (The note above was first stamped 11:35 by guess; it was 11:28.) Session: (1) log the row and forecast in ESTIMATES.md (model Sonnet 5.6); (2) write the cloud script for a 96-core Linux machine (datagen nodes=5000, files copied off hourly, shuts itself down), and the click-by-click AWS steps for Ayman, with the billing alert and core-limit check; (3) the data-mixing switch for training. The full run still waits for the wide network's last two pairs; setup and the trial hour need not.
+
+## 2026-12-25 11:47 am PST (advisor): AWS account ready
+Ayman upgraded to the paid plan (screenshot), credit $120 until 25 June 2027, $50 monthly budget alert set (credits excluded, email verified). Next: spot core limit in Ohio (us-east-2). No machine started. Session: the cloud script and launch steps are yours.
