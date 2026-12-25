@@ -43,7 +43,7 @@ on:
         description: "Run id of the piece before this one (empty for the first piece)"
         default: ""
       redo:
-        description: "Play this engine's 'no answer' games of the earlier piece again (they were the tool's own fault), for example Hobbes"
+        description: "Play this engine's 'no answer' games of the earlier piece again (they were the tool's own fault), for example Hobbes; 'late' plays again what was lost on time before the one-second rule (piece 3 only)"
         default: ""
       machines:
         description: "Which of the 15 shares to play (all of them for the test; a few for a trial)"
@@ -96,7 +96,7 @@ jobs:
           if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "The clock must look like 40/300 or 5+0.05." }
           if ($env:GAMES -notmatch '^[1-9]$') { throw "Games must be 1 to 9." }
           if ($env:MINUTES -notmatch '^[0-9]+$' -or [int]$env:MINUTES -lt 1 -or [int]$env:MINUTES -gt 315) { throw "Minutes must be 1 to 315." }
-          if ($env:REDO -and $env:REDO -notmatch '^(Trinity|Bread|Prune|Hobbes)$') { throw "redo must be Trinity, Bread, Prune or Hobbes." }
+          if ($env:REDO -and $env:REDO -notmatch '^(Trinity|Bread|Prune|Hobbes|late)$') { throw "redo must be Trinity, Bread, Prune, Hobbes or late." }
           if ($env:FROM -and $env:FROM -notmatch '^[0-9]+$') { throw "continue_from must be a run id (a number)." }
           if ($env:MACHINE -notmatch '^([1-9]|1[0-5])$') { throw "Machines are numbered 1 to 15." }
 

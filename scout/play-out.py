@@ -441,7 +441,13 @@ def play(args):
         # redo=<name>: that engine's "no answer" faults of an earlier piece
         # were the tool's own; their games are played again.
         rows = [l for l in open(out) if l.strip()]
-        keep = [l for l in rows if not (json.loads(l).get("why") == "no answer" and json.loads(l).get("by") == opt["redo"])]
+        # redo=late: the games lost on time before one second of delay was
+        # forgiven are played again under that rule (referee, 25 December).
+        def again(r):
+            if opt["redo"] == "late":
+                return r.get("why") == "lost on time"
+            return r.get("why") == "no answer" and r.get("by") == opt["redo"]
+        keep = [l for l in rows if not again(json.loads(l))]
         open(out, "w").writelines(keep)
         print("%d games of the earlier piece are played again (%s, no answer)" % (len(rows) - len(keep), opt["redo"]), flush=True)
     if os.path.exists(out):
