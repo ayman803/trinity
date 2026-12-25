@@ -1,0 +1,13 @@
+SPRT test #227, finished 2026-12-25 09:46 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51692699657 (run id 51692699657)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 14 of 15 jobs finished
+Test: attack-capture (bench 886640) vs base-1224b (bench 865599), tc 8+0.08, bounds [0, 5]
+Games: 8400, Wins: 2014, Losses: 1986, Draws: 4400, Points: 4214.0 (50.17 %)
+Ptnml(0-2): [35, 1004, 2088, 1044, 29]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 1.16 +/- 3.89, nElo: 2.21 +/- 7.43
+LLR: -0.10 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): attack-capture won 2013 / 1; base-1224b won 1986 / 0; draws 2619 / 1781
+Continues by itself: the next run starts now (cap 36000 games; played so far 8400).
