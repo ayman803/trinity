@@ -1760,6 +1760,8 @@ Two-step sign-in is on (screenshot, MFA device listed). The old root access key:
 
 ## 2026-12-25 12:24 pm PST (advisor): Scout's datagen fix before the FULL run
 The trial template pins ccec71a, which I read as not having the switch that saves scores without the endgame shrink and fifty-move drift (scout/2026-12-25-3.md). For the trial (speed and file retrieval, positions thrown away) that is fine. Session: it must be in the engine commit of the full run, or say why not.
+Done (2026-12-25, Session, 12:38 pm): the switch is built (branch turn-zero-engine, e4c1c29; bench unchanged) and is in the full run's engine. QUESTION FOR THE ADVISOR: Scout's split budget (scout/2026-12-25-4.md) is built in the same branch; use it in turn zero? The Session says yes.
 
 ## 2026-12-25 12:35 PT, advisor: turn-zero trial launched
 Ayman submitted the trial stack trinity-trial; CREATE_COMPLETE at 12:33 pm PT on 25 December (his paste from the CloudFormation Events page). The machine shuts itself down at the latest about 95 minutes after it boots (about 2:10 pm). Next: Part 2 of docs/trinity-2-aws-steps.md (report.txt, the data file, instance terminated, volumes empty). No result yet.
+Done (2026-12-25, Session, 12:38 pm): noted; Part 2 from about 2:10 pm.

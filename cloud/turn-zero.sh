@@ -6,7 +6,8 @@
 #
 # It gets these settings from the template: BUCKET, ENGINE_COMMIT,
 # EXPECT_BENCH, POSITIONS (in all), CHUNK (positions a file),
-# RUN_MINUTES (no new file is begun after this), NODES (a move), NAME.
+# RUN_MINUTES (no new file is begun after this), NODES (a move), NAME,
+# OPTIONS (more datagen settings, for example "plain=1"; may be empty).
 #
 # The machine switches itself off when the script ends, for whatever
 # reason; the template also sets a hard limit before this script starts.
@@ -52,7 +53,7 @@ while [ "$MADE" -lt "$POSITIONS" ] && [ $(( SECONDS - BEGAN )) -lt $(( RUN_MINUT
   FILE=$(( FILE + 1 ))
   T=$SECONDS
   rm -rf "$WORK/chunk"
-  "$ENGINE" datagen "threads=$(nproc)" "positions=$CHUNK" "nodes=$NODES" "out=$WORK/chunk" || finish "FAILED: the generator stopped in file $FILE"
+  "$ENGINE" datagen "threads=$(nproc)" "positions=$CHUNK" "nodes=$NODES" "out=$WORK/chunk" ${OPTIONS:-} || finish "FAILED: the generator stopped in file $FILE"
   OUT=$WORK/out/$NAME-$(printf %03d "$FILE").data
   cat "$WORK"/chunk/*.data > "$OUT"
   rm -rf "$WORK/chunk"
