@@ -1,0 +1,5 @@
+A = main-tune:2560000:Hash=256,LMR_QUIET_DIV=180 ; B = main-tune:2560000:Hash=256 ; 500 pairs planned, 0 already done ; 5292 openings
+pairs 200 (games 400): A W31 L25 D344 ; 50.75% ; Elo +5.21 +/- 12.05 ; pairs 0-2 [0, 21, 153, 25, 1] ; draws 86% ; search seconds A 42842 B 42871 (A/B 0.9993) ; plies/game 100
+pairs 400 (games 800): A W52 L53 D695 ; 49.94% ; Elo -0.43 +/- 7.38 ; pairs 0-2 [0, 37, 328, 34, 1] ; draws 87% ; search seconds A 79057 B 79120 (A/B 0.9992) ; plies/game 96
+FINAL pairs 500 (games 1000): A W65 L66 D869 ; 49.95% ; Elo -0.35 +/- 6.57 ; pairs 0-2 [1, 43, 413, 42, 1] ; draws 87% ; search seconds A 95829 B 95919 (A/B 0.9991) ; plies/game 96
+endings: {'draw-adj': 693, 'repetition': 167, 'resign': 131, 'fifty': 8, 'material': 1}
