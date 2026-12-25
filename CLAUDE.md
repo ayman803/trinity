@@ -150,6 +150,22 @@ merges, releases and contact with CCRL (rule 6).
    scripts/calibrate.ps1 and one approval); not the wide network's
    pairs, which are in mid-test. Until its last pair the wide network's
    test keeps the old main (base-1222) as its other side.
+   (Owner, 25 December 2026, 8:49 am, "yes to both", to the Session's
+   two questions, notices #10 and #11, with the referee's conditions of
+   24 and 25 December:) (1) THE ONE BUILD is made from the newest main
+   (of the day before its first pair) plus the wide network, not from
+   the main of 23 December. The old main (base-1222), the size and the
+   +10 line stay. Because shared-net is in main, the old main's side
+   carries the same memory sharing (branch base-1222-shared, same
+   moves). A pass is credited to the round's code together; the wide
+   network's merge is judged by its own ten pairs against base-1222,
+   not by the one build. (2) POOL-TEST RESULTS from GitHub's machines
+   may count at the review like the PC's same-night pairs, by the same
+   +10 line, each with its forecast and size written before it starts;
+   only at 40/300, only after main against main at 40/300 there has read
+   zero inside its margin with under 1 fault in 1,000 games, and by the
+   combined score of the five opponents. At 10+0.1 the pool test is a
+   quick screen and does not count.
    (Owner, 23 December 2026, 4:02 pm, "yes to both", to the Session's
    question "Shall both of the referee's two rules be adopted?", from
    her verdicts of that morning:) (1) THREE SHOTS AT ONE LINE. The wide
