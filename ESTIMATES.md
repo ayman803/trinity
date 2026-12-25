@@ -2268,7 +2268,7 @@ network, and the second week merged nothing):
    started and shares GitHub's machines with the pool test, so it
    goes slowly until that ends. PC: no job since 9:18 am, for a good
    reason (the PC is in use); everything queued there waits.
-   2026-12-24, 12:08 pm (Session; Ayman: "trinity away now", about
+   2026-12-24, 12:03 pm (Session; Ayman: "trinity away now", about
    three hours). THE PC'S AFTERNOON: the training's trial run (-26,
    now with the exact trainer that will be used, net-wide-clip2
    saving every 10); eight load checks (-11 to -14 alone, -21 to -24
@@ -2464,7 +2464,7 @@ network, and the second week merged nothing):
    SELF-LEARNING TO START NOW, as Trinity 2.0 (referee's note, 11:03
    am): the plan is the advisor's; nothing is generated or trained for
    it before Ayman's yes.
-   2026-12-25, 12:08 pm (Session; Ayman: "git news"). TURN ZERO IS
+   2026-12-25, 12:03 pm (Session; Ayman: "git news"). TURN ZERO IS
    APPROVED (his yes, 11:31 am, recorded by the advisor). DONE: its row
    and forecast; cloud/turn-zero.sh (runs on the rented machine; tried
    here with stand-ins for AWS, a good and a bad run);
@@ -5736,7 +5736,7 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
-- 2026-12-25, 12:08 pm (Session; GitHub notice #12). ONE STEP IN THE
+- 2026-12-25, 12:03 pm (Session; GitHub notice #12). ONE STEP IN THE
   BROWSER, about 5 minutes, for the trial hour of Trinity 2.0 that Ayman
   approved this morning: docs/trinity-2-aws-steps.md, Part 1; an hour
   and a half later Part 2 (a screenshot of the report). Cost well under

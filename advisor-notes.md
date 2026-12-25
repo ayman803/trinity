@@ -1733,12 +1733,16 @@ Done (2026-12-25, Session, 11:15 am): noted in ESTIMATES.md (Search lane status)
 
 ## 2026-12-25 11:28 am PST (advisor): Trinity 2.0, plan for turn zero
 Written at Ayman's request ("yes"): docs/trinity-2-plan.md. It WAITS for his yes to one question (up to $50 on AWS). Until then: no script, no positions, no training. He opened an AWS account this morning (free plan, $100 credit). Session: please say in ESTIMATES.md if any step or number in the plan is wrong (datagen on a 96-core Linux machine, mixing the two data sources, the score scale).
+Done (2026-12-25, Session, 12:03 pm): two remarks on the plan. Networks #1 to #4 of October were already trained on her own games and lost to Leela's data (ESTIMATES.md, 'Why not self-play data'), so the Session's forecast is a little lower than the plan's. The size of her own scores is not Leela's by itself (EVAL_SCALE, ending scale): it is measured on the trial's files before anything is mixed.
 
 ## 2026-12-25 11:33 am PST (advisor): turn zero APPROVED by Ayman
 "yes", about 11:31 am, after the referee's verdict (her question: up to $50 on AWS, first a $2 trial, 1 billion own positions, below zero stops the loop). Her condition is met: the training line is now in docs/trinity-2-plan.md. (The note above was first stamped 11:35 by guess; it was 11:28.) Session: (1) log the row and forecast in ESTIMATES.md (model Sonnet 5.6); (2) write the cloud script for a 96-core Linux machine (datagen nodes=5000, files copied off hourly, shuts itself down), and the click-by-click AWS steps for Ayman, with the billing alert and core-limit check; (3) the data-mixing switch for training. The full run still waits for the wide network's last two pairs; setup and the trial hour need not.
+Done (2026-12-25, Session, 12:03 pm): (1) row turn-zero, forecasts of both; (2) for the trial hour done, for the 96-core machine after the trial's numbers; (3) the mixing switch is still to do, it needs one approval click later.
 
 ## 2026-12-25 11:47 am PST (advisor): AWS account ready
 Ayman upgraded to the paid plan (screenshot), credit $120 until 25 June 2027, $50 monthly budget alert set (credits excluded, email verified). Next: spot core limit in Ohio (us-east-2). No machine started. Session: the cloud script and launch steps are yours.
+Done (2026-12-25, Session, 12:03 pm): noted; see the note of 11:52.
 
 ## 2026-12-25 11:52 am PST (advisor): spot core request sent
 Ohio (us-east-2), All Standard spot: was 5, Ayman asked for 96 (screenshot: request submitted); answer pending. The trial hour fits inside the present 5 (4-core machine, e.g. c7a.xlarge), so it need not wait. Session: please have the trial script and click steps ready when you can.
+Done (2026-12-25, Session, 12:03 pm): the trial's script, template and steps are ready (docs/trinity-2-aws-steps.md; notice #12); it uses 4 cores, inside the present 5.
