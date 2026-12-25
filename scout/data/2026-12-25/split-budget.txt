@@ -1,0 +1,47 @@
+# Split-budget, 25 December 2026, 4 threads, 2 x 75 seconds each way (scout/2026-12-25-4.md)
+Fri Dec 25 12:14:36 PST 2026
+forecast before reading: for the same time, the results of split games (1 in 4 at 5000, rest 600) carry 0.8 to 1.3 times the information of all-5000 games, middle 1.0; with the rest at 1500: 0.9 to 1.3, middle 1.1
+
+full+full2     games   567, saved   48518 (86 a game), drawn 46%, result per point of score 1.24 +/- 0.06, information  1540 (911 to 3006), x1.00 of the first
+s600+s600b     games  1762, saved   35065 (20 a game), drawn 40%, result per point of score 1.18 +/- 0.04, information  4024 (2939 to 6027), x2.61 of the first
+s1500+s1500b   games   758, saved   16487 (22 a game), drawn 45%, result per point of score 1.21 +/- 0.06, information  1623 (1106 to 3041), x1.05 of the first
+full           games   290, saved   25490 (88 a game), drawn 47%, result per point of score 1.23 +/- 0.09, information   653 (359 to 2674), x0.42 of the first
+full2          games   277, saved   23028 (83 a game), drawn 45%, result per point of score 1.25 +/- 0.08, information   968 (508 to 3787), x0.63 of the first
+s600           games   837, saved   16463 (20 a game), drawn 40%, result per point of score 1.20 +/- 0.04, information  3215 (2120 to 5187), x2.09 of the first
+s600b          games   925, saved   18602 (20 a game), drawn 41%, result per point of score 1.16 +/- 0.06, information  1553 (1094 to 2731), x1.01 of the first
+s1500          games   374, saved    8251 (22 a game), drawn 43%, result per point of score 1.19 +/- 0.08, information   766 (445 to 1701), x0.50 of the first
+s1500b         games   384, saved    8236 (21 a game), drawn 47%, result per point of score 1.24 +/- 0.08, information   881 (459 to 2418), x0.57 of the first
+
+# Saved scores against a search of 1,000,000 nodes; labA: games at 5,000 nodes a move, labB: at 600
+Fri Dec 25 12:05:13 PST 2026
+forecast before reading: typical error of a saved score 600 nodes 7 points, 5000 nodes 5, 15000 nodes 4; results of 600-node games fit the deep score a little worse than those of 5000-node games
+labA 1500 positions, pieces>20
+  stop at    600 (used   1080 on average): error 9.46 points (8.79 to 10.21)
+  stop at   1500 (used   2531 on average): error 7.23 points (6.74 to 7.74)
+  stop at   5000 (used   8305 on average): error 4.94 points (4.66 to 5.26)
+  stop at  10000 (used  16173 on average): error 4.18 points (3.89 to 4.56)
+  stop at  15000 (used  24512 on average): error 3.98 points (3.66 to 4.33)
+  stop at  20000 (used  32034 on average): error 3.84 points (3.49 to 4.25)
+  stop at  50000 (used  77012 on average): error 3.30 points (2.99 to 3.73)
+  result against deep score: 30.48 points (29.59 to 31.37)
+  drawn 45%
+   deep  -600..-150: n  350, points scored 19.4%, deep says 32.1%
+   deep  -150.. -50: n  211, points scored 37.7%, deep says 44.0%
+   deep   -50..  50: n  249, points scored 47.2%, deep says 49.8%
+   deep    50.. 150: n  239, points scored 56.5%, deep says 55.9%
+   deep   150.. 600: n  410, points scored 76.5%, deep says 67.4%
+labB 1500 positions, pieces>20
+  stop at    600 (used   1057 on average): error 11.02 points (10.22 to 11.93)
+  stop at   1500 (used   2489 on average): error 8.01 points (7.41 to 8.57)
+  stop at   5000 (used   8170 on average): error 5.65 points (5.28 to 6.03)
+  stop at  10000 (used  16191 on average): error 4.57 points (4.29 to 4.92)
+  stop at  15000 (used  24046 on average): error 4.22 points (3.90 to 4.56)
+  stop at  20000 (used  31897 on average): error 3.95 points (3.63 to 4.28)
+  stop at  50000 (used  75825 on average): error 3.15 points (2.93 to 3.37)
+  result against deep score: 39.52 points (38.65 to 40.46)
+  drawn 24%
+   deep  -600..-150: n  400, points scored 27.5%, deep says 31.7%
+   deep  -150.. -50: n  186, points scored 35.2%, deep says 44.0%
+   deep   -50..  50: n  259, points scored 51.2%, deep says 50.1%
+   deep    50.. 150: n  193, points scored 57.3%, deep says 55.9%
+   deep   150.. 600: n  367, points scored 68.3%, deep says 68.5%
