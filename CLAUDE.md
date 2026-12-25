@@ -841,6 +841,10 @@ repository; he pastes results to it. Two standing rules for every agent:
    or Elo with its +/- margin, the number of games or pairs, the time
    control, the bounds if it is a test, and what changed between the two
    builds. Ayman pastes that block to the referee as it is.
+   (Referee, 24 December 2026, about 10:30 pm, applied by the Session:)
+   a pass or a fail is told to Ayman, or written into ESTIMATES.md as
+   final, only from GitHub's official result file; a count by hand is
+   called "unofficial" and gives no pass or fail.
 2. The fact sheet lives in the private repository `ayman803/referee`
    (`facts/trinity-facts.md`): rules and verified facts only (no plans,
    forecasts or conclusions). Any agent updates it when a rule changes, a
