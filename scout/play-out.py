@@ -31,6 +31,8 @@ One thing ends a game early, and it is judged by the DEFENDER alone, which is th
 program for every converter: its own score at -10.00 or worse (or a mate against it) five
 moves running is a win. No draw is ever agreed. An illegal move, a crash or a lost clock is
 written down as a fault, and the game is left out of the shares and counted.
+A clock overrun of up to one second is forgiven, for every engine alike, and written down too
+(late=<seconds>, 1 unless given; scout/2026-12-24-3.md, section 8).
 A clock starts full at the position. A measuring tool only: it changes nothing in the
 engine or the tests. The move rules and all else here were written for this file.
 """
@@ -339,8 +341,9 @@ class Engine:
             s.p.kill()
 
 
-def game(conv, dfn, pos, tc, nodes):
-    """One game; returns (result for the converter 1/0.5/0, why, plies, the converter's and the defender's last scores)."""
+def game(conv, dfn, pos, tc, nodes, late, allow):
+    """One game; returns (result for the converter 1/0.5/0, why, plies, the converter's and the defender's last scores).
+    late: filled with every overrun of up to `allow` seconds that was forgiven, {engine: [seconds, ...]}."""
     bd = Board(pos["fen"])
     conv_white = pos["side"] == "w"
     who = {conv_white: conv, (not conv_white): dfn}
@@ -373,8 +376,13 @@ def game(conv, dfn, pos, tc, nodes):
             e.send("go wtime %d btime %d winc %d binc %d%s" % (ms[True], ms[False], tc[2] * 1000, tc[2] * 1000, " movestogo %d" % togo[w] if tc[0] else ""))
             at, l, info = e.wait("bestmove", clock[w] + 10)
             clock[w] -= at - t0
-            if clock[w] < 0:
+            if clock[w] < -allow:
                 raise Fault(e.label, "lost on time")
+            if clock[w] < 0:
+                # Forgiven, the same for every engine: a shared machine can
+                # hold a program up for a moment (scout/2026-12-24-3.md, 8).
+                late.setdefault(e.label, []).append(round(-clock[w], 3))
+                clock[w] = 0.0
             clock[w] += tc[2]
             if tc[0]:
                 togo[w] -= 1
@@ -407,7 +415,7 @@ def parse_tc(t):
 
 def play(args):
     pos, out = json.load(open(args[0])), args[1]
-    opt = dict(games="1", workers="3", hash="64", tc="", nodes="", part="1/1", minutes="0", sets="", redo="")
+    opt = dict(games="1", workers="3", hash="64", tc="", nodes="", part="1/1", minutes="0", sets="", redo="", late="1")
     conv, dfn = [], None
     for a in args[2:]:
         k, v = a.split("=", 1)
@@ -457,9 +465,9 @@ def play(args):
                     break
                 p, c, g = todo.pop(0)
             row = dict(id=p["id"], c=c, g=g)
-            began = time.time()
+            began, late = time.time(), {}
             try:
-                r, why, plies = game(get("c:" + c, c, path[c]), get("d", dfn[0], dfn[1]), p, tc, nodes)
+                r, why, plies = game(get("c:" + c, c, path[c]), get("d", dfn[0], dfn[1]), p, tc, nodes, late, float(opt["late"]))
                 row.update(r=r, why=why, plies=plies)
             except Fault as f:
                 row.update(r=None, why=f.args[1], by=f.args[0])
@@ -467,6 +475,8 @@ def play(args):
                     e.close()
                 eng = {}
             row["s"] = round(time.time() - began, 1)
+            if late:
+                row["late"] = late
             with lock:
                 with open(out, "a") as fh:
                     fh.write(json.dumps(row) + "\n")
@@ -509,6 +519,11 @@ def report(args):
     full = [i for i in won if all(c in won[i] for c in names)]      # only positions every converter played
     print("%d games; %d positions played by all of: %s" % (len(rows), len(full), ", ".join(names)))
     print("faults (left out): %s" % (", ".join("%s by %s in %s's game" % (f["why"], f["by"], f["c"]) for f in faults[:12]) or "none"))
+    over = {}
+    for r in rows:
+        for e, v in r.get("late", {}).items():
+            over.setdefault(e, []).append(v)
+    print("late by up to the allowed second, forgiven: %s" % (", ".join("%s in %d games (longest %.2f s)" % (e, len(v), max(map(max, v))) for e, v in sorted(over.items())) or "none"))
     m = lambda v: sum(v) / float(len(v))
     share = {i: {c: m(won[i][c]) for c in names} for i in full}
     groups = {}
