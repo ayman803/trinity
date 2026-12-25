@@ -42,6 +42,27 @@ pub struct Board {
     pub checkers: Bitboard,
 }
 
+/// The squares one side attacks, in layers: by its pawns; by those or its
+/// knights and bishops; by those or its rooks; by any of its pieces.
+#[derive(Clone, Copy, Default)]
+pub struct AttackMap {
+    pawns: Bitboard,
+    minors: Bitboard,
+    rooks: Bitboard,
+    all: Bitboard,
+}
+
+impl AttackMap {
+    /// How a piece of type `pt` of the other side stands on `sq`: 0 not
+    /// attacked; 1 attacked, but by no piece of lesser value; 2 attacked
+    /// by a piece of lesser value. (A pawn or a king is never above 1.)
+    #[inline(always)]
+    pub fn grade(&self, pt: usize, sq: Square) -> usize {
+        let lesser = [0, self.pawns, self.pawns, self.minors, self.rooks, 0][pt];
+        (((self.all >> sq) & 1) + ((lesser >> sq) & 1)) as usize
+    }
+}
+
 impl Board {
     pub fn startpos() -> Board {
         Board::from_fen(START_FEN).unwrap()
@@ -311,24 +332,30 @@ impl Board {
     }
 
     /// Every square that colour `by` attacks (its own pieces' squares
-    /// included when they are defended).
+    /// included when they are defended), by the value of the attackers.
     #[inline(always)]
-    pub fn attacked_by(&self, by: usize) -> Bitboard {
+    pub fn attacked_by(&self, by: usize) -> AttackMap {
         let occ = self.occupied();
-        let mut all = attacks::king(self.king_sq(by));
+        let mut map = AttackMap::default();
         for sq in Bits(self.piece_bb(by, PAWN)) {
-            all |= attacks::pawn(by, sq);
+            map.pawns |= attacks::pawn(by, sq);
         }
+        map.minors = map.pawns;
         for sq in Bits(self.piece_bb(by, KNIGHT)) {
-            all |= attacks::knight(sq);
+            map.minors |= attacks::knight(sq);
         }
-        for sq in Bits(self.piece_bb(by, BISHOP) | self.piece_bb(by, QUEEN)) {
-            all |= attacks::bishop(sq, occ);
+        for sq in Bits(self.piece_bb(by, BISHOP)) {
+            map.minors |= attacks::bishop(sq, occ);
         }
-        for sq in Bits(self.piece_bb(by, ROOK) | self.piece_bb(by, QUEEN)) {
-            all |= attacks::rook(sq, occ);
+        map.rooks = map.minors;
+        for sq in Bits(self.piece_bb(by, ROOK)) {
+            map.rooks |= attacks::rook(sq, occ);
         }
-        all
+        map.all = map.rooks | attacks::king(self.king_sq(by));
+        for sq in Bits(self.piece_bb(by, QUEEN)) {
+            map.all |= attacks::bishop(sq, occ) | attacks::rook(sq, occ);
+        }
+        map
     }
 
     /// Piece captured by `m` (the pawn for en passant), or NO_PIECE.
@@ -542,9 +569,16 @@ mod tests {
             let b = Board::from_fen(fen).unwrap();
             for by in [WHITE, BLACK] {
                 let map = b.attacked_by(by);
+                let mut grades = [0; 3];
                 for sq in 0..64 {
-                    assert_eq!(map >> sq & 1 == 1, b.is_attacked(sq, by, b.occupied()), "{fen} {by} {sq}");
+                    assert_eq!(map.all >> sq & 1 == 1, b.is_attacked(sq, by, b.occupied()), "{fen} {by} {sq}");
+                    grades[map.grade(QUEEN, sq)] += 1;
+                    // A square attacked by a lesser piece of a rook's is one
+                    // of a queen's too, and nothing is lesser than a pawn.
+                    assert!(map.grade(KNIGHT, sq) <= map.grade(ROOK, sq) && map.grade(ROOK, sq) <= map.grade(QUEEN, sq));
+                    assert!(map.grade(PAWN, sq) < 2 && map.grade(KING, sq) < 2);
                 }
+                assert!(grades[0] > 0 && grades[2] > 0, "{fen} {by}");
             }
         }
     }

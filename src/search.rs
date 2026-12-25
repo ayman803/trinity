@@ -16,7 +16,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Instant;
 
-use crate::board::Board;
+use crate::board::{AttackMap, Board};
 use crate::eval;
 use crate::movegen;
 use crate::nnue::{self, AccPair, Network, RefreshCache};
@@ -85,9 +85,9 @@ impl Default for Frame {
 }
 
 /// [colour][danger][from][to]. "Danger" keeps apart the cases one table
-/// would mix up: 2 when the opponent attacks the square the piece leaves,
-/// plus 1 when it attacks the square the piece goes to.
-type History = [[[[i16; 64]; 64]; 4]; 2];
+/// would mix up: three grades (see `AttackMap::grade`) for the square the
+/// piece leaves, times three for the square it goes to.
+type History = [[[[i16; 64]; 64]; 9]; 2];
 type ContHistory = [[[[i16; 64]; 12]; 64]; 12]; // [prev piece][prev to][piece][to]
 type CaptHistory = [[[i16; 6]; 64]; 12]; // [piece][to][captured type]
 
@@ -335,7 +335,7 @@ pub struct Searcher {
     killers: [[Move; 2]; MAX_PLY + 2],
     /// The squares the opponent attacks, at each ply of the search path
     /// (set before a node's quiet moves are scored).
-    danger: [Bitboard; MAX_PLY + 2],
+    danger: [AttackMap; MAX_PLY + 2],
     counters: Box<[[Move; 64]; 12]>,
     frames: [Frame; MAX_PLY + 2],
     /// Hashes of earlier positions (game + search path) for repetition checks.
@@ -380,7 +380,7 @@ impl Searcher {
             corr_hist: zeroed_box(),
             non_pawn_corr: zeroed_box(),
             killers: [[Move::NONE; 2]; MAX_PLY + 2],
-            danger: [0; MAX_PLY + 2],
+            danger: [AttackMap::default(); MAX_PLY + 2],
             counters: zeroed_box(),
             frames: [Frame::default(); MAX_PLY + 2],
             keys: Vec::with_capacity(1024),
@@ -566,16 +566,17 @@ impl Searcher {
         i32::from(self.cont_hist[f.piece as usize][f.mv.to()][piece as usize][to])
     }
 
-    /// Which of the four history tables a move belongs to at this ply.
+    /// Which of the nine history tables a move of `piece` belongs to at
+    /// this ply.
     #[inline(always)]
-    fn danger_of(&self, m: Move, ply: usize) -> usize {
-        let d = self.danger[ply];
-        (2 * (d >> m.from() & 1) + (d >> m.to() & 1)) as usize
+    fn danger_of(&self, m: Move, piece: Piece, ply: usize) -> usize {
+        let (d, pt) = (&self.danger[ply], piece_type(piece));
+        3 * d.grade(pt, m.from()) + d.grade(pt, m.to())
     }
 
     fn quiet_score(&self, b: &Board, m: Move, ply: usize) -> i32 {
         let piece = b.piece_at(m.from());
-        i32::from(self.history[b.stm][self.danger_of(m, ply)][m.from()][m.to()])
+        i32::from(self.history[b.stm][self.danger_of(m, piece, ply)][m.from()][m.to()])
             + self.cont_score(ply, 1, piece, m.to())
             + self.cont_score(ply, 2, piece, m.to())
     }
@@ -585,7 +586,7 @@ impl Searcher {
         for &m in tried.iter().chain(std::iter::once(&best)) {
             let delta = if m == best { bonus } else { -bonus };
             let piece = b.piece_at(m.from());
-            let danger = self.danger_of(m, ply);
+            let danger = self.danger_of(m, piece, ply);
             apply_bonus(&mut self.history[b.stm][danger][m.from()][m.to()], delta);
             for back in [1, 2] {
                 if ply >= back {
