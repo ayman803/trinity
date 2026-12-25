@@ -89,7 +89,8 @@ impl Default for Frame {
 /// plus 1 when it attacks the square the piece goes to.
 type History = [[[[i16; 64]; 64]; 4]; 2];
 type ContHistory = [[[[i16; 64]; 12]; 64]; 12]; // [prev piece][prev to][piece][to]
-type CaptHistory = [[[i16; 6]; 64]; 12]; // [piece][to][captured type]
+/// [1 if the opponent defends the captured piece][piece][to][captured type]
+type CaptHistory = [[[[i16; 6]; 64]; 12]; 2];
 
 /// Heap-allocate a zeroed value (these tables are too big for the stack).
 fn zeroed_box<T>() -> Box<T> {
@@ -334,7 +335,7 @@ pub struct Searcher {
     non_pawn_corr: Box<[[[i32; CORR_SIZE]; 2]; 2]>,
     killers: [[Move; 2]; MAX_PLY + 2],
     /// The squares the opponent attacks, at each ply of the search path
-    /// (set before a node's quiet moves are scored).
+    /// (set before a node's moves are scored).
     danger: [Bitboard; MAX_PLY + 2],
     counters: Box<[[Move; 64]; 12]>,
     frames: [Frame; MAX_PLY + 2],
@@ -608,11 +609,12 @@ impl Searcher {
         }
     }
 
-    fn capture_entry(&mut self, b: &Board, m: Move) -> &mut i16 {
+    fn capture_entry(&mut self, b: &Board, m: Move, ply: usize) -> &mut i16 {
         let piece = b.piece_at(m.from()) as usize;
         let cap = b.captured_piece(m);
         let ct = if cap == NO_PIECE { PAWN } else { piece_type(cap) };
-        &mut self.capt_hist[piece][m.to()][ct]
+        let defended = (self.danger[ply] >> m.to() & 1) as usize;
+        &mut self.capt_hist[defended][piece][m.to()][ct]
     }
 
     /// Assign every move an ordering score (higher = searched earlier).
@@ -636,7 +638,7 @@ impl Searcher {
                 let victim = if cap == NO_PIECE { 0 } else { crate::board::SEE_VALUES[piece_type(cap)] };
                 let piece = b.piece_at(m.from()) as usize;
                 let ct = if cap == NO_PIECE { PAWN } else { piece_type(cap) };
-                let hist = i32::from(self.capt_hist[piece][m.to()][ct]);
+                let hist = i32::from(self.capt_hist[(self.danger[ply] >> m.to() & 1) as usize][piece][m.to()][ct]);
                 let promo = if m.is_promotion() && m.promo_piece() == QUEEN { 1000 } else { 0 };
                 let base = if b.see_ge(m, -hist / 32) { 1_000_000_000 } else { -1_000_000_000 };
                 base + 16 * (victim + promo) + hist
@@ -865,6 +867,7 @@ impl Searcher {
             {
                 let mut caps = ScoredMoves::new(MoveList::new());
                 movegen::generate(b, &mut caps.list, true);
+                self.danger[ply] = b.attacked_by(b.stm ^ 1);
                 self.score_moves(b, &mut caps, tt_move, ply, false, 0);
                 for i in 0..caps.len() {
                     let m = caps.pick(i);
@@ -1090,12 +1093,12 @@ impl Searcher {
         if best_score >= beta {
             let bonus = history_bonus(depth);
             if best_move.is_noisy() {
-                apply_bonus(self.capture_entry(b, best_move), bonus);
+                apply_bonus(self.capture_entry(b, best_move, ply), bonus);
             } else {
                 self.update_quiet_histories(b, ply, best_move, quiets_tried.as_slice(), depth);
             }
             for &m in noisies_tried.iter() {
-                apply_bonus(self.capture_entry(b, m), -bonus);
+                apply_bonus(self.capture_entry(b, m, ply), -bonus);
             }
         }
 
@@ -1175,8 +1178,7 @@ impl Searcher {
         let mut moves = ScoredMoves::new(MoveList::new());
         movegen::generate(b, &mut moves.list, !in_check);
         let tt_move = tt_entry.map_or(Move::NONE, |e| e.mv);
-        if in_check {
-            // Only here does the quiescence search try quiet moves.
+        if !moves.list.is_empty() {
             self.danger[ply] = b.attacked_by(b.stm ^ 1);
         }
         self.score_moves(b, &mut moves, tt_move, ply, false, 0);
