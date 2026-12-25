@@ -49,6 +49,14 @@ on:
       rounds:
         description: "Rounds per opponent on each machine (a round is 2 games; against the five rated engines 100 makes 1,000 games per build on each machine at 10+0.1, about 4.5 hours by the trial of 23 December; a job is stopped at 5 hours 50)"
         default: "100"
+      hash:
+        description: "Hash in MB for every engine: 16 for 10+0.1, 256 for a slow clock (as in the PC's pairs)"
+        default: "16"
+      spread:
+        description: "yes: each machine plays only ONE of the five rated engines (machines 1, 6, 11 the first, and so on), so that a slow clock fits into one job: at 40/300 with 9 rounds about 4.6 hours"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -77,6 +85,8 @@ jobs:
       MACHINE: ${{ matrix.machine }}
       RUN_NUMBER: ${{ github.run_number }}
       PLANT_ON: ${{ inputs.plant_on }}
+      HASH: ${{ inputs.hash }}
+      SPREAD: ${{ inputs.spread }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,6 +107,8 @@ jobs:
           }
           if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "Time control must look like 10+0.1 or 40/300." }
           if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
+          if (@("16", "64", "256") -notcontains $env:HASH) { throw "Hash must be 16, 64 or 256." }
+          if ($env:SPREAD -eq "yes" -and $env:STAND_IN) { throw "spread works only with the five rated engines." }
           if ($env:PLANT_ON) {
             if ($env:PLANT_ON -notmatch '^([1-9]|1[0-5])$') { throw "plant_on must be one machine number, 1 to 15." }
             if (-not $env:STAND_IN) { throw "plant_on is for a machinery trial only: give a stand-in as well." }
@@ -210,11 +222,12 @@ jobs:
             $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
             $more = @()
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
+            if ($env:SPREAD -eq "yes") { $more = @("-Vs", @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes")[([int]$env:MACHINE - 1) % 5]) }
             Write-Host "===== $side : $ref (openings number $seed) ====="
             & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 -Ref $ref -TC $env:TC -Rounds $env:ROUNDS `
-                -Hash 16 -Concurrency 3 -Seed $seed -NoPublish -NoUpdate @more
+                -Hash $env:HASH -Concurrency 3 -Seed $seed -NoPublish -NoUpdate @more
             if ($LASTEXITCODE -ne 0) { throw "The calibration script failed for $side ($ref)." }
-            $latest = if ($env:STAND_IN) { "sprt\results\LATEST-MATCH.txt" } else { "sprt\results\LATEST-CALIBRATION.txt" }
+            $latest = if ($env:STAND_IN -or $env:SPREAD -eq "yes") { "sprt\results\LATEST-MATCH.txt" } else { "sprt\results\LATEST-CALIBRATION.txt" }
             Copy-Item -LiteralPath $latest -Destination "out\machine-$($env:MACHINE)-$side.txt" -Force
             # The match program's own logs, for the count of faults.
             New-Item -ItemType Directory -Force -Path "out\logs-$side" | Out-Null
@@ -290,6 +303,8 @@ jobs:
       TC: ${{ inputs.tc }}
       ROUNDS: ${{ inputs.rounds }}
       STAND_IN: ${{ inputs.stand_in }}
+      HASH: ${{ inputs.hash }}
+      SPREAD: ${{ inputs.spread }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -303,7 +318,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || echo "the five rated engines"), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || echo "the five rated engines"), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine"
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
