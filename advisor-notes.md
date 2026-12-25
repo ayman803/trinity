@@ -1739,3 +1739,6 @@ Written at Ayman's request ("yes"): docs/trinity-2-plan.md. It WAITS for his yes
 
 ## 2026-12-25 11:47 am PST (advisor): AWS account ready
 Ayman upgraded to the paid plan (screenshot), credit $120 until 25 June 2027, $50 monthly budget alert set (credits excluded, email verified). Next: spot core limit in Ohio (us-east-2). No machine started. Session: the cloud script and launch steps are yours.
+
+## 2026-12-25 11:52 am PST (advisor): spot core request sent
+Ohio (us-east-2), All Standard spot: was 5, Ayman asked for 96 (screenshot: request submitted); answer pending. The trial hour fits inside the present 5 (4-core machine, e.g. c7a.xlarge), so it need not wait. Session: please have the trial script and click steps ready when you can.
