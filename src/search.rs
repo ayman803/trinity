@@ -314,6 +314,11 @@ pub struct Searcher {
     pub id: usize,
     /// Suppress UCI output (bench, datagen, helper threads).
     pub silent: bool,
+    /// Evaluate with the network alone: no shrinking of small leads in
+    /// endings and no drift towards a draw. Set only by datagen, so that a
+    /// network trained on the saved scores does not learn corrections that
+    /// the search applies again (Scout, 25 December 2026).
+    pub plain_eval: bool,
     pub nodes: u64,
     unflushed: u64,
     seldepth: usize,
@@ -365,6 +370,7 @@ impl Searcher {
             shared,
             id,
             silent: id != 0,
+            plain_eval: false,
             nodes: 0,
             unflushed: 0,
             seldepth: 0,
@@ -475,10 +481,23 @@ impl Searcher {
             Some(net) => nnue::evaluate(net, &self.acc[self.acc_slot[ply]], b) * tune::EVAL_SCALE() / 100,
             None => eval::evaluate(b),
         };
+        if self.plain_eval {
+            return raw.clamp(-TB_BOUND + 1, TB_BOUND - 1);
+        }
         let raw = ending_scale(raw, b.occupied().count_ones());
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
+    }
+
+    /// The evaluation of `b` as the root of a search (for tests).
+    #[cfg(test)]
+    pub fn static_score(&mut self, b: &Board) -> i32 {
+        if let Some(net) = self.net {
+            self.acc[0] = AccPair::from_board(net, b);
+            self.acc_slot[0] = 0;
+        }
+        self.evaluate(b, 0)
     }
 
     /// Static eval adjusted by the correction histories for this pawn

@@ -7,6 +7,14 @@
 //! which the trainer in `trainer/` reads directly.
 //!
 //! Usage: `trinity datagen threads=14 positions=20000000 nodes=5000 out=data`
+//!
+//! Two options for the self-learning loop (Scout, 25 December 2026):
+//! `plain=1` plays and saves with the network's own scores (no ending
+//! shrink, no fifty-move drift), and `full_every=4 small_nodes=600` gives
+//! the full budget only to one move in four, chosen at random, and saves
+//! only the positions of those moves (after D. J. Wu, "Accelerating
+//! Self-Play Learning in Go", 2019, section 3.1). Without them it works as
+//! it always did.
 
 use std::fs::{File, OpenOptions};
 use std::io::BufWriter;
@@ -28,12 +36,27 @@ pub struct Config {
     pub nodes: u64,
     pub out: PathBuf,
     pub random_plies: usize,
+    /// Scores of the network alone (see `Searcher::plain_eval`).
+    pub plain: bool,
+    /// One move in this many gets the full budget and is saved.
+    pub full_every: usize,
+    /// The budget of the other moves.
+    pub small_nodes: u64,
 }
 
 impl Config {
     pub fn from_args(args: &[String]) -> Result<Config, String> {
         let mut c =
-            Config { threads: 1, positions: 1_000_000, nodes: 5000, out: PathBuf::from("data"), random_plies: 8 };
+            Config {
+                threads: 1,
+                positions: 1_000_000,
+                nodes: 5000,
+                out: PathBuf::from("data"),
+                random_plies: 8,
+                plain: false,
+                full_every: 1,
+                small_nodes: 600,
+            };
         for a in args {
             let (k, v) = a.split_once('=').ok_or(format!("expected key=value, got '{a}'"))?;
             let bad = |_| format!("bad value for {k}: {v}");
@@ -43,6 +66,9 @@ impl Config {
                 "nodes" => c.nodes = v.parse().map_err(bad)?,
                 "out" => c.out = PathBuf::from(v),
                 "random_plies" => c.random_plies = v.parse().map_err(bad)?,
+                "plain" => c.plain = v.parse::<u8>().map_err(bad)? != 0,
+                "full_every" => c.full_every = v.parse::<usize>().map_err(bad)?.max(1),
+                "small_nodes" => c.small_nodes = v.parse().map_err(bad)?,
                 _ => return Err(format!("unknown datagen option '{k}'")),
             }
         }
@@ -124,7 +150,8 @@ fn play_game(searcher: &mut Searcher, rng: &mut Rng, cfg: &Config, out: &mut Vec
         return 0;
     }
 
-    let limits = Limits { soft_nodes: Some(cfg.nodes), nodes: Some(cfg.nodes * 20), ..Limits::default() };
+    let budget = |nodes: u64| Limits { soft_nodes: Some(nodes), nodes: Some(nodes * 20), ..Limits::default() };
+    let (full_limits, small_limits) = (budget(cfg.nodes), budget(cfg.small_nodes));
     let mut positions: Vec<(Board, i32)> = Vec::with_capacity(256);
     let mut win_streak = 0;
     let mut draw_streak = 0;
@@ -142,7 +169,8 @@ fn play_game(searcher: &mut Searcher, rng: &mut Rng, cfg: &Config, out: &mut Vec
             break Outcome::Draw;
         }
 
-        let r = search_once(searcher, &board, &history, &limits);
+        let full = cfg.full_every == 1 || rng.below(cfg.full_every) == 0;
+        let r = search_once(searcher, &board, &history, if full { &full_limits } else { &small_limits });
         let white_score = if board.stm == WHITE { r.score } else { -r.score };
 
         // Adjudication keeps games short once the result is clear.
@@ -165,7 +193,7 @@ fn play_game(searcher: &mut Searcher, rng: &mut Rng, cfg: &Config, out: &mut Vec
 
         // Keep only "quiet" positions: the eval should describe the
         // position itself, not a pending capture or a check.
-        if !board.in_check() && !r.best_move.is_noisy() {
+        if full && !board.in_check() && !r.best_move.is_noisy() {
             positions.push((board, white_score));
         }
         history.push(board.hash);
@@ -205,10 +233,13 @@ pub fn run(cfg: Config) {
     let done = Arc::new(AtomicBool::new(false));
     let start = Instant::now();
     println!(
-        "datagen: {} threads, {} positions, {} nodes/move, writing to {}",
+        "datagen: {} threads, {} positions, {} nodes/move (one move in {}, the others {}), scores {}, writing to {}",
         cfg.threads,
         cfg.positions,
         cfg.nodes,
+        cfg.full_every,
+        if cfg.full_every == 1 { cfg.nodes } else { cfg.small_nodes },
+        if cfg.plain { "of the network alone" } else { "as in play" },
         cfg.out.display()
     );
     let cfg = Arc::new(cfg);
@@ -224,6 +255,7 @@ pub fn run(cfg: Config) {
                 let mut writer = BufWriter::new(file);
                 let mut searcher = Searcher::new(Shared::new(16), 0);
                 searcher.silent = true;
+                searcher.plain_eval = cfg.plain;
                 let seed =
                     stamp.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ (id as u64 + 1).wrapping_mul(0xD1B5_4A32_D192_ED03);
                 let mut rng = Rng(seed | 1);
@@ -302,5 +334,29 @@ mod tests {
             }
             assert_eq!(seen, b.occupied().count_ones());
         }
+    }
+
+    /// With `plain_eval` a quiet ending's score is the network's own times
+    /// EVAL_SCALE; in play a small lead with few pieces is shrunk.
+    #[cfg(trinity_net)]
+    #[test]
+    fn plain_scores_are_the_networks_own() {
+        use crate::nnue::{AccPair, evaluate, network};
+        let mut shrunk = 0;
+        for fen in [
+            "8/5pk1/1r4p1/3R3p/5P1P/6PK/8/8 w - - 0 40",
+            "8/5k2/4p3/3p1p2/3P1P2/4PK2/8/2B5 w - - 40 60",
+            "6k1/pp3ppp/4p3/3p4/3P4/2P5/PP3PPP/6K1 w - - 0 30",
+        ] {
+            let b = Board::from_fen(fen).unwrap();
+            let net = network().unwrap();
+            let own = evaluate(net, &AccPair::from_board(net, &b), &b) * crate::tune::EVAL_SCALE() / 100;
+            let mut s = Searcher::new(Shared::new(1), 0);
+            let in_play = s.static_score(&b);
+            s.plain_eval = true;
+            assert_eq!(s.static_score(&b), own, "{fen}");
+            shrunk += usize::from(in_play.abs() < own.abs());
+        }
+        assert!(shrunk >= 2);
     }
 }
