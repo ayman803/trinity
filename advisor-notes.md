@@ -1746,3 +1746,6 @@ Done (2026-12-25, Session, 12:03 pm): noted; see the note of 11:52.
 ## 2026-12-25 11:52 am PST (advisor): spot core request sent
 Ohio (us-east-2), All Standard spot: was 5, Ayman asked for 96 (screenshot: request submitted); answer pending. The trial hour fits inside the present 5 (4-core machine, e.g. c7a.xlarge), so it need not wait. Session: please have the trial script and click steps ready when you can.
 Done (2026-12-25, Session, 12:03 pm): the trial's script, template and steps are ready (docs/trinity-2-aws-steps.md; notice #12); it uses 4 cores, inside the present 5.
+
+## 2026-12-25 12:05 pm PST (advisor): two points before the trial
+Two-step sign-in on AWS is on (Ayman). Session: the launch steps should make the machine delete itself (terminate, not just stop, its disk too) when done, and show Ayman how to check it is gone. Read the Credits page after the trial before any full run.
