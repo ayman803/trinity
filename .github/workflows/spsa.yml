@@ -50,8 +50,8 @@ jobs:
 
       - name: Get fastchess and the opening book
         run: |
-          curl -sSfL "$FASTCHESS_URL" | tar -x
-          curl -sSfL -o book.zip "$BOOK_URL" && unzip -q book.zip
+          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o fastchess.tar "$FASTCHESS_URL" && tar -xf fastchess.tar
+          curl -sSfL --retry 8 --retry-all-errors --retry-delay 10 -o book.zip "$BOOK_URL" && unzip -q book.zip
 
       - name: Check the earlier run number
         if: inputs.continue_from != ''

@@ -184,6 +184,19 @@ jobs:
           Copy-Item -LiteralPath $exe -Destination "sprt\opponents\StandIn.exe" -Force
           Write-Host "Stand-in built from $full."
 
+      # GitHub sometimes answers a download with "server unavailable"
+      # (pool #9 lost a machine to it on 24 December 2026): the two files the
+      # calibration script needs are fetched first, in up to eight tries.
+      - name: Get the match program and the openings
+        shell: powershell
+        run: |
+          for ($try = 1; $try -le 8; $try++) {
+            & powershell -NoProfile -ExecutionPolicy Bypass -Command '$ErrorActionPreference = "Stop"; . .\scripts\common.ps1; [void](Get-Fastchess); [void](Get-OpeningBook "8moves_v3.pgn")'
+            if ($LASTEXITCODE -eq 0) { Write-Host "Both are here (try $try)."; exit 0 }
+            Start-Sleep -Seconds 15
+          }
+          throw "The match program or the openings could not be downloaded in eight tries."
+
       # Both builds on this machine, one after the other, on the same
       # openings. Odd machines play the base first, even ones the candidate,
       # so that "first" and "second" favour neither.

@@ -2334,6 +2334,15 @@ network, and the second week merged nothing):
    workflow's trial ran clean (play-out #1: two machines, 144 games,
    no faults); the trial with the rated engines follows the pool test.
    PC: pair 8 started at 3:56 pm, five hours early.
+   2026-12-24, 5:15 pm (Session, the 5:11 pm run). shared-net (#225)
+   HAS PLAYED: 14 of its 15 machines, about 8,400 games; its
+   adding-up job waits in GitHub's queue, so the result comes with
+   the next run. attack-lesser (#226) and known answer 2 (pool #9) are
+   playing, attack-capture (#227) is queued. TWO MACHINES WERE LOST TO
+   GITHUB, not to a fault of ours: "503 server unavailable" on a
+   download (#225's machine 10, pool #9's machine 7; pool #9 goes on
+   with 14 machines, margin about 4 percent wider). The downloads in
+   sprt.yml, spsa.yml and pool.yml now try up to eight times.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5607,6 +5616,12 @@ tools: measurements/2026-12-08-endings/README.md.
   she can be. SAID AGAINST IT: with more in the build the line is
   easier to pass, so it is only fair because it is decided now, before
   any of its pairs is played. Needed by Sunday 27 December, 4 pm.
+  THE REFEREE (verdict of 24 December, about 4:30 pm): yes, ON ONE
+  CONDITION, which the Session takes over: a pass of the one build is
+  credited to the round's code together; the wide network's merge is
+  judged by its own ten pairs against base-1222, not by the one build.
+  If Ayman says yes, that sentence goes into the facts before the one
+  build's first pair.
 - 2026-12-24, 9:13 am (Session, the 9:11 am run; GitHub notice #9). ONE
   STEP FOR AYMAN AT THE PC, one minute, any time; nothing running
   waits for it. WHY: the speed-steps test on the PC read +7.5, far
