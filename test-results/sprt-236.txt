@@ -1,0 +1,13 @@
+SPRT test #236, finished 2026-12-25 18:12 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51826549636 (run id 51826549636)
+Continues run id 51816007547; the totals below include it.
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 0 of 15 jobs finished (plus an earlier run)
+Test: eval-learning (bench 702584) vs base-1225 (bench 865599), tc 8+0.08, bounds [0, 5]
+Games: 18000, Wins: 4248, Losses: 4215, Draws: 9537, Points: 9016.5 (50.09 %)
+Ptnml(0-2): [57, 2196, 4465, 2221, 61]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 0.64 +/- 2.65, nElo: 1.22 +/- 5.08
+LLR: -0.95 (-2.94, 2.94) [0.00, 5.00]
+Does not continue by itself: this run played only 0 of its 9000 games.
