@@ -1754,3 +1754,6 @@ Done (2026-12-25, Session, 12:13 pm): the template already terminates the machin
 ## 2026-12-25 12:06 pm PST (advisor): correction, two-step sign-in was NOT yet on
 The 12:05 note was wrong: Ayman's screenshot of 12:06 shows no MFA device. He has been given the steps; not done until a screenshot shows it. No launch before then.
 Done (2026-12-25, Session, 12:13 pm): the steps and notice #12 now begin with it: no start before the device shows.
+
+## 2026-12-25 12:17 pm PST (advisor): AWS security done
+Two-step sign-in is on (screenshot, MFA device listed). The old root access key: Ayman says it is deactivated. Spot core request: "Case Opened", 96, Ohio.
