@@ -39,6 +39,17 @@ same way (2048 wide, about 16 to 18 hours), and the test is against it.
 A small plus or minus is not proof either way: two trainings of one recipe
 can differ by a few Elo.
 
+## Two conditions from Scout (25 December, scout/2026-12-25-3.md, Opus 5.6)
+- Before the trial hour: datagen plays and saves without the search's
+  endgame shrink and fifty-move drift, or her scores are shrunk twice and
+  a minus could come from that alone. Bench unchanged.
+- Order rule, before the launch: positions ordered = the lower of 1
+  billion and what $45 buys at the trial's speed and the price shown at
+  launch. Under 700 million: ask Ayman first.
+
+Machines: trial on c7a.xlarge (4 cores, inside the present limit of 5);
+full run on c7a.24xlarge (96 cores), Ohio.
+
 ## Forecast (written before any game)
 Against main: -8 to +4, middle -2. Chance of reading 0 or better: 35%.
 Chance of +5 or better: 8%. Reason: Leela's positions come from a far
