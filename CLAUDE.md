@@ -374,6 +374,9 @@ merges, releases and contact with CCRL (rule 6).
    full test against main with a FINAL READING of +5.0 or more. This
    trial records whether the switch helped; it is not the revive
    line's one-week trial.)
+   (Session, 24 December 2026, 4:20 pm: THE TRIAL'S LINE IS MET.
+   attack-history, idea and code by Opus 5.6, passed SPRT #224 with a
+   final reading of +15.76 +/- 3.74 over 9,000 games at [0, 5].)
 
 ## PC job runner (owner, 17 October 2026; design in docs/runner-design.md)
 
