@@ -811,13 +811,18 @@ impl Searcher {
             before = self.frames[ply - 4].static_eval;
         }
         let improving = !in_check && ply >= 2 && static_eval > before;
+        // The opponent's last move did not help: from our side the
+        // evaluation is better now than it was before that move.
+        let their_eval = if ply >= 1 { self.frames[ply - 1].static_eval } else { -INF };
+        let opponent_worse = !in_check && their_eval > -INF && static_eval > -their_eval;
         self.killers[ply + 1] = [Move::NONE; 2];
 
         if !pv_node && !in_check && excluded.is_none() {
             // Reverse futility pruning: we are so far ahead that even a
-            // generous margin keeps us above beta.
-            if depth <= 8 && eval.abs() < TB_BOUND && eval - tune::RFP_MARGIN() * (depth - i32::from(improving)) >= beta
-            {
+            // generous margin keeps us above beta. The margin shrinks when
+            // things go our way.
+            let steps = (depth - i32::from(improving) - i32::from(opponent_worse)).max(0);
+            if depth <= 8 && eval.abs() < TB_BOUND && eval - tune::RFP_MARGIN() * steps >= beta {
                 return (eval + beta) / 2;
             }
 
