@@ -1,0 +1,8 @@
+A = ttpv:40000:Hash=16 ; B = main:40000:Hash=16 ; 1000 pairs planned, 0 already done ; 5292 openings
+pairs 200 (games 400): A W78 L75 D247 ; 50.38% ; Elo +2.61 +/- 20.55 ; pairs 0-2 [6, 46, 94, 47, 7] ; draws 62% ; search seconds A 418 B 416 (A/B 1.0049) ; plies/game 94
+pairs 400 (games 800): A W149 L132 D519 ; 51.06% ; Elo +7.38 +/- 13.81 ; pairs 0-2 [9, 84, 200, 95, 12] ; draws 65% ; search seconds A 862 B 858 (A/B 1.0044) ; plies/game 96
+pairs 600 (games 1200): A W220 L210 D770 ; 50.42% ; Elo +2.90 +/- 11.19 ; pairs 0-2 [14, 132, 299, 140, 15] ; draws 64% ; search seconds A 1299 B 1293 (A/B 1.0041) ; plies/game 96
+pairs 800 (games 1600): A W304 L285 D1011 ; 50.59% ; Elo +4.13 +/- 10.10 ; pairs 0-2 [24, 175, 384, 192, 25] ; draws 63% ; search seconds A 1741 B 1734 (A/B 1.0041) ; plies/game 95
+pairs 1000 (games 2000): A W396 L367 D1237 ; 50.72% ; Elo +5.04 +/- 9.32 ; pairs 0-2 [33, 222, 467, 239, 39] ; draws 62% ; search seconds A 2181 B 2172 (A/B 1.0044) ; plies/game 95
+FINAL pairs 1000 (games 2000): A W396 L367 D1237 ; 50.72% ; Elo +5.04 +/- 9.32 ; pairs 0-2 [33, 222, 467, 239, 39] ; draws 62% ; search seconds A 2181 B 2172 (A/B 1.0044) ; plies/game 95
+endings: {'repetition': 228, 'draw-adj': 975, 'resign': 762, 'fifty': 19, 'material': 14, 'mate': 1, 'stalemate': 1}

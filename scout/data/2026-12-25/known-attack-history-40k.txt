@@ -1,0 +1,8 @@
+A = main:40000:Hash=16 ; B = noah:40000:Hash=16 ; 1000 pairs planned, 0 already done ; 5292 openings
+pairs 200 (games 400): A W91 L61 D248 ; 53.75% ; Elo +26.11 +/- 20.27 ; pairs 0-2 [5, 34, 95, 58, 8] ; draws 62% ; search seconds A 416 B 409 (A/B 1.0184) ; plies/game 94
+pairs 400 (games 800): A W178 L119 D503 ; 53.69% ; Elo +25.67 +/- 14.19 ; pairs 0-2 [10, 66, 195, 113, 16] ; draws 63% ; search seconds A 815 B 800 (A/B 1.0190) ; plies/game 93
+pairs 600 (games 1200): A W267 L176 D757 ; 53.79% ; Elo +26.40 +/- 11.50 ; pairs 0-2 [13, 101, 292, 170, 24] ; draws 63% ; search seconds A 1238 B 1215 (A/B 1.0191) ; plies/game 94
+pairs 800 (games 1600): A W341 L248 D1011 ; 52.91% ; Elo +20.22 +/- 9.97 ; pairs 0-2 [21, 142, 386, 225, 26] ; draws 63% ; search seconds A 1637 B 1606 (A/B 1.0192) ; plies/game 93
+pairs 1000 (games 2000): A W442 L314 D1244 ; 53.20% ; Elo +22.27 +/- 8.97 ; pairs 0-2 [23, 180, 482, 276, 39] ; draws 62% ; search seconds A 2033 B 1994 (A/B 1.0193) ; plies/game 92
+FINAL pairs 1000 (games 2000): A W442 L314 D1244 ; 53.20% ; Elo +22.27 +/- 8.97 ; pairs 0-2 [23, 180, 482, 276, 39] ; draws 62% ; search seconds A 2033 B 1994 (A/B 1.0193) ; plies/game 92
+endings: {'resign': 756, 'repetition': 262, 'draw-adj': 952, 'material': 18, 'fifty': 12}
