@@ -163,8 +163,9 @@ merges, releases and contact with CCRL (rule 6).
    may count at the review like the PC's same-night pairs, by the same
    +10 line, each with its forecast and size written before it starts;
    only at 40/300, only after main against main at 40/300 there has read
-   zero inside its margin with under 1 fault in 1,000 games, and by the
-   combined score of the five opponents. At 10+0.1 the pool test is a
+   zero inside its margin with under 1 fault in 1,000 games (Referee,
+   25 December, 9:26 am: that margin no wider than about 5; wider is
+   "not yet proven"), and by the combined score of the five opponents. At 10+0.1 the pool test is a
    quick screen and does not count.
    (Owner, 23 December 2026, 4:02 pm, "yes to both", to the Session's
    question "Shall both of the referee's two rules be adopted?", from
