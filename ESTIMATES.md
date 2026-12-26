@@ -2521,6 +2521,11 @@ network, and the second week merged nothing):
    five machines, with one second of delay forgiven and those two games
    played again. No share of wins was read. THE PC: pair 9 of the wide
    network since 6:21 pm (Ayman clicked Trinity Away early).
+   2026-12-25, 10:13 pm (Session, the 10:11 pm run). PLAY-OUT TEST:
+   the first pieces of group B (play-out #9, run 51907531642, machines
+   6 to 10) and group C (#10, run 51907543590, machines 11 to 15) are
+   queued behind opponent-worse's slow-clock check (#240), which would
+   otherwise leave 15 machines idle overnight. Nothing else is new.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
