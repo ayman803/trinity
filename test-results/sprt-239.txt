@@ -1,0 +1,14 @@
+SPRT test #239, finished 2026-12-26 01:18 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51857700441 (run id 51857700441)
+Continues run id 51838178409; the totals below include it.
+SPRT RESULT: PASSED - 'opponent-worse' is stronger than 'base-1225'
+Where: GitHub Actions, 15 of 15 jobs finished (plus an earlier run)
+Test: opponent-worse (bench 722371) vs base-1225 (bench 865599), tc 8+0.08, bounds [0, 5]
+Games: 27000, Wins: 6535, Losses: 6213, Draws: 14252, Points: 13661.0 (50.60 %)
+Ptnml(0-2): [88, 3119, 6776, 3417, 100]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 4.14 +/- 2.15, nElo: 7.98 +/- 4.14
+LLR: 6.13 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): opponent-worse won 2203 / 3; base-1225 won 2038 / 1; draws 2931 / 1824
+Does not continue by itself: the test is decided.
