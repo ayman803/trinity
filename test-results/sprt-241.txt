@@ -1,0 +1,13 @@
+SPRT test #241, finished 2026-12-26 16:42 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51966937768 (run id 51966937768)
+SPRT RESULT: PASSED - 'after-look' is stronger than 'base-1226'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: after-look (bench 783984) vs base-1226 (bench 722371), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2214, Losses: 2012, Draws: 4774, Points: 4601.0 (51.12 %)
+Ptnml(0-2): [32, 987, 2266, 1177, 38]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 7.80 +/- 3.74, nElo: 14.99 +/- 7.18
+LLR: 4.66 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): after-look won 2214 / 0; base-1226 won 2012 / 0; draws 3019 / 1755
+Does not continue by itself: the test is decided.
