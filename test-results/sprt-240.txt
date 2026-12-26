@@ -1,0 +1,12 @@
+SPRT test #240, finished 2026-12-26 06:31 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51881715430 (run id 51881715430)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: opponent-worse (bench 722371) vs base-1225 (bench 865599), tc 60+0.6, bounds [0, 5]
+Games: 3600, Wins: 817, Losses: 805, Draws: 1978, Points: 1806.0 (50.17 %)
+Ptnml(0-2): [1, 414, 960, 422, 3]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 1.16 +/- 5.52, nElo: 2.38 +/- 11.35
+LLR: -0.02 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): opponent-worse won 817 / 0; base-1225 won 805 / 0; draws 1439 / 539
