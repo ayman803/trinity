@@ -2514,6 +2514,13 @@ network, and the second week merged nothing):
    PASSED (#239, +4.14 +/- 2.15 after 27,000 games). STARTED: its
    slow-clock check at 60+0.6; it is merged only if that reading is
    above 0 (its row).
+   2026-12-25, 8:13 pm (Session, the 8:11 pm run). PLAY-OUT TEST,
+   piece 2 done: 602 of 3,228 games written; no new faults (still the
+   two games lost on time in piece 1), and no game of
+   Hobbes is marked "no answer" any more (148 of his played). STARTED: piece 3, the same
+   five machines, with one second of delay forgiven and those two games
+   played again. No share of wins was read. THE PC: pair 9 of the wide
+   network since 6:21 pm (Ayman clicked Trinity Away early).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
