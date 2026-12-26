@@ -1,0 +1,44 @@
+
+Evaluation change through the move itself
+  <= -200           185159 moves, missed 0.06% +/- 0.03, good 0.13%, shortened 2.3 plies
+  -200..-100        195285 moves, missed 0.21% +/- 0.01, good 0.40%, shortened 2.3 plies
+  -100..-50         154807 moves, missed 0.63% +/- 0.02, good 1.24%, shortened 2.2 plies
+  -50..-20          114451 moves, missed 1.30% +/- 0.13, good 2.65%, shortened 2.0 plies
+  -20..0             93617 moves, missed 1.93% +/- 0.19, good 4.16%, shortened 2.0 plies
+  0..20              43717 moves, missed 1.68% +/- 0.18, good 5.56%, shortened 1.9 plies
+  20..50             25432 moves, missed 1.44% +/- 0.02, good 6.47%, shortened 1.8 plies
+  > 50               27329 moves, missed 1.17% +/- 0.12, good 7.62%, shortened 1.7 plies
+
+the same, depth 6+, evaluation within 0.50 of the target
+  <= -200            16689 moves, missed 0.08% +/- 0.05, good 0.10%, shortened 2.9 plies
+  -200..-100         33105 moves, missed 0.20% +/- 0.04, good 0.30%, shortened 3.1 plies
+  -100..-50          31264 moves, missed 0.58% +/- 0.04, good 1.01%, shortened 3.0 plies
+  -50..-20           26433 moves, missed 0.85% +/- 0.18, good 1.78%, shortened 2.8 plies
+  -20..0             24781 moves, missed 1.16% +/- 0.06, good 2.41%, shortened 2.8 plies
+  0..20               8748 moves, missed 1.19% +/- 0.06, good 3.03%, shortened 2.7 plies
+  20..50              2820 moves, missed 0.95% +/- 0.29, good 3.78%, shortened 2.5 plies
+  > 50                2125 moves, missed 1.08% +/- 0.29, good 4.88%, shortened 2.4 plies
+
+Opponent just captured
+  no                624689 moves, missed 1.08% +/- 0.06, good 2.89%, shortened 2.0 plies
+  yes               277237 moves, missed 0.21% +/- 0.02, good 0.65%, shortened 2.3 plies
+
+the same, depth 6+, within 0.50
+  no                131825 moves, missed 0.68% +/- 0.06, good 1.48%, shortened 2.9 plies
+  yes                18264 moves, missed 0.33% +/- 0.10, good 0.84%, shortened 2.9 plies
+
+Plies the node itself was shortened by
+  0                 758844 moves, missed 0.61% +/- 0.02, good 1.61%, shortened 2.1 plies
+  1                  70240 moves, missed 1.79% +/- 0.08, good 4.74%, shortened 1.9 plies
+  2                  46227 moves, missed 1.87% +/- 0.09, good 5.48%, shortened 1.9 plies
+  3                  19042 moves, missed 2.16% +/- 0.23, good 6.36%, shortened 2.0 plies
+  4                   5901 moves, missed 2.30% +/- 0.69, good 7.38%, shortened 2.1 plies
+
+the same, depth 6+, within 0.50
+  0                 127903 moves, missed 0.56% +/- 0.05, good 1.18%, shortened 2.8 plies
+  1                  10210 moves, missed 0.94% +/- 0.12, good 2.23%, shortened 3.2 plies
+  2                   6964 moves, missed 1.25% +/- 0.08, good 2.83%, shortened 3.1 plies
+  3                   3142 moves, missed 1.26% +/- 0.39, good 3.09%, shortened 3.0 plies
+  4                   1356 moves, missed 1.57% +/- 1.11, good 3.49%, shortened 2.9 plies
+
+spread of the three tables (sd) [3632, 1861, 2001] mean [-1417, -120, -46]

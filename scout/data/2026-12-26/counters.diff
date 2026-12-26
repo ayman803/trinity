@@ -1,0 +1,131 @@
+--- main+opponent-worse
++++ with-counters
+@@ -352,8 +352,12 @@
+     /// Accumulators kept per king bucket, for cheap rebuilds.
+     refresh_cache: Option<Box<RefreshCache>>,
+     lmr: Box<[[[i32; 64]; 64]; 2]>,
+-    /// Nodes spent below each root move (by from/to), for time management.
+     root_nodes: Box<[[u64; 64]; 64]>,
++    probe_seed: u64,
++    probing: bool,
++    red: [i32; MAX_PLY + 2],
++    threat: [Move; MAX_PLY + 2],
++    log: Option<std::fs::File>,
+ }
+ 
+ impl Searcher {
+@@ -392,6 +396,11 @@
+             refresh_cache: net.map(RefreshCache::new),
+             lmr,
+             root_nodes: zeroed_box(),
++            probe_seed: 88172645463325252,
++            probing: false,
++            red: [0; MAX_PLY + 2],
++            threat: [Move::NONE; MAX_PLY + 2],
++            log: std::env::var("FACTS").ok().map(|p| std::fs::File::create(p).unwrap()),
+         }
+     }
+ 
+@@ -816,6 +825,8 @@
+         let their_eval = if ply >= 1 { self.frames[ply - 1].static_eval } else { -INF };
+         let opponent_worse = !in_check && their_eval > -INF && static_eval > -their_eval;
+         self.killers[ply + 1] = [Move::NONE; 2];
++        self.threat[ply] = Move::NONE;
++        let mut null_tried = 0;
+ 
+         if !pv_node && !in_check && excluded.is_none() {
+             // Reverse futility pruning: we are so far ahead that even a
+@@ -849,6 +860,10 @@
+                 if self.stopped() {
+                     return 0;
+                 }
++                null_tried = 1;
++                if score < beta {
++                    if let Some(e) = self.shared.tt.probe(nb.hash) { self.threat[ply] = e.mv; }
++                }
+                 if score >= beta {
+                     return if score >= TB_BOUND { beta } else { score };
+                 }
+@@ -919,6 +934,8 @@
+         }
+ 
+         let orig_alpha = alpha;
++        let mut last_reply = Move::NONE;
++        let mut same_reply = 0;
+         let mut best_score = -INF;
+         let mut best_move = Move::NONE;
+         let mut moves_searched = 0usize;
+@@ -1011,6 +1028,7 @@
+             let new_depth = depth - 1 + extension;
+             let mut score;
+             if moves_searched == 1 {
++                self.red[ply + 1] = 0;
+                 score = -self.negamax(&child, -beta, -alpha, new_depth, ply + 1, !pv_node && !cut_node, Move::NONE);
+             } else {
+                 // Late move reductions.
+@@ -1030,7 +1048,53 @@
+                     }
+                     r = r.clamp(0, (new_depth - 1).max(0));
+                 }
++                self.red[ply + 1] = r;
++                let mut line = String::new();
++                if r > 0 && self.log.is_some() && !self.probing {
++                    self.probe_seed ^= self.probe_seed << 13;
++                    self.probe_seed ^= self.probe_seed >> 7;
++                    self.probe_seed ^= self.probe_seed << 17;
++                    if self.probe_seed % 256 == 0 {
++                        let piece = b.piece_at(m.from());
++                        let ce = if child.in_check() || in_check { 9999 } else {
++                            let raw = self.evaluate(&child, ply + 1);
++                            self.corrected_eval(&child, raw)
++                        };
++                        let gain = if ce == 9999 { 9999 } else { -ce - static_eval };
++                        let th = self.threat[ply];
++                        let th_cap = !th.is_none() && b.piece_at(th.to()) != NO_PIECE;
++                        let own = if ply >= 2 && self.frames[ply - 2].piece != NO_PIECE { i32::from(self.frames[ply - 2].mv.to() == m.from()) } else { 0 };
++                        let ek = (b.pieces[KING] & b.colors[b.stm ^ 1]).trailing_zeros() as i32;
++                        let d = |a: i32, c: i32| ((a & 7) - (c & 7)).abs().max(((a >> 3) - (c >> 3)).abs());
++                        let kd = d(m.to() as i32, ek);
++                        let kd0 = d(m.from() as i32, ek);
++                        let (h0, h1, h2) = (i32::from(self.history[b.stm][self.danger_of(m, ply)][m.from()][m.to()]), self.cont_score(ply, 1, piece, m.to()), self.cont_score(ply, 2, piece, m.to()));
++                        let ch = if quiet { 0 } else { i32::from(*self.capture_entry(b, m)) };
++                        let prev_cap = if ply >= 1 { i32::from(self.frames[ply - 1].mv.is_noisy()) } else { 0 };
++                        let ttm = tt_move;
++                        line = format!(
++                            "{} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {}",
++                            depth, r, moves_searched, i32::from(quiet), i32::from(pv_node), i32::from(cut_node), i32::from(improving),
++                            i32::from(opponent_worse), i32::from(unsure), i32::from(in_check), i32::from(child.in_check()),
++                            h0, h1, h2, ch, gain, if in_check { 9999 } else { static_eval - alpha }, if in_check { 9999 } else { static_eval - before.max(-9999) },
++                            null_tried, i32::from(th_cap), i32::from(th_cap && th.to() == m.from()), same_reply,
++                            i32::from(!last_reply.is_none() && last_reply.to() == m.from()), i32::from(!ttm.is_none()), i32::from(!ttm.is_none() && ttm.is_noisy()),
++                            self.danger_of(m, ply), piece_type(piece), own, kd, kd0, prev_cap, self.red[ply].min(9)
++                        );
++                        line += &format!(" {} {} {}", i32::from(m == self.killers[ply][0] || m == self.killers[ply][1]), b.occupied().count_ones(), i32::from(alpha > orig_alpha));
++                    }
++                }
+                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
++                if !line.is_empty() && !self.stopped() {
++                    // The bet checked: the same move at full depth.
++                    self.probing = true;
++                    let full = -self.negamax(&child, -alpha - 1, -alpha, new_depth, ply + 1, !cut_node, Move::NONE);
++                    self.probing = false;
++                    if !self.stopped() {
++                        use std::io::Write;
++                        let _ = writeln!(self.log.as_mut().unwrap(), "{} {} {}", line, i32::from(score > alpha), i32::from(full > alpha));
++                    }
++                }
+                 if score > alpha && r > 0 {
+                     // Second-search depth (test #157, shelf bundle): the
+                     // second search's depth follows the margin: a move that
+@@ -1052,6 +1116,11 @@
+                 }
+             }
+             self.unmake();
++            if self.log.is_some() && score <= alpha {
++                let reply = self.shared.tt.probe(child.hash).map_or(Move::NONE, |e| e.mv);
++                if !reply.is_none() && reply == last_reply { same_reply += 1; } else { same_reply = 0; }
++                last_reply = reply;
++            }
+             if root {
+                 self.root_nodes[m.from()][m.to()] += self.nodes - nodes_before;
+             }

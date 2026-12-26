@@ -1,0 +1,2 @@
+Sat Dec 26 06:48:01 PST 2026
+forecast before reading: unsure clearly positive (a real +10.8), hash move is a capture about zero (tested -0.2), killers positive; new facts: gain from the move itself strongest, then same reply seen again (negative), then threatened piece moves (positive)
