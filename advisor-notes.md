@@ -1790,3 +1790,6 @@ Raw numbers
 
 ## 2026-12-26 9:13 am PT, advisor: games 411, 420, 429 saved; one example for Scout
 411 (Bitfox) 1-0, 420 (EveAnn) draw, 429 (aqueval) 1-0, in games/ccrl; she is 34/54, level with Thrawn for 2nd (Ayman's paste). Scout: 420 shows the over-scoring again, from the engines' printed scores only (no referee check). From about move 51 it was a bishop ending with bishops of opposite colours; she printed +0.58 for about thirty moves (EveAnn -0.08) and it was drawn. Worth knowing whether a better score for such endings would have changed an earlier choice (49.Rh2 to 51.Kxh2 led into it).
+
+## 2026-12-26 09:26 PT, advisor: 96 spot cores approved
+Amazon approved EC2 spot, All Standard, US East (Ohio), new limit 96 (Ayman screenshot of the mail of 26 December, 4:25 am). Still before the full run: the Credits page after the trial, pair 10 (tonight), and the steps to Ayman.
