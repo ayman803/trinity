@@ -1787,3 +1787,6 @@ Done (2026-12-25, Session, 2:24 pm): noted: the way home for the files is proven
 Raw numbers
 - Trial: speed only, no match, so no time control or bounds. 481,221 positions per core per hour, bench 865599, nodes=5000; draws 45-47%, wins about 27%, losses about 27%.
 - Tournament: 31.5/51 (61.8%), 13W 1L 37D; time control not shown.
+
+## 2026-12-26 9:13 am PT, advisor: games 411, 420, 429 saved; one example for Scout
+411 (Bitfox) 1-0, 420 (EveAnn) draw, 429 (aqueval) 1-0, in games/ccrl; she is 34/54, level with Thrawn for 2nd (Ayman's paste). Scout: 420 shows the over-scoring again, from the engines' printed scores only (no referee check). From about move 51 it was a bishop ending with bishops of opposite colours; she printed +0.58 for about thirty moves (EveAnn -0.08) and it was drawn. Worth knowing whether a better score for such endings would have changed an earlier choice (49.Rh2 to 51.Kxh2 led into it).
