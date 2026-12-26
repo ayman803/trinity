@@ -4002,6 +4002,21 @@ small: it ends with KB16-Seed2 unless Seed2 passes against main.
 
 ## Calibrations
 
+CCRL, weekly check of 26 December (ccrl/2026-12-26.md; list of 24
+December; read by the Session itself at 8:12 am): "Trinity 1.0.0
+64-bit" 3513 +/- 19 after 516 games (44 wins, 71 losses, 401 draws,
+47.4%), rank 88-89. "Trinity 1.2.0 64-bit" 3502 +/- 42 after 105 games
+(14 wins, 8 losses, 83 draws, 52.9%), no rank number. Rank 50: 3578;
+rank 45: 3585; rank 55: 3572; 14 of the 21 entries at ranks 40-60 are
+4CPU entries. 1.0.0 is 65 below rank 50, 1.2.0 76 below. Calibration
+opponents unchanged.
+GOAL TRACKING (rule 1): THE TWO READINGS NO LONGER FIT TOGETHER. Our
+PC at 40/300: 1.2.0 over 1.0.0 +51 +/- 18. CCRL: -11 +/- about 46. They
+are 62 apart, their margins together about 49. CCRL's is the one that
+counts. Not proof yet (105 games, nearly all tournament games), but
+our estimate of main's distance to rank 50 must not be quoted without
+it.
+
 CCRL, weekly check of 19 December (ccrl/2026-12-19.md; list of 18
 December; read by a separate session at 7:13 am, recorded by the pace
 routine at 7:27 am): "Trinity 1.0.0 64-bit" 3514 +/- 19 after 504 games
@@ -4452,6 +4467,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-24 (check-in session, Ayman's answer to the check-in's question "Will you send the graphics-card screenshots and run Approve-Scripts today?"): "Will do today". Recorded for the Session; nothing else changed.
 - 2026-12-25 6:21 am PST: read up to "2026-12-25 06:04 SLEEP (... wake timer set for 07:30)". Since the Session's 10:15 pm run: pair 8 of the wide network complete (base-1222 about 3559, wide build about 3547, gap -12; eight pairs mean +6.3). Friday's calibration: base-1224b DONE 3:38 am, about 3580, +125 over 1.0.0 (reference from 14 December, inside +112 to +142); 1.0.0's half (2026-12-25-02) did not start, as a 3-hour run no longer fitted before 6:55 am; it stays queued, so its two halves will be on different nights unless the Session re-pairs them (for the Session). Speed checks -36 to -38 at 10 copies DONE (read by the Session). wide-clip training part 2: superbatch 47 to 143 of 900, PAUSED 5:43 am. GitHub, last 24 hours: lto #223 PASSED (+4.48, merged); attack-history #224 PASSED (+15.76, merged) and #228 at 60+0.6 PASSED (+11.10); shared-net #229 PASSED at [-4, 1] (+2.78, 17400 games); attack-lesser #226 undecided (+0.23), dropped; attack-capture #232 +0.72 after 26400, undecided, running; pool #8 (main against main) +3.3 +/- 3.9 and pool #9 (base-1222 against 1.0.0) +107.4 +/- 4.6, beside the PC's +111 +/- 8 of 14 December. No approval pending (054691bac2). Nothing queued by the check-in (Friday's pair was queued by the Session). Round status: wide network 8 pairs in, two to go; no sign of drift.
 - 2026-12-26 6:21 am PST: read up to "2026-12-26 06:04 SLEEP (... wake timer set for 07:30)". Since the Session's 10:13 pm run: pair 9 of the wide network complete: wide build (2026-12-25-03) about 3555, base-1222 (2026-12-25-04, DONE 2:50 am) about 3539; gap +16; nine pairs mean +7.3 (1440 games each: 55.3% against 54.4%); 0 games lost on time; one pair left. wide-clip training part (2:50 to 5:40 am): superbatch 256 to 405 of 900, PAUSED at the deadline. GitHub since the Session's last run: opponent-worse's slow-clock reading #240, +1.16 +/- 5.52 after 3600 at 60+0.6, above 0 as its merge condition asks (merge is the routine's). Friday's 1.0.0 half (2026-12-25-02) is no longer in the queue (the Session's change of 25 December). No approval pending (054691bac2). Nothing queued by the check-in. Round status: wide network 9 of 10 pairs; no sign of drift.
+- 2026-12-26 8:15 am PST (Session): weekly CCRL check done (ccrl/2026-12-26.md): 1.0.0 3513 +/- 19 on 516 games, 1.2.0 3502 +/- 42 on 105, rank 50 at 3578. It should have started in the 7:11 am run; the Session forgot it. SCOUT's fault checks of today's three ideas (7:24 am): no faults, no clear loss; nothing to do.
 
 ## Lessons so far
 
