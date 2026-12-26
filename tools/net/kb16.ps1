@@ -44,6 +44,7 @@ param(
     [int]$Minutes = 0,
     [switch]$MoreData,                # also the second Leela file's parts (second-<n>.data), interleaved as in newdata.ps1 (Scout, 20 November)                # time this job has (the runner sets it for -Resume runs): train what fits, then pause (exit code 3)
     [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
+    [switch]$OwnData,                 # Trinity 2.0, turn zero (26 December): add her own games' positions, data\turn0-big-<n>.data (made on AWS, put there by Ayman), to big-1..4
     [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip or net-wide-clip2)
     [int]$SaveEvery = 0,              # save the run every this many superbatches, 5 to 50 (needs -Branch net-wide-clip2); 0 = the trainer's own 50
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
@@ -152,6 +153,65 @@ function Get-SuperbatchLoss([string]$CheckpointDir, [int]$Number) {
     return ($vals | Measure-Object -Average).Average
 }
 
+# Her own positions (-OwnData), ready for training: the scores of the two
+# sources must mean the same, so both are measured against their games'
+# results (tools\net\mix.rs, "measure") and hers are brought to the scale of
+# the Leela data in copies of their own, sprt\coder2\own\own-<n>.data. The
+# downloaded files are only read. Copies that are already there (a later
+# part of the same run) are used as they are.
+function Get-OwnData([string[]]$LeelaFiles, [string]$DownloadDir) {
+    $downloads = @(1..9 | ForEach-Object { Join-Path $DownloadDir "turn0-big-$_.data" } | Where-Object { Test-Path -LiteralPath $_ })
+    if (-not $downloads.Count) { Stop-WithMessage "-OwnData: no turn0-big-<n>.data files in $DownloadDir (the files downloaded from AWS go there)." }
+    $ownDir = Get-OutDir "own"
+    $note = Join-Path $ownDir "own-data.txt"
+    $ready = @()
+    foreach ($d in $downloads) {
+        $size = (Get-Item -LiteralPath $d).Length
+        if ($size -lt 32 -or $size % 32 -ne 0) { Stop-WithMessage "-OwnData: $d has a broken size ($size bytes): an unfinished download?" }
+        $copy = Join-Path $ownDir ((Split-Path $d -Leaf) -replace '^turn0-big-', 'own-')
+        if ((Test-Path -LiteralPath $copy) -and (Get-Item -LiteralPath $copy).Length -eq $size) { $ready += $copy }
+    }
+    if ($ready.Count -eq $downloads.Count -and (Test-Path -LiteralPath $note)) {
+        Get-Content -LiteralPath $note | ForEach-Object { Write-Host $_ }
+        return $ready
+    }
+    $needGB = [Math]::Ceiling((($downloads | ForEach-Object { (Get-Item -LiteralPath $_).Length } | Measure-Object -Sum).Sum) / 1GB) + 40
+    $haveGB = [Math]::Floor([IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root)).AvailableFreeSpace / 1GB)
+    if ($haveGB -lt $needGB) { Stop-WithMessage "-OwnData: only $haveGB GB free; $needGB GB are asked for (the copies plus 40 GB spare)." }
+    Write-Step "Preparing her own positions: measuring the scores of both sources"
+    $mixer = Join-Path $ownDir "mix$($script:ExeSuffix)"
+    Invoke-Native rustc @("--edition", "2021", "-O", "-o", $mixer, (Join-Path $PSScriptRoot "mix.rs"))
+    $lines = @((Get-NativeOutput $mixer (@("measure") + $LeelaFiles + $downloads)) -split "`n" | Where-Object { $_ -like "MEASURE *" })
+    if ($lines.Count -ne $LeelaFiles.Count + $downloads.Count) { Stop-WithMessage "-OwnData: the scores could not be measured." }
+    $scale = @($lines | ForEach-Object {
+            if ($_ -notmatch ', K (-?[\d.]+),') { Stop-WithMessage "-OwnData: cannot read '$_'." }
+            [double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)
+        })
+    $kLeela = ($scale[0..($LeelaFiles.Count - 1)] | Measure-Object -Average).Average
+    $kOwn = ($scale[$LeelaFiles.Count..($scale.Count - 1)] | Measure-Object -Average).Average
+    $percent = [int][Math]::Round(100 * $kLeela / $kOwn)
+    # Names without folders: these lines are published.
+    $report = @($lines | ForEach-Object { $_ -replace '^MEASURE .*[\\/]', 'MEASURE ' })
+    $report += "SCORES: K $([Math]::Round($kLeela)) in the Leela data, $([Math]::Round($kOwn)) in her own; her scores are multiplied by $percent%"
+    if ($percent -lt 50 -or $percent -gt 150) {
+        $report | ForEach-Object { Write-Host $_ }
+        Stop-WithMessage "-OwnData: the two sources' scores differ too much ($percent%, 50% to 150% allowed): something is wrong with one of them. Nothing was trained."
+    }
+    $ready = @()
+    foreach ($d in $downloads) {
+        $copy = Join-Path $ownDir ((Split-Path $d -Leaf) -replace '^turn0-big-', 'own-')
+        $sum = (Get-FileHash -LiteralPath $d -Algorithm SHA256).Hash.Substring(0, 16).ToLowerInvariant()
+        $report += "$(Split-Path $d -Leaf): $((Get-Item -LiteralPath $d).Length) bytes, fingerprint $sum"
+        Write-Step "Writing $(Split-Path $copy -Leaf)"
+        Invoke-Native $mixer @("$(2000 + $ready.Count)", "$percent", "$copy.part", $d)
+        Move-Item -LiteralPath "$copy.part" -Destination $copy -Force
+        $ready += $copy
+    }
+    Set-Content -Path $note -Value ($report -join "`n")
+    $report | ForEach-Object { Write-Host $_ }
+    return $ready
+}
+
 $keepAwake = $null
 try {
     Assert-Tools
@@ -241,7 +301,22 @@ try {
         $files = $rescoredFiles
         Write-Host "Training on the re-scored positions (sprt\coder2\rescored)."
     }
-    if ($DryRun) { $files = @($files[0]) }
+    $ownNote = ""
+    if ($OwnData) {
+        if ($MoreData -or $Rescored) { Stop-WithMessage "-OwnData cannot be used together with -MoreData or -Rescored." }
+        $ownFiles = @(Get-OwnData $files $dataDir)
+        # In turns with the Leela parts, as in the more-data run, so that the
+        # low-learning-rate end is not all one source.
+        $mixed = @()
+        for ($k = 0; $k -lt [Math]::Max($files.Count, $ownFiles.Count); $k++) {
+            if ($k -lt $files.Count) { $mixed += $files[$k] }
+            if ($k -lt $ownFiles.Count) { $mixed += $ownFiles[$k] }
+        }
+        $files = $mixed
+        $ownNote = [string](Get-Content -LiteralPath (Join-Path (Join-Path $script:Out "own") "own-data.txt") -Raw)
+        Write-Host "Data files in training order: $(($files | ForEach-Object { Split-Path $_ -Leaf }) -join ', ')"
+    }
+    if ($DryRun) { $files = @(if ($OwnData) { $ownFiles[0] } else { $files[0] }) }
     $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root))
     $freeGB = [Math]::Floor($drive.AvailableFreeSpace / 1GB)
     if ($freeGB -lt 10) { Stop-WithMessage "Only $freeGB GB free; the checkpoints need about 3 GB and 10 GB are asked for as spare." }
@@ -394,6 +469,7 @@ try {
                 "Last lines of the trainer's log:"
             ) + @(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 4 })
             if ($clipNote) { $part = @($part[0], "One-byte check: $clipNote") + @($part[1..($part.Count - 1)]) }
+            if ($ownNote) { $part += $ownNote.TrimEnd() }
             Set-Content -Path (Join-Path $resultsDir "$Tag-$stamp-part-$target.txt") -Value ($part -join "`n")
             if ($env:TRINITY_RESULTS_DIR) {
                 Publish-ToResultsRepo "Network $Tag-${stamp}: part to superbatch $target" @{ "nets/net-$Tag-$stamp-part-$target.txt" = ($part -join "`n") }
@@ -450,9 +526,10 @@ try {
     $seedNote = if ($Seed) { ", weight seed $Seed" } else { "" }
     if ($Rescored) { $seedNote += ", scores re-scored by the 2048 network (teacher-student)" }
     if ($clipNote) { $seedNote += ", $clipNote" }
+    if ($OwnData) { $seedNote += ", positions from her own games added" }
     $howNote = if ($From) { "continued from run $From at superbatch $done to $target (plan $Superbatches, final rate past it)" } else { "from scratch, $Superbatches superbatches" }
     $commit = Publish-NetBranch $Branch $netBranch $final `
-        "Network $netId ($Hidden neurons, $KingBuckets king buckets; $howNote on $positions billion Leela positions, LR $LearningRate cosine, WDL $Wdl$seedNote)"
+        "Network $netId ($Hidden neurons, $KingBuckets king buckets; $howNote on $positions billion $(if ($OwnData) { 'Leela and own' } else { 'Leela' }) positions, LR $LearningRate cosine, WDL $Wdl$seedNote)"
 
     $fmt = { param($t) $t.ToString("yyyy-MM-dd HH:mm") }
     $summary = @(
