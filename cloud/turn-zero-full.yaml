@@ -14,7 +14,9 @@ Description: >-
 # it AWS takes the machine back), and a timer set before anything else
 # deletes the machine after 1585 minutes: 1.70 x 26.4 hours = 45 dollars.
 # Files are saved every 40 minutes or so, so a machine taken back early
-# loses at most that. After its first hour the script stops by itself if
+# loses at most that. The files are shuffled, and every fifteen of them
+# are mixed into one big file of up to 10 GB: Ayman downloads those, two or
+# three in all. After its first hour the script stops by itself if
 # the whole run would give fewer than 700 million positions.
 
 Parameters:
@@ -99,9 +101,10 @@ Resources:
             dnf -y -q install git
             export AWS_DEFAULT_REGION=${AWS::Region} BUCKET=${Positions} NAME=turn0
             export SOURCE=/trinity ENGINE_COMMIT=e4c1c29443462c2d69fbdc16a3e9e4e3d3ab0748 EXPECT_BENCH=865599
-            export POSITIONS=1000000000 CHUNK=20000000 RUN_MINUTES=1530 NODES=5000 FLOOR=700000000
+            export POSITIONS=1000000000 CHUNK=20000000 RUN_MINUTES=1515 NODES=5000 FLOOR=700000000
+            export BUNDLE=15 SCORES=100 SOURCE_FILES=/scripts
             export OPTIONS="plain=1 full_every=4 small_nodes=600"
-            git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 192f3b9223ef07e6cf2cea6f70a7a0e0cabbac76:cloud/turn-zero.sh > /turn-zero.sh && bash /turn-zero.sh
+            mkdir -p /scripts && git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:cloud/turn-zero.sh > /scripts/turn-zero.sh && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:tools/net/mix.rs > /scripts/mix.rs && bash /scripts/turn-zero.sh
             shutdown -h now
 
   Machine:

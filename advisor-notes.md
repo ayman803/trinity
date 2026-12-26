@@ -1793,3 +1793,4 @@ Raw numbers
 
 ## 2026-12-26 09:26 PT, advisor: 96 spot cores approved
 Amazon approved EC2 spot, All Standard, US East (Ohio), new limit 96 (Ayman screenshot of the mail of 26 December, 4:25 am). Still before the full run: the Credits page after the trial, pair 10 (tonight), and the steps to Ayman.
+Done (2026-12-26, Session, 10:25 am): the steps are written (docs/trinity-2-aws-full-run.md), for the day pair 10 and the Credits page are in. A fault was found and fixed on the way: the positions were not shuffled (ESTIMATES.md, row turn-zero).

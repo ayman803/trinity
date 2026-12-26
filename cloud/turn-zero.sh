@@ -8,7 +8,16 @@
 # EXPECT_BENCH, POSITIONS (in all), CHUNK (positions a file),
 # RUN_MINUTES (no new file is begun after this), NODES (a move), NAME,
 # FLOOR (the least the whole run must promise after its first hour),
-# OPTIONS (more datagen settings, for example "plain=1"; may be empty).
+# OPTIONS (more datagen settings, for example "plain=1"; may be empty),
+# BUNDLE (this many files are mixed into one big file to download; 0 or
+# empty: none), SCORES (the scores' size in hundredths, 100 = as made).
+#
+# The generator writes a game's positions next to each other, and the
+# trainer reads from front to back, so the positions must be shuffled
+# (tools/net/mix.rs). Each file is shuffled and saved at once, against the
+# machine being taken back; every BUNDLE files, those are mixed again
+# into one big file, <name>-big-1.data and so on: only these are
+# downloaded.
 #
 # The machine switches itself off when the script ends, for whatever
 # reason; the template also sets a hard limit before this script starts.
@@ -17,12 +26,28 @@
 set -uo pipefail
 WORK=/work
 REPORT=$WORK/report.txt
-mkdir -p "$WORK/out"
+mkdir -p "$WORK/out" "$WORK/keep"
 cd "$WORK" || exit 1
 
 say() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$REPORT"; }
 save_report() { aws s3 cp --only-show-errors "$REPORT" "s3://$BUCKET/$NAME/report.txt"; }
+# Mixes the files made since the last big one into the next big one.
+BIG=0
+bundle() {
+  local parts=("$WORK"/keep/*.data) out
+  [ -e "${parts[0]}" ] || return 0
+  BIG=$(( BIG + 1 ))
+  out=$WORK/out/$NAME-big-$BIG.data
+  "$WORK/mix" "$(( 1000 + BIG ))" 100 "$out" "${parts[@]}" >> /dev/null || { say "Big file $BIG could not be mixed; its ${#parts[@]} small files are saved."; return 1; }
+  if aws s3 cp --only-show-errors "$out" "s3://$BUCKET/$NAME/$(basename "$out")"; then
+    say "BIG FILE $BIG saved: $(( $(stat -c %s "$out") / 32 )) positions from ${#parts[@]} files, $(stat -c %s "$out") bytes, fingerprint $(sha256sum "$out" | cut -c1-16)"
+  else
+    say "Big file $BIG could not be saved; its ${#parts[@]} small files are."
+  fi
+  rm -f "$out" "${parts[@]}"
+}
 finish() {
+  bundle
   say "END: $1"
   tail -c 200000 /var/log/turn-zero.log > "$WORK/log.txt" 2>/dev/null
   save_report
@@ -45,6 +70,7 @@ ENGINE=$WORK/target/release/trinity
 BENCH=$("$ENGINE" bench | tail -1)
 say "Engine: commit $(git -C "$SOURCE" rev-parse --short=10 HEAD), bench $BENCH"
 [ "$(echo "$BENCH" | cut -d' ' -f1)" = "$EXPECT_BENCH" ] || finish "FAILED: bench is not $EXPECT_BENCH, so this is not the same engine"
+rustc --edition 2021 -O -o "$WORK/mix" "$SOURCE_FILES/mix.rs" || finish "FAILED: the shuffler did not build"
 save_report
 
 BEGAN=$SECONDS
@@ -56,7 +82,7 @@ while [ "$MADE" -lt "$POSITIONS" ] && [ $(( SECONDS - BEGAN )) -lt $(( RUN_MINUT
   rm -rf "$WORK/chunk"
   "$ENGINE" datagen "threads=$(nproc)" "positions=$CHUNK" "nodes=$NODES" "out=$WORK/chunk" ${OPTIONS:-} || finish "FAILED: the generator stopped in file $FILE"
   OUT=$WORK/out/$NAME-$(printf %03d "$FILE").data
-  cat "$WORK"/chunk/*.data > "$OUT"
+  "$WORK/mix" "$FILE" "${SCORES:-100}" "$OUT" "$WORK"/chunk/*.data || finish "FAILED: file $FILE could not be shuffled"
   rm -rf "$WORK/chunk"
   BYTES=$(stat -c %s "$OUT")
   [ $(( BYTES % 32 )) = 0 ] && [ "$BYTES" -gt 0 ] || finish "FAILED: file $FILE has a broken size ($BYTES bytes)"
@@ -77,7 +103,12 @@ res = [data[32 * i + 26] for i in pick]
 print("    side to move won %.1f%%, drew %.1f%%, lost %.1f%%; size of the score: middle one %d, nine in ten below %d" % (
     100 * res.count(2) / len(res), 100 * res.count(1) / len(res), 100 * res.count(0) / len(res), score[len(score) // 2], score[int(len(score) * .9)]))
 PY
-  rm -f "$OUT"
+  if [ "${BUNDLE:-0}" -gt 0 ]; then
+    mv "$OUT" "$WORK/keep/"
+    [ $(( FILE % BUNDLE )) != 0 ] || bundle
+  else
+    rm -f "$OUT"
+  fi
   # Too slow to be worth its money: after an hour, stop if the whole time
   # would give fewer positions than FLOOR (0 or empty: no such check).
   GONE=$(( SECONDS - BEGAN ))
