@@ -104,7 +104,7 @@ Resources:
             export POSITIONS=1000000000 CHUNK=20000000 RUN_MINUTES=1515 NODES=5000 FLOOR=700000000
             export BUNDLE=15 SCORES=100 SOURCE_FILES=/scripts
             export OPTIONS="plain=1 full_every=4 small_nodes=600"
-            mkdir -p /scripts && git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show SCRIPT_COMMIT:cloud/turn-zero.sh > /scripts/turn-zero.sh && git -C /trinity show SCRIPT_COMMIT:tools/net/mix.rs > /scripts/mix.rs && bash /scripts/turn-zero.sh
+            mkdir -p /scripts && git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:cloud/turn-zero.sh > /scripts/turn-zero.sh && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:tools/net/mix.rs > /scripts/mix.rs && bash /scripts/turn-zero.sh
             shutdown -h now
 
   Machine:
