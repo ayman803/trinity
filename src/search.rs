@@ -1063,6 +1063,11 @@ impl Searcher {
                             r += i32::from(change <= -LOOK_DROP) - i32::from(change > -LOOK_KEEP);
                         }
                     }
+                    // Captures: one that loses material by exchange is hardly
+                    // ever good, one that does not often is.
+                    if !quiet && r > 0 {
+                        r += if b.see_ge(m, 0) { -1 } else { 1 };
+                    }
                     r = r.clamp(0, (new_depth - 1).max(0));
                 }
                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
