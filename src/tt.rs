@@ -3,6 +3,7 @@
 //! stores `key ^ data` next to `data`, so a torn (half-written) entry
 //! simply fails the key check instead of returning garbage.
 
+use crate::shelf;
 use crate::types::Move;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -18,6 +19,9 @@ pub struct Entry {
     pub depth: u8,
     pub bound: u8,
     pub age: u8,
+    /// Shelf idea once-main-line: the position was on the main line of an
+    /// earlier search (takes the top bit of the age field).
+    pub once: bool,
 }
 
 impl Entry {
@@ -27,17 +31,20 @@ impl Entry {
             | u64::from(self.eval as u16) << 32
             | u64::from(self.depth) << 48
             | u64::from(self.bound & 3) << 56
-            | u64::from(self.age & 63) << 58
+            | u64::from(self.age & 63 | u8::from(self.once) << 5) << 58
     }
 
     fn unpack(d: u64) -> Entry {
+        let top = (d >> 58) as u8;
+        let split = shelf::on(shelf::ONCE_MAIN_LINE);
         Entry {
             mv: Move(d as u16),
             score: (d >> 16) as u16 as i16,
             eval: (d >> 32) as u16 as i16,
             depth: (d >> 48) as u8,
             bound: ((d >> 56) & 3) as u8,
-            age: (d >> 58) as u8,
+            age: if split { top & 31 } else { top },
+            once: split && top & 32 != 0,
         }
     }
 }
@@ -75,7 +82,8 @@ impl TranspositionTable {
     }
 
     fn age(&self) -> u8 {
-        (self.age.load(Ordering::Relaxed) & 63) as u8
+        let mask = if shelf::on(shelf::ONCE_MAIN_LINE) { 31 } else { 63 };
+        (self.age.load(Ordering::Relaxed) & mask) as u8
     }
 
     #[inline(always)]
@@ -102,7 +110,9 @@ impl TranspositionTable {
         if slot.key.load(Ordering::Relaxed) ^ data == key && data != 0 { Some(Entry::unpack(data)) } else { None }
     }
 
-    pub fn store(&self, key: u64, mv: Move, score: i32, eval: i32, depth: i32, bound: u8) {
+    #[allow(clippy::too_many_arguments)]
+    pub fn store(&self, key: u64, mv: Move, score: i32, eval: i32, depth: i32, bound: u8, once: bool) {
+        let once = once && shelf::on(shelf::ONCE_MAIN_LINE);
         let slot = &self.slots[self.index(key)];
         let old_data = slot.data.load(Ordering::Relaxed);
         let same_key = slot.key.load(Ordering::Relaxed) ^ old_data == key;
@@ -116,7 +126,7 @@ impl TranspositionTable {
         }
         // Don't lose a known best move when storing a result without one.
         let mv = if mv.is_none() && same_key { old.mv } else { mv };
-        let e = Entry { mv, score: score as i16, eval: eval as i16, depth: depth.clamp(0, 255) as u8, bound, age };
+        let e = Entry { mv, score: score as i16, eval: eval as i16, depth: depth.clamp(0, 255) as u8, bound, age, once };
         let data = e.pack();
         slot.key.store(key ^ data, Ordering::Relaxed);
         slot.data.store(data, Ordering::Relaxed);
@@ -144,7 +154,7 @@ mod tests {
     fn store_and_probe() {
         let tt = TranspositionTable::new(1);
         let m = Move::new(12, 28, 1);
-        tt.store(0xDEAD_BEEF_1234_5678, m, -345, 20, 7, BOUND_LOWER);
+        tt.store(0xDEAD_BEEF_1234_5678, m, -345, 20, 7, BOUND_LOWER, false);
         let e = tt.probe(0xDEAD_BEEF_1234_5678).unwrap();
         assert_eq!((e.mv, e.score, e.eval, e.depth, e.bound), (m, -345, 20, 7, BOUND_LOWER));
         assert!(tt.probe(0x1111).is_none());

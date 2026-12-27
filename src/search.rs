@@ -20,6 +20,7 @@ use crate::board::Board;
 use crate::eval;
 use crate::movegen;
 use crate::nnue::{self, AccPair, Network, RefreshCache};
+use crate::shelf;
 use crate::tt::*;
 use crate::tune;
 use crate::types::*;
@@ -231,7 +232,7 @@ fn history_bonus(depth: i32) -> i32 {
 }
 
 /// Late-move-reduction table: [noisy/quiet][depth][moves searched].
-fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2]) {
+fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2], fine: &mut [[[i32; 64]; 64]; 2]) {
     let (nb, nd) = (f64::from(tune::LMR_NOISY_BASE()) / 100.0, f64::from(tune::LMR_NOISY_DIV()) / 100.0);
     let (qb, qd) = (f64::from(tune::LMR_QUIET_BASE()) / 100.0, f64::from(tune::LMR_QUIET_DIV()) / 100.0);
     for d in 1..64 {
@@ -239,6 +240,9 @@ fn init_lmr(lmr: &mut [[[i32; 64]; 64]; 2]) {
             let l = (d as f64).ln() * (m as f64).ln();
             lmr[0][d][m] = (nb + l / nd) as i32; // noisy moves
             lmr[1][d][m] = (qb + l / qd) as i32; // quiet moves
+            // Shelf idea fine-lmr: the same in 1024ths of a ply.
+            fine[0][d][m] = ((nb + l / nd) * 1024.0) as i32;
+            fine[1][d][m] = ((qb + l / qd) * 1024.0) as i32;
         }
     }
 }
@@ -357,6 +361,11 @@ pub struct Searcher {
     /// Accumulators kept per king bucket, for cheap rebuilds.
     refresh_cache: Option<Box<RefreshCache>>,
     lmr: Box<[[[i32; 64]; 64]; 2]>,
+    lmr_fine: Box<[[[i32; 64]; 64]; 2]>,
+    /// By how much the move into each ply was shortened (no-double-discount).
+    shortened: [i32; MAX_PLY + 2],
+    /// Quiet moves by pawn layout, piece and target square (pawn-layout).
+    pawn_hist: Box<[[[i16; 64]; 12]; 1024]>,
     /// The position evaluated last by the look after a late quiet move
     /// (hash key and fifty-move counter) and its evaluation, so that the
     /// search of that position does not ask the network again.
@@ -369,7 +378,8 @@ pub struct Searcher {
 impl Searcher {
     pub fn new(shared: Arc<Shared>, id: usize) -> Searcher {
         let mut lmr: Box<[[[i32; 64]; 64]; 2]> = zeroed_box();
-        init_lmr(&mut lmr);
+        let mut lmr_fine: Box<[[[i32; 64]; 64]; 2]> = zeroed_box();
+        init_lmr(&mut lmr, &mut lmr_fine);
         let net = nnue::network();
         Searcher {
             shared,
@@ -401,6 +411,9 @@ impl Searcher {
             acc_slot: [0; MAX_PLY + 2],
             refresh_cache: net.map(RefreshCache::new),
             lmr,
+            lmr_fine,
+            shortened: [0; MAX_PLY + 2],
+            pawn_hist: zeroed_box(),
             looked_at: (0, -1),
             looked_eval: 0,
             root_nodes: zeroed_box(),
@@ -411,6 +424,7 @@ impl Searcher {
     pub fn clear(&mut self) {
         self.history = zeroed_box();
         self.cont_hist = zeroed_box();
+        self.pawn_hist = zeroed_box();
         self.capt_hist = zeroed_box();
         self.corr_hist = zeroed_box();
         self.non_pawn_corr = zeroed_box();
@@ -605,6 +619,11 @@ impl Searcher {
         i32::from(self.history[b.stm][self.danger_of(m, ply)][m.from()][m.to()])
             + self.cont_score(ply, 1, piece, m.to())
             + self.cont_score(ply, 2, piece, m.to())
+            + if shelf::on(shelf::PAWN_LAYOUT) {
+                i32::from(self.pawn_hist[b.pawn_key as usize & 1023][piece as usize][m.to()])
+            } else {
+                0
+            }
     }
 
     fn update_quiet_histories(&mut self, b: &Board, ply: usize, best: Move, tried: &[Move], depth: i32) {
@@ -614,6 +633,9 @@ impl Searcher {
             let piece = b.piece_at(m.from());
             let danger = self.danger_of(m, ply);
             apply_bonus(&mut self.history[b.stm][danger][m.from()][m.to()], delta);
+            if shelf::on(shelf::PAWN_LAYOUT) {
+                apply_bonus(&mut self.pawn_hist[b.pawn_key as usize & 1023][piece as usize][m.to()], delta);
+            }
             for back in [1, 2] {
                 if ply >= back {
                     let f = self.frames[ply - back];
@@ -771,6 +793,8 @@ impl Searcher {
 
         let tt_entry = if excluded.is_none() { self.shared.tt.probe(b.hash) } else { None };
         let tt_move = tt_entry.map_or(Move::NONE, |e| e.mv);
+        // Shelf idea once-main-line: on the main line now, or once.
+        let main_line = pv_node || tt_entry.is_some_and(|e| e.once);
         if let Some(e) = tt_entry {
             let s = score_from_tt(i32::from(e.score), ply);
             if !pv_node
@@ -793,7 +817,7 @@ impl Searcher {
                     _ => (0, BOUND_EXACT),
                 };
                 let tb_depth = (depth + 6).min(MAX_PLY as i32 - 1);
-                self.shared.tt.store(b.hash, Move::NONE, score_to_tt(score, ply), 0, tb_depth, bound);
+                self.shared.tt.store(b.hash, Move::NONE, score_to_tt(score, ply), 0, tb_depth, bound, main_line);
                 return score;
             }
         }
@@ -915,7 +939,7 @@ impl Searcher {
                     }
                     if score >= pc_beta {
                         // True of a search three plies less deep than this node.
-                        self.shared.tt.store(b.hash, m, score_to_tt(score, ply), raw_eval, depth - 3, BOUND_LOWER);
+                        self.shared.tt.store(b.hash, m, score_to_tt(score, ply), raw_eval, depth - 3, BOUND_LOWER, main_line);
                         return if score >= TB_BOUND { beta } else { score - (pc_beta - beta) };
                     }
                 }
@@ -1044,17 +1068,28 @@ impl Searcher {
                 // Late move reductions.
                 let mut r = 0;
                 if depth >= 3 && moves_searched > 1 + usize::from(root) {
-                    r = self.lmr[usize::from(quiet)][depth.min(63) as usize][moves_searched.min(63)];
-                    r -= i32::from(pv_node);
-                    r += i32::from(cut_node);
-                    r += i32::from(!improving);
-                    r -= i32::from(child.in_check());
-                    r -= i32::from(unsure);
+                    // In 1024ths of a ply. Without the shelf idea fine-lmr
+                    // every term is a whole ply, as in main.
+                    let fine = shelf::on(shelf::FINE_LMR);
+                    let (d, n) = (depth.min(63) as usize, moves_searched.min(63));
+                    let mut f = if fine { self.lmr_fine[usize::from(quiet)][d][n] } else { 1024 * self.lmr[usize::from(quiet)][d][n] };
+                    let mut plies = i32::from(cut_node) + i32::from(!improving);
+                    plies -= i32::from(pv_node || main_line) + i32::from(child.in_check()) + i32::from(unsure);
                     if quiet {
-                        r -= self.quiet_score(b, m, ply) / tune::LMR_HIST_DIV();
+                        let h = self.quiet_score(b, m, ply);
+                        f -= if fine { h * 1024 / tune::LMR_HIST_DIV() } else { 1024 * (h / tune::LMR_HIST_DIV()) };
                         if m == self.killers[ply][0] || m == self.killers[ply][1] {
-                            r -= 1;
+                            plies -= 1;
                         }
+                        if shelf::on(shelf::NO_DOUBLE_DISCOUNT) && self.shortened[ply] > 0 {
+                            plies -= 1;
+                        }
+                        if shelf::on(shelf::QUIET_AFTER_CAPTURE) && ply > 0 && self.frames[ply - 1].mv.is_noisy() {
+                            plies += 1;
+                        }
+                    }
+                    r = (f >> 10) + plies;
+                    if quiet {
                         // A look at the position after the move: one that
                         // drops our evaluation by a pawn or more is hardly
                         // ever good, one that keeps it often is.
@@ -1065,7 +1100,9 @@ impl Searcher {
                     }
                     r = r.clamp(0, (new_depth - 1).max(0));
                 }
+                self.shortened[ply + 1] = r;
                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
+                self.shortened[ply + 1] = 0;
                 if score > alpha && r > 0 {
                     // Second-search depth (test #157, shelf bundle): the
                     // second search's depth follows the margin: a move that
@@ -1157,7 +1194,7 @@ impl Searcher {
             {
                 self.update_correction(b, depth, best_score - static_eval);
             }
-            self.shared.tt.store(b.hash, best_move, score_to_tt(best_score, ply), raw_eval, depth, bound);
+            self.shared.tt.store(b.hash, best_move, score_to_tt(best_score, ply), raw_eval, depth, bound, main_line);
         }
         best_score
     }
@@ -1215,6 +1252,8 @@ impl Searcher {
         let mut moves = ScoredMoves::new(MoveList::new());
         movegen::generate(b, &mut moves.list, !in_check);
         let tt_move = tt_entry.map_or(Move::NONE, |e| e.mv);
+        // Shelf idea once-main-line: this search only carries the mark on.
+        let main_line = tt_entry.is_some_and(|e| e.once);
         if in_check {
             // Only here does the quiescence search try quiet moves.
             self.danger[ply] = b.attacked_by(b.stm ^ 1);
@@ -1260,7 +1299,7 @@ impl Searcher {
         }
 
         let bound = if best >= beta { BOUND_LOWER } else { BOUND_UPPER };
-        self.shared.tt.store(b.hash, best_move, score_to_tt(best, ply), raw_eval.max(-MATE_BOUND), 0, bound);
+        self.shared.tt.store(b.hash, best_move, score_to_tt(best, ply), raw_eval.max(-MATE_BOUND), 0, bound, main_line);
         best
     }
 

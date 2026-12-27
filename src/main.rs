@@ -10,6 +10,7 @@ mod movegen;
 mod nnue;
 mod search;
 mod select;
+mod shelf;
 mod similarity;
 mod tb;
 mod timeuse;
