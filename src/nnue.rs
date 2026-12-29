@@ -13,10 +13,12 @@ use crate::types::*;
 
 /// Hidden layer size, chosen at build time from the embedded network
 /// (build.rs). Smaller networks still load into the 512 layout.
-#[cfg(not(trinity_hidden_1024))]
+#[cfg(not(any(trinity_hidden_1024, trinity_hidden_2048)))]
 pub const HIDDEN: usize = 512;
 #[cfg(trinity_hidden_1024)]
 pub const HIDDEN: usize = 1024;
+#[cfg(trinity_hidden_2048)]
+pub const HIDDEN: usize = 2048;
 /// Output buckets by number of pieces on the board: (pieces - 2) / 4.
 pub const OUTPUT_BUCKETS: usize = 8;
 pub const QA: i32 = 255;
@@ -240,6 +242,24 @@ fn embedded_weights(bytes: &'static [u8]) -> Option<&'static Weights> {
     Some(unsafe { &*ptr })
 }
 
+/// The first-layer columns as one byte a weight, as the build wrote them
+/// next to the network file when they all fit (build.rs); shared by all
+/// running copies like the file itself.
+#[cfg(trinity_low)]
+static EMBEDDED_LOW: &Aligned<[u8]> = &Aligned(*include_bytes!(concat!(env!("OUT_DIR"), "/low.bin")));
+
+#[cfg(trinity_low)]
+fn embedded_low() -> Option<&'static [LowColumn; INPUTS * KING_BUCKETS]> {
+    let bytes = &EMBEDDED_LOW.0;
+    let ptr = bytes.as_ptr() as *const [LowColumn; INPUTS * KING_BUCKETS];
+    if bytes.len() != std::mem::size_of::<[LowColumn; INPUTS * KING_BUCKETS]>() || !ptr.is_aligned() {
+        return None;
+    }
+    // SAFETY: read-only bytes that live as long as the program, of exactly
+    // this size and aligned; every bit pattern is a valid i8.
+    Some(unsafe { &*ptr })
+}
+
 static NETWORK: std::sync::OnceLock<Option<&'static Network>> = std::sync::OnceLock::new();
 
 /// The network compiled into the binary, if any.
@@ -250,6 +270,10 @@ pub fn network() -> Option<&'static Network> {
 #[cfg(trinity_net)]
 fn load_embedded() -> Option<&'static Network> {
     if let Some(weights) = embedded_weights(&EMBEDDED.0) {
+        #[cfg(trinity_low)]
+        if let Some(low) = embedded_low() {
+            return Some(Box::leak(Box::new(Network { weights, feature_low: Some(low), bucketed: true })));
+        }
         return Some(Box::leak(Box::new(Network::new(weights, true))));
     }
     // A mismatched network is a build mistake: fail loudly rather than
@@ -809,6 +833,20 @@ pub mod tests {
         assert!(same(&net.weights.feature_bias, &copy.weights.feature_bias));
         assert!(net.weights.output_weights == copy.weights.output_weights);
         assert!(net.weights.output_bias == copy.weights.output_bias);
+        // The one-byte columns come from the program file as well, if the
+        // build wrote them, and hold the same numbers.
+        #[cfg(trinity_low)]
+        {
+            let low = network().unwrap().feature_low.unwrap();
+            let start = EMBEDDED_LOW.0.as_ptr() as usize;
+            let at = low.as_ptr() as usize;
+            assert!((start..start + EMBEDDED_LOW.0.len()).contains(&at));
+            let same = low
+                .iter()
+                .zip(&network().unwrap().weights.feature_weights)
+                .all(|(a, b)| a.vals.iter().zip(&b.vals).all(|(x, y)| i16::from(*x) == *y));
+            assert!(same);
+        }
     }
 
     #[test]
@@ -838,10 +876,14 @@ pub mod tests {
                 };
                 w[i] = if round % 3 == 1 { 127 } else { (next() % 255) as i16 - 127 };
             }
-            let plain: i32 = acc.iter().zip(&w).map(|(&a, &w)| {
-                let v = i32::from(a.clamp(0, QA as i16));
-                v * v * i32::from(w)
-            }).sum();
+            let plain: i32 = acc
+                .iter()
+                .zip(&w)
+                .map(|(&a, &w)| {
+                    let v = i32::from(a.clamp(0, QA as i16));
+                    v * v * i32::from(w)
+                })
+                .sum();
             assert_eq!(screlu_dot(&acc, &w), plain, "round {round}");
         }
     }
@@ -889,6 +931,8 @@ mod speed_probe {
             k += after.hash as i64 & 1;
         }
         let mk_ns = t.elapsed().as_nanos() as f64 / n as f64;
-        println!("SPEEDPROBE evaluate {eval_ns:.0} ns, make_move+update {upd_ns:.0} ns, make_move alone {mk_ns:.0} ns (s={s} k={k})");
+        println!(
+            "SPEEDPROBE evaluate {eval_ns:.0} ns, make_move+update {upd_ns:.0} ns, make_move alone {mk_ns:.0} ns (s={s} k={k})"
+        );
     }
 }

@@ -143,6 +143,8 @@ fn main() {
     println!("cargo:rerun-if-env-changed=EVALFILE");
     println!("cargo::rustc-check-cfg=cfg(trinity_net)");
     println!("cargo::rustc-check-cfg=cfg(trinity_hidden_1024)");
+    println!("cargo::rustc-check-cfg=cfg(trinity_hidden_2048)");
+    println!("cargo::rustc-check-cfg=cfg(trinity_low)");
 
     let out_dir = env::var("OUT_DIR").unwrap();
     let mut rng = Rng(0x7E1A_17C0_FFEE_1234);
@@ -172,10 +174,24 @@ fn main() {
         // The hidden layer size is fixed at compile time; pick it from the
         // size of the network file (1024 neurons, 8 king buckets, 8 output
         // buckets: see src/nnue.rs).
-        let wide = 2 * (8 * 768 * 1024 + 1024 + 8 * (2 * 1024 + 1));
-        let len = fs::metadata(&net_path).unwrap().len() as usize;
-        if (wide..wide + 64).contains(&len) {
-            println!("cargo:rustc-cfg=trinity_hidden_1024");
+        let size = |hidden: usize| 2 * (8 * 768 * hidden + hidden + 8 * (2 * hidden + 1));
+        let file = fs::read(&net_path).unwrap();
+        for hidden in [1024, 2048] {
+            if !(size(hidden)..size(hidden) + 64).contains(&file.len()) {
+                continue;
+            }
+            println!("cargo:rustc-cfg=trinity_hidden_{hidden}");
+            // A network whose first-layer weights all fit in one byte: its
+            // columns are also written out as one byte a weight, so that they
+            // lie in the program file and every running copy reads the same
+            // ones (src/nnue.rs, `embedded_low`).
+            let first_layer = file[..2 * 8 * 768 * hidden].chunks_exact(2).map(|c| i16::from_le_bytes([c[0], c[1]]));
+            let low: Option<Vec<u8>> =
+                first_layer.map(|w| (-127..=127).contains(&w).then_some(w as i8 as u8)).collect();
+            if let Some(low) = low {
+                fs::write(Path::new(&out_dir).join("low.bin"), low).unwrap();
+                println!("cargo:rustc-cfg=trinity_low");
+            }
         }
     }
 }
