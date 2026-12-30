@@ -1,6 +1,6 @@
-//! The third shelf: small search ideas kept behind on/off switches so that
+//! The fourth shelf: small search ideas kept behind on/off switches so that
 //! they can be measured together (Scout's method of sixteen matches,
-//! scout/2026-12-20-3.md; third use, 26 December 2026). One whole number,
+//! scout/2026-12-20-3.md; fourth use, 30 December 2026). One whole number,
 //! the UCI option `Shelf`: bit k on = idea k on, the ideas in alphabetical
 //! order. With 0, the default, the engine plays exactly as main does (same
 //! bench).
@@ -12,22 +12,26 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 static SHELF: AtomicU32 = AtomicU32::new(0);
 
-/// Late-move reductions are added up in fine steps and rounded once.
-pub const FINE_LMR: u32 = 1 << 0;
-/// In a position reached by a shortened move, quiet moves are shortened by
-/// one ply less.
-pub const NO_DOUBLE_DISCOUNT: u32 = 1 << 1;
+/// Where no cut is expected, a cut on "far ahead" alone needs two steps more.
+pub const EXPECTED_CUTS: u32 = 1 << 0;
+/// A result beyond the target is drawn a little towards it.
+pub const MODEST_CUTOFFS: u32 = 1 << 1;
+/// One more table for quiet moves at each of the first four plies.
+pub const NEAR_ROOT: u32 = 1 << 2;
 /// A position that was once on the main line keeps the main line's smaller
 /// reductions.
-pub const ONCE_MAIN_LINE: u32 = 1 << 2;
+pub const ONCE_MAIN_LINE: u32 = 1 << 3;
 /// One more table for quiet moves, looked up by the pawn layout.
-pub const PAWN_LAYOUT: u32 = 1 << 3;
-/// Right after a capture by the opponent, quiet moves are shortened by one
-/// ply more.
-pub const QUIET_AFTER_CAPTURE: u32 = 1 << 4;
+pub const PAWN_LAYOUT: u32 = 1 << 4;
+/// The follow-up tables are kept apart for replies to captures.
+pub const SPLIT_FOLLOW_UPS: u32 = 1 << 5;
+/// The quiet move of a stored result that ends a position gets the bonus.
+pub const STORED_CREDIT: u32 = 1 << 6;
+/// The same "far ahead" margin follows whose pieces are attacked.
+pub const WHOSE_PIECES_HANG: u32 = 1 << 7;
 
 /// Number of ideas on the shelf (bits 0 to COUNT - 1).
-pub const COUNT: u32 = 5;
+pub const COUNT: u32 = 8;
 
 #[inline(always)]
 pub fn on(idea: u32) -> bool {

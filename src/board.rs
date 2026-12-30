@@ -331,6 +331,13 @@ impl Board {
         all
     }
 
+    /// Is a knight, bishop, rook or queen of `side` attacked by anything?
+    /// (Shelf idea whose-pieces-hang.)
+    pub fn pieces_hang(&self, side: usize) -> bool {
+        let pieces = self.colors[side] & !self.pieces[PAWN] & !self.pieces[KING];
+        self.attacked_by(side ^ 1) & pieces != 0
+    }
+
     /// Piece captured by `m` (the pawn for en passant), or NO_PIECE.
     #[inline(always)]
     pub fn captured_piece(&self, m: Move) -> Piece {
