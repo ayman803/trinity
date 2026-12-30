@@ -28,6 +28,12 @@ pub struct Engine {
     threads: usize,
     move_overhead: u64,
     raw_score: bool,
+    contempt: i32,
+    /// The side to move in the last search of this game. Scores in the
+    /// hash table carry that side's contempt, so the table is emptied if
+    /// the next search is for the other side (analysis; in a game she
+    /// always searches for the same side).
+    last_root_stm: Option<usize>,
 }
 
 impl Engine {
@@ -44,6 +50,8 @@ impl Engine {
             threads: 1,
             move_overhead: 30,
             raw_score: false,
+            contempt: search::CONTEMPT_DEFAULT,
+            last_root_stm: None,
         }
     }
 
@@ -56,6 +64,7 @@ impl Engine {
     fn rebuild(&mut self) {
         self.wait();
         self.shared = Shared::new(self.hash_mb);
+        self.last_root_stm = None;
         let searchers = (0..self.threads).map(|i| Searcher::new(self.shared.clone(), i)).collect();
         self.searchers = Arc::new(Mutex::new(searchers));
     }
@@ -86,6 +95,9 @@ impl Engine {
                 // Off: endings are shown with the corrected (lower) score.
                 // On: every score is printed as the search plays by it.
                 println!("option name RawScore type check default false");
+                // How bad a draw seen in the search counts for her own side,
+                // in her centipawns; 0 switches it off.
+                println!("option name Contempt type spin default {} min -100 max 100", search::CONTEMPT_DEFAULT);
                 #[cfg(feature = "tune")]
                 for (name, default, min, max, _) in crate::tune::LIST {
                     println!("option name {name} type spin default {default} min {min} max {max}");
@@ -99,6 +111,7 @@ impl Engine {
             Some("ucinewgame") => {
                 self.wait();
                 self.shared.tt.clear();
+                self.last_root_stm = None;
                 for s in self.searchers.lock().unwrap().iter_mut() {
                     s.clear();
                 }
@@ -124,7 +137,7 @@ impl Engine {
             Some("bench") => {
                 self.wait();
                 let depth = tokens.get(1).and_then(|d| d.parse().ok()).unwrap_or(crate::bench::DEFAULT_DEPTH);
-                crate::bench::run(depth);
+                crate::bench::run_with(depth, self.contempt);
             }
             Some(other) => println!("info string unknown command: {other}"),
             None => {}
@@ -168,6 +181,17 @@ impl Engine {
                 }
             }
             "rawscore" => self.raw_score = value.eq_ignore_ascii_case("true"),
+            "contempt" => {
+                if let Ok(v) = value.parse::<i32>() {
+                    let v = v.clamp(-100, 100);
+                    if v != self.contempt {
+                        // Scores stored under the old value are dropped.
+                        self.wait();
+                        self.shared.tt.clear();
+                        self.contempt = v;
+                    }
+                }
+            }
             #[cfg(feature = "tune")]
             _ if value.parse::<i32>().is_ok_and(|v| crate::tune::set(&name, v)) => {}
             _ => println!("info string unknown option: {name}"),
@@ -199,8 +223,12 @@ impl Engine {
 
     fn go(&mut self, tokens: &[&str]) {
         self.wait();
-        let mut limits =
-            Limits { move_overhead: self.move_overhead, raw_score: self.raw_score, ..Limits::default() };
+        let mut limits = Limits {
+            move_overhead: self.move_overhead,
+            raw_score: self.raw_score,
+            contempt: self.contempt,
+            ..Limits::default()
+        };
         let num = |i: usize| tokens.get(i + 1).and_then(|v| v.parse::<i64>().ok()).map(|v| v.max(0) as u64);
         let us = self.board.stm;
         for (i, &t) in tokens.iter().enumerate() {
@@ -225,6 +253,12 @@ impl Engine {
         if limits.time.is_none() && limits.movetime.is_none() && limits.depth.is_none() && limits.nodes.is_none() {
             limits.infinite = true;
         }
+        // A search for the other side than the last one, with no new game
+        // between: the stored scores hold the wrong side's contempt.
+        if self.contempt != 0 && self.last_root_stm.is_some_and(|last| last != us) {
+            self.shared.tt.clear();
+        }
+        self.last_root_stm = Some(us);
 
         let searchers = self.searchers.clone();
         let board = self.board;
