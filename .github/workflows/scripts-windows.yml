@@ -19,6 +19,7 @@ on:
       - "tools/**"
       - "runner/**"
       - "measure/runner_*_test.ps1"
+      - "measure/owndata_test.ps1"
       - ".github/workflows/scripts-windows.yml"
 
 permissions:
@@ -72,6 +73,13 @@ jobs:
           Set-NextAlarm $null
           if ($script:lines.Count -ne 3) { Write-Host "::error::three lines expected, $($script:lines.Count) written"; exit 1 }
           if ($script:lines[2] -notlike "Wake timer taken back*") { Write-Host "::error::the timer was not taken back"; exit 1 }
+      # The dose test's files (kb16.ps1 -OwnCopies 2), small and made up, with
+      # Windows' own compression for real.
+      - name: Her positions twice, compressed
+        shell: powershell
+        run: |
+          & powershell -NoProfile -ExecutionPolicy Bypass -File measure\owndata_test.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::her positions twice"; exit 1 }
       # The installer's switch for driver updates (Ayman, 24 December 2026),
       # tried for real on this machine's own registry: off, off again, and
       # back as it was. GitHub throws the machine away after the job.

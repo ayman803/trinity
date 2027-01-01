@@ -46,6 +46,7 @@ param(
     [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
     [switch]$OwnData,                 # Trinity 2.0, turn zero (26 December): add her own games' positions, data\turn0-big-<n>.data (made on AWS, put there by Ayman), blended evenly into big-1..4
     [ValidateRange(0, 100)][int]$OwnPercent = 0, # with -OwnData: her scores are multiplied by this many hundredths (57 to 70; fixed by the check of 27 December, ESTIMATES.md, row turn-zero)
+    [ValidateSet(1, 2)][int]$OwnCopies = 1, # with -OwnData: 2 = every one of her positions goes in twice (the dose test, 1 January 2027); the blended files are then kept compressed by Windows, and deleted when the training is done
     [switch]$MeasureOnly,             # only read what a score is worth in the Leela parts (about a minute, no training) and publish it, with a sample of 240,000 of their positions; queue it with -DryRun, so that it counts as a short job
     [switch]$MakeRoom,                # only delete what is no longer needed in sprt\coder2 (see Clear-OldFiles), no training; with -DryRun it only lists it. Queue it with -Superbatches 1, so that it counts as a short job
     [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip or net-wide-clip2)
@@ -189,8 +190,16 @@ function Clear-OldFiles([bool]$ListOnly) {
 # they did in the cloud (K 624). The Leela parts and the downloaded files
 # are only read. Files that are already there (a later
 # part of the same run) are used as they are.
-function Get-OwnData([string[]]$LeelaFiles, [string]$DownloadDir, [int]$Percent) {
-    $blendDir = Get-OutDir "blend"
+# $Copies 2 (the dose test, 1 January 2027): her files are given to the mixer
+# twice, so each of her positions is strewn in twice (the two copies lie in
+# different parts, about half a pass apart). These files go into a folder of
+# their own, blend2, and because they would leave the disk under the
+# runner's 50 GB, Windows compresses each one as soon as it is written
+# (compact.exe, tried on a sample of the data: about two thirds of the
+# size). The trainer reads them like any other file. DELETES, in blend2
+# only: its own files, when there is not enough room to finish them.
+function Get-OwnData([string[]]$LeelaFiles, [string]$DownloadDir, [int]$Percent, [int]$Copies = 1) {
+    $blendDir = Get-OutDir $(if ($Copies -eq 2) { "blend2" } else { "blend" })
     $note = Join-Path $blendDir "blend.txt"     # written last: its presence says that all is ready
     $ready = @($LeelaFiles | ForEach-Object { Join-Path $blendDir (Split-Path $_ -Leaf) })
     if ((Test-Path -LiteralPath $note) -and -not @($ready | Where-Object { -not (Test-Path -LiteralPath $_) }).Count) {
@@ -204,10 +213,20 @@ function Get-OwnData([string[]]$LeelaFiles, [string]$DownloadDir, [int]$Percent)
         if ($size -lt 32 -or $size % 32 -ne 0) { Stop-WithMessage "-OwnData: $(Split-Path $d -Leaf) has a broken size ($size bytes): an unfinished download?" }
     }
     $total = { param($list) [long]((@($list | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { (Get-Item -LiteralPath $_).Length }) | Measure-Object -Sum).Sum) }
+    $sum = { param($list) $n = [long]0; foreach ($f in $list) { $n += (Get-Item -LiteralPath $f).Length }; $n }     # counts a file named twice twice
     $free = { [IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root)).AvailableFreeSpace }
     # What an interrupted start left behind is written again, so it counts as free.
-    $needGB = [Math]::Ceiling(((& $total ($LeelaFiles + $downloads)) - (& $total ($ready + @($ready | ForEach-Object { "$_.part" })))) / 1GB) + 35
-    if ((& $free) / 1GB -lt $needGB) { Stop-WithMessage "-OwnData: only $([Math]::Floor((& $free) / 1GB)) GB free; $needGB GB are needed (the blended files plus 35 GB spare). -MakeRoom frees some." }
+    $ours = @(1..$Copies | ForEach-Object { $downloads })     # what is blended in: her files, once or twice
+    $needGB = [Math]::Ceiling(((& $total $LeelaFiles) + (& $sum $ours) - (& $total ($ready + @($ready | ForEach-Object { "$_.part" })))) / 1GB) + 35
+    if ($Copies -eq 2) {
+        # An interrupted start begins again from nothing. 0.72: the size the
+        # compressed files are counted with (0.65 on the sample); 0.28 of the
+        # largest one: it is written in full before it shrinks; 52 GB stay free.
+        @($ready + @($ready | ForEach-Object { "$_.part" })) | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Remove-Item -LiteralPath $_ -Force }
+        $largest = (($LeelaFiles | ForEach-Object { (Get-Item -LiteralPath $_).Length } | Measure-Object -Maximum).Maximum) + (& $sum $ours) / $LeelaFiles.Count
+        $needGB = [Math]::Ceiling((0.72 * ((& $total $LeelaFiles) + (& $sum $ours)) + 0.28 * $largest) / 1GB) + 52
+    }
+    if ((& $free) / 1GB -lt $needGB) { Stop-WithMessage "-OwnData: only $([Math]::Floor((& $free) / 1GB)) GB free; $needGB GB are needed (the blended files plus $(if ($Copies -eq 2) { 52 } else { 35 }) GB spare). -MakeRoom frees some." }
     Write-Step "Preparing her own positions: measuring the scores of both sources"
     $mixer = Join-Path $blendDir "mix$($script:ExeSuffix)"
     Invoke-Native rustc @("--edition", "2021", "-O", "-o", $mixer, (Join-Path $PSScriptRoot "mix.rs"))
@@ -230,15 +249,30 @@ function Get-OwnData([string[]]$LeelaFiles, [string]$DownloadDir, [int]$Percent)
         Stop-WithMessage "-OwnData: the scores do not read as expected (K of her own $([Math]::Round($kOwn)), 562 to 686 expected; the Leela parts differ by $([Math]::Round($spread, 1))%, 5% allowed). Nothing was trained."
     }
     foreach ($d in $downloads) {
-        $sum = (Get-FileHash -LiteralPath $d -Algorithm SHA256).Hash.Substring(0, 16).ToLowerInvariant()
-        $report += "$(Split-Path $d -Leaf): $((Get-Item -LiteralPath $d).Length) bytes, fingerprint $sum"
+        $print = (Get-FileHash -LiteralPath $d -Algorithm SHA256).Hash.Substring(0, 16).ToLowerInvariant()
+        $report += "$(Split-Path $d -Leaf): $((Get-Item -LiteralPath $d).Length) bytes, fingerprint $print"
     }
+    $report += "MIX: $([Math]::Round((& $sum $ours) / 32 / 1e6, 1)) million of her own among $([Math]::Round(((& $total $LeelaFiles) + (& $sum $ours)) / 32 / 1e6, 1)) million positions ($([Math]::Round(100 * (& $sum $ours) / ((& $total $LeelaFiles) + (& $sum $ours)), 1))%), each of hers $Copies time(s)"
     for ($k = 0; $k -lt $LeelaFiles.Count; $k++) {
         Write-Step "Blending her positions into $(Split-Path $LeelaFiles[$k] -Leaf) ($($k + 1) of $($LeelaFiles.Count))"
-        Invoke-Native $mixer (@("blend", "$(3001 + $k)", "$Percent", "$($ready[$k]).part", $LeelaFiles[$k], "$($k + 1)", "$($LeelaFiles.Count)") + $downloads)
+        Invoke-Native $mixer (@("blend", "$(3001 + $k)", "$Percent", "$($ready[$k]).part", $LeelaFiles[$k], "$($k + 1)", "$($LeelaFiles.Count)") + $ours)
         Move-Item -LiteralPath "$($ready[$k]).part" -Destination $ready[$k] -Force
+        if ($Copies -eq 2) {
+            if ($script:OnWindows) {
+                $before = & $free
+                Invoke-Native compact.exe @("/c", "/exe:xpress16k", "/q", $ready[$k])
+                $report += "$(Split-Path $ready[$k] -Leaf): compressed, $([Math]::Round(((& $free) - $before) / 1GB, 1)) of $([Math]::Round((Get-Item -LiteralPath $ready[$k]).Length / 1GB, 1)) GB saved"
+            }
+            # Room for the next file, written in full, and the runner's 50 GB at the end.
+            $next = if ($k + 1 -lt $LeelaFiles.Count) { ((Get-Item -LiteralPath $LeelaFiles[$k + 1]).Length + (& $sum $ours) / $LeelaFiles.Count) / 1GB } else { 20 }
+            if ((& $free) / 1GB -lt $next + 32) {
+                $left = [Math]::Floor((& $free) / 1GB)
+                $ready | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Remove-Item -LiteralPath $_ -Force }
+                Stop-WithMessage "-OwnCopies 2: only $left GB free after $($k + 1) of $($LeelaFiles.Count) blended files; they were deleted again. Nothing was trained."
+            }
+        }
     }
-    if ((& $total $ready) -ne (& $total ($LeelaFiles + $downloads))) { Stop-WithMessage "-OwnData: the blended files do not have the size of both sources together." }
+    if ((& $total $ready) -ne (& $total $LeelaFiles) + (& $sum $ours)) { Stop-WithMessage "-OwnData: the blended files do not have the size of both sources together." }
     Set-Content -Path $note -Value ($report -join "`n")
     $report | ForEach-Object { Write-Host $_ }
     return $ready
@@ -363,11 +397,13 @@ try {
         Write-Host "Training on the re-scored positions (sprt\coder2\rescored)."
     }
     $ownNote = ""
+    if ($OwnCopies -ne 1 -and -not $OwnData) { Stop-WithMessage "-OwnCopies needs -OwnData." }
     if ($OwnData) {
+        if ($OwnCopies -eq 2 -and $Tag -eq "turn0") { Stop-WithMessage "-OwnCopies 2 needs a -Tag of its own (turn0 is the run with one copy)." }
         if ($MoreData -or $Rescored) { Stop-WithMessage "-OwnData cannot be used together with -MoreData or -Rescored." }
         if ($OwnPercent -lt 50) { Stop-WithMessage "-OwnData needs -OwnPercent (50 to 100): how her scores are brought to the Leela data's scale." }
-        $files = @(Get-OwnData $files $dataDir $OwnPercent)
-        $ownNote = [string](Get-Content -LiteralPath (Join-Path (Join-Path $script:Out "blend") "blend.txt") -Raw)
+        $files = @(Get-OwnData $files $dataDir $OwnPercent $OwnCopies)
+        $ownNote = [string](Get-Content -LiteralPath (Join-Path (Split-Path $files[0]) "blend.txt") -Raw)
     }
     if ($DryRun) { $files = @($files[0]) }
     $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root))
@@ -579,7 +615,7 @@ try {
     $seedNote = if ($Seed) { ", weight seed $Seed" } else { "" }
     if ($Rescored) { $seedNote += ", scores re-scored by the 2048 network (teacher-student)" }
     if ($clipNote) { $seedNote += ", $clipNote" }
-    if ($OwnData) { $seedNote += ", positions from her own games added" }
+    if ($OwnData) { $seedNote += ", positions from her own games added$(if ($OwnCopies -eq 2) { ', each of them twice' })" }
     $howNote = if ($From) { "continued from run $From at superbatch $done to $target (plan $Superbatches, final rate past it)" } else { "from scratch, $Superbatches superbatches" }
     $commit = Publish-NetBranch $Branch $netBranch $final `
         "Network $netId ($Hidden neurons, $KingBuckets king buckets; $howNote on $positions billion $(if ($OwnData) { 'Leela and own' } else { 'Leela' }) positions, LR $LearningRate cosine, WDL $Wdl$seedNote)"
@@ -592,6 +628,12 @@ try {
         "Last lines of the trainer's log ($log):"
     ) + @(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 6 })
     Set-Content -Path (Join-Path $resultsDir "$Tag-$stamp.txt") -Value ($summary -join "`n")
+    # The network is published: the files blended for this run go (about
+    # 100 GB, this script's own folder blend2; they can be made again).
+    if ($OwnCopies -eq 2) {
+        $files | Where-Object { (Split-Path (Split-Path $_) -Leaf) -eq "blend2" } | ForEach-Object { Remove-Item -LiteralPath $_ -Force }
+        $summary += "The blended files of this run were deleted; free now: $([Math]::Floor([IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root)).AvailableFreeSpace / 1GB)) GB"
+    }
     # Under the runner the network itself went to trinity-results
     # (Publish-NetBranch); its summary goes next to it.
     if ($env:TRINITY_RESULTS_DIR) {
