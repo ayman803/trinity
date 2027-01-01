@@ -3088,6 +3088,17 @@ network, and the second week merged nothing):
    that, the half is lost and plays again tonight. Step 2's first part is
    read (row how-we-measure). The lab's exam 1 begins with two trials of one
    round (2+0.02 and depth 1), on machines the shelf leaves free.
+  1 January 2027, 12:15 pm. The lab's two trials ran without a fault (pools
+   #45 and #46, one round; not part of any reading). EXAM 1 IS STARTED as on
+   the plan page: 2+0.02, 60 rounds: #47 (base-1226b, Alexandria 9.1.0) and
+   #48 (rofChade 3.1, RubiChess 20240112); 10+0.1, 14 rounds: #49
+   (base-1226b, rofChade 3.1); depth 1, 60 rounds, printed only: #50 and #51.
+   Forecasts on the page (fast A not met 75%, B not met 88%; slow A weaker
+   with more time 45%). Single files stay closed; the fast reading is made
+   once, when #47 to #49 are in: 2+0.02=47,48 and 10+0.1=49,42,43,44; the
+   slow one 10+0.1=49,42,43,44 and 40/300=36 to 41. Shelf: twelve of sixteen
+   in, the thirteenth plays. PC: pairs 9 and 10 are queued behind pair 8 and
+   ahead of the dose test.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence

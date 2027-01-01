@@ -357,6 +357,12 @@
 # Pair 8, the old main first; its own openings number, so that it may be played on pair 7's date too.
 2027-01-01-11 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908 | with-next
 2027-01-01-12 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908
+# Pair 9, main first; its own openings number.
+2027-01-01-91 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909 | with-next
+2027-01-01-92 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909
+# Pair 10, the old main first, the last one before the reading; its own openings number.
+2027-01-01-101 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910 | with-next
+2027-01-01-102 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910
 # The dose test (row dose-test). RELEASED 1 January, 10:56 am, by the advisor: Ayman approved 1d99523de7 (his screenshot, 10:54 am). It was held back until the runner's log shows the approval of kb16.ps1 with -OwnCopies. First the trial: blends and compresses the files (about an hour) and trains one step. Then the training in parts, behind every pair.
 2027-01-01-21 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -DryRun
 2027-01-01-22 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -Resume
