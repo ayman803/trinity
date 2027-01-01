@@ -141,3 +141,9 @@ and ESTIMATES.md.
   miss says nothing about new games; a pass is repeated once before money
   is spent. Passed means +5 or more over net-turn0 with the margin clear of
   zero, 18,000 fast games. He asked first what happens on AWS: nothing.
+- **3:02 pm, the next release is called 1.3.** "I agree 1.3", to the advisor's
+  suggestion: if main alone passes its ten pairs and the four confirming
+  ones, and Ayman decides to release it, it is 1.3; "2.0" is kept for when
+  her own learning clearly makes her stronger. Nothing is released by this.
+  The advisor's forecast for 1.3 over 1.2 in slow games, written after six
+  pairs (+16.5 +/- 11.8): about +13, between +4 and +22.
