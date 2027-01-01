@@ -1,0 +1,13 @@
+measured mean at 10+0.1 +181.4 +/- 6.6; CCRL on the same scale +82.1 +/- 7.0
+fault | share kept at 40/300 that fits (middle 95%) | 40/300 gap to expect (middle 95%) | proven | not proven: fault of 20 not ruled out | first line met | at fault beyond the clock
+ 0 | 0.53 (0.51 to 0.56) | +98 (+87 to +109) | 22% | 57% | 27% |  0%   [1437 plays]
+10 | 0.56 (0.53 to 0.58) | +107 (+96 to +118) |  1% | 85% | 80% |  9%   [1608 plays]
+20 | 0.58 (0.56 to 0.61) | +116 (+104 to +127) |  0% | 45% | 99% | 55%   [1758 plays]
+30 | 0.61 (0.58 to 0.64) | +124 (+113 to +136) |  0% |  5% | 100% | 95%   [2092 plays]
+40 | 0.64 (0.61 to 0.68) | +133 (+122 to +144) |  0% |  0% | 100% | 100%   [2202 plays]
+
+PAIR BY PAIR: CCRL's gap x 0.950 over the fast gap (report only)
+  rofChade 3.0 to 3.1      CCRL +62 +/- 9, fast +100.6 +/- 11.8: 0.59 +/- 0.11
+  Alexandria 5.0 to 9.1.0  CCRL +97 +/- 15, fast +262.5 +/- 10.9: 0.35 +/- 0.06
+  RubiChess 2022 to 2024   CCRL +100 +/- 11, fast +181.2 +/- 11.6: 0.52 +/- 0.07
+  chi-square 22.0 for 2 degrees of freedom, chance 0.000; plain mean 0.49, spread between pairs 0.12, margin for ANY three engines (t, 2 df) +/- 0.30
