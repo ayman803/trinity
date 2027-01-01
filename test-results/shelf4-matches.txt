@@ -15,3 +15,4 @@
 9 test-results/sprt-283.txt
 10 test-results/sprt-284.txt
 11 test-results/sprt-285.txt
+12 test-results/sprt-286.txt
