@@ -1,0 +1,20 @@
+Pool test #48, finished 2027-01-01 23:21 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53193156206 (run id 53193156206)
+Test: 'engine:RubiChess-20240112' against 'engine:rofChade-3.1', each against the five rated engines, tc 2+0.02, 60 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 960995399A0F; candidate D12F0D84270C
+vs akimbo: base W 454 / L 343 / D 1003; candidate W 789 / L 215 / D 796; 900 rounds (1800 games a build); 53.08% and 65.94%; candidate minus base +93.3, margin 14.8 paired (15.5 apart)
+vs Patricia: base W 530 / L 418 / D 852; candidate W 802 / L 225 / D 773; 900 rounds (1800 games a build); 53.11% and 66.03%; candidate minus base +93.8, margin 16.5 paired (16.5 apart)
+vs Bread: base W 493 / L 355 / D 952; candidate W 757 / L 248 / D 795; 900 rounds (1800 games a build); 53.83% and 64.14%; candidate minus base +74.3, margin 15.3 paired (15.5 apart)
+vs Prune: base W 305 / L 507 / D 988; candidate W 520 / L 336 / D 944; 900 rounds (1800 games a build); 44.39% and 55.11%; candidate minus base +74.8, margin 15.1 paired (14.9 apart)
+vs Hobbes: base W 85 / L 1001 / D 714; candidate W 146 / L 773 / D 881; 900 rounds (1800 games a build); 24.56% and 32.58%; candidate minus base +68.7, margin 16.1 paired (16.8 apart)
+ALL OPPONENTS: base W 1867 / L 2624 / D 4509; candidate W 3014 / L 1797 / D 4189; 4500 rounds (9000 games a build); 45.79% and 56.76%; candidate minus base +76.6, margin 6.6 paired (7.5 apart)
+Speed: not measured in this run
+Faults, Bread (base's games): lost on time: 1
+Faults, Bread (candidate's games): lost on time: 1
+Faults, Patricia (base's games): lost on time: 3
+Faults, Patricia (candidate's games): lost on time: 1
+Faults, akimbo (base's games): lost on time: 3
+Faults, akimbo (candidate's games): lost on time: 1
+Games in the match program's logs: 18000
+POOL RESULT: candidate minus base +76.6 +/- 6.6 (paired; 7.5 apart) over 9000 games a build
