@@ -158,3 +158,10 @@ and ESTIMATES.md.
   whether the way we misjudged 1.2 is fixed: in fast games yes, in slow
   games not shown. So the advisor brings back the study's unplayed step 3:
   1.2.0 against 1.0.0 with five other opponents at the slow clock.
+- **3:28 and 3:36 pm, to the referee: a new ruler before 1.3 goes anywhere.**
+  "no way i give graham 1.3 with the current way we measure a new engine's
+  strenght"; "get the other engines and write it up .. this can wait until
+  our current plan is mostly done .. this must happen before i give 1.3 to
+  graham .. finish what we are doing first .. unless measuring 1.2 can be
+  done github independently?" It can: on 5 idle machines, about a week, in
+  the background. The plan: docs/new-ruler.md. Cost: no money, no PC time.
