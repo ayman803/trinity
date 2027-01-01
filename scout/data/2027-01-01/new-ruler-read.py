@@ -9,11 +9,13 @@ each group of five; until then it prints only how many games are in, no score. T
 2. the usual five here less the same five at 40/300 (+50.3 +/- 9.8): what CCRL's longer clock costs;
 3. the usual five less the new five, both here: what our choice of opponents costs (with 12 more in the margin for the choice of any five)."""
 import glob,math,os,re,sys
+TRIALS=('pool-52.txt','pool-53.txt')   # machinery trials, never counted
 NEED=800;OLD=(50.3,9.8);CHOICE=12.
 elo=lambda w,l,d:-400*math.log10(1/((w+d/2)/(w+l+d))-1)
 def gather(folder):
     S={g:dict(t=[0]*6,v=0.,n=0,runs=0,faults=0,logs=0,opp={}) for g in('usual','new')}
     for f in sorted(glob.glob(os.path.join(folder,'pool-*.txt'))):
+        if os.path.basename(f) in TRIALS:continue
         x=open(f,encoding='utf-8').read()
         if "Test: 'freeze-1.2' against 'release-1.0.0'" not in x or 'tc 720+8' not in x:continue
         if 'Bench: base 780879; candidate 948275' not in x:sys.exit(f'{os.path.basename(f)}: another build (bench), not read')
