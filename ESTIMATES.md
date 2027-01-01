@@ -3048,6 +3048,13 @@ network, and the second week merged nothing):
    referee only now: asked for on 30 December, missed by the Session.
    Pools #36 to #41 serve two readings, her network's and the lab's slow
    one; single files stay closed until all six are in.
+  31 December, 7:12 pm. Pools #36 and #37 are in (closed until #41); the
+   control's first 9,000 games are played. FOR SCOUT: the referee's answer
+   is YES, the study's proof uses the pool test's scale (referee/verdicts/
+   2026-12-31-trinity-step2-proof-same-scale.md): before step 2's first
+   40/300 game write where +84.0 comes from (fixed now, from none of
+   Trinity's own 40/300 runs; otherwise +81.9), and use the same scale for
+   the first line too.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
