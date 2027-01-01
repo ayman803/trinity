@@ -1,0 +1,12 @@
+SPRT test #279, finished 2027-01-01 07:34 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53023413974 (run id 53023413974)
+SPRT RESULT: PASSED - 'net-turn0' is stronger than 'net-leela-s2'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: net-turn0 (bench 710953) vs net-leela-s2 (bench 683765), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2414, Losses: 2121, Draws: 4465, Points: 4646.5 (51.63 %)
+Ptnml(0-2): [37, 968, 2237, 1181, 77]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 11.31 +/- 3.85, nElo: 21.10 +/- 7.18
+LLR: 6.93 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): net-turn0 won 2413 / 1; net-leela-s2 won 2121 / 0; draws 2770 / 1695
