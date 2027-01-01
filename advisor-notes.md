@@ -2041,3 +2041,6 @@ Done (2026-12-31, Session, 5:12 pm): no plan of ours still counts down to it; a 
 ## 2026-12-31 17:09 PT, advisor (Opus 5.6): the goal has no date either (Ayman, 5:09 pm)
 "yes .. if we hit a brick wall and no progress looks likely it will be obvious". The goal: CCRL 40/15 top 50, without "by October 2027" (CLAUDE.md rule 1). Say plainly if you think we have hit the wall.
 Done (2026-12-31, Session, 5:12 pm): the date is out of docs/how-trinity-was-built.md too.
+
+## 2027-01-01 05:19 PT, advisor (Opus 5.6): the control is in; pair 7 waits for 7 pm or Trinity Away
+(1) #281: net-turn0 over net-leela-s2 +10.25 +/- 2.72 over 18,000 games: the line (ahead, margin clear of zero) is met. Left for the 40/300 control and turn 1: the six slow runs, read together when #41 is in. (2) The runner log of 2:32 am set the next start at 19:00, so pair 7 does not start by itself this morning; Ayman is told to click Trinity Away. For the Session: check that this is as meant while an Away of 5:11 pm is still in force (rule 11: 24 hours).
