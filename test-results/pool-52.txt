@@ -1,0 +1,15 @@
+Pool test #52, finished 2027-01-01 23:44 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53217722903 (run id 53217722903)
+Test: 'freeze-1.2' against 'release-1.0.0', each against the second set of five rated engines, tc 10+0.1, 1 rounds per opponent on each of 5 Windows machines, 3 games at a time, hash 16 MB, one opponent a machine, the same openings for both builds on each machine; the early-draw rule was OFF for both builds
+Machines counted: 5
+Bench: base 780879; candidate 948275
+vs SlowChess-2.8: base W 0 / L 0 / D 2; candidate W 0 / L 0 / D 2; too few rounds to read
+vs Seer-2.6: base W 0 / L 0 / D 2; candidate W 1 / L 1 / D 0; too few rounds to read
+vs rofChade-3.1: base W 0 / L 1 / D 1; candidate W 2 / L 0 / D 0; too few rounds to read
+vs RubiChess-20240112: base W 0 / L 2 / D 0; candidate W 1 / L 1 / D 0; too few rounds to read
+vs Alexandria-9.1.0: base W 0 / L 2 / D 0; candidate W 0 / L 1 / D 1; too few rounds to read
+ALL OPPONENTS: base W 0 / L 5 / D 5; candidate W 4 / L 3 / D 3; 5 rounds (10 games a build); 25.00% and 55.00%; candidate minus base +225.7, margin 206.8 paired (235.3 apart)
+Speed (bench, middle of 9 a machine, 5 machines): the candidate runs at 107.1% +/- 4.8 of the base's speed
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 20
+POOL RESULT: candidate minus base +225.7 +/- 206.8 (paired; 235.3 apart) over 10 games a build
