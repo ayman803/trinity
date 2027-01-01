@@ -400,6 +400,18 @@ merges, releases and contact with CCRL (rule 6).
    is NOT offered to Graham Banks, passed or not, until Ayman says so. No
    agent asks him to send it on the ground of the +10 line alone.
    (3:12 pm: "1.3 has to be much stronger before it goes to graham".)
+   (To the referee, 3:28 pm: "no way i give graham 1.3 with the current way
+   we measure a new engine's strenght"; 3:36 pm: "this can wait until our
+   current plan is mostly done .. this must happen before i give 1.3 to
+   graham .. finish what we are doing first .. unless measuring 1.2 can be
+   done github independently?") A NEW WAY OF MEASURING COMES FIRST. The one
+   page to follow: docs/new-ruler.md (the referee's plan). In short: 1.2.0
+   against 1.0.0 is played the way CCRL plays (12 minutes + 8 seconds, ten
+   opponents) on GitHub's 5 idle machines; then the ruler must get known
+   answers right (rofChade 3.0/3.1, RubiChess 2022/2024); only then is 1.3
+   measured with it; then Ayman decides about Graham. No strength number
+   leaves the team except from that ruler, as the LOW END of its margin,
+   with a forecast of CCRL's number on file.
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
    (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's
