@@ -147,3 +147,8 @@ and ESTIMATES.md.
   her own learning clearly makes her stronger. Nothing is released by this.
   The advisor's forecast for 1.3 over 1.2 in slow games, written after six
   pairs (+16.5 +/- 11.8): about +13, between +4 and +22.
+- **3:03 pm, 1.3 does not go to Graham yet.** "Graham does not get 1.3 yet.
+  What's the point?  From his point of view 1.2 is weaker than 1.0" (CCRL,
+  24 December: 1.0.0 3513 +/- 19, 1.2.0 3502 +/- 42). 1.3 may still become
+  the team's own new base. The advisor agrees: about 13 points would not
+  show clearly on CCRL's list.

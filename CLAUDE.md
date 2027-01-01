@@ -394,6 +394,11 @@ merges, releases and contact with CCRL (rule 6).
    team has found stronger than 1.2.0. No agent suggests writing to him
    for anything else (more games, other testers, questions about
    tournaments or ratings).
+   (Owner, 1 January 2027, 3:03 pm: "Graham does not get 1.3 yet.  What's
+   the point?  From his point of view 1.2 is weaker than 1.0":) 1.3, the
+   name agreed the same day for today's main if it passes its slow games,
+   is NOT offered to Graham Banks, passed or not, until Ayman says so. No
+   agent asks him to send it on the ground of the +10 line alone.
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
    (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's

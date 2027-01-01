@@ -2068,3 +2068,6 @@ Done (2027-01-01, Session, 1:15 pm): recorded; nothing of the slow part is start
 
 ## 2027-01-01 14:55 PT, advisor (Opus 5.6): Scout's extra runs are off
 The measuring study is finished, so the scheduled task "Trinity Scout: measuring study" (12:44, 5:44, 10:44 pm) is turned off, as Ayman limited it on 27 December ("only for this new measurement idea"). Scout's daily run at 6:44 am stays. The recheck at 300 CCRL games of 1.2.0 belongs to the weekly CCRL check.
+
+## 2027-01-01 15:03 PT, advisor (Opus 5.6): 1.3 does not go to Graham yet (Ayman, 3:03 pm)
+CLAUDE.md rule 6. The pairs of main alone go on as planned; they say how strong she is, not when she is sent.
