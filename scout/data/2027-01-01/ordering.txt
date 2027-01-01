@@ -1,0 +1,27 @@
+81 positions, 5.2 million each, hash 256. "From" = positions searched so far; first% = share of quiet cut-offs made by the first quiet move tried; cap% = table entries near their limit
+depth 3-5 from 0k quiet cut-offs 42291 first% 57.1 cap% 0.7
+depth 3-5 from 40k quiet cut-offs 41291 first% 56.7 cap% 1.0
+depth 3-5 from 80k quiet cut-offs 79923 first% 58.0 cap% 1.1
+depth 3-5 from 160k quiet cut-offs 158381 first% 57.1 cap% 1.3
+depth 3-5 from 320k quiet cut-offs 309889 first% 57.7 cap% 1.5
+depth 3-5 from 640k quiet cut-offs 612568 first% 57.3 cap% 1.6
+depth 3-5 from 1280k quiet cut-offs 1175786 first% 56.4 cap% 1.7
+depth 3-5 from 2560k quiet cut-offs 2367961 first% 56.1 cap% 1.9
+depth 3-5 from 5120k quiet cut-offs 72854 first% 55.5 cap% 1.8
+depth 6-8 from 0k quiet cut-offs 4150 first% 29.3 cap% 1.1
+depth 6-8 from 40k quiet cut-offs 4774 first% 33.8 cap% 1.3
+depth 6-8 from 80k quiet cut-offs 10053 first% 36.9 cap% 1.2
+depth 6-8 from 160k quiet cut-offs 20899 first% 39.2 cap% 1.3
+depth 6-8 from 320k quiet cut-offs 44805 first% 45.3 cap% 1.7
+depth 6-8 from 640k quiet cut-offs 102159 first% 51.4 cap% 1.9
+depth 6-8 from 1280k quiet cut-offs 230647 first% 57.5 cap% 2.0
+depth 6-8 from 2560k quiet cut-offs 466651 first% 57.4 cap% 2.0
+depth 6-8 from 5120k quiet cut-offs 14507 first% 56.9 cap% 2.0
+depth 9+ from 40k quiet cut-offs 614 first% 18.4 cap% 2.0
+depth 9+ from 80k quiet cut-offs 1685 first% 22.0 cap% 1.6
+depth 9+ from 160k quiet cut-offs 4290 first% 26.1 cap% 1.6
+depth 9+ from 320k quiet cut-offs 11661 first% 41.4 cap% 2.1
+depth 9+ from 640k quiet cut-offs 35156 first% 56.9 cap% 3.0
+depth 9+ from 1280k quiet cut-offs 102164 first% 69.2 cap% 2.6
+depth 9+ from 2560k quiet cut-offs 202197 first% 68.4 cap% 2.5
+depth 9+ from 5120k quiet cut-offs 7915 first% 72.7 cap% 2.9

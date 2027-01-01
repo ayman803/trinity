@@ -135,6 +135,15 @@ Made-up runs at exactly these counts, 60 a row:
 
 So "not met" means: fast exam, nothing of about 30 points for A or 40 for B; slow, nothing of about 40 for A, and 50 for B.
 
+**Two lines fixed on 1 January 2027, 6:48 am, before the first game** (the referee's third check):
+
+1. **Today's main is one build in every game of both readings:** base-1226b, bench 783984, one thread. It plays in the 2+0.02 run, in the one extra run at 10+0.1, and as the
+   base side of pools #36 to #41 (all six print that bench). Hash is 16 MB at 2+0.02 and 10+0.1 and 256 MB at 40/300, for her and for every opponent alike. A run
+   with any other build, hash or thread count is left out or replaced. One of the six slow runs counted 14 machines of 15, so main has slightly under 1,620 slow games.
+2. **What "not met" means for A:** fast, no weak step of about 30 points or more; slow, none of about 40 or more. A finding in **either** reading is repeated on new openings before it counts.
+
+Pools #36 to #41 are finished. Scout has added up their totals for her network's own reading, and has not looked at any single opponent, which is what question A needs.
+
 ### The slow step and step 2's 41 hours: one set of games, two readings
 
 - **Her own slow weakness (A) needs no part of the 41 hours.** They hardly sharpen it (49 against 45 of 60). Six runs already under way give it.
