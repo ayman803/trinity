@@ -399,6 +399,7 @@ merges, releases and contact with CCRL (rule 6).
    name agreed the same day for today's main if it passes its slow games,
    is NOT offered to Graham Banks, passed or not, until Ayman says so. No
    agent asks him to send it on the ground of the +10 line alone.
+   (3:12 pm: "1.3 has to be much stronger before it goes to graham".)
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
    (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's

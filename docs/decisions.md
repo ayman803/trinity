@@ -152,3 +152,9 @@ and ESTIMATES.md.
   24 December: 1.0.0 3513 +/- 19, 1.2.0 3502 +/- 42). 1.3 may still become
   the team's own new base. The advisor agrees: about 13 points would not
   show clearly on CCRL's list.
+- **3:12 pm, 1.3 has to be much stronger.** "5 better is embarrassing! 1.3
+  has to be much stronger before it goes to graham." (The advisor had put
+  1.2.0 at about 3518 after 300 CCRL games, 5 above 1.0.0.) He asked
+  whether the way we misjudged 1.2 is fixed: in fast games yes, in slow
+  games not shown. So the advisor brings back the study's unplayed step 3:
+  1.2.0 against 1.0.0 with five other opponents at the slow clock.
