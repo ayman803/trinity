@@ -53,3 +53,15 @@ Single runs stay closed until each step is complete.
 Action: advisor (enter the order; the Session and Scout prepare, behind the work in hand). Nothing is asked of Ayman.
 
 Advice only: nothing changes without Ayman's OK where the rules reserve it for him.
+
+---
+
+# Scout's part (1 January 2027, 3:41 pm): times, sizes and odds
+
+Full text: scout/2027-01-01-3.md. Written before any game.
+
+- **A game takes 35 minutes** (204 of her CCRL games at this clock). 20 games a job, 5 rounds against one engine; step 2 is 32 runs on five machines, about 6 days.
+- **Step 3's line, open question to the referee:** as written a good ruler fails 1 time in 4 by luck. Proposed: the mean of the two misses within 12 and each within 30; then
+  1 time in 11, with the same games.
+- **Step 2's reader** is fixed: scout/data/2027-01-01/new-ruler-read.py.
+- **Scout's forecast for step 2:** +34, between +16 and +52.

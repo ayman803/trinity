@@ -1,0 +1,25 @@
+204 CCRL games at 12+8: mean 35 minutes, 90% under 46, longest 70
+
+Games in one job (3 at a time, 12 minutes to set up, stopped at 350)
+  16 games: usually 220 minutes, over the limit 0.0% of jobs; on 5 machines 3,200 games take 6.5 days, on 15 52 hours
+  20 games: usually 269 minutes, over the limit 0.0% of jobs; on 5 machines 3,200 games take 6.3 days, on 15 51 hours
+  24 games: usually 319 minutes, over the limit 6.3% of jobs; on 5 machines 3,200 games take 6.2 days, on 15 50 hours
+  28 games: usually 368 minutes, over the limit 80.8% of jobs; on 5 machines 3,200 games take 6.1 days, on 15 49 hours
+
+Chance to PASS the known answers, in 100
+games a version | reads true | 10 too high | 20 too high | 30 too high | every gap a third too big
+as written: each within 15, not both 10 or more high
+    800 | 75 | 44 | 7 | 0 | 3
+   1200 | 80 | 45 | 6 | 0 | 2
+   1600 | 84 | 47 | 5 | 0 | 1
+   2400 | 87 | 48 | 5 | 0 | 1
+mean within 12, each within 30
+    800 | 91 | 61 | 13 | 1 | 6
+   1200 | 94 | 62 | 11 | 0 | 4
+   1600 | 95 | 63 | 10 | 0 | 4
+   2400 | 96 | 64 | 8 | 0 | 3
+three pairs, mean within 10, each within 30
+    800 | 90 | 50 | 5 | 0 | 1
+   1200 | 92 | 50 | 3 | 0 | 0
+   1600 | 94 | 49 | 3 | 0 | 0
+   2400 | 95 | 51 | 2 | 0 | 0
