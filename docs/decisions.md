@@ -130,3 +130,14 @@ and ESTIMATES.md.
   goal (October 2027) was kept and could go too: "yes .. if we hit a brick
   wall and no progress looks likely it will be obvious". The goal is now
   CCRL 40/15 top 50, with no date.
+
+## 1 January 2027
+
+- **8:47 am, the dose test.** "my answer is yes .. proceed". Her next network
+  studies the same 800 million positions of her own games twice as often
+  (18% to 30% of the material). Free, one training on the PC, one approval
+  later. Referee's conditions, adopted: it is a dose test and not a second
+  round of self-learning; it never takes a slot from the PC's test pairs; a
+  miss says nothing about new games; a pass is repeated once before money
+  is spent. Passed means +5 or more over net-turn0 with the margin clear of
+  zero, 18,000 fast games. He asked first what happens on AWS: nothing.
