@@ -3041,6 +3041,13 @@ network, and the second week merged nothing):
    older entry of this file names 11 or 16 January, "the review" or October
    2027, it is a record of its day and no longer counts. The +10 line
    stays. Nothing is rushed; the order stands.
+  31 December, 6:12 pm. Pair 6 plays since 5:17 pm. The lab's plan is
+   rewritten and sound (the referee, with two lines for Scout to add); one
+   run joins it: 10+0.1, 14 rounds, base-1226b against engine:rofChade-3.1.
+   Scout's question on the study's proof (+82.1 and +84.0) went to the
+   referee only now: asked for on 30 December, missed by the Session.
+   Pools #36 to #41 serve two readings, her network's and the lab's slow
+   one; single files stay closed until all six are in.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
