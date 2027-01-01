@@ -20,6 +20,8 @@ the old way (10+0.1) must fail the same test, else the test cannot tell a good m
 The referee, 29 December, 6:27 pm: accepted, with one change, made the same evening before any game of step 2: the row
 "old way outside, 40/300 outside, inside only with the clock taken off (rule C)" was called a kind of proof; it is
 "not proven: a fault of 20 is not ruled out". A real fault of 20 lands there more often (59%) than no fault (26%).
+THE SCALE (31 December 2026, the referee's fix, before any game of step 2): the proof compares with CCRL's gap as the pool test
+reads it, +82.1 at 10+0.1 and +81.9 at 40/300 (read-step2.py, point 6, with the source), not with the raw +86.3.
 """
 import importlib.util, math, os, random, re, glob, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -48,7 +50,7 @@ def read3(folder):
     print("usual less new %+.0f +/- %.0f (needs 20, clear of the margin). READING: %s" % step3(U["g"], U["m"], N["g"], N["m"]))
 
 def proof(g1, m1, g3, m3):
-    T, C = M.T0, M.CC; old = g1 - T, Q((m1, C)); new = g3 - T, Q((m3, C)); c0, cm = M.cm(g1, m1, g3, m3); car = c0 - T, cm
+    C = M.CC; old = g1 - S.C1, Q((m1, C)); new = g3 - S.C3, Q((m3, C)); c0, cm = M.cm(g1, m1, g3, m3); car = c0 - S.C3, cm
     ok = lambda v: abs(v[0]) <= v[1]
     if ok(old): w = "NOT PROVEN (the old way passes too: the test cannot tell them apart)"
     elif ok(new): w = "THE FIX IS PROVEN AS WORDED"

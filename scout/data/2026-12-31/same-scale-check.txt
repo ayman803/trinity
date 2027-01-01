@@ -1,0 +1,24 @@
+in use: +82.06 at 10+0.1, +81.9 at 40/300, raw +86.3; 86.33 x 107.4/113.16 = 81.94
+share kept | fault | raw: proven, first line met, at fault beyond the clock | +84.0: proven, first line met, at fault beyond the clock | +81.9 (in use): proven, first line met, at fault beyond the clock
+  1.00 |  0 | 11%,  0%,  0% |  4%,  0%,  0% |  4%,  0%,  0%
+  1.00 | 20 | 12%, 31%, 31% |  8%, 46%, 46% |  4%, 60%, 60%
+  1.00 | 40 |  0%, 100%, 100% |  0%, 100%, 100% |  0%, 100%, 100%
+  0.90 |  0 | 28%,  0%,  0% | 55%,  0%,  0% | 51%,  0%,  0%
+  0.90 | 20 | 10%, 45%, 45% |  5%, 61%, 61% |  2%, 73%, 73%
+  0.90 | 40 |  0%, 100%, 100% |  0%, 100%, 100% |  0%, 100%, 100%
+  0.75 |  0 | 90%,  0%,  0% | 82%,  1%,  1% | 71%,  3%,  2%
+  0.75 | 20 |  3%, 71%, 59% |  1%, 83%, 71% |  0%, 90%, 80%
+  0.75 | 40 |  0%, 100%, 100% |  0%, 100%, 100% |  0%, 100%, 100%
+  0.62 |  0 | 72%,  2%,  0% | 57%,  6%,  0% | 44%, 11%,  1%
+  0.62 | 20 |  0%, 90%, 39% |  0%, 95%, 52% |  0%, 98%, 63%
+  0.62 | 40 |  0%, 100%, 99% |  0%, 100%, 100% |  0%, 100%, 100%
+  0.50 |  0 | 39%, 13%,  0% | 25%, 24%,  0% | 15%, 36%,  0%
+  0.50 | 20 |  0%, 98%,  4% |  0%, 99%,  5% |  0%, 100%,  6%
+  0.50 | 40 |  0%, 100%,  9% |  0%, 100%,  9% |  0%, 100%,  9%
+BESIDE THE EDGES (margins 9.4 and 9.9)
+  first line, just under   first line met: False | proof: NOT PROVEN: A FAULT OF 20 IS NOT RULED OUT (40/300 is outside its margin; it fits only with the clock taken off)
+  first line, just over    first line met: True  | proof: NOT PROVEN: A FAULT OF 20 IS NOT RULED OUT (40/300 is outside its margin; it fits only with the clock taken off)
+  40/300 just inside       first line met: False | proof: THE FIX IS PROVEN AS WORDED
+  40/300 just outside      first line met: False | proof: NOT PROVEN: A FAULT OF 20 IS NOT RULED OUT (40/300 is outside its margin; it fits only with the clock taken off)
+  10+0.1 just inside       first line met: False | proof: NOT PROVEN (the old way passes too: the test cannot tell them apart)
+  10+0.1 just outside      first line met: False | proof: THE FIX IS PROVEN AS WORDED

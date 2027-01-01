@@ -17,6 +17,12 @@ Fixed here because the plan left it open:
 5. "theirs agree with CCRL and hers does not" (the plan's words for "it is Trinity") needs a margin of its own: her
    40/300 gap less her CCRL gap must be above THEIR mean excess, clear of the margin of that difference, and the
    first line must not be met. Both sides carry the same clock effect if they fade alike, so nothing is corrected.
+6. THE SCALE (31 December 2026, 10:50 pm, the referee's fix of the same day, before any game of step 2). Every comparison with
+   CCRL uses CCRL's gap as the pool test would read it at that clock: +82.1 at 10+0.1 and +81.9 at 40/300, not the raw +86.3.
+   That covers the first line, rule C, her own CCRL gap (x 0.949) and the proof in read-step3.py.
+   WHERE THE 40/300 NUMBER COMES FROM: +86.3 x 107.4/113.16 (pool #9, 10+0.1: all five opponents together over the mean of their
+   five gaps) = +81.9. Scout's earlier +84.0 is NOT used: it came from Trinity's own 40/300 games on the PC (step2-margins.py,
+   'slow'), which her verdict rules out. +81.9 is fixed and is not worked out again from any 40/300 result.
 """
 import glob, importlib.util, math, os, random, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -26,6 +32,7 @@ Q = M.Q; elo = lambda p: -400 * math.log10(1 / p - 1)
 PAIRS = [("rofChade", "engine:rofChade-3.1", "engine:rofChade-3.0"), ("Alexandria", "engine:Alexandria-9.1.0", "engine:Alexandria-5"),
          ("RubiChess", "engine:RubiChess-20240112", "engine:RubiChess-2022")]
 HER = ("freeze-1.2", "release-1.0.0"); FAST = (107.4, 4.6)          # pool #9, base-1222
+SHRINK = 107.4 / 113.16; C1 = M.table(0)[0]; C3 = 81.9             # point 6: CCRL's mean gap on the pool test's scale, 10+0.1 and 40/300
 CCRL = (-5.0, 46.0)                                                 # 24 December
 
 def total(folder, cand, base, tc):
@@ -48,14 +55,14 @@ def total(folder, cand, base, tc):
 def decide(g1, m1, g3, m3, h3, hm3, h300, hm300, ccrl):
     """theirs at 10+0.1 and 40/300 (means), hers at 40/300 and 300+3, her CCRL gap -> the words"""
     kd, km = h300 - h3, Q((hm300, hm3)); kind = abs(kd) >= 20 and abs(kd) > km
-    x, xm = g3 - M.T0, Q((m3, M.CC)); met = x >= 20 and x > xm
-    c0, cm = M.cm(g1, m1, g3, m3); cx = c0 - M.T0
+    x, xm = g3 - C3, Q((m3, M.CC)); met = x >= 20 and x > xm
+    c0, cm = M.cm(g1, m1, g3, m3); cx = c0 - C3
     if not met: c = "line NOT met: a fault of our measuring is not shown (never 'cleared')"
     elif kind: c = "line met, but the kind of clock is a cause: CANNOT TELL clock from method"
     elif cm > 20: c = "line met, but the corrected margin is above 20: CANNOT TELL clock from method"
     elif cx > cm: c = "OUR MEASURING IS AT FAULT, beyond the clock"
     else: c = "the clock is enough; a fault of the method is not shown"
-    y, ym = (h3 - ccrl[0]) - x, Q((hm3, ccrl[1], xm))
+    y, ym = (h3 - SHRINK * ccrl[0]) - x, Q((hm3, ccrl[1], xm))
     if met: t = "not asked (the first line is met)"
     elif kind: t = "CANNOT TELL (the kind of clock is a cause, and CCRL mixes both kinds)"
     elif y > ym: t = "IT IS TRINITY, not the measuring"
@@ -94,6 +101,7 @@ def read(folder, ccrl):
     say(decide(*mean(R1), *mean(R3), H["40/300"]["g"], H["40/300"]["m"], H["300+3"]["g"], H["300+3"]["m"], ccrl), ccrl)
 
 def say(o, ccrl):
+    print("CCRL's mean gap on the pool test's scale: %+.1f at 10+0.1, %+.1f at 40/300 (raw %+.1f)" % (C1, C3, M.T0))
     print("1. THE LINE: their 40/300 gaps less CCRL's %+.0f +/- %.0f (needs 20, clear of the margin)" % o["line"][:2])
     print("   with the clock taken off (rule C) %+.0f +/- %.0f. READING: %s" % o["c"])
     print("2. TRINITY OR THE MEASURING: her excess less theirs %+.0f +/- %.0f (CCRL %+.0f +/- %.0f). READING: %s" % (*o["t"][:2], *ccrl, o["t"][2]))
@@ -102,7 +110,7 @@ def say(o, ccrl):
 def table():
     """what line 2 can say. Her true gaps: 107 at 10+0.1, 49 at 300+3 and 40/300; CCRL's truth is +36 (the clock alone, rule B) or -5 (what it shows)."""
     random.seed(1229); N = 4000; G = M.table(1 - .62 ** (1 / M.D)); m1, m3 = G[1], G[3]
-    print("their excess at 40/300 expected from the clock alone: %+.0f +/- %.0f" % (G[2] - M.T0, Q((m3, M.CC))))
+    print("their excess at 40/300 expected from the clock alone: %+.0f +/- %.0f" % (G[2] - C3, Q((m3, M.CC))))
     print("true CCRL gap of 1.2.0 | CCRL games of 1.2.0 | margin of line 2 | 'it is Trinity' | first line met | rule E 'fades faster'")
     for truth in (36, 15, -5, -25):
         for games, cm in ((105, 46), (200, 36), (300, 31), (500, 27)):

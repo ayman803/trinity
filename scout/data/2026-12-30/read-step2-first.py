@@ -11,12 +11,13 @@ THE BAND'S CENTRE (30 December, 10:47 pm, before any of these games; the referee
 pool test itself would read it at 10+0.1, +82.1, not the raw +86.3; the real margin on each side. The pool test reads gaps 4% to 5%
 small because its five opponents differ in strength, and that does apply at 10+0.1 (pool #9: +107.4 together, +113.2 as the mean
 of the five opponents' own gaps). +185 was worked out on the pool test's scale already and stays. The report-only share uses
-the same centre. The proof in read-step3.py still compares with the raw +86.3: the reading warns where the two part."""
+the same centre. Since 31 December, 10:50 pm (before any
+of these games) the proof in read-step3.py uses the same +82.1, so the two cannot part and the warning is gone."""
 import importlib.util, math, os, random, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location("s2", os.path.join(here, "..", "2026-12-29", "read-step2.py"))
 S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S); M, Q = S.M, S.Q
-C0 = M.table(0)[0]                 # what the pool test reads at 10+0.1 if their gaps there equal CCRL's
+C0 = S.C1                 # what the pool test reads at 10+0.1 if their gaps there equal CCRL's
 ROWS = {"above": "ABOVE +185: rule C is headed for 'cannot tell'; the advisor decides before any 40/300 game",
         "go": "ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor",
         "fits": "THE FAST WAY FITS CCRL for these three: the proof of the fix can no longer pass; the 41 hours could only look for a fault",
@@ -27,7 +28,6 @@ def row(g, m):
 def say(g, m):
     print("their mean gap at 10+0.1 %+.1f +/- %.1f; CCRL %+.1f on the pool test's scale (raw %+.1f) +/- %.1f; difference %+.1f +/- %.1f" % (g, m, C0, M.T0, M.CC, g - C0, Q((m, M.CC))))
     print("ROW: " + ROWS[row(g, m)])
-    if (abs(g - C0) <= Q((m, M.CC))) != (abs(g - M.T0) <= Q((m, M.CC))): print("NOTE: the proof in read-step3.py, on the raw CCRL gap, says otherwise here; settle that before any 40/300 game")
     if g > 0: print("report only: CCRL shows %.2f +/- %.2f of their fast gap" % (C0 / g, C0 / g * Q((M.CC / M.T0, m / g))))
 def main(a):
     if a == "--try":
