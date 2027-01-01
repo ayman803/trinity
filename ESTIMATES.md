@@ -3075,6 +3075,11 @@ network, and the second week merged nothing):
    (commit 445fb0d) brought the wake fix of 31 December. Pair 7 was stopped
    after 2 minutes at 8:33 am by use of the PC; it starts again by itself.
    Fourth shelf: ten of sixteen in; step 2's first part is playing.
+  1 January 2027, 9:50 am. The dose test's script passed its check on
+   GitHub's Windows machine (made-up files, compressed 2 to 1 and read back:
+   0 wrong). DECISION NEEDED (Ayman, one click, any time): Trinity
+   Approve-Scripts; 2 files (calibrate.ps1, kb16.ps1), 3 [DELETE] lines, type
+   Y. Until then only the dose test waits.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
