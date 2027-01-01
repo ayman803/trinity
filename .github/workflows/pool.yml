@@ -33,6 +33,15 @@
 # name of a Trinity branch or tag; it is built here and both builds play
 # it instead of the rated engines.
 #
+# In the background (Ayman, 1 January 2027, 3:36 pm: "unless measuring 1.2
+# can be done github independently"; the referee's plan of 3:50 pm): GitHub
+# gives the account 20 machines at once and every other test takes 15, so
+# at_once 5 plays on the five that stand idle. machines is then the whole
+# test's number of machines, played five at a time, one after the other, in
+# ONE run with ONE result at the end (nothing is read on the way). With more
+# than 15 machines the openings number is run number x 1000 + machine, so
+# that no two machines share openings.
+#
 # Ratings printed by the machines are not CCRL figures and not comparable
 # with the PC's (other processors, no tablebases); only the difference
 # between the two builds is read.
@@ -74,6 +83,14 @@ on:
         type: choice
         options: ["on", "off"]
         default: "on"
+      machines:
+        description: "How many machines play in this run: 15 (usual), or a multiple of 5 up to 200 for a long test in the background"
+        default: "15"
+      at_once:
+        description: "How many of them at the same time: 15 (usual), 5 in the background beside other tests"
+        type: choice
+        options: ["15", "5"]
+        default: "15"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -85,14 +102,29 @@ permissions:
   contents: read
 
 jobs:
+  plan:
+    name: The machines
+    runs-on: ubuntu-latest
+    env:
+      MACHINES: ${{ inputs.machines || '15' }}
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        run: |
+          [[ "$MACHINES" =~ ^[0-9]{1,3}$ ]] && n=$((10#$MACHINES)) && (( n >= 5 && n <= 200 && n % 5 == 0 )) || { echo "::error::machines must be a multiple of 5, 5 to 200."; exit 1; }
+          echo "list=[$(seq -s, 1 "$n")]" >> "$GITHUB_OUTPUT"
+
   play:
+    needs: plan
     name: machine ${{ matrix.machine }}
     runs-on: windows-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.at_once || '15') }}
       matrix:
-        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        machine: ${{ fromJSON(needs.plan.outputs.list) }}
     env:
       CAND: ${{ inputs.branch }}
       BASE: ${{ inputs.base }}
@@ -101,6 +133,7 @@ jobs:
       STAND_IN: ${{ inputs.stand_in }}
       MACHINE: ${{ matrix.machine }}
       RUN_NUMBER: ${{ github.run_number }}
+      MACHINES: ${{ inputs.machines || '15' }}
       PLANT_ON: ${{ inputs.plant_on }}
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
@@ -309,7 +342,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
-          $seed = [int]$env:RUN_NUMBER * 100 + [int]$env:MACHINE
+          $seed = [int]$env:RUN_NUMBER * $(if ([int]$env:MACHINES -gt 15) { 1000 } else { 100 }) + [int]$env:MACHINE
           $order = if ([int]$env:MACHINE % 2 -eq 1) { @("base", "cand") } else { @("cand", "base") }
           foreach ($side in $order) {
             $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
@@ -403,6 +436,7 @@ jobs:
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
       DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
+      MACHINES: ${{ inputs.machines || '15' }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -416,7 +450,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of $MACHINES Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
