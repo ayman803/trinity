@@ -61,7 +61,7 @@ pub struct Layers {
     buckets: [Bucket; OUTPUT_BUCKETS],
 }
 
-pub const BALLAST: u32 = 0;
+pub const BALLAST: u32 = 2;
 pub const SKIP: u32 = 0;
 
 /// Made-up weights for the speed experiment.
