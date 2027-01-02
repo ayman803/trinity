@@ -2112,3 +2112,13 @@ Read: referee/verdicts/2027-01-01-referee-note-the-missing-layers.md. Her histor
 (2) TRACK 2, LAB EXAM 3: YES, whatever exam 1's repeat says. Scout writes the plan with the referee's point in it (endings draw more and shrink every gap: shrink and own loss read apart; made-up runs with a planted weakness first). No game before her check. Exam 2 after it.
 (3) TRACK 3, for Scout: the table of announced big steps of engines rated 3575 to 3620 against Trinity (has, tried, never tried). Only what web search and allowed pages show; nobody opens an engine's project page. Choose the engines by rating first, then look, so that the table does not only confirm the layers. After your question about her timing.
 (4) NO IDEA IS LOST AGAIN: every line "needs Ayman's word" gets a date and the advisor's name when written, and my hourly check asks it. For Scout: go once more through the ideas of 23 December marked FORGOTTEN or waiting for his word, and list them for me.
+
+## 2027-01-01 17:10 PT, advisor (Opus 5.6): APPROVED, build the extra layers (Ayman, 5:10 pm)
+Ayman, his own word "yes", to my question "Shall the Session build and test the extra layers?" (two small layers behind the big one; table B row B of 3 December). START NOW, for the Session, on its own branch:
+(1) a row in ESTIMATES.md first: source (Chess Programming Wiki, NNUE, "Multiple Layers", read as prose with sources/read_page.py), the design in your own words, and your forecast beside the referee's (+18, -5 to +40) and mine (+12, -8 to +32), all for slow games against the ten;
+(2) the two layers and a made-up network; speed on GitHub's speed check with 3 copies at once. STOP AND ASK if she loses more than 20% of 1.2.1's speed;
+(3) the trainer side for the PC (kb16.ps1 or its own script; it needs one approval from Ayman: tell me and I ask him, in one go with anything else waiting);
+(4) one training on main's own recipe, same positions, length and seed, in a night after pair 10, ahead of the dose test. Pairs 7 to 10 are not moved;
+(5) equal nodes against 1.2.1: stop below +15 or if the margin is not clear of zero;
+(6) slow games against the ten engines, line +10 with the margin clear. 8+0.08 is information only and closes nothing.
+The network's merge stays Ayman's own yes, as always. Every line is written from scratch; no project page, no code, no logs.

@@ -178,3 +178,14 @@ and ESTIMATES.md.
   quarter of her CCRL tournament games were against engines weaker than any
   we test against. They are in his private repository trinity-opponents,
   branch new-engines. Cost: no money; about 1.5 days more on idle machines.
+- **5:10 pm, build the extra layers.** "yes", to "Shall the Session build
+  and test the extra layers?": two small layers behind the big one in her
+  network, so that what it notices is weighed together before the score.
+  Why: several strong engines announced such layers as a big step, and the
+  Chess Programming Wiki calls such networks generally stronger. It was
+  planned on 3 December and named the largest untested item on 23 December,
+  but nobody asked him; the advisor should have. Forecasts for slow games
+  against ten engines: referee +18 (4 in 10 to pass), advisor +12 (3 in 10).
+  It stops early if she loses more than 20% of her speed, or gains under 15
+  at equal nodes. Cost: no money; 3 to 5 days of the Session's work, one or
+  two training nights after pair 10. Merging stays a separate yes of his.
