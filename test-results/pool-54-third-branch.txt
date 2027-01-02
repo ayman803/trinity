@@ -1,0 +1,15 @@
+Pool test #54, finished 2027-01-02 04:53 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53221303954 (run id 53221303954)
+Test: 'base-1226b' against 'freeze-1.2', each against the second set of five rated engines, tc 10+0.1, 1 rounds per opponent on each of 20 Windows machines, 3 games at a time, hash 16 MB, one opponent a machine, the same openings for both builds on each machine; the early-draw rule was OFF for both builds
+Machines counted: 20
+Bench: base 948275; candidate 783984
+vs SlowChess-2.8: base W 4 / L 0 / D 4; candidate W 5 / L 0 / D 3; 4 rounds (8 games a build); 75.00% and 81.25%; candidate minus base +63.9, margin 238.4 paired (238.4 apart)
+vs Alexandria-9.1.0: base W 0 / L 5 / D 3; candidate W 0 / L 2 / D 6; 4 rounds (8 games a build); 18.75% and 37.50%; candidate minus base +166.0, margin 105.3 paired (160.8 apart)
+vs Seer-2.6: base W 4 / L 0 / D 4; candidate W 2 / L 0 / D 6; 4 rounds (8 games a build); 75.00% and 62.50%; candidate minus base -102.1, margin 114.4 paired (198.1 apart)
+vs rofChade-3.1: base W 1 / L 1 / D 6; candidate W 2 / L 0 / D 6; 4 rounds (8 games a build); 50.00% and 62.50%; candidate minus base +88.7, margin 223.3 paired (223.3 apart)
+vs RubiChess-20240112: base W 2 / L 3 / D 3; candidate W 0 / L 0 / D 8; 4 rounds (8 games a build); 43.75% and 50.00%; candidate minus base +43.7, margin 163.6 paired (163.6 apart)
+ALL OPPONENTS: base W 11 / L 9 / D 20; candidate W 9 / L 2 / D 29; 20 rounds (40 games a build); 52.50% and 58.75%; candidate minus base +44.0, margin 70.2 paired (106.7 apart)
+Speed: not measured in this run
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 80
+POOL RESULT: candidate minus base +44.0 +/- 70.2 (paired; 106.7 apart) over 40 games a build
