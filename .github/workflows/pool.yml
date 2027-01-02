@@ -28,6 +28,9 @@
 # engine:Alexandria-5.0. The folders are those of the branch new-engines of
 # the same private repository (Ayman's own downloads; programs only).
 # opponents: new plays the second set of five instead of the usual one.
+# ruler: the seven of the new ruler's known answers (the usual five,
+# SlowChess, Seer); weak: two engines rated 3400 to 3435 (Leorik, Tucano;
+# Ayman, 1 January 2027, 4:22 pm; docs/new-ruler.md). Both with spread yes.
 #
 # "Stand-in" (for trying the machinery without any outside program): the
 # name of a Trinity branch or tag; it is built here and both builds play
@@ -59,7 +62,7 @@
 
 name: Pool test
 
-run-name: Pool ${{ inputs.branch }} vs ${{ inputs.base }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || (inputs.opponents == 'new' && 'new five' || 'rated engines') }}, ${{ inputs.tc }})
+run-name: Pool ${{ inputs.branch }} vs ${{ inputs.base }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || (inputs.opponents == 'new' && 'new five' || inputs.opponents == 'ruler' && 'the ruler''s seven' || inputs.opponents == 'weak' && 'weaker two' || 'rated engines') }}, ${{ inputs.tc }})
 
 on:
   workflow_dispatch:
@@ -85,9 +88,9 @@ on:
         options: ["no", "yes"]
         default: "no"
       opponents:
-        description: "usual: the five rated engines of the PC. new: the second set of five (step 3 of 'how we measure')"
+        description: "usual: the five rated engines of the PC. new: the second set of five (step 3 of 'how we measure'). ruler: the usual five, SlowChess and Seer. weak: Leorik and Tucano. ruler and weak need spread yes, with machines a multiple of 35 or 10"
         type: choice
-        options: ["usual", "new"]
+        options: ["usual", "new", "ruler", "weak"]
         default: "usual"
       draw_stop:
         description: "on (usual): a game is stopped as drawn when both engines print a nearly level score. off: such games are played out, for a build that changes the printed scores (contempt); they take longer, so fewer rounds fit"
@@ -154,7 +157,7 @@ jobs:
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
       DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
-      NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') || startsWith(inputs.third, 'engine:') }}
+      NEW_ENGINES: ${{ inputs.opponents == 'new' || inputs.opponents == 'ruler' || inputs.opponents == 'weak' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') || startsWith(inputs.third, 'engine:') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -179,6 +182,10 @@ jobs:
           if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
           if (@("16", "64", "256") -notcontains $env:HASH) { throw "Hash must be 16, 64 or 256." }
           if ($env:SPREAD -eq "yes" -and $env:STAND_IN) { throw "spread works only with the five rated engines." }
+          if (@("ruler", "weak") -contains $env:OPPONENTS) {
+            if ($env:SPREAD -ne "yes" -or $env:STAND_IN) { throw "ruler and weak need spread yes, and no stand-in." }
+            if ([int]$env:MACHINES % $(if ($env:OPPONENTS -eq "ruler") { 7 } else { 2 })) { throw "Every opponent needs the same number of machines: 35, 70, 105, 140 for the seven; 10, 20, 30 for the two." }
+          }
           if ($env:PLANT_ON) {
             if ($env:PLANT_ON -notmatch '^([1-9]|1[0-5])$') { throw "plant_on must be one machine number, 1 to 15." }
             if (-not $env:STAND_IN) { throw "plant_on is for a machinery trial only: give a stand-in as well." }
@@ -272,8 +279,10 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $need = @()
-          foreach ($ref in @($env:CAND, $env:BASE)) { if ($ref -match '^engine:(.+)$') { $need += $Matches[1] } }
+          foreach ($ref in @($env:CAND, $env:BASE, $env:THIRD)) { if ($ref -match '^engine:(.+)$') { $need += $Matches[1] } }
           if ($env:OPPONENTS -eq "new") { $need += @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") }
+          if ($env:OPPONENTS -eq "ruler") { $need += @("SlowChess-2.8", "Seer-2.6") }
+          if ($env:OPPONENTS -eq "weak") { $need += @("Leorik-3.2", "Tucano-12.00") }
           foreach ($n in ($need | Sort-Object -Unique)) {
             $src = Join-Path "new-engines-private" $n
             if (-not (Test-Path -LiteralPath $src)) { throw "The private repository has no folder $n on the branch new-engines." }
@@ -359,13 +368,20 @@ jobs:
           $ErrorActionPreference = "Stop"
           $seed = [int]$env:RUN_NUMBER * $(if ([int]$env:MACHINES -gt 15) { 1000 } else { 100 }) + [int]$env:MACHINE
           $order = if ([int]$env:MACHINE % 2 -eq 1) { @("base", "cand") } else { @("cand", "base") }
+          $usual = @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes")
+          $set = switch ($env:OPPONENTS) {
+            "new"   { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") }
+            "ruler" { $usual + @("SlowChess-2.8", "Seer-2.6") }
+            "weak"  { @("Leorik-3.2", "Tucano-12.00") }
+            default { $usual }
+          }
           # With a third build the three take turns at going first.
           if ($env:THIRD) { $order = @(@("base", "cand", "third"), @("cand", "third", "base"), @("third", "base", "cand"))[([int]$env:MACHINE - 1) % 3] }
           foreach ($side in $order) {
             $ref = if ($side -eq "base") { $env:BASE } elseif ($side -eq "third") { $env:THIRD } else { $env:CAND }
             $more = @()
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
-            if ($env:SPREAD -eq "yes") { $more = @("-Vs", $(if ($env:OPPONENTS -eq "new") { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") } else { @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes") })[([int]$env:MACHINE - 1) % 5]) }
+            if ($env:SPREAD -eq "yes") { $more = @("-Vs", $set[([int]$env:MACHINE - 1) % $set.Count]) }
             if ($env:OPPONENTS -eq "new") { $more += @("-Opponents", "new") }
             if ($env:DRAW_STOP -eq "off") { $more += "-NoDrawStop" }
             $who = if ($ref -match '^engine:(.+)$') { @("-Engine", $Matches[1]) } else { @("-Ref", $ref) }
@@ -473,7 +489,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$2' against '$3', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of $MACHINES Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
+            echo "Test: '$2' against '$3', each against $(if [ -n "$STAND_IN" ]; then echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)"; else case "$OPPONENTS" in new) echo "the second set of five rated engines";; ruler) echo "the seven engines of the new ruler";; weak) echo "the two weaker engines";; *) echo "the five rated engines";; esac; fi), tc $TC, $ROUNDS rounds per opponent on each of $MACHINES Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
             cat result.txt
           } > "$4"
           }
