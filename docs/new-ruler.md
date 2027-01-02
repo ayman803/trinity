@@ -84,3 +84,11 @@ Full text: scout/2027-01-01-3.md. Written before any game.
   twelve together; the ten stay the answer. It needs 300 games a version against the weaker two (planned 324) and counts only runs of 100 machines or more (20 for the weaker two).
 - **Leorik's version:** CCRL's 40/15 list of 1 January has Leorik 3.2 (3403 +/- 11, 1,573 games), 3.1 and 3.0, one core; no 3.2.1. The program's own Readme says 3.2. So the rating of
   3.2 is used and called "assumed".
+
+## Session, 1 January, 8:20 pm: the slow trial is in, and the size of the runs
+
+- **Trial #53** (the real settings, two versions, 5 machines): 60 games, no faults. A game takes 40 minutes on average, the longest 80. It counts in no reading.
+- **Changed before any counted game:** 2 rounds on each of 200 machines, not 3 rounds on 135. Three versions at 3 rounds would pass GitHub's 5 hours 50 on 7 to 16 machines in
+  100, and those would be the ones with the longest games. Now 800 games a version against each five, about 6 days a group on five machines.
+- **The weaker two:** 80 machines at 2 rounds, 320 games a version.
+- **Starts** when trial #54 has shown that all three result files of a three-version run come out right.
