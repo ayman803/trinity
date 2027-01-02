@@ -76,3 +76,11 @@ Full text: scout/2027-01-01-3.md. Written before any game.
   Reader: scout/data/2027-01-01/known-answers-read.py. This replaces the open question above.
 - **Step 2 with 1.2.1:** scout/data/2027-01-01/new-ruler-read.py, with `1.2.1` at the end for 1.2.1 over 1.2.0. Scout's forecast: +11, between -1 and +23.
 - **The four engines,** if Ayman says yes: the list and the steps are in section 5 of that file.
+
+## Scout, 1 January, 5:01 pm: the four engines are here; the readers fit them
+
+- **The four engines are the referee's list** (Leorik 3.2, Tucano 12.00, Berserk 8.5.1 and 13), downloaded by Ayman. My list in scout/2027-01-01-4.md, section 5, is not used.
+- **A fault of mine, mended before any counted game:** new-ruler-read.py would have added the games against the weaker two to the usual five. It now prints them beside the ten, and all
+  twelve together; the ten stay the answer. It needs 300 games a version against the weaker two (planned 324) and counts only runs of 100 machines or more (20 for the weaker two).
+- **Leorik's version:** CCRL's 40/15 list of 1 January has Leorik 3.2 (3403 +/- 11, 1,573 games), 3.1 and 3.0, one core; no 3.2.1. The program's own Readme says 3.2. So the rating of
+  3.2 is used and called "assumed".

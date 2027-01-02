@@ -16,7 +16,7 @@ G={p:{} for p in PAIRS};F={p:[0,0] for p in PAIRS}
 for f in sorted(glob.glob(os.path.join(sys.argv[1],'pool-*.txt'))):
     if os.path.basename(f) in TRIALS:continue
     x=open(f,encoding='utf-8').read();m=re.search(r"Test: '([^']+)' against '([^']+)'",x);p=m and m.groups()
-    if p not in PAIRS or 'tc 720+8' not in x:continue
+    if p not in PAIRS or 'tc 720+8' not in x or int(re.search(r'on each of (\d+) Windows machines',x)[1])<100:continue   # small runs are trials
     if 'early-draw rule was OFF' not in x or 'hash 256' not in x:sys.exit(f'{os.path.basename(f)}: other settings (hash, early draws), not read')
     for o,*v in re.findall(r'^vs (\S+?): base W (\d+) / L (\d+) / D (\d+); candidate W (\d+) / L (\d+) / D (\d+)',x,re.M):
         k=next((s for s in SEVEN if o.startswith(s)),None)

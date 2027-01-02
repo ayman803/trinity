@@ -201,3 +201,19 @@ equals make more of extra time than she does. CCRL plays slow games, so this is 
   Older games, none of them in the exam, give +2 +/- 9. My line left the strong engines out and could not tell the two apart. That was my fault.
 - This look came after the results, so it decides nothing. **The deciding repeat:** 1.2.1 against ten engines at 10+0.1 and at 12 minutes + 8 seconds (the background test's own
   games); line: her own loss 20 or more and clear of its margin. Reader, fixed before any of those games: scout/data/2027-01-01/lab-repeat.py.
+
+**Settings of the slow step's repeat, fixed 1 January 2027, 5:01 pm, before its first 10+0.1 game** (the referee: one change at a time). The 10+0.1 side is played with the background
+test's own settings; only the clock differs:
+
+| Setting | 10+0.1 side | 12 minutes + 8 seconds side |
+|---|---|---|
+| Builds | base freeze-1.2 (1.2.0), branch base-1226b (1.2.1) | the same two, and 1.0.0 |
+| Opponents | two runs: usual, new | the same ten |
+| Hash, each engine | **256 MB** | 256 MB |
+| Early-draw rule | **off** | off |
+| Book | the balanced book, new openings | the balanced book |
+| Machines | GitHub's Windows machines, 3 games at a time | the same |
+| Size | 14 rounds on 15 machines, spread no: 420 games an engine | 162 games an engine |
+
+#57 (hash 16, early draws on) is **not** used for it; it belongs to the fast step's repeat. The reader lab-repeat.py refuses any run with other settings, and trials.
+"Not shown" then means: no loss of her own of about 30 or more in slow games (found 82 times in 100).

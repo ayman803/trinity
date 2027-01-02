@@ -5,7 +5,8 @@
     (a pool is a number, or a number with the third build's ending: 60-third-branch; never also 60-third-base, those are the same games)
     python3 lab-repeat.py trial                                       what it can see, on made-up games
 
-Games: today's main (base-1226b) against all TEN rated engines at 10+0.1 (new openings) and at 720+8 (the new ruler's own games).
+Games: today's main (base-1226b, 1.2.1) against all TEN rated engines at 10+0.1 (new openings) and at 720+8 (the new ruler's own games),
+both with hash 256, the balanced book and the early-draw rule off.
 Each engine's gap to her at the two clocks:   gap at 720+8 = c x gap at 10+0.1 + d
 c: slow games shrink every gap. d: what an engine exactly as strong as she is gains on her: her own loss.
 LINE: d is +20 or more and clear of its margin: she makes less of extra time than other engines. Anything else: not shown.
@@ -52,6 +53,8 @@ if __name__=='__main__':
         x=open(f'{sys.argv[1]}/pool-{n}.txt',encoding='utf-8').read();c,b=re.search(r"Test: '([^']+)' against '([^']+)'",x).groups()
         t=re.search(r' tc ([^,]+),',x)[1]
         if T not in(c,b) or t not in C:sys.exit(f'pool {n}: not {T} at 10+0.1 or 720+8')
+        if 'hash 256' not in x or 'early-draw rule was OFF' not in x:sys.exit(f'pool {n}: both clocks need hash 256 and the early-draw rule off')   # referee, 1 January: one change at a time
+        if t=='720+8' and int(re.search(r'on each of (\d+) Windows',x)[1])<100:sys.exit(f'pool {n}: a trial')
         be=re.search(r'^Bench: base (\S+); candidate (\S+)',x,re.M).groups()
         if be[c==T]!='783984':sys.exit(f'pool {n}: another build')
         for o,*v in re.findall(r'^vs (\S+?): base W (\d+) / L (\d+) / D (\d+); candidate W (\d+) / L (\d+) / D (\d+)',x,re.M):
