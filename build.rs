@@ -143,6 +143,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=EVALFILE");
     println!("cargo::rustc-check-cfg=cfg(trinity_net)");
     println!("cargo::rustc-check-cfg=cfg(trinity_hidden_1024)");
+    println!("cargo::rustc-check-cfg=cfg(trinity_layers)");
 
     let out_dir = env::var("OUT_DIR").unwrap();
     let mut rng = Rng(0x7E1A_17C0_FFEE_1234);
@@ -176,6 +177,13 @@ fn main() {
         let len = fs::metadata(&net_path).unwrap().len() as usize;
         if (wide..wide + 64).contains(&len) {
             println!("cargo:rustc-cfg=trinity_hidden_1024");
+        }
+        // The same first layer with two small layers of 16 and 32 numbers
+        // behind it instead of the single output layer.
+        let layered = 2 * (8 * 768 * 1024 + 1024 + 8 * ((1024 + 1) * 16 + (16 + 1) * 32 + (32 + 1)));
+        if (layered..layered + 64).contains(&len) {
+            println!("cargo:rustc-cfg=trinity_hidden_1024");
+            println!("cargo:rustc-cfg=trinity_layers");
         }
     }
 }

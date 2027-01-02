@@ -7,9 +7,17 @@
 //!
 //! The first layer ("accumulator") is updated incrementally as moves are
 //! made, which is what makes NNUE fast enough for alpha-beta search.
+//!
+//! A network file may also hold two small layers between the first layer
+//! and the output (`layers` below); its size tells build.rs which kind it
+//! is, and the engine is then built for that kind.
 
 use crate::board::Board;
 use crate::types::*;
+
+#[cfg(any(trinity_layers, test))]
+#[path = "layers.rs"]
+pub mod layers;
 
 /// Hidden layer size, chosen at build time from the embedded network
 /// (build.rs). Smaller networks still load into the 512 layout.
@@ -23,6 +31,12 @@ pub const QA: i32 = 255;
 pub const QB: i32 = 64;
 pub const SCALE: i32 = 400;
 const INPUTS: usize = 768;
+
+/// Sizes of the two small layers of a network that has them.
+#[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
+pub const SMALL_1: usize = 16;
+#[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
+pub const SMALL_2: usize = 32;
 
 /// King bucket for each square of the own king, seen from its side, after
 /// mirroring onto files a-d (index = rank * 4 + file). MUST match the
@@ -103,8 +117,14 @@ struct Weights {
     feature_bias: Accumulator,
     /// Per bucket: the first `HIDDEN` weights apply to the side to move,
     /// the rest to the other side (quantised by QB).
+    #[cfg(not(trinity_layers))]
     output_weights: [[i16; 2 * HIDDEN]; OUTPUT_BUCKETS],
+    #[cfg(not(trinity_layers))]
     output_bias: [i16; OUTPUT_BUCKETS],
+    /// Everything after the first layer, in the file's own order (see
+    /// `layers::Layers::from_file`).
+    #[cfg(trinity_layers)]
+    small: [i16; layers::FILE_NUMBERS],
 }
 
 pub struct Network {
@@ -112,6 +132,9 @@ pub struct Network {
     /// The first-layer columns once more as one byte a weight, for the
     /// search's updates; only when every first-layer weight fits in one.
     feature_low: Option<&'static [LowColumn; INPUTS * KING_BUCKETS]>,
+    /// The small layers, arranged for the processor.
+    #[cfg(trinity_layers)]
+    layers: &'static layers::Layers,
     /// False for networks trained without king buckets: they use bucket 0
     /// and no mirroring, so they evaluate exactly as before.
     bucketed: bool,
@@ -119,7 +142,10 @@ pub struct Network {
 
 /// Size in bytes of a network file without bullet's trailing padding.
 #[cfg_attr(not(trinity_net), allow(dead_code))]
+#[cfg(not(trinity_layers))]
 pub const NET_BYTES: usize = 2 * (KING_BUCKETS * INPUTS * HIDDEN + HIDDEN + OUTPUT_BUCKETS * (2 * HIDDEN + 1));
+#[cfg(trinity_layers)]
+pub const NET_BYTES: usize = 2 * (KING_BUCKETS * INPUTS * HIDDEN + HIDDEN + layers::FILE_NUMBERS);
 
 /// The previous architecture without king buckets. Loaded as it was trained:
 /// a single bucket and no mirroring (see `Network::bucketed`).
@@ -175,6 +201,14 @@ impl Network {
         for v in net.feature_bias.vals[..hidden].iter_mut() {
             *v = vals.next().unwrap();
         }
+        #[cfg(trinity_layers)]
+        {
+            if size != NET_BYTES {
+                return Err("this build is for a network with two small layers".into());
+            }
+            net.small.iter_mut().for_each(|v| *v = vals.next().unwrap());
+        }
+        #[cfg(not(trinity_layers))]
         for bucket in 0..buckets {
             for half in 0..2 {
                 for v in net.output_weights[bucket][half * HIDDEN..half * HIDDEN + hidden].iter_mut() {
@@ -182,10 +216,12 @@ impl Network {
                 }
             }
         }
+        #[cfg(not(trinity_layers))]
         for b in net.output_bias[..buckets].iter_mut() {
             *b = vals.next().unwrap();
         }
         // A single-bucket net uses the same output layer for every bucket.
+        #[cfg(not(trinity_layers))]
         for bucket in buckets..OUTPUT_BUCKETS {
             net.output_weights[bucket] = net.output_weights[0];
             net.output_bias[bucket] = net.output_bias[0];
@@ -202,7 +238,13 @@ impl Network {
             let low: &'static [LowColumn] = low.leak();
             low.try_into().unwrap()
         });
-        Network { weights, feature_low, bucketed }
+        Network {
+            weights,
+            feature_low,
+            #[cfg(trinity_layers)]
+            layers: Box::leak(layers::Layers::from_file(&weights.small)),
+            bucketed,
+        }
     }
 
     /// Whether the search's updates read one-byte columns (a network
@@ -565,6 +607,7 @@ fn fused_pass(acc: &mut [i16; HIDDEN], out: Option<&mut [i16; HIDDEN]>, delta: i
 /// cannot overflow: each holds at most 2 * HIDDEN / 16 products of at most
 /// 255 * 127 * 255.
 #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
+#[cfg_attr(trinity_layers, allow(dead_code))]
 #[inline(always)]
 fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
     use std::arch::x86_64::*;
@@ -591,6 +634,7 @@ fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
 }
 
 #[cfg(not(all(target_arch = "x86_64", target_feature = "avx2")))]
+#[cfg_attr(trinity_layers, allow(dead_code))]
 #[inline(always)]
 fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
     let mut sum = 0i32;
@@ -607,6 +651,13 @@ fn output_bucket(b: &Board) -> usize {
 }
 
 /// Evaluation of `b` (whose accumulators are `pair`) for the side to move.
+#[cfg(trinity_layers)]
+pub fn evaluate(net: &Network, pair: &AccPair, b: &Board) -> i32 {
+    net.layers.score(&pair.acc[b.stm].vals, &pair.acc[b.stm ^ 1].vals, output_bucket(b))
+}
+
+/// Evaluation of `b` (whose accumulators are `pair`) for the side to move.
+#[cfg(not(trinity_layers))]
 pub fn evaluate(net: &Network, pair: &AccPair, b: &Board) -> i32 {
     let bucket = output_bucket(b);
     let weights = &net.weights.output_weights[bucket];
