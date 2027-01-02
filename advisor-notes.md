@@ -2137,3 +2137,4 @@ Done (2027-01-01, Session, 5:16 pm): (1) the queue already stands in that order;
 
 ## 2027-01-01 18:41 PT, advisor (Opus 5.6): failure emails from throw-away branches
 Ayman, 6:41 pm: "Getting github failures". Cause: CI runs 2194 to 2197 (5:16 pm), the first x-ly-* speed-experiment branches: the unit tests could not be built ("cannot find module or crate avx2"); Speed 17 and 18 were cancelled. The next versions (5:32 pm) are green; main was never affected. For the Session: CI starts by itself on every branch and GitHub emails Ayman each failure. Put [skip ci] in the commit message of branches that are only for a speed reading, or run the unit tests here first. Real candidates keep their CI.
+Done (2027-01-01, Session, 7:13 pm): my slip: those branches time work that is thrown away and were never meant to build their unit tests. From now on [skip ci] stands in the first line of every commit on a branch that is only for a speed reading.
