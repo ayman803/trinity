@@ -1,0 +1,14 @@
+Hobbes 1.0 to 2.1: +16 +/- 18
+Alexandria 8.1.12 to 9.0.0: +8 +/- 14
+Raphael 4.0 to 4.1.1: +30 +/- 23
+Minke 6.0.0 to 7.0.0 (also king and output buckets): +75 +/- 21
+first three, mean +18 +/- 11
+5% slower costs 4; +15 at equal nodes leaves +11; for +10 after the cost she needs 14
+10% slower costs 8; +15 at equal nodes leaves +7; for +10 after the cost she needs 18
+15% slower costs 12; +15 at equal nodes leaves +3; for +10 after the cost she needs 22
+20% slower costs 17; +15 at equal nodes leaves -2; for +10 after the cost she needs 27
+25% slower costs 22; +15 at equal nodes leaves -7; for +10 after the cost she needs 32
+inputs that are zero and skipped 0%: last steps cost x2.8; speed -22%
+inputs that are zero and skipped 50%: last steps cost x1.9; speed -13%
+inputs that are zero and skipped 70%: last steps cost x1.5; speed -8%
+inputs that are zero and skipped 85%: last steps cost x1.2; speed -4%
