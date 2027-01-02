@@ -1,0 +1,20 @@
+Pool test #62, finished 2027-01-02 08:51 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53258666972 (run id 53258666972)
+Test: 'engine:RubiChess-20240112' against 'engine:rofChade-3.1', each against the five rated engines, tc 2+0.02, 60 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 960995399A0F; candidate D12F0D84270C
+vs akimbo: base W 488 / L 328 / D 984; candidate W 783 / L 223 / D 794; 900 rounds (1800 games a build); 54.44% and 65.56%; candidate minus base +80.8, margin 15.5 paired (15.3 apart)
+vs Patricia: base W 511 / L 418 / D 871; candidate W 791 / L 229 / D 780; 900 rounds (1800 games a build); 52.58% and 65.61%; candidate minus base +94.3, margin 16.3 paired (16.3 apart)
+vs Bread: base W 504 / L 370 / D 926; candidate W 733 / L 239 / D 828; 900 rounds (1800 games a build); 53.72% and 63.72%; candidate minus base +71.9, margin 15.5 paired (15.8 apart)
+vs Prune: base W 267 / L 522 / D 1011; candidate W 516 / L 311 / D 973; 900 rounds (1800 games a build); 42.92% and 55.69%; candidate minus base +89.3, margin 15.0 paired (14.5 apart)
+vs Hobbes: base W 99 / L 1002 / D 699; candidate W 152 / L 725 / D 923; 900 rounds (1800 games a build); 24.92% and 34.08%; candidate minus base +77.0, margin 16.3 paired (16.6 apart)
+ALL OPPONENTS: base W 1869 / L 2640 / D 4491; candidate W 2975 / L 1727 / D 4298; 4500 rounds (9000 games a build); 45.72% and 56.93%; candidate minus base +78.3, margin 6.7 paired (7.4 apart)
+Speed: not measured in this run
+Faults, Bread (base's games): lost on time: 3
+Faults, Hobbes (base's games): lost on time: 1
+Faults, Hobbes (candidate's games): lost on time: 4
+Faults, Patricia (base's games): lost on time: 3
+Faults, Patricia (candidate's games): lost on time: 1
+Faults, akimbo (base's games): lost on time: 5
+Games in the match program's logs: 18000
+POOL RESULT: candidate minus base +78.3 +/- 6.7 (paired; 7.4 apart) over 9000 games a build
