@@ -218,7 +218,13 @@ test's own settings; only the clock differs:
 #57 (hash 16, early draws on) is **not** used for it; it belongs to the fast step's repeat. The reader lab-repeat.py refuses any run with other settings, and trials.
 "Not shown" then means: no loss of her own of about 30 or more in slow games (found 82 times in 100).
 
-## Exam 1's fast step: met on the first exam; the repeat is waiting on a replay of one run (Session, 1 January 2027, 9:12 and 10:14 pm)
+## Exam 1's fast step: SHOWN (Session, 2 January 2027, 7:14 am)
+
+- **The repeat with the replayed run (#55, #57, #58, #62) meets the line again:** 33 +/- 16, c 1.08, her own loss 29 +/- 11. #62 has 17 faults in 18,000 games, under the limit.
+- **From 2+0.02 to 10+0.1 every engine but akimbo gains on Trinity.** Her timing is not the cause (Scout). No candidate comes from it: nobody rates engines at two seconds a game.
+- **The slow step is the one that matters,** and is open: its 10+0.1 side is in (#60, #61, closed), the other side is the background test.
+
+### How it got there (1 January 2027, 9:12 and 10:14 pm)
 
 - **From 2+0.02 to 10+0.1 Trinity again loses ground:** 33 +/- 16 to engines of her own rating (line: 20, clear of its margin); her own loss by Scout's second
   look 29 +/- 11, with c 1.09 (must be between 0.9 and 1.1). New openings, games that no one had seen.

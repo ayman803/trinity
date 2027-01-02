@@ -354,10 +354,14 @@
 # Pair 7, main first, for 1 January or later (openings by the date).
 2026-12-31-31 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-31-32 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
-# PAIRS 8, 9 AND 10 HELD BACK for the night of 1 January (10:13 pm): only the first half of a pair would still fit before 6:55 am. Released at 7:11 am on 2 January.
+# The layers' speed once more (row layers, 2 January), 7 minutes each, the other way round.
+2027-01-02-31 | pc | scripts/speedcheck.ps1 | -Ref x-ly-p8 -Copies 14
+2027-01-02-32 | pc | scripts/speedcheck.ps1 | -Ref x-ly-twice -Copies 14
+2027-01-02-33 | pc | scripts/speedcheck.ps1 | -Ref base-1226b -Copies 14
+# Pair 8 released 2 January, 7:15 am. Pairs 9 and 10 stay held back until a whole pair fits before 6:55 am (the runner has no times for jobs with an openings number before its next reinstall).
 # Pair 8, the old main first; its own openings number, so that it may be played on pair 7's date too.
-#2027-01-01-11 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908 | with-next
-#2027-01-01-12 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908
+2027-01-01-11 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908 | with-next
+2027-01-01-12 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908
 # Pair 9, main first; its own openings number.
 #2027-01-01-91 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909 | with-next
 #2027-01-01-92 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909
@@ -373,5 +377,5 @@
 2027-01-01-21 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -DryRun
 2027-01-01-22 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -Resume
 # The extra layers (row layers). HELD BACK until the runner's log shows an approved commit whose kb16.ps1 knows -Layers. First the trial of both sizes (5 minutes each: does the trainer build, save a network of the right size, does the engine load it); then the training, in a night after pair 10 and ahead of the dose test's if both wait. Its size (16 or 8) is filled in by the rule in the row.
-#2027-01-02-41 | pc | tools/net/kb16.ps1 | -Layers 16 -Branch net-layers -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag layers16 -DryRun
+# (16 numbers are too slow on the PC, 2 January: only 8 is tried and trained.)
 #2027-01-02-42 | pc | tools/net/kb16.ps1 | -Layers 8 -Branch net-layers -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag layers8 -DryRun
