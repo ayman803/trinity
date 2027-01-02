@@ -419,6 +419,8 @@ merges, releases and contact with CCRL (rule 6).
    stronger version that may go to him; where this rule says 1.3 for the
    build that is measured with the new ruler, read the newest build of that
    day. The plan of docs/new-ruler.md is approved.
+   WHAT HE SAID OF 1.3 AND GRAHAM HOLDS FOR EVERY VERSION AFTER 1.2.0,
+   1.2.1 included (referee, 4:10 pm).
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
    (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's
