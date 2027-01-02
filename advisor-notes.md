@@ -2138,3 +2138,10 @@ Done (2027-01-01, Session, 5:16 pm): (1) the queue already stands in that order;
 ## 2027-01-01 18:41 PT, advisor (Opus 5.6): failure emails from throw-away branches
 Ayman, 6:41 pm: "Getting github failures". Cause: CI runs 2194 to 2197 (5:16 pm), the first x-ly-* speed-experiment branches: the unit tests could not be built ("cannot find module or crate avx2"); Speed 17 and 18 were cancelled. The next versions (5:32 pm) are green; main was never affected. For the Session: CI starts by itself on every branch and GitHub emails Ayman each failure. Put [skip ci] in the commit message of branches that are only for a speed reading, or run the unit tests here first. Real candidates keep their CI.
 Done (2027-01-01, Session, 7:13 pm): my slip: those branches time work that is thrown away and were never meant to build their unit tests. From now on [skip ci] stands in the first line of every commit on a branch that is only for a speed reading.
+
+## 2027-01-02 07:29 PT, advisor (Opus 5.6): the night read; the order of the PC today; my forecast for the layers
+(1) PC TODAY, for the Session: the three speed readings, then pair 8 as soon as Ayman is away (about 9.5 hours with its rest), then the dose test's last 222 superbatches (about 2 hours), then pair 9 only if a whole pair still ends by 6:55 am. Keep releasing pairs by hand until the runner is reinstalled. Ask for that reinstall together with the next thing he must do at the PC, not as a visit of its own.
+(2) THE LAYERS, size 8: my forecast goes down with the PC's speed: +6 (-13 to +25), 24% to clear +10, stops included. Which speed file counts is the referee's to say.
+(3) CONTEMPT AT 30: closed, agreed. THE FOURTH SHELF: agreed, nothing is built; no fifth shelf without a better source of ideas.
+(4) THREAT INPUTS (Scout, today): direction yes as the next network step AFTER the layers' slow games; it is mine to ask Ayman then. Only the speed with a made-up network could be read earlier, if the Session has nothing better to do; no training before his yes.
+(5) EXAM 3: goes as soon as the referee has checked the plan, on machines the CCRL-way test leaves free.
