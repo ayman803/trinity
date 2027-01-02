@@ -1,0 +1,28 @@
+420 games a pairing, taste 0: margins (three looks) opening 16, middle 15, ending 11; ending c 0.63; false alarm in any phase 0 in 100
+    middle 20 weaker: read +20; line met 48 in 100
+    middle 30 weaker: read +30; line met 96 in 100
+    middle 40 weaker: read +40; line met 100 in 100
+    ending 20 weaker: read +19; line met 44 in 100
+    ending 30 weaker: read +29; line met 99 in 100
+    ending 40 weaker: read +39; line met 100 in 100
+840 games a pairing, taste 0: margins (three looks) opening 11, middle 11, ending 8; ending c 0.63; false alarm in any phase 0 in 100
+    middle 20 weaker: read +20; line met 48 in 100
+    middle 30 weaker: read +30; line met 100 in 100
+    middle 40 weaker: read +40; line met 100 in 100
+    ending 20 weaker: read +20; line met 43 in 100
+    ending 30 weaker: read +30; line met 100 in 100
+    ending 40 weaker: read +40; line met 100 in 100
+420 games a pairing, taste 12: margins (three looks) opening 22, middle 20, ending 17; ending c 0.62; false alarm in any phase 2 in 100
+    middle 20 weaker: read +20; line met 42 in 100
+    middle 30 weaker: read +30; line met 84 in 100
+    middle 40 weaker: read +40; line met 99 in 100
+    ending 20 weaker: read +19; line met 48 in 100
+    ending 30 weaker: read +29; line met 92 in 100
+    ending 40 weaker: read +39; line met 100 in 100
+840 games a pairing, taste 12: margins (three looks) opening 19, middle 17, ending 14; ending c 0.62; false alarm in any phase 1 in 100
+    middle 20 weaker: read +19; line met 43 in 100
+    middle 30 weaker: read +29; line met 91 in 100
+    middle 40 weaker: read +39; line met 100 in 100
+    ending 20 weaker: read +20; line met 48 in 100
+    ending 30 weaker: read +30; line met 95 in 100
+    ending 40 weaker: read +40; line met 100 in 100

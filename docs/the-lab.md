@@ -226,3 +226,35 @@ test's own settings; only the clock differs:
 - **The referee: a rule is not waived after the result is seen.** #56 is played again as #62 (new openings, all else the same); then #55, #57, #58 and #62 are read
   once, by the same line and condition. Until then the fast step counts as met once.
 - **Nothing is shown yet for slower games.** The slow step's repeat has started with its 10+0.1 side.
+
+## Exam 3, the plan: in which phase is she weak? (Scout, 2 January 2027, 6:56 am; no game before the referee's check)
+
+**Question.** From level starting positions in the opening, the middlegame and the ending: is there a phase in which Trinity falls behind other engines?
+
+**The trap, and the way round it.** Endings are drawn more often, so every gap shrinks there, and she would look weaker against the engines below her for that reason alone. So shrink and own loss are read apart, as in the
+fast step's second condition. For each phase P, over the eight other engines:
+
+- gap in P = c x mean gap in the other two phases + d. Gap = engine less Trinity. c = general shrinking or stretching; **d = her own loss in P.**
+- **Line:** d is 20 or more **and** clear of a margin widened for three looks (2.4 in place of 1.96 standard errors, from redraws of the games and of which engines were used). d of -20 or less, as clear: she is strong there.
+- Anything else: "nothing of about 30 or more shown". A met line is played again on new positions before it counts. Two strong engines (Hobbes, Alexandria) are in it, above her, so the fault of exam 1 cannot return.
+
+**The positions.** Three sets of 500, made by Scout after the check and put in the repository before any game: opening (28 to 32 pieces), middlegame (18 to 24), ending (8 to 13). From CCRL games of other engines, **not hers**, one a game, no capture going on.
+The referee program (Stockfish) must see an edge of 0.50 to 1.20 for one side: the **same** band in all three sets, so that endings are not simply all drawn. Each position is played twice, colours changed.
+
+**The games.** 10+0.1, hash 16, early-draw rule off. 1.2.1, rofChade 3.1, RubiChess 20240112 and Alexandria 9.1.0, each against the usual five, 420 games a pairing in each set: 25,200 games, six runs on 15 machines, about 5 hours.
+
+**What it can see** (240 made-up exams a row, every engine with its own taste for phases, 12 points):
+
+| Weakness planted | 420 games a pairing | 840 |
+|---|---|---|
+| none (false alarm in any of the three phases) | 2 in 100 | 1 |
+| middlegame, 20 / 30 / 40 | 42 / **84** / 99 | 43 / 91 / 100 |
+| ending, 20 / 30 / 40 | 48 / **92** / 100 | 48 / 95 / 100 |
+
+Twice the games buy little, so 420. Program: scout/data/2027-01-02/phase-trial.py. The reader is written after the check and before the first game.
+
+**Forecast, before any game:** no phase met 72%; ending 14%, middlegame 8%, opening 6%. Why so low: the play-out test of 28 December found no fault in winning won positions, and her draws match her level.
+
+**If a phase is met:** the study material for that phase (which positions her network learns from) is the first thing to look at.
+
+**As a skeptic:** the middlegame set tests only the rest of a game from there, never how she gets there. And at 10 seconds a game; for slow games it is a hint, no more.

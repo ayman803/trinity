@@ -1,0 +1,23 @@
+64318 positions; typical error (root mean square, points): outside 7.9, real 7.4, random 7.9
+her own score and piece count alone: squared error less by all +5.61% +/- 0.68 | outside +10.54% +/- 0.91 | real +3.71% +/- 1.18 | random +2.87% +/- 1.19
+ridge 300: + every piece on its square: squared error less by all -1.27% +/- 0.86 | outside -1.55% +/- 1.62 | real -0.83% +/- 1.55 | random -1.43% +/- 1.62
+ridge 300: + who attacks whom (120 counts): squared error less by all -0.12% +/- 0.32 | outside -0.56% +/- 0.65 | real -0.29% +/- 0.51 | random +0.40% +/- 0.61
+ridge 300: + the same counts from other positions (check): squared error less by all -0.22% +/- 0.10 | outside -0.26% +/- 0.21 | real -0.16% +/- 0.19 | random -0.23% +/- 0.14
+ridge 3000: + every piece on its square: squared error less by all -2.32% +/- 0.78 | outside -2.83% +/- 1.31 | real -1.47% +/- 1.25 | random -2.65% +/- 1.65
+ridge 3000: + who attacks whom (120 counts): squared error less by all -0.01% +/- 0.31 | outside -0.42% +/- 0.61 | real -0.21% +/- 0.49 | random +0.49% +/- 0.59
+ridge 3000: + the same counts from other positions (check): squared error less by all -0.19% +/- 0.10 | outside -0.22% +/- 0.20 | real -0.14% +/- 0.18 | random -0.20% +/- 0.13
+largest single effects (points for one such attack; seen in % of positions)
+  her queen attacks a loose knight: -7.5  (0.1%)
+  her queen attacks a loose queen: -22.8  (0.0%)
+  her rook attacks a loose bishop: -5.9  (0.1%)
+  her king attacks a loose pawn: -2.0  (0.9%)
+  her pawn attacks a loose bishop: -5.4  (0.1%)
+  her knight attacks a loose bishop: -7.4  (0.0%)
+  their king attacks a loose pawn: +1.4  (1.2%)
+  their bishop attacks a defended queen: -2.6  (0.3%)
+  her king attacks a loose knight: -5.3  (0.1%)
+  her queen attacks a loose bishop: -5.2  (0.1%)
+  their king attacks a loose rook: +1.3  (0.8%)
+  her rook attacks a loose knight: -4.5  (0.1%)
+  her knight attacks a defended pawn: +0.2  (18.3%)
+  her rook attacks a defended queen: +5.9  (0.0%)

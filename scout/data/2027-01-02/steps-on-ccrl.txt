@@ -1,0 +1,19 @@
+THREAT INPUTS
+  Reckless 0.8.0 to 0.9.0: 3606 to 3620, +14 +/- 12
+  Stormphrax 7.0.0 to 8.0.0: 3581 to 3607, +26 +/- 12
+  Viridithas 19.0.1 to 20.0.0: 3596 to 3610, +14 +/- 12
+  Integral v7 to v8: 3582 to 3611, +29 +/- 12
+  Raphael 4.1.1 to 4.2: 3586 to 3589, +3 +/- 19
+  mean +17 +/- 6
+SMALL LAYERS
+  Hobbes 1.0 to 2.1: 3569 to 3585, +16 +/- 18
+  Alexandria 8.1.12 to 9.0.0: 3598 to 3606, +8 +/- 14
+  Raphael 4.0 to 4.1.1: 3556 to 3586, +30 +/- 23
+  Obsidian 15.0 to 16.0: 3592 to 3604, +12 +/- 12
+  Tarnished 5.0 to 6.0: 3585 to 3597, +12 +/- 14
+  mean +16 +/- 7
+BOTH AT ONCE
+  pawnocchio 1.9.1 to 2.0.1: 3587 to 3611, +24 +/- 12
+  mean +24 +/- 12
+ORDINARY STEPS: 29, mean +8 +/- 4, half of them between +1 and +10
+THE TEN STEPS WITH ONE OF THE TWO: mean +16 +/- 6; over an ordinary step +8 +/- 7

@@ -1,0 +1,1 @@
+Sat Jan  2 14:51:29 UTC 2027 forecast before reading: attack pairs (who attacks what, defended or not) explain 1.5% of her squared error (0.5 to 4) on held-out games beyond a piece-square control; the same features shuffled explain nothing

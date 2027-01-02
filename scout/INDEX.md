@@ -122,3 +122,7 @@ One line per idea ever proposed: date | short name | status.
 2027-01-01 | [measurement] lab exam 1, second look: the slow half of line A is all gaps shrinking, not her own loss; repeat with ten engines fixed | proposed
 2027-01-01 | (plan attacked) the extra layers: build them; on CCRL three engines show +18 +/- 11 for that step with all their other changes; "+15 at equal nodes" ignores the price of speed; the speed check needs real shares of zeros; forecast +8 (-10 to +26) | proposed
 2027-01-01 | (sweep) ideas waiting for Ayman: fine-tuning on her own games (ask by 10 January), 4-core search (not now); forgotten: a network that also says how unsure its score is | for the advisor
+2027-01-02 | [network] threat-inputs: her network is also told which piece attacks which; announced by 7 of 18 engines at 3575 to 3625, never mentioned in our record; the cost in speed is the danger; after the layers, and only on Ayman's yes | proposed
+2027-01-02 | (table) what 18 strong engines announced: small layers 6, threat inputs 7, at least one 10; on CCRL such a version gained +16 on average, an ordinary one +8 | -
+2027-01-02 | (checked) simple attack counts explain nothing of her network's error (-0.01% +/- 0.31, 64,318 positions); her use of the clock is the same at 2+0.02 and 10+0.1, so it does not explain the lab's fast step | -
+2027-01-02 | (the lab) exam 3, phases: plan, line, power and forecast written in docs/the-lab.md, before any game | waits for the referee
