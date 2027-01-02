@@ -33,9 +33,10 @@ pub const QB: i32 = 64;
 pub const SCALE: i32 = 400;
 const INPUTS: usize = 768;
 
-/// Sizes of the two small layers of a network that has them.
+/// Sizes of the two small layers of a network that has them (the first one
+/// is 8 or 16, as the network file says).
 #[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
-pub const SMALL_1: usize = 16;
+pub const SMALL_1: usize = if cfg!(trinity_small_8) { 8 } else { 16 };
 #[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
 pub const SMALL_2: usize = 32;
 
@@ -706,8 +707,10 @@ pub mod tests {
         let n = size / 2;
         let mut bytes = Vec::with_capacity(size + 64);
         for i in 0..n {
-            // Keep output weights within |w| < 128 as the trainer's clipping does.
-            let v: i16 = if i >= out_start { (next() % 255) as i16 - 127 } else { (next() % 101) as i16 - 50 };
+            // Keep output weights within |w| < 128 as the trainer's clipping
+            // does (a small layer's within 63).
+            let top = if cfg!(trinity_layers) { 63 } else { 127 };
+            let v: i16 = if i >= out_start { (next() % (2 * top + 1)) as i16 - top as i16 } else { (next() % 101) as i16 - 50 };
             bytes.extend_from_slice(&v.to_le_bytes());
         }
         bytes.resize(size.div_ceil(64) * 64, 0);

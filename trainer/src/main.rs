@@ -38,8 +38,8 @@
 //! With the environment variable TRINITY_SAVE_EVERY (for example 10) a
 //! from-scratch or resumable run is saved that often instead of every 50
 //! superbatches.
-//! With the environment variable TRINITY_LAYERS=1 the network has two small
-//! layers (16 and 32 numbers) between the first layer and the output, and
+//! With the environment variable TRINITY_LAYERS=16 (or 8) the network has
+//! two small layers (16 or 8, and 32 numbers) between the first layer and the output, and
 //! the first layer's halves are multiplied with each other; see
 //! `src/layers.rs` in the engine, which the sizes and the rounding here
 //! MUST match.
@@ -86,8 +86,7 @@ const OUTPUT_BUCKETS: usize = 8;
 const SCALE: i32 = 400;
 const QA: i16 = 255;
 const QB: i16 = 64;
-/// The two small layers' sizes and rounding (TRINITY_LAYERS=1).
-const SMALL_1: usize = 16;
+/// The second small layer's size, and the small layers' rounding.
 const SMALL_2: usize = 32;
 const SMALL_WEIGHT: i16 = 1024;
 const SMALL_BIAS: i16 = 8192;
@@ -378,12 +377,13 @@ fn main() {
     // Two small layers (1 January 2027). The idea is published in words
     // (Chess Programming Wiki, NNUE, "Pairwise Multiplication", "Multiple
     // Layers", "LayerStacks"); without the variable nothing changes.
-    let layers = match std::env::var("TRINITY_LAYERS").ok().as_deref() {
-        None | Some("") | Some("0") => false,
-        Some("1") => true,
-        Some(v) => panic!("TRINITY_LAYERS must be 0 or 1, not {v}"),
+    let layers: usize = match std::env::var("TRINITY_LAYERS").ok().as_deref() {
+        None | Some("") | Some("0") => 0,
+        Some("8") => 8,
+        Some("16") => 16,
+        Some(v) => panic!("TRINITY_LAYERS must be 0, 8 or 16, not {v}"),
     };
-    println!("Small layers: {}", if layers { format!("{SMALL_1} and {SMALL_2}") } else { "none".to_string() });
+    println!("Small layers: {}", if layers > 0 { format!("{layers} and {SMALL_2}") } else { "none".to_string() });
     let mut format = vec![
         // Each bucket's weights = its own part + the shared part.
         SavedFormat::id("l0w")
@@ -396,7 +396,7 @@ fn main() {
         SavedFormat::id("l0b").round().quantise::<i16>(QA),
     ];
     // Transposed: all weights of one output number are stored together.
-    if layers {
+    if layers > 0 {
         format.extend([
             SavedFormat::id("l1w").round().quantise::<i16>(QB).transpose(),
             SavedFormat::id("l1b").round().quantise::<i16>(SMALL_BIAS),
@@ -423,9 +423,9 @@ fn main() {
             let l0f = builder.new_weights("l0f", Shape::new(hidden, 768), InitSettings::Zeroed);
             let mut l0 = builder.new_affine("l0", 768 * king_buckets, hidden);
             l0.weights = l0.weights + l0f.repeat(king_buckets);
-            if layers {
-                let l1 = builder.new_affine("l1", hidden, OUTPUT_BUCKETS * SMALL_1);
-                let l2 = builder.new_affine("l2", SMALL_1, OUTPUT_BUCKETS * SMALL_2);
+            if layers > 0 {
+                let l1 = builder.new_affine("l1", hidden, OUTPUT_BUCKETS * layers);
+                let l2 = builder.new_affine("l2", layers, OUTPUT_BUCKETS * SMALL_2);
                 let l3 = builder.new_affine("l3", SMALL_2, OUTPUT_BUCKETS);
                 // Each side: number i times number i + hidden / 2.
                 let stm_products = l0.forward(stm_inputs).crelu().pairwise_mul();
@@ -465,9 +465,13 @@ fn main() {
             .set_params_for_weight("l0w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() }),
     }
 
-    // The engine's whole numbers hold these weights only within +/- 1.98.
-    if layers {
-        for id in ["l1w", "l1b", "l2w", "l2b", "l3w", "l3b"] {
+    // The engine's whole numbers hold these weights only within +/- 1.98,
+    // and layer 1's within +/- 0.99 (LARGEST_1 in src/layers.rs).
+    if layers > 0 {
+        trainer
+            .optimiser
+            .set_params_for_weight("l1w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() });
+        for id in ["l1b", "l2w", "l2b", "l3w", "l3b"] {
             trainer
                 .optimiser
                 .set_params_for_weight(id, AdamWParams { max_weight: 1.98, min_weight: -1.98, ..Default::default() });

@@ -39,9 +39,14 @@ const ONE_OUT: f64 = (ONE_2 / 1024.0) * (ONE_2 / 1024.0) / 8192.0 * 1024.0;
 const TOP_1: i32 = ONE_1 as i32;
 const TOP_2: i32 = (ONE_2 / 1024.0) as i32;
 
-/// Inputs of layer 1 are taken four at a time (four bytes, one 32-bit
-/// lane); a group whose four products are all zero is skipped.
+/// Inputs of layer 1 are taken four at a time (four bytes, one 32-bit lane).
 const GROUPS: usize = HIDDEN / 4;
+/// The largest weight of layer 1, 0.99 in 1/64 (the trainer's limit). Four
+/// products of at most 127 and such a weight fit in 16 bits (32004), so two
+/// groups can be added up before they are widened to 32 bits. That makes
+/// the plain walk over all groups faster than looking for the groups that
+/// are zero and skipping them, until about 7 in 10 are (1 January 2027).
+const LARGEST_1: i16 = 63;
 
 #[repr(C, align(64))]
 struct Bucket {
@@ -82,7 +87,9 @@ impl Layers {
         for b in l.buckets.iter_mut() {
             for o in 0..SMALL_1 {
                 for i in 0..HIDDEN {
-                    b.first[i / 4][o][i % 4] = take().clamp(-127, 127) as i8;
+                    let w = take();
+                    assert!(w.abs() <= LARGEST_1, "the network's first small layer has a weight of {w}/64");
+                    b.first[i / 4][o][i % 4] = w as i8;
                 }
             }
         }
@@ -159,11 +166,10 @@ mod avx2 {
     use std::arch::x86_64::*;
 
     // The loops below are written for exactly these sizes.
-    const _: () = assert!(SMALL_1 == 16 && SMALL_2 == 32 && HIDDEN % 128 == 0);
+    const _: () = assert!((SMALL_1 == 8 || SMALL_1 == 16) && SMALL_2 == 32 && HIDDEN % 128 == 0);
 
-    /// No sum can overflow: a product is at most 127 and a weight of layer
-    /// 1 at most 127, so two of them fit in 16 bits (32258); layer 2 and
-    /// the output add at most 32 products of 8064 and a weight that the
+    /// No sum can overflow: in layer 1 see `LARGEST_1`; layer 2 and the
+    /// output add at most 32 products of 8064 and a weight that the
     /// trainer keeps under 2 (2048 in 1/1024).
     #[inline(always)]
     pub fn sum(b: &Bucket, own: &[i16; HIDDEN], other: &[i16; HIDDEN]) -> i32 {
@@ -175,42 +181,38 @@ mod avx2 {
             let mut p = Products([0; HIDDEN]);
             let zero = _mm256_setzero_si256();
             let top = _mm256_set1_epi16(255);
-            let read = |acc: &[i16; HIDDEN], i: usize| {
-                let v = _mm256_loadu_si256(acc.as_ptr().add(i) as *const __m256i);
-                _mm256_slli_epi16(_mm256_min_epi16(_mm256_max_epi16(v, zero), top), 3)
+            let read = |acc: &[i16; HIDDEN], i: usize| _mm256_loadu_si256(acc.as_ptr().add(i) as *const __m256i);
+            // 16 products: (64x * y + 2^14) / 2^15 = (x * y + 256) / 512.
+            // Only x needs its lower limit here: a negative y makes the
+            // product negative, and packing to bytes turns that into zero.
+            let products = |acc: &[i16; HIDDEN], i: usize| {
+                let x = _mm256_min_epi16(_mm256_max_epi16(read(acc, i), zero), top);
+                let y = _mm256_min_epi16(read(acc, i + HIDDEN / 2), top);
+                _mm256_mulhrs_epi16(_mm256_slli_epi16(x, 6), y)
             };
-            // One bit per group of four products: is any of them not zero?
-            let mut live = [0u8; GROUPS / 8];
-            for (side, acc) in [own, other].into_iter().enumerate() {
+            for (half, acc) in [own, other].into_iter().enumerate() {
                 for i in (0..HIDDEN / 2).step_by(32) {
-                    // (8x * 8y + 2^14) / 2^15 = (x * y + 256) / 512
-                    let lo = _mm256_mulhrs_epi16(read(acc, i), read(acc, i + HIDDEN / 2));
-                    let hi = _mm256_mulhrs_epi16(read(acc, i + 16), read(acc, i + 16 + HIDDEN / 2));
-                    let v = _mm256_permute4x64_epi64(_mm256_packus_epi16(lo, hi), 0b11_01_10_00);
-                    let at = side * HIDDEN / 2 + i;
-                    _mm256_store_si256(p.0.as_mut_ptr().add(at) as *mut __m256i, v);
-                    let none = _mm256_cmpeq_epi32(v, zero);
-                    live[at / 32] = !(_mm256_movemask_ps(_mm256_castsi256_ps(none)) as u8);
+                    let v = _mm256_packus_epi16(products(acc, i), products(acc, i + 16));
+                    let v = _mm256_permute4x64_epi64(v, 0b11_01_10_00);
+                    _mm256_store_si256(p.0.as_mut_ptr().add(half * HIDDEN / 2 + i) as *mut __m256i, v);
                 }
             }
 
             let ones = _mm256_set1_epi16(1);
-            let mut s = [
-                _mm256_loadu_si256(b.first_bias.as_ptr() as *const __m256i),
-                _mm256_loadu_si256(b.first_bias.as_ptr().add(8) as *const __m256i),
-            ];
+            let mut s = [zero; SMALL_1 / 8];
+            for (k, s) in s.iter_mut().enumerate() {
+                *s = _mm256_loadu_si256(b.first_bias.as_ptr().add(8 * k) as *const __m256i);
+            }
             let groups = p.0.as_ptr() as *const i32;
-            for (word, bits) in live.as_chunks::<8>().0.iter().enumerate() {
-                let mut bits = u64::from_le_bytes(*bits);
-                while bits != 0 {
-                    let g = word * 64 + bits.trailing_zeros() as usize;
-                    bits &= bits - 1;
-                    let x = _mm256_set1_epi32(*groups.add(g));
-                    let w = b.first.as_ptr().add(g) as *const __m256i;
-                    for (k, s) in s.iter_mut().enumerate() {
-                        let two = _mm256_maddubs_epi16(x, _mm256_loadu_si256(w.add(k)));
-                        *s = _mm256_add_epi32(*s, _mm256_madd_epi16(two, ones));
-                    }
+            for g in (0..GROUPS).step_by(2) {
+                let (x, y) = (_mm256_set1_epi32(*groups.add(g)), _mm256_set1_epi32(*groups.add(g + 1)));
+                let (v, w) = (b.first[g].as_ptr() as *const __m256i, b.first[g + 1].as_ptr() as *const __m256i);
+                for (k, s) in s.iter_mut().enumerate() {
+                    let two = _mm256_add_epi16(
+                        _mm256_maddubs_epi16(x, _mm256_load_si256(v.add(k))),
+                        _mm256_maddubs_epi16(y, _mm256_load_si256(w.add(k))),
+                    );
+                    *s = _mm256_add_epi32(*s, _mm256_madd_epi16(two, ones));
                 }
             }
 
@@ -221,14 +223,15 @@ mod avx2 {
                 let v = _mm256_slli_epi16(v, 1);
                 _mm256_mulhrs_epi16(v, v)
             };
-            let mut one = [0i32; SMALL_1 / 2];
-            _mm256_storeu_si256(one.as_mut_ptr() as *mut __m256i, squares(s[0], s[1], TOP_1));
+            // (With 8 numbers the second half is a copy and is not read.)
+            let mut one = [0i32; 8];
+            _mm256_storeu_si256(one.as_mut_ptr() as *mut __m256i, squares(s[0], s[SMALL_1 / 8 - 1], TOP_1));
 
             let mut t = [zero; 4];
             for (k, t) in t.iter_mut().enumerate() {
                 *t = _mm256_loadu_si256(b.second_bias.as_ptr().add(8 * k) as *const __m256i);
             }
-            for (pair, &x) in one.iter().enumerate() {
+            for (pair, &x) in one[..SMALL_1 / 2].iter().enumerate() {
                 let x = _mm256_set1_epi32(x);
                 let w = b.second.as_ptr().add(pair) as *const __m256i;
                 for (k, t) in t.iter_mut().enumerate() {
@@ -302,29 +305,41 @@ mod tests {
         x[0] * f64::from(SCALE)
     }
 
+    /// Rounding may move a score by a few hundredths of a pawn, but not to
+    /// one side.
     #[test]
     fn close_to_the_description() {
         let mut r = Random(0x1a7e5);
-        for round in 0..40 {
+        let (mut sum, mut size, mut n) = (0.0, 0.0, 0.0);
+        for round in 0..100 {
             let file = random_file(&mut r, [4, 6000, 900, 6000, 2000, 6000]);
             let l = Layers::from_file(&file);
-            let [own, other] = sides(&mut r, 40 + round);
+            let [own, other] = sides(&mut r, 40 + round % 50);
             for bucket in 0..OUTPUT_BUCKETS {
-                let (q, f) = (l.score(&own, &other, bucket), reference(&file, &own, &other, bucket));
-                assert!((f64::from(q) - f).abs() <= 4.0 + f.abs() * 0.01, "whole numbers {q}, reference {f:.1}");
+                let f = reference(&file, &own, &other, bucket);
+                let gap = f64::from(l.score(&own, &other, bucket)) - f;
+                assert!(gap.abs() <= 12.0 + f.abs() * 0.01, "gap {gap:.1} at {f:.1}");
+                (sum, size, n) = (sum + gap, size + gap.abs(), n + 1.0);
             }
         }
+        println!("mean gap {:.2}, mean size {:.2}", sum / n, size / n);
+        assert!((sum / n).abs() <= 0.5 && size / n <= 2.5, "mean gap {:.2}, mean size {:.2}", sum / n, size / n);
     }
 
-    /// The fast version equals the plain one, at the largest weights too.
+    /// The fast version equals the plain one, at the largest weights too
+    /// (also with every one of them, and every product, at its limit).
     #[test]
     fn fast_equals_plain() {
         let mut r = Random(0xfa57);
         for round in 0..200 {
-            let big = [127, 16220, 2028, 16220, 2028, 16220];
-            let file = random_file(&mut r, if round % 2 == 0 { big } else { [6, 9000, 700, 9000, 900, 9000] });
+            let big = [LARGEST_1 as u64, 16220, 2028, 16220, 2028, 16220];
+            let mut file = random_file(&mut r, if round % 2 == 0 { big } else { [6, 9000, 700, 9000, 900, 9000] });
+            if round % 20 == 0 {
+                let top = if round % 40 == 0 { LARGEST_1 } else { -LARGEST_1 };
+                file[..OUTPUT_BUCKETS * HIDDEN * SMALL_1].fill(top);
+            }
             let l = Layers::from_file(&file);
-            let [own, other] = sides(&mut r, round % 101);
+            let [own, other] = if round % 10 == 0 { [[300; HIDDEN]; 2] } else { sides(&mut r, round % 101) };
             for (bucket, b) in l.buckets.iter().enumerate() {
                 let plain = i64::from(plain_sum(b, &own, &other)) * i64::from(SCALE) / ONE_OUT as i64;
                 assert_eq!(i64::from(l.score(&own, &other, bucket)), plain);
