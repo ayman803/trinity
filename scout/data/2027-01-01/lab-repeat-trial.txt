@@ -1,0 +1,9 @@
+made-up runs, 200 a row; 420 games an engine at 10+0.1, slow games an engine as shown; every engine has its own way with time (+/- 16)
+  162 slow games an engine, her own loss 0: read on average +0 +/- 21; line met 0 in 100
+  162 slow games an engine, her own loss 20: read on average +20 +/- 22; line met 34 in 100
+  162 slow games an engine, her own loss 30: read on average +30 +/- 21; line met 82 in 100
+  162 slow games an engine, her own loss 40: read on average +40 +/- 21; line met 100 in 100
+  324 slow games an engine, her own loss 0: read on average -1 +/- 17; line met 0 in 100
+  324 slow games an engine, her own loss 20: read on average +19 +/- 17; line met 37 in 100
+  324 slow games an engine, her own loss 30: read on average +29 +/- 17; line met 96 in 100
+  324 slow games an engine, her own loss 40: read on average +39 +/- 18; line met 100 in 100

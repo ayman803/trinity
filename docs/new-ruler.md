@@ -69,3 +69,10 @@ Full text: scout/2027-01-01-3.md. Written before any game.
   1 time in 11, with the same games.
 - **Step 2's reader** is fixed: scout/data/2027-01-01/new-ruler-read.py.
 - **Scout's forecast for step 2:** +34, between +16 and +52.
+
+## Scout, later on 1 January: the referee's line for step 3 recomputed, and the readers (scout/2027-01-01-4.md)
+
+- **Step 3:** three pairs, seven opponents: a right ruler passes 89 times in 100, one that reads 20 too high 5 times. Targets: rofChade +61.0, RubiChess +98.3, Alexandria +95.3.
+  Reader: scout/data/2027-01-01/known-answers-read.py. This replaces the open question above.
+- **Step 2 with 1.2.1:** scout/data/2027-01-01/new-ruler-read.py, with `1.2.1` at the end for 1.2.1 over 1.2.0. Scout's forecast: +11, between -1 and +23.
+- **The four engines,** if Ayman says yes: the list and the steps are in section 5 of that file.

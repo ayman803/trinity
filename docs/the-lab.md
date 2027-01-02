@@ -193,3 +193,11 @@ equals make more of extra time than she does. CCRL plays slow games, so this is 
   to them, from 10+0.1 to 40/300 another 38 +/- 18.
 - **B is not met** (fast reading): the strong engines gain nothing special (Hobbes +12 +/- 17, Alexandria +4 +/- 17).
 - It does not count yet: it is played again on new openings first. Row lab-exam-1 in ESTIMATES.md has the repeat, its line and its forecast.
+
+### Scout's second look, the same afternoon: the slow step is not shown (scout/2027-01-01-4.md)
+
+- **2+0.02 to 10+0.1 stands:** every engine gains on her, also the two stronger ones. Her own loss is 33 +/- 11.
+- **10+0.1 to 40/300 does not:** the weaker engines come closer and so does Hobbes, who is stronger. All gaps shrink to 0.65 of their size; her own loss is -2 +/- 10.
+  Older games, none of them in the exam, give +2 +/- 9. My line left the strong engines out and could not tell the two apart. That was my fault.
+- This look came after the results, so it decides nothing. **The deciding repeat:** 1.2.1 against ten engines at 10+0.1 and at 12 minutes + 8 seconds (the background test's own
+  games); line: her own loss 20 or more and clear of its margin. Reader, fixed before any of those games: scout/data/2027-01-01/lab-repeat.py.

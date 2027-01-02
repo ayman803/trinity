@@ -1,0 +1,9 @@
+rofChade 3.0 to 3.1: CCRL +62 +/- 9; as the pool test reads it: seven opponents +61.0, (eight: +60.6); scores 43% and 52%; our margin at 800 games a version 16.3
+RubiChess 20220223 to 20240112: CCRL +100 +/- 11; as the pool test reads it: seven opponents +98.3, (eight: +97.8); scores 43% and 57%; our margin at 800 games a version 16.4
+Alexandria 5.0 to 9.1.0: CCRL +97 +/- 15; as the pool test reads it: seven opponents +95.3, (eight: +94.8); scores 49% and 63%; our margin at 800 games a version 16.5
+
+Chance to PASS in 100, three pairs, seven opponents (margin for the choice of opponents 10.2)
+games a version | true | 10 high | 15 high | 20 high | 30 high | 10 low | 20 low | gaps a third too big
+   800 | 89 | 50 | 21 | 5 | 0 | 49 | 5 | 0
+  1200 | 92 | 49 | 18 | 4 | 0 | 50 | 4 | 0
+if our own margin were 16 instead of 13.4: true 86, 20 high 6

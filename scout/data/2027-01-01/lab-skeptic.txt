@@ -1,0 +1,30 @@
+
+2+0.02 -> 10+0.1
+  akimbo               gap  -152 ->  -137   gains on her  +15 +/- 14
+  Patricia             gap  -150 ->  -116   gains on her  +34 +/- 14
+  Bread                gap  -146 ->  -106   gains on her  +40 +/- 13
+  rofChade-3.1         gap  -122 ->   -93   gains on her  +30 +/- 14
+  Prune                gap   -78 ->   -52   gains on her  +25 +/- 13
+  RubiChess-20240112   gap   -41 ->    -1   gains on her  +40 +/- 14
+  Alexandria-9.1.0     gap   +72 ->  +111   gains on her  +38 +/- 15
+  Hobbes               gap   +81 ->  +112   gains on her  +31 +/- 13
+  all engines: stretch c 1.03 +/- 0.04; her own loss d +33 +/- 11
+  without the two strong ones: stretch c 1.06 +/- 0.09; her own loss d +38 +/- 16
+
+10+0.1 -> 40/300
+  akimbo               gap  -137 ->   -99   gains on her  +38 +/- 19
+  Patricia             gap  -116 ->   -88   gains on her  +28 +/- 19
+  Bread                gap  -106 ->   -61   gains on her  +45 +/- 17
+  Prune                gap   -52 ->   -18   gains on her  +34 +/- 15
+  Hobbes               gap  +112 ->   +64   gains on her  -47 +/- 17
+  all engines: stretch c 0.65 +/- 0.07; her own loss d -2 +/- 10
+  without the two strong ones: stretch c 0.98 +/- 0.21; her own loss d +34 +/- 23
+
+2+0.02 -> 40/300
+  akimbo               gap  -152 ->   -99   gains on her  +52 +/- 16
+  Patricia             gap  -150 ->   -88   gains on her  +62 +/- 16
+  Bread                gap  -146 ->   -61   gains on her  +85 +/- 15
+  Prune                gap   -78 ->   -18   gains on her  +59 +/- 13
+  Hobbes               gap   +81 ->   +64   gains on her  -17 +/- 14
+  all engines: stretch c 0.65 +/- 0.06; her own loss d +17 +/- 10
+  without the two strong ones: stretch c 0.93 +/- 0.19; her own loss d +55 +/- 25

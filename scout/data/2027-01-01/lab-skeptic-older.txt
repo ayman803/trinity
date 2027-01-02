@@ -1,0 +1,14 @@
+bench 780879 ['release-1.0.0'] 10+0.1 -> 60+0.6: 12600 and 4950 games; c 0.87 +/- 0.09, her own loss d -18 +/- 8
+     Bread +22->+15, Hobbes +222->+172, Patricia +9->-26, Prune +73->+52, akimbo -3->-22
+bench 780879 ['release-1.0.0'] 10+0.1 -> 300+3: 12600 and 1620 games; c 0.71 +/- 0.11, her own loss d -29 +/- 11
+     Bread +22->+15, Hobbes +222->+125, Patricia +9->-32, Prune +73->+26, akimbo -3->-50
+bench 780879 ['release-1.0.0'] 10+0.1 -> 40/300: 12600 and 1620 games; c 0.73 +/- 0.11, her own loss d -23 +/- 11
+     Bread +22->-0, Hobbes +222->+140, Patricia +9->-26, Prune +73->+27, akimbo -3->-21
+bench 783984 ['base-1226b'] 10+0.1 -> 40/300: 13500 and 1620 games; c 0.67 +/- 0.09, her own loss d +2 +/- 9
+     Bread -109->-66, Hobbes +104->+65, Patricia -133->-92, Prune -49->-15, akimbo -153->-108
+bench 948275 ['freeze-1.2'] 10+0.1 -> 60+0.6: 26100 and 1650 games; c 0.92 +/- 0.10, her own loss d +9 +/- 10
+     Bread -88->-54, Hobbes +115->+110, Patricia -113->-103, Prune -29->-9, akimbo -120->-113
+bench 948275 ['freeze-1.2'] 10+0.1 -> 300+3: 26100 and 1620 games; c 0.66 +/- 0.08, her own loss d -3 +/- 8
+     Bread -88->-50, Hobbes +115->+66, Patricia -113->-86, Prune -29->-9, akimbo -120->-90
+bench 948275 ['freeze-1.2'] 10+0.1 -> 40/300: 26100 and 1620 games; c 0.75 +/- 0.09, her own loss d +8 +/- 9
+     Bread -88->-45, Hobbes +115->+91, Patricia -113->-83, Prune -29->-11, akimbo -120->-92
