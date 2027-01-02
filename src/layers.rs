@@ -65,6 +65,19 @@ pub struct Layers {
     buckets: [Bucket; OUTPUT_BUCKETS],
 }
 
+pub const BALLAST: u32 = 2;
+pub const SKIP: u32 = 0;
+
+/// Made-up weights for the speed experiment.
+pub fn ballast() -> &'static Layers {
+    static L: std::sync::OnceLock<Box<Layers>> = std::sync::OnceLock::new();
+    L.get_or_init(|| {
+        let mut s = 0x5eedu64;
+        let v: Vec<i16> = (0..FILE_NUMBERS).map(|_| { s ^= s << 13; s ^= s >> 7; s ^= s << 17; ((s >> 20) % 61) as i16 - 30 }).collect();
+        Layers::from_file(v.as_slice().try_into().unwrap())
+    })
+}
+
 #[repr(C, align(64))]
 struct Products([u8; HIDDEN]);
 

@@ -15,7 +15,7 @@
 use crate::board::Board;
 use crate::types::*;
 
-#[cfg(any(trinity_layers, test))]
+#[allow(dead_code)]
 #[path = "layers.rs"]
 pub mod layers;
 
@@ -36,7 +36,7 @@ const INPUTS: usize = 768;
 /// Sizes of the two small layers of a network that has them (the first one
 /// is 8 or 16, as the network file says).
 #[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
-pub const SMALL_1: usize = if cfg!(trinity_small_8) { 8 } else { 16 };
+pub const SMALL_1: usize = if cfg!(trinity_small_8) { 8 } else { 8 };
 #[cfg_attr(not(any(trinity_layers, test)), allow(dead_code))]
 pub const SMALL_2: usize = 32;
 
@@ -665,6 +665,17 @@ pub fn evaluate(net: &Network, pair: &AccPair, b: &Board) -> i32 {
     let weights = &net.weights.output_weights[bucket];
     let mut out = screlu_dot(&pair.acc[b.stm].vals, &weights[..HIDDEN])
         + screlu_dot(&pair.acc[b.stm ^ 1].vals, &weights[HIDDEN..]);
+    // SPEED EXPERIMENT ONLY (never for main): work done beside today's
+    // network and thrown away. BALLAST: 1 = today's output step once more,
+    // 2 = the two small layers.
+    if layers::BALLAST == 1 {
+        let (x, y) = std::hint::black_box((&pair.acc[b.stm].vals, &pair.acc[b.stm ^ 1].vals));
+        let w = std::hint::black_box(&net.weights.output_weights[bucket]);
+        std::hint::black_box(screlu_dot(x, &w[..HIDDEN]) + screlu_dot(y, &w[HIDDEN..]));
+    } else if layers::BALLAST == 2 {
+        let (x, y) = std::hint::black_box((&pair.acc[b.stm].vals, &pair.acc[b.stm ^ 1].vals));
+        std::hint::black_box(layers::ballast().score(x, y, bucket));
+    }
     out /= QA;
     out += i32::from(net.weights.output_bias[bucket]);
     out * SCALE / (QA * QB)
