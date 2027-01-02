@@ -354,16 +354,16 @@
 # Pair 7, main first, for 1 January or later (openings by the date).
 2026-12-31-31 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-31-32 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
-# HELD BACK for the night of 1 January (10:14 pm): only its first half would still fit before 6:55 am. Released at 7:11 am on 2 January.
+# PAIRS 8, 9 AND 10 HELD BACK for the night of 1 January (10:13 pm): only the first half of a pair would still fit before 6:55 am. Released at 7:11 am on 2 January.
 # Pair 8, the old main first; its own openings number, so that it may be played on pair 7's date too.
 #2027-01-01-11 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908 | with-next
 #2027-01-01-12 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269908
 # Pair 9, main first; its own openings number.
-2027-01-01-91 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909 | with-next
-2027-01-01-92 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909
+#2027-01-01-91 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909 | with-next
+#2027-01-01-92 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269909
 # Pair 10, the old main first, the last one before the reading; its own openings number.
-2027-01-01-101 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910 | with-next
-2027-01-01-102 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910
+#2027-01-01-101 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910 | with-next
+#2027-01-01-102 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910
 # Speed of the extra layers on the PC with 14 engines at once (row layers; the referee, 1 January, 5:15 pm). About 5 minutes each, in the gap after pair 7. Experiment builds: they play today's moves and do the new work beside them.
 2027-01-01-31 | pc | scripts/speedcheck.ps1 | -Ref base-1226b -Copies 14
 2027-01-01-32 | pc | scripts/speedcheck.ps1 | -Ref x-ly-twice -Copies 14
