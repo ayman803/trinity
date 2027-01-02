@@ -42,6 +42,17 @@
 # than 15 machines the openings number is run number x 1000 + machine, so
 # that no two machines share openings.
 #
+# third (Ayman, 1 January 2027, 4:09 pm: "i want 1.2.1 tested the same way
+# as 1.2.0"; the referee's note of 4:15 pm): a third build plays the same
+# openings on the same machines. pool-<number>.txt then still holds branch
+# against base, pool-<number>-third-base.txt the third against the base and
+# pool-<number>-third-branch.txt the third against the branch.
+#
+# A background test of more than 15 machines prints no score while fewer
+# than 95 in 100 of its machines are in (referee, 1 January 2027, 4:10 pm):
+# the missing ones are played again first, on the same openings ("re-run
+# failed jobs").
+#
 # Ratings printed by the machines are not CCRL figures and not comparable
 # with the PC's (other processors, no tablebases); only the difference
 # between the two builds is read.
@@ -91,6 +102,9 @@ on:
         type: choice
         options: ["15", "5"]
         default: "15"
+      third:
+        description: "Leave empty, or a third build (branch or engine:<folder>) that plays the same openings on the same machines; three builds take half as long again"
+        default: ""
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -134,12 +148,13 @@ jobs:
       MACHINE: ${{ matrix.machine }}
       RUN_NUMBER: ${{ github.run_number }}
       MACHINES: ${{ inputs.machines || '15' }}
+      THIRD: ${{ inputs.third }}
       PLANT_ON: ${{ inputs.plant_on }}
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
       DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
-      NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') }}
+      NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') || startsWith(inputs.third, 'engine:') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -151,7 +166,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           if ($env:NEW_ENGINES -eq "true" -and $env:STAND_IN) { throw "Other engines and a stand-in do not go together." }
-          foreach ($ref in @($env:CAND, $env:BASE) + @($env:STAND_IN | Where-Object { $_ })) {
+          foreach ($ref in @($env:CAND, $env:BASE) + @($env:THIRD, $env:STAND_IN | Where-Object { $_ })) {
             if ($ref -match '^engine:[A-Za-z0-9._-]+$') { continue }
             if ($ref -notmatch '^[A-Za-z0-9._/-]+$') { throw "Not a valid branch name: $ref" }
             git rev-parse --verify --quiet "origin/$ref" | Out-Null
@@ -344,8 +359,10 @@ jobs:
           $ErrorActionPreference = "Stop"
           $seed = [int]$env:RUN_NUMBER * $(if ([int]$env:MACHINES -gt 15) { 1000 } else { 100 }) + [int]$env:MACHINE
           $order = if ([int]$env:MACHINE % 2 -eq 1) { @("base", "cand") } else { @("cand", "base") }
+          # With a third build the three take turns at going first.
+          if ($env:THIRD) { $order = @(@("base", "cand", "third"), @("cand", "third", "base"), @("third", "base", "cand"))[([int]$env:MACHINE - 1) % 3] }
           foreach ($side in $order) {
-            $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
+            $ref = if ($side -eq "base") { $env:BASE } elseif ($side -eq "third") { $env:THIRD } else { $env:CAND }
             $more = @()
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
             if ($env:SPREAD -eq "yes") { $more = @("-Vs", $(if ($env:OPPONENTS -eq "new") { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") } else { @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes") })[([int]$env:MACHINE - 1) % 5]) }
@@ -437,6 +454,7 @@ jobs:
       OPPONENTS: ${{ inputs.opponents }}
       DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
       MACHINES: ${{ inputs.machines || '15' }}
+      THIRD: ${{ inputs.third }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -446,14 +464,41 @@ jobs:
           path: results
       - name: Add the machines up
         run: |
-          python3 measure/pool_sum.py results > result.txt || { echo "The machines' results could not be added up." >> result.txt; }
+          one() {  # one <folder> <branch> <base> <output file>
+          python3 measure/pool_sum.py "$1" > result.txt || { echo "The machines' results could not be added up." >> result.txt; }
+          in=$(sed -n 's/^Machines counted: \([0-9]*\).*/\1/p' result.txt)
+          if (( MACHINES > 15 && ${in:-0} * 100 < MACHINES * 95 )); then
+            echo "INCOMPLETE: ${in:-0} of $MACHINES machines are in, so no score is printed. Play the missing ones again (re-run failed jobs)." > result.txt
+          fi
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of $MACHINES Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
+            echo "Test: '$2' against '$3', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of $MACHINES Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
             cat result.txt
-          } > pool.txt
-          { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          } > "$4"
+          }
+          # view <new folder> <side read as base> <side read as candidate>
+          view() {
+            for d in results/*/; do
+              m=$(basename "$d"); mkdir -p "$1/$m"
+              for k in "$2 base" "$3 cand"; do
+                set -- "$1" "$2" "$3" $k
+                for f in "$d"machine-*-"$4".txt; do [ -e "$f" ] && cp "$f" "$1/$m/$(basename "$f" "-$4.txt")-$5.txt"; done
+                [ -d "${d}logs-$4" ] && cp -r "${d}logs-$4" "$1/$m/logs-$5"
+              done
+              if [ "$2 $3" = "base cand" ]; then for f in "$d"speed-*.txt; do [ -e "$f" ] && cp "$f" "$1/$m/"; done; fi
+            done
+            return 0
+          }
+          if [ -n "$THIRD" ]; then
+            view v1 base cand; view v2 base third; view v3 cand third
+            one v1 "$CAND" "$BASE" pool.txt
+            one v2 "$THIRD" "$BASE" pool-third-base.txt
+            one v3 "$THIRD" "$CAND" pool-third-branch.txt
+          else
+            one results "$CAND" "$BASE" pool.txt
+          fi
+          { echo '```'; cat pool*.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       # Only when at least one machine played: a run that stopped at the
       # key check (or lost every machine) leaves no result file on main.
       - name: Save the result in the repository
@@ -462,11 +507,11 @@ jobs:
           out="test-results/pool-$NUMBER.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp pool.txt /tmp/pool.txt
+          for f in pool*.txt; do cp "$f" "/tmp/pool-$NUMBER${f#pool}"; done
           for attempt in 1 2 3 4 5; do
             git fetch -q origin main && git checkout -q -B save origin/main
-            mkdir -p test-results && cp /tmp/pool.txt "$out"
-            git add "$out"
+            mkdir -p test-results && cp "/tmp/pool-$NUMBER"*.txt test-results/
+            git add test-results
             git commit -q -m "Pool result #$NUMBER: $CAND vs $BASE [skip ci]" || break
             git push -q origin HEAD:main && break
             sleep $((attempt * 5))

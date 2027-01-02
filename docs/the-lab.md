@@ -186,3 +186,10 @@ equals make more of extra time than she does. CCRL plays slow games, so this is 
 
 - No new game. Trials: scout/data/2026-12-31/lab-trial.txt. Games seen before: scout/data/2026-12-31/lab-stored-games.txt.
 - Time: 90 rounds at 10+0.1 took 310 minutes (#11, #26); 2+0.02 is taken as five times faster; 40/300 with 9 rounds about 4.6 hours.
+
+## Exam 1, read on 1 January 2027, 4:10 pm (Session, with Scout's program and lines)
+
+- **A is met, twice and the same way: Trinity falls behind engines of her own rating as the clock gets longer.** From 2+0.02 to 10+0.1 she loses 37 +/- 13 points
+  to them, from 10+0.1 to 40/300 another 38 +/- 18.
+- **B is not met** (fast reading): the strong engines gain nothing special (Hobbes +12 +/- 17, Alexandria +4 +/- 17).
+- It does not count yet: it is played again on new openings first. Row lab-exam-1 in ESTIMATES.md has the repeat, its line and its forecast.
