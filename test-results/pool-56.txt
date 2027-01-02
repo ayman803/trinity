@@ -1,0 +1,21 @@
+Pool test #56, finished 2027-01-02 03:12 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53221315494 (run id 53221315494)
+Test: 'engine:RubiChess-20240112' against 'engine:rofChade-3.1', each against the five rated engines, tc 2+0.02, 60 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 960995399A0F; candidate D12F0D84270C
+vs akimbo: base W 497 / L 347 / D 956; candidate W 790 / L 207 / D 803; 900 rounds (1800 games a build); 54.17% and 66.19%; candidate minus base +87.7, margin 15.2 paired (15.3 apart)
+vs Patricia: base W 521 / L 450 / D 829; candidate W 800 / L 236 / D 764; 900 rounds (1800 games a build); 51.97% and 65.67%; candidate minus base +98.9, margin 16.3 paired (16.3 apart)
+vs Bread: base W 504 / L 349 / D 947; candidate W 780 / L 231 / D 789; 900 rounds (1800 games a build); 54.31% and 65.25%; candidate minus base +79.5, margin 15.7 paired (15.7 apart)
+vs Prune: base W 313 / L 507 / D 980; candidate W 478 / L 359 / D 963; 900 rounds (1800 games a build); 44.61% and 53.31%; candidate minus base +60.6, margin 14.7 paired (14.7 apart)
+vs Hobbes: base W 90 / L 964 / D 746; candidate W 171 / L 755 / D 874; 900 rounds (1800 games a build); 25.72% and 33.78%; candidate minus base +67.3, margin 15.4 paired (16.1 apart)
+ALL OPPONENTS: base W 1925 / L 2617 / D 4458; candidate W 3019 / L 1788 / D 4193; 4500 rounds (9000 games a build); 46.16% and 56.84%; candidate minus base +74.6, margin 6.6 paired (7.4 apart)
+Speed: not measured in this run
+Faults, Bread (base's games): lost on time: 1, illegal move: 1
+Faults, Bread (candidate's games): lost on time: 1
+Faults, Hobbes (base's games): lost on time: 1
+Faults, Hobbes (candidate's games): lost on time: 4
+Faults, Patricia (base's games): lost on time: 1
+Faults, Trinity (candidate's games): lost on time: 6
+Faults, akimbo (base's games): lost on time: 3
+Games in the match program's logs: 18000
+POOL RESULT: candidate minus base +74.6 +/- 6.6 (paired; 7.4 apart) over 9000 games a build
