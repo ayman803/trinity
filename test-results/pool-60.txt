@@ -1,0 +1,15 @@
+Pool test #60, finished 2027-01-02 07:09 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53252667947 (run id 53252667947)
+Test: 'base-1226b' against 'freeze-1.2', each against the five rated engines, tc 10+0.1, 14 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 256 MB, the same openings for both builds on each machine; the early-draw rule was OFF for both builds
+Machines counted: 15
+Bench: base 948275; candidate 783984
+vs akimbo: base W 172 / L 10 / D 238; candidate W 177 / L 10 / D 233; 210 rounds (420 games a build); 69.29% and 69.88%; candidate minus base +4.9, margin 26.2 paired (27.5 apart)
+vs Patricia: base W 163 / L 36 / D 221; candidate W 174 / L 23 / D 223; 210 rounds (420 games a build); 65.12% and 67.98%; candidate minus base +22.3, margin 32.7 paired (32.7 apart)
+vs Bread: base W 121 / L 25 / D 274; candidate W 139 / L 24 / D 257; 210 rounds (420 games a build); 61.43% and 63.69%; candidate minus base +16.8, margin 26.6 paired (26.2 apart)
+vs Prune: base W 74 / L 45 / D 301; candidate W 79 / L 37 / D 304; 210 rounds (420 games a build); 53.45% and 55.00%; candidate minus base +10.8, margin 22.6 paired (23.3 apart)
+vs Hobbes: base W 5 / L 156 / D 259; candidate W 12 / L 139 / D 269; 210 rounds (420 games a build); 32.02% and 34.88%; candidate minus base +22.3, margin 24.7 paired (26.0 apart)
+ALL OPPONENTS: base W 535 / L 272 / D 1293; candidate W 581 / L 233 / D 1286; 1050 rounds (2100 games a build); 56.26% and 58.29%; candidate minus base +14.4, margin 11.1 paired (13.8 apart)
+Speed (bench, middle of 9 a machine, 15 machines): the candidate runs at 100.8% +/- 1.1 of the base's speed
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 4200
+POOL RESULT: candidate minus base +14.4 +/- 11.1 (paired; 13.8 apart) over 2100 games a build
