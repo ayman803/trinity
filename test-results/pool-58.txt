@@ -1,0 +1,15 @@
+Pool test #58, finished 2027-01-02 04:52 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53221327035 (run id 53221327035)
+Test: 'engine:RubiChess-20240112' against 'engine:Alexandria-9.1.0', each against the five rated engines, tc 10+0.1, 14 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 21FE201C21D7; candidate D12F0D84270C
+vs akimbo: base W 282 / L 1 / D 137; candidate W 163 / L 11 / D 246; 210 rounds (420 games a build); 83.45% and 68.10%; candidate minus base -149.4, margin 30.3 paired (32.0 apart)
+vs Patricia: base W 276 / L 2 / D 142; candidate W 166 / L 25 / D 229; 210 rounds (420 games a build); 82.62% and 66.79%; candidate minus base -149.5, margin 34.5 paired (34.2 apart)
+vs Bread: base W 231 / L 2 / D 187; candidate W 147 / L 16 / D 257; 210 rounds (420 games a build); 77.26% and 65.60%; candidate minus base -100.4, margin 25.5 paired (26.8 apart)
+vs Prune: base W 182 / L 9 / D 229; candidate W 95 / L 46 / D 279; 210 rounds (420 games a build); 70.60% and 55.83%; candidate minus base -111.4, margin 25.2 paired (26.3 apart)
+vs Hobbes: base W 36 / L 28 / D 356; candidate W 9 / L 137 / D 274; 210 rounds (420 games a build); 50.95% and 34.76%; candidate minus base -116.0, margin 22.1 paired (20.6 apart)
+ALL OPPONENTS: base W 1007 / L 42 / D 1051; candidate W 580 / L 235 / D 1285; 1050 rounds (2100 games a build); 72.98% and 58.21%; candidate minus base -115.0, margin 11.4 paired (14.0 apart)
+Speed: not measured in this run
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 4200
+POOL RESULT: candidate minus base -115.0 +/- 11.4 (paired; 14.0 apart) over 2100 games a build
