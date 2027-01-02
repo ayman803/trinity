@@ -2122,3 +2122,5 @@ Ayman, his own word "yes", to my question "Shall the Session build and test the 
 (5) equal nodes against 1.2.1: stop below +15 or if the margin is not clear of zero;
 (6) slow games against the ten engines, line +10 with the margin clear. 8+0.08 is information only and closes nothing.
 The network's merge stays Ayman's own yes, as always. Every line is written from scratch; no project page, no code, no logs.
+
+Addition (advisor, 5:13 pm), from the referee's update of 5:10 pm, adopted: PLACE IN LINE for the Session's time: the extra layers go ahead of a fifth shelf and of contempt30; the PC's pairs keep their nights. For Scout, first thing on 2 January: attack this plan (what is wrong with it?), before the table of announced steps and before your timing question. The referee checks the design before the training night. Her dates (Session: design and row by 3 January, speed reading by 6 January) are targets so that it is not lost again, not deadlines: nothing is rushed for them; if one slips, say so in one line with a new one.
