@@ -1,0 +1,15 @@
+Pool test #57, finished 2027-01-02 04:19 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/53221321405 (run id 53221321405)
+Test: 'engine:rofChade-3.1' against 'base-1226b', each against the five rated engines, tc 10+0.1, 14 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 783984; candidate 960995399A0F
+vs akimbo: base W 199 / L 9 / D 212; candidate W 114 / L 34 / D 272; 210 rounds (420 games a build); 72.62% and 59.52%; candidate minus base -102.4, margin 28.0 paired (26.9 apart)
+vs Patricia: base W 168 / L 23 / D 229; candidate W 87 / L 85 / D 248; 210 rounds (420 games a build); 67.26% and 50.24%; candidate minus base -123.4, margin 26.8 paired (28.2 apart)
+vs Bread: base W 144 / L 16 / D 260; candidate W 70 / L 70 / D 280; 210 rounds (420 games a build); 65.24% and 50.00%; candidate minus base -109.4, margin 25.8 paired (26.0 apart)
+vs Prune: base W 82 / L 32 / D 306; candidate W 52 / L 90 / D 278; 210 rounds (420 games a build); 55.95% and 45.48%; candidate minus base -73.1, margin 25.8 paired (24.6 apart)
+vs Hobbes: base W 11 / L 118 / D 291; candidate W 2 / L 212 / D 206; 210 rounds (420 games a build); 37.26% and 25.00%; candidate minus base -100.3, margin 24.9 paired (26.2 apart)
+ALL OPPONENTS: base W 604 / L 198 / D 1298; candidate W 325 / L 491 / D 1284; 1050 rounds (2100 games a build); 59.67% and 46.05%; candidate minus base -95.5, margin 11.1 paired (13.2 apart)
+Speed: not measured in this run
+Faults: none (no game lost on time, no illegal move, no crash or stall)
+Games in the match program's logs: 4200
+POOL RESULT: candidate minus base -95.5 +/- 11.1 (paired; 13.2 apart) over 2100 games a build
