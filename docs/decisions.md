@@ -171,3 +171,10 @@ and ESTIMATES.md.
   is kept for a much stronger version. The new ruler (docs/new-ruler.md)
   is approved: 1.2.0 first, on GitHub's idle machines, behind the work in
   hand.
+- **4:22 to 4:54 pm, four more engines for the new ruler.** "4 new engines
+  per ref .. guide me". He downloaded them from the referee's list and sent
+  the files: Leorik 3.2 and Tucano 12.00 (weaker opponents, CCRL 3403 and
+  3432) and Berserk 8.5.1 and 13 (a spare pair with a known gap, 99). Why: a
+  quarter of her CCRL tournament games were against engines weaker than any
+  we test against. They are in his private repository trinity-opponents,
+  branch new-engines. Cost: no money; about 1.5 days more on idle machines.
