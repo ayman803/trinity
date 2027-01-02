@@ -513,11 +513,14 @@ function Invoke-Cycle {
 # Job "kind": the script and its arguments without the version (-Ref x),
 # -NoUpdate and the tuning length (-Minutes x), so that every calibration of
 # the same size counts as one kind whatever version it measures.
+# -Seed x is left out too (1 January 2027: pair 8, with an openings number
+# of its own, counted as a job with no history, so the check that a whole
+# pair fits before the morning was skipped and half of it was about to run).
 function Get-JobKind([string]$Script, [string[]]$JobArgs) {
     $kept = @(); $skip = $false
     foreach ($a in $JobArgs) {
         if ($skip) { $skip = $false; continue }
-        if ($a -eq "-Ref" -or $a -eq "-Minutes") { $skip = $true; continue }
+        if ($a -eq "-Ref" -or $a -eq "-Minutes" -or $a -eq "-Seed") { $skip = $true; continue }
         if ($a -eq "-NoUpdate") { continue }
         $kept += $a
     }
