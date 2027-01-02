@@ -363,6 +363,14 @@
 # Pair 10, the old main first, the last one before the reading; its own openings number.
 2027-01-01-101 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910 | with-next
 2027-01-01-102 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269910
+# Speed of the extra layers on the PC with 14 engines at once (row layers; the referee, 1 January, 5:15 pm). About 5 minutes each, in the gap after pair 7. Experiment builds: they play today's moves and do the new work beside them.
+2027-01-01-31 | pc | scripts/speedcheck.ps1 | -Ref base-1226b -Copies 14
+2027-01-01-32 | pc | scripts/speedcheck.ps1 | -Ref x-ly-twice -Copies 14
+2027-01-01-33 | pc | scripts/speedcheck.ps1 | -Ref x-ly-p16 -Copies 14
+2027-01-01-34 | pc | scripts/speedcheck.ps1 | -Ref x-ly-p8 -Copies 14
 # The dose test (row dose-test). RELEASED 1 January, 10:56 am, by the advisor: Ayman approved 1d99523de7 (his screenshot, 10:54 am). It was held back until the runner's log shows the approval of kb16.ps1 with -OwnCopies. First the trial: blends and compresses the files (about an hour) and trains one step. Then the training in parts, behind every pair.
 2027-01-01-21 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -DryRun
 2027-01-01-22 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0x2 -OwnData -OwnPercent 52 -OwnCopies 2 -Resume
+# The extra layers (row layers). HELD BACK until the runner's log shows an approved commit whose kb16.ps1 knows -Layers. First the trial of both sizes (5 minutes each: does the trainer build, save a network of the right size, does the engine load it); then the training, in a night after pair 10 and ahead of the dose test's if both wait. Its size (16 or 8) is filled in by the rule in the row.
+#2027-01-02-41 | pc | tools/net/kb16.ps1 | -Layers 16 -Branch net-layers -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag layers16 -DryRun
+#2027-01-02-42 | pc | tools/net/kb16.ps1 | -Layers 8 -Branch net-layers -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag layers8 -DryRun

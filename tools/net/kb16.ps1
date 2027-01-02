@@ -51,6 +51,7 @@ param(
     [switch]$MakeRoom,                # only delete what is no longer needed in sprt\coder2 (see Clear-OldFiles), no training; with -DryRun it only lists it. Queue it with -Superbatches 1, so that it counts as a short job
     [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip or net-wide-clip2)
     [int]$SaveEvery = 0,              # save the run every this many superbatches, 5 to 50 (needs -Branch net-wide-clip2); 0 = the trainer's own 50
+    [ValidateSet(0, 8, 16)][int]$Layers = 0, # two small layers, of this many and 32 numbers, behind the first layer (1 January 2027, ESTIMATES.md, row layers; needs -Branch net-layers)
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
 )
 
@@ -73,7 +74,10 @@ param(
 # (every 50 superbatches before; at 60 to 80 seconds a superbatch a stop by
 # the keyboard could lose over an hour). The same run may be continued
 # under either branch: the saved files are the same.
-$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc"; "net-wide-clip" = "78ea42c415"; "net-wide-clip2" = "975e9a805b" }
+# net-layers (1 January 2027): today's engine, which also loads a network
+# with two small layers, and net-wide-clip2's trainer, which makes one with
+# -Layers.
+$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc"; "net-wide-clip" = "78ea42c415"; "net-wide-clip2" = "975e9a805b"; "net-layers" = "331b85dc63" }
 
 # Complete checkpoints of a run (its tag), oldest first: folders
 # trinity-<yyyyMMdd>-<HHmm>-<tag>-<N> whose optimiser state and network were
@@ -104,6 +108,7 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
     if ($Seed) { $env:TRINITY_SEED = $Seed }
     if ($L0Clip) { $env:TRINITY_L0_CLIP = $L0Clip }
     if ($SaveEvery -gt 0) { $env:TRINITY_SAVE_EVERY = "$SaveEvery" }
+    if ($Layers -gt 0) { $env:TRINITY_LAYERS = "$Layers" }
     Push-Location $InDir
     try {
         $old = $ErrorActionPreference
@@ -119,6 +124,7 @@ function Invoke-Trainer([string]$Exe, [string[]]$TrainArgs, [string]$LogFile, [s
         Remove-Item Env:TRINITY_SEED -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_L0_CLIP -ErrorAction SilentlyContinue
         Remove-Item Env:TRINITY_SAVE_EVERY -ErrorAction SilentlyContinue
+        Remove-Item Env:TRINITY_LAYERS -ErrorAction SilentlyContinue
     }
 }
 
@@ -307,10 +313,15 @@ try {
     if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or @("net-teacher2048", "net-wide-clip", "net-wide-clip2") -notcontains $Branch)) {
         Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048, net-wide-clip or net-wide-clip2 (the only engines that load one)."
     }
+    # Small layers: only net-layers knows them (an older trainer would train
+    # an ordinary network and say nothing), and its engine loads them only
+    # behind 1024 neurons and 8 king buckets.
+    if (($Layers -gt 0) -ne ($Branch -eq "net-layers")) { Stop-WithMessage "-Layers and -Branch net-layers belong together." }
+    if ($Layers -gt 0 -and ($Hidden -ne 1024 -or $KingBuckets -ne 8 -or $L0Clip -or $From)) { Stop-WithMessage "-Layers needs -Hidden 1024 -KingBuckets 8, without -L0Clip and -From." }
     # The save interval: only the trainer of net-wide-clip2 knows it (an
     # older trainer would save every 50 and say nothing).
     if ($SaveEvery -ne 0) {
-        if ($Branch -ne "net-wide-clip2") { Stop-WithMessage "-SaveEvery needs -Branch net-wide-clip2 (the only trainer that knows it)." }
+        if (@("net-wide-clip2", "net-layers") -notcontains $Branch) { Stop-WithMessage "-SaveEvery needs -Branch net-wide-clip2 or net-layers (the only trainers that know it)." }
         if ($SaveEvery -lt 5 -or $SaveEvery -gt 50) { Stop-WithMessage "-SaveEvery must be between 5 and 50 superbatches." }
     }
     # One-byte first layer: only the trainer of net-wide-clip knows the
@@ -574,6 +585,7 @@ try {
     }
     $trained = Get-Date
     $expected = 2 * ($KingBuckets * 768 * $Hidden + $Hidden + 8 * (2 * $Hidden + 1))
+    if ($Layers -gt 0) { $expected = 2 * ($KingBuckets * 768 * $Hidden + $Hidden + 8 * (($Hidden + 1) * $Layers + ($Layers + 1) * 32 + 33)) }
     $size = (Get-Item -LiteralPath $final).Length
     if ($size -lt $expected -or $size -ge $expected + 64) { Stop-WithMessage "The saved network has $size bytes; a $Hidden-neuron network with $KingBuckets king buckets has $expected (plus up to 63 bytes of padding)." }
     if ($L0Clip -and -not $clipNote) { $clipNote = Test-OneByte $final }
@@ -615,6 +627,7 @@ try {
     $seedNote = if ($Seed) { ", weight seed $Seed" } else { "" }
     if ($Rescored) { $seedNote += ", scores re-scored by the 2048 network (teacher-student)" }
     if ($clipNote) { $seedNote += ", $clipNote" }
+    if ($Layers -gt 0) { $seedNote += ", two small layers of $Layers and 32 numbers" }
     if ($OwnData) { $seedNote += ", positions from her own games added$(if ($OwnCopies -eq 2) { ', each of them twice' })" }
     $howNote = if ($From) { "continued from run $From at superbatch $done to $target (plan $Superbatches, final rate past it)" } else { "from scratch, $Superbatches superbatches" }
     $commit = Publish-NetBranch $Branch $netBranch $final `
