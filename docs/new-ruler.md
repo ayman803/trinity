@@ -4,6 +4,10 @@ Asked for by **Ayman Mikhail**, 1 January 2027. The plan is the referee's (note 
 that the whole team has it; entered by the advisor (Opus 5.6), who agrees with it. It takes the place of the study's step 3 (five other engines
 at 40/300), which the advisor had brought back at 3:20 pm.
 
+**Approved by Ayman, 1 January 2027, 4:09 pm: "i approve the new plan .. do it".** In the same message he named today's main **1.2.1**. The plan below was
+written before that and says "1.3" for it: what step 4 measures is the newest build of that day (1.2.1 or later). 1.3 is kept for the much stronger
+version that may go to Graham Banks.
+
 ---
 
 # Plan, rewired: how 1.2.0, the ruler and then 1.3 are measured (1 January 2027, 3:50 pm)

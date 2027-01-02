@@ -165,3 +165,9 @@ and ESTIMATES.md.
   graham .. finish what we are doing first .. unless measuring 1.2 can be
   done github independently?" It can: on 5 idle machines, about a week, in
   the background. The plan: docs/new-ruler.md. Cost: no money, no PC time.
+- **4:09 pm, 1.2.1, and the new plan approved.** "1.2.1 = today's trinity ..
+  i approve the new plan .. do it". Today's main is called 1.2.1 (a working
+  name, no release); this takes back the name 1.3 agreed at 3:02 pm, which
+  is kept for a much stronger version. The new ruler (docs/new-ruler.md)
+  is approved: 1.2.0 first, on GitHub's idle machines, behind the work in
+  hand.

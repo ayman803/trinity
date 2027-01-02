@@ -412,6 +412,13 @@ merges, releases and contact with CCRL (rule 6).
    measured with it; then Ayman decides about Graham. No strength number
    leaves the team except from that ruler, as the LOW END of its margin,
    with a forecast of CCRL's number on file.
+   (4:09 pm, to the advisor: "1.2.1 = today's trinity .. i approve the new
+   plan .. do it":) TODAY'S MAIN (base-1226b: 1.2.0 plus the seven merges of
+   23 to 26 December) IS CALLED 1.2.1, not 1.3. It is a working name: no
+   release, no tag, nothing for Graham. 1.3 is the name of the later, much
+   stronger version that may go to him; where this rule says 1.3 for the
+   build that is measured with the new ruler, read the newest build of that
+   day. The plan of docs/new-ruler.md is approved.
 7. Before each next step, briefly review the plan as a skeptic: what could
    be wrong with these numbers?
    (Owner, 20 December 2026, 1:09 pm, "yes please", to the referee's
