@@ -85,7 +85,7 @@ Full text: scout/2027-01-01-3.md. Written before any game.
 - **Leorik's version:** CCRL's 40/15 list of 1 January has Leorik 3.2 (3403 +/- 11, 1,573 games), 3.1 and 3.0, one core; no 3.2.1. The program's own Readme says 3.2. So the rating of
   3.2 is used and called "assumed".
 
-## Session, 1 January, 8:20 pm: the slow trial is in, and the size of the runs
+## Session, 1 January, 8:13 pm: the slow trial is in, and the size of the runs
 
 - **Trial #53** (the real settings, two versions, 5 machines): 60 games, no faults. A game takes 40 minutes on average, the longest 80. It counts in no reading.
 - **Changed before any counted game:** 2 rounds on each of 200 machines, not 3 rounds on 135. Three versions at 3 rounds would pass GitHub's 5 hours 50 on 7 to 16 machines in
