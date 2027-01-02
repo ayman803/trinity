@@ -1,7 +1,8 @@
 //! Trains Trinity's NNUE with the bullet library.
 //!
 //! Network: (768x8 -> 512)x2 -> 1 with SCReLU, 8 king input buckets
-//! (horizontally mirrored) and 8 output buckets chosen by piece count. The
+//! (horizontally mirrored; 16 with TRINITY_KING_BUCKETS=16) and 8 output
+//! buckets chosen by piece count. The
 //! sizes, bucket layout and quantisation constants below MUST match
 //! `src/nnue.rs` in the engine.
 //!
@@ -22,6 +23,30 @@
 //!       network without king buckets is accepted too: its input weights
 //!       become the shared part and the per-bucket parts start at zero, so
 //!       training starts from (almost exactly) the old network.
+//!   trinity-trainer part <planned total> <stop at> <name> <start lr> <wdl> <checkpoint dir or -> <data files...>
+//!       One part of a from-scratch run planned as <planned total>
+//!       superbatches (resumable training, 12 November 2026): from random
+//!       weights ("-") or from a checkpoint <dir>/<name>-<N> of the same
+//!       network (weights and the optimiser's running averages), it trains
+//!       superbatches N+1 to <stop at> on the same data order and the same
+//!       cosine learning rate (to 1% of <start lr> at <planned total>) as
+//!       one uninterrupted run. `part T T <name> ... -` is `scratch T`.
+//!       With <stop at> beyond <planned total> it continues at the final
+//!       (1%) learning rate (the lowlr-tail experiment).
+//!   trinity-trainer compare <checkpoint a> <checkpoint b>
+//!       How far apart two checkpoints' weights are (checks a resumed run).
+//! With the environment variable TRINITY_SAVE_EVERY (for example 10) a
+//! from-scratch or resumable run is saved that often instead of every 50
+//! superbatches.
+//! With the environment variable TRINITY_LAYERS=1 the network has two small
+//! layers (16 and 32 numbers) between the first layer and the output, and
+//! the first layer's halves are multiplied with each other; see
+//! `src/layers.rs` in the engine, which the sizes and the rounding here
+//! MUST match.
+//!
+//! With the environment variable TRINITY_L0_CLIP (for example 0.249) the
+//! first-layer weights are kept small enough to fit in one byte each
+//! (see the comment where the optimiser is set up).
 //! Output: checkpoints/<name>-<N>/quantised.bin  (copy it to nets/default.nnue)
 
 use std::{
@@ -61,12 +86,17 @@ const OUTPUT_BUCKETS: usize = 8;
 const SCALE: i32 = 400;
 const QA: i16 = 255;
 const QB: i16 = 64;
+/// The two small layers' sizes and rounding (TRINITY_LAYERS=1).
+const SMALL_1: usize = 16;
+const SMALL_2: usize = 32;
+const SMALL_WEIGHT: i16 = 1024;
+const SMALL_BIAS: i16 = 8192;
 
 /// King bucket per own-king square (seen from its side, mirrored onto files
 /// a-d; index = rank * 4 + file). MUST match `KING_BUCKET_LAYOUT` in
 /// `src/nnue.rs`.
 #[rustfmt::skip]
-const KING_BUCKET_LAYOUT: [usize; 32] = [
+const KING_BUCKET_LAYOUT_8: [usize; 32] = [
     0, 1, 2, 3,
     4, 4, 5, 5,
     6, 6, 6, 6,
@@ -76,7 +106,28 @@ const KING_BUCKET_LAYOUT: [usize; 32] = [
     7, 7, 7, 7,
     7, 7, 7, 7,
 ];
-const KING_BUCKETS: usize = get_num_buckets(&KING_BUCKET_LAYOUT);
+/// The finer 16-bucket layout (the engine picks it from the network file's
+/// size); each of its buckets lies inside one bucket of the 8-bucket layout.
+#[rustfmt::skip]
+const KING_BUCKET_LAYOUT_16: [usize; 32] = [
+     0,  1,  2,  3,
+     4,  5,  6,  7,
+     8,  8,  9,  9,
+    10, 10, 11, 11,
+    12, 12, 13, 13,
+    12, 12, 13, 13,
+    14, 14, 15, 15,
+    14, 14, 15, 15,
+];
+
+/// The king bucket layout: 8 buckets unless the environment variable
+/// TRINITY_KING_BUCKETS is 16.
+fn king_bucket_layout() -> [usize; 32] {
+    match std::env::var("TRINITY_KING_BUCKETS").ok().as_deref() {
+        Some("16") => KING_BUCKET_LAYOUT_16,
+        _ => KING_BUCKET_LAYOUT_8,
+    }
+}
 
 /// Weights file format used in bullet checkpoints: per tensor, its name and
 /// a newline, its length as a little-endian u64, then f32 values.
@@ -122,7 +173,7 @@ fn warm_start_weights(checkpoint: &str) -> Option<String> {
     for (name, vals) in old {
         if name == "l0w" {
             assert_eq!(vals.len(), 768 * hidden_size(), "unexpected input layer size in {checkpoint}");
-            new.push(("l0w".to_string(), vec![0.0; vals.len() * KING_BUCKETS]));
+            new.push(("l0w".to_string(), vec![0.0; vals.len() * get_num_buckets(&king_bucket_layout())]));
             new.push(("l0f".to_string(), vals));
         } else {
             new.push((name, vals));
@@ -133,6 +184,16 @@ fn warm_start_weights(checkpoint: &str) -> Option<String> {
     Some(path)
 }
 
+/// The superbatch a checkpoint folder `<name>-<N>` was saved at.
+fn checkpoint_superbatch(checkpoint: &str) -> usize {
+    let dir = checkpoint.trim_end_matches(['/', '\\']);
+    let base = dir.rsplit(['/', '\\']).next().unwrap_or(dir);
+    base.rsplit('-').next().and_then(|n| n.parse().ok()).unwrap_or_else(|| {
+        eprintln!("{checkpoint} is not a checkpoint folder (<name>-<superbatch>)");
+        std::process::exit(1)
+    })
+}
+
 fn usage() -> ! {
     eprintln!("usage: trinity-trainer <shuffled data file> [superbatches] [name]");
     eprintln!("       trinity-trainer convert <file.binpack> <out.data> [max positions] [skip]");
@@ -140,6 +201,8 @@ fn usage() -> ! {
     eprintln!("       trinity-trainer scratch <superbatches> <name> <start lr> <wdl> <data files...>");
     eprintln!("       trinity-trainer finetune <checkpoint dir> <superbatches> <name> <shuffled data file> [start lr]");
     eprintln!("       trinity-trainer average <out file> <checkpoint dirs...>");
+    eprintln!("       trinity-trainer part <planned total> <stop at> <name> <start lr> <wdl> <checkpoint dir or -> <data files...>");
+    eprintln!("       trinity-trainer compare <checkpoint a> <checkpoint b>");
     std::process::exit(1);
 }
 
@@ -263,12 +326,43 @@ fn main() {
         convert_into(&args[2], &outputs, per_chunk, 0);
         return;
     }
+    if mode == Some("compare") {
+        // compare <checkpoint a> <checkpoint b>: largest and mean absolute
+        // difference of the two checkpoints' weights, tensor by tensor and
+        // overall, with the mean absolute weight for scale.
+        if args.len() < 4 {
+            usage();
+        }
+        let a = read_weights(&format!("{}/optimiser_state/weights.bin", args[2]));
+        let b = read_weights(&format!("{}/optimiser_state/weights.bin", args[3]));
+        assert_eq!(a.len(), b.len(), "checkpoints have different layouts");
+        let (mut max, mut sum, mut size, mut count) = (0f32, 0f64, 0f64, 0usize);
+        for ((name, x), (other, y)) in a.iter().zip(&b) {
+            assert!(name == other && x.len() == y.len(), "checkpoints have different layouts");
+            let m = x.iter().zip(y).map(|(p, q)| (p - q).abs()).fold(0f32, f32::max);
+            let s: f64 = x.iter().zip(y).map(|(p, q)| f64::from((p - q).abs())).sum();
+            println!("{name}: largest difference {m:.8}, mean {:.10}", s / x.len().max(1) as f64);
+            max = max.max(m);
+            sum += s;
+            size += x.iter().map(|p| f64::from(p.abs())).sum::<f64>();
+            count += x.len();
+        }
+        let n = count.max(1) as f64;
+        println!("WEIGHTS: largest difference {max:.8}, mean difference {:.10}, mean weight {:.8}", sum / n, size / n);
+        return;
+    }
     let scratch = mode == Some("scratch");
     if scratch && args.len() < 7 {
         usage();
     }
+    let part = mode == Some("part");
+    if part && args.len() < 9 {
+        usage();
+    }
     let hidden = hidden_size();
-    println!("Hidden layer size: {hidden}");
+    let layout = king_bucket_layout();
+    let king_buckets = get_num_buckets(&layout);
+    println!("Hidden layer size: {hidden}, king buckets: {king_buckets}");
     let finetune = mode == Some("finetune");
     // Hidden check: `kbcheck <old checkpoint> <out file>` saves the warm-started
     // king-bucket network without training (to verify the layout).
@@ -277,30 +371,69 @@ fn main() {
         usage();
     }
 
-    let mut trainer = ValueTrainerBuilder::default()
-        .dual_perspective()
-        .optimiser(AdamW)
-        .inputs(ChessBucketsMirrored::new(KING_BUCKET_LAYOUT))
-        .output_buckets(MaterialCount::<OUTPUT_BUCKETS>)
-        .save_format(&[
-            // Each bucket's weights = its own part + the shared part.
-            SavedFormat::id("l0w")
-                .transform(|store, weights| {
-                    let shared = store.get("l0f").values.f32().repeat(KING_BUCKETS);
-                    weights.into_iter().zip(shared).map(|(a, b)| a + b).collect()
-                })
-                .round()
-                .quantise::<i16>(QA),
-            SavedFormat::id("l0b").round().quantise::<i16>(QA),
-            // Transposed: all weights of one bucket are stored together.
+    // Random start of the weights: bullet's fixed default unless TRINITY_SEED
+    // is set (the control run's new random start, 18 October).
+    let seed = std::env::var("TRINITY_SEED").ok().and_then(|v| v.parse().ok()).unwrap_or(198_273_612);
+    println!("Weight seed: {seed}");
+    // Two small layers (1 January 2027). The idea is published in words
+    // (Chess Programming Wiki, NNUE, "Pairwise Multiplication", "Multiple
+    // Layers", "LayerStacks"); without the variable nothing changes.
+    let layers = match std::env::var("TRINITY_LAYERS").ok().as_deref() {
+        None | Some("") | Some("0") => false,
+        Some("1") => true,
+        Some(v) => panic!("TRINITY_LAYERS must be 0 or 1, not {v}"),
+    };
+    println!("Small layers: {}", if layers { format!("{SMALL_1} and {SMALL_2}") } else { "none".to_string() });
+    let mut format = vec![
+        // Each bucket's weights = its own part + the shared part.
+        SavedFormat::id("l0w")
+            .transform(move |store, weights| {
+                let shared = store.get("l0f").values.f32().repeat(king_buckets);
+                weights.into_iter().zip(shared).map(|(a, b)| a + b).collect()
+            })
+            .round()
+            .quantise::<i16>(QA),
+        SavedFormat::id("l0b").round().quantise::<i16>(QA),
+    ];
+    // Transposed: all weights of one output number are stored together.
+    if layers {
+        format.extend([
+            SavedFormat::id("l1w").round().quantise::<i16>(QB).transpose(),
+            SavedFormat::id("l1b").round().quantise::<i16>(SMALL_BIAS),
+            SavedFormat::id("l2w").round().quantise::<i16>(SMALL_WEIGHT).transpose(),
+            SavedFormat::id("l2b").round().quantise::<i16>(SMALL_BIAS),
+            SavedFormat::id("l3w").round().quantise::<i16>(SMALL_WEIGHT).transpose(),
+            SavedFormat::id("l3b").round().quantise::<i16>(SMALL_BIAS),
+        ]);
+    } else {
+        format.extend([
             SavedFormat::id("l1w").round().quantise::<i16>(QB).transpose(),
             SavedFormat::id("l1b").round().quantise::<i16>(QA * QB),
-        ])
+        ]);
+    }
+    let mut trainer = ValueTrainerBuilder::default()
+        .seed(seed)
+        .dual_perspective()
+        .optimiser(AdamW)
+        .inputs(ChessBucketsMirrored::new(layout))
+        .output_buckets(MaterialCount::<OUTPUT_BUCKETS>)
+        .save_format(&format)
         .loss_fn(|output, target| output.sigmoid().squared_error(target))
         .build(move |builder, stm_inputs, ntm_inputs, output_buckets| {
             let l0f = builder.new_weights("l0f", Shape::new(hidden, 768), InitSettings::Zeroed);
-            let mut l0 = builder.new_affine("l0", 768 * KING_BUCKETS, hidden);
-            l0.weights = l0.weights + l0f.repeat(KING_BUCKETS);
+            let mut l0 = builder.new_affine("l0", 768 * king_buckets, hidden);
+            l0.weights = l0.weights + l0f.repeat(king_buckets);
+            if layers {
+                let l1 = builder.new_affine("l1", hidden, OUTPUT_BUCKETS * SMALL_1);
+                let l2 = builder.new_affine("l2", SMALL_1, OUTPUT_BUCKETS * SMALL_2);
+                let l3 = builder.new_affine("l3", SMALL_2, OUTPUT_BUCKETS);
+                // Each side: number i times number i + hidden / 2.
+                let stm_products = l0.forward(stm_inputs).crelu().pairwise_mul();
+                let ntm_products = l0.forward(ntm_inputs).crelu().pairwise_mul();
+                let one = l1.forward(stm_products.concat(ntm_products)).select(output_buckets).screlu();
+                let two = l2.forward(one).select(output_buckets).screlu();
+                return l3.forward(two).select(output_buckets);
+            }
             let l1 = builder.new_affine("l1", 2 * hidden, OUTPUT_BUCKETS);
             let stm_hidden = l0.forward(stm_inputs).screlu();
             let ntm_hidden = l0.forward(ntm_inputs).screlu();
@@ -310,9 +443,36 @@ fn main() {
     // Keep the sum of the shared and per-bucket parts within what the
     // quantised network can hold (the shared part may use the full range,
     // as the input weights of the older networks it starts from do).
-    trainer
-        .optimiser
-        .set_params_for_weight("l0w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() });
+    //
+    // One-byte first layer (23 December 2026): with TRINITY_L0_CLIP set
+    // (0.249), the shared part and the per-bucket part are each kept within
+    // that limit, so every saved first-layer weight (their sum times QA, at
+    // most 0.498 x 255 = 127) fits in one byte, and the engine can keep its
+    // columns in half the memory. Without the variable nothing changes.
+    let l0_clip = std::env::var("TRINITY_L0_CLIP").ok().and_then(|v| v.parse().ok());
+    match l0_clip {
+        Some(clip) => {
+            trainer
+                .optimiser
+                .set_params_for_weight("l0w", AdamWParams { max_weight: clip, min_weight: -clip, ..Default::default() });
+            trainer
+                .optimiser
+                .set_params_for_weight("l0f", AdamWParams { max_weight: clip, min_weight: -clip, ..Default::default() });
+            println!("First-layer weights limited to +/- {clip} (the shared part and the per-bucket part each)");
+        }
+        None => trainer
+            .optimiser
+            .set_params_for_weight("l0w", AdamWParams { max_weight: 0.99, min_weight: -0.99, ..Default::default() }),
+    }
+
+    // The engine's whole numbers hold these weights only within +/- 1.98.
+    if layers {
+        for id in ["l1w", "l1b", "l2w", "l2b", "l3w", "l3b"] {
+            trainer
+                .optimiser
+                .set_params_for_weight(id, AdamWParams { max_weight: 1.98, min_weight: -1.98, ..Default::default() });
+        }
+    }
 
     let settings = LocalSettings { threads: 4, test_set: None, output_directory: "checkpoints", batch_queue_size: 64 };
     let steps = |superbatches: usize| TrainingSteps {
@@ -388,7 +548,63 @@ fn main() {
                 final_lr: start_lr * 0.01,
                 final_superbatch: superbatches,
             },
-            save_rate: 50,
+            // Saved every 50 superbatches unless TRINITY_SAVE_EVERY says
+            // otherwise (23 December 2026: a wide network takes over a
+            // minute a superbatch, so a stop by the keyboard could lose
+            // more than an hour of training).
+            save_rate: std::env::var("TRINITY_SAVE_EVERY").ok().and_then(|v| v.parse().ok()).unwrap_or(50),
+        };
+        let data_loader = loader::DirectSequentialDataLoader::new(&files);
+        trainer.run(&schedule, &settings, &data_loader);
+        return;
+    }
+    if part {
+        // part <planned total> <stop at> <name> <start lr> <wdl> <checkpoint dir or -> <data files...>
+        let planned: usize = args[2].parse().unwrap_or_else(|_| usage());
+        let stop: usize = args[3].parse().unwrap_or_else(|_| usage());
+        let name = args[4].clone();
+        let start_lr: f32 = args[5].parse().unwrap_or_else(|_| usage());
+        let wdl: f32 = args[6].parse().unwrap_or_else(|_| usage());
+        let from = args[7].as_str();
+        let files: Vec<&str> = args[8..].iter().map(String::as_str).collect();
+        let start = if from == "-" {
+            1
+        } else {
+            let done = checkpoint_superbatch(from);
+            // Weights and the optimiser's running averages (momentum and
+            // velocity), as saved with every checkpoint.
+            trainer.load_from_checkpoint(from);
+            println!("Resuming from {from}: superbatch {done} done, continuing at {}", done + 1);
+            done + 1
+        };
+        if planned == 0 || start > stop {
+            println!("Nothing to train: superbatch {} is already done (stop at {stop}).", start - 1);
+            return;
+        }
+        let schedule = TrainingSchedule {
+            net_id: name,
+            eval_scale: SCALE as f32,
+            // The data loader skips the positions superbatches 1..start-1
+            // used, so the data order is that of one uninterrupted run.
+            steps: TrainingSteps {
+                batch_size: 16_384,
+                batches_per_superbatch: 6104,
+                start_superbatch: start,
+                end_superbatch: stop,
+            },
+            wdl_scheduler: wdl::ConstantWDL { value: wdl },
+            // Depends only on the superbatch number and the planned total;
+            // from the planned total on it stays at its final value.
+            lr_scheduler: lr::CosineDecayLR {
+                initial_lr: start_lr,
+                final_lr: start_lr * 0.01,
+                final_superbatch: planned,
+            },
+            // Saved every 50 superbatches unless TRINITY_SAVE_EVERY says
+            // otherwise (23 December 2026: a wide network takes over a
+            // minute a superbatch, so a stop by the keyboard could lose
+            // more than an hour of training).
+            save_rate: std::env::var("TRINITY_SAVE_EVERY").ok().and_then(|v| v.parse().ok()).unwrap_or(50),
         };
         let data_loader = loader::DirectSequentialDataLoader::new(&files);
         trainer.run(&schedule, &settings, &data_loader);

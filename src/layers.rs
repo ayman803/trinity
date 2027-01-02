@@ -27,8 +27,7 @@ use super::{HIDDEN, OUTPUT_BUCKETS, SCALE, SMALL_1, SMALL_2};
 /// piece-count buckets before the next begins: layer 1's weights (output by
 /// output: `HIDDEN` weights each, the side to move's half first) and
 /// biases, layer 2's weights and biases, the output's weights and biases.
-pub const FILE_NUMBERS: usize =
-    OUTPUT_BUCKETS * ((HIDDEN + 1) * SMALL_1 + (SMALL_1 + 1) * SMALL_2 + (SMALL_2 + 1));
+pub const FILE_NUMBERS: usize = OUTPUT_BUCKETS * ((HIDDEN + 1) * SMALL_1 + (SMALL_1 + 1) * SMALL_2 + (SMALL_2 + 1));
 
 /// How the file's numbers are rounded: layer 1's weights in 1/64, the other
 /// weights in 1/1024, every bias in 1/8192.

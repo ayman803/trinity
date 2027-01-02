@@ -28,6 +28,7 @@ pub const HIDDEN: usize = 1024;
 /// Output buckets by number of pieces on the board: (pieces - 2) / 4.
 pub const OUTPUT_BUCKETS: usize = 8;
 pub const QA: i32 = 255;
+#[cfg_attr(trinity_layers, allow(dead_code))]
 pub const QB: i32 = 64;
 pub const SCALE: i32 = 400;
 const INPUTS: usize = 768;
@@ -203,7 +204,7 @@ impl Network {
         }
         #[cfg(trinity_layers)]
         {
-            if size != NET_BYTES {
+            if size != NET_BYTES || buckets != OUTPUT_BUCKETS {
                 return Err("this build is for a network with two small layers".into());
             }
             net.small.iter_mut().for_each(|v| *v = vals.next().unwrap());
@@ -713,7 +714,9 @@ pub mod tests {
         bytes
     }
 
-    /// Straightforward floating-point reference implementation.
+    /// Straightforward floating-point reference implementation (a network
+    /// with small layers has its own, in `layers`).
+    #[cfg(not(trinity_layers))]
     fn reference_eval(net: &Network, b: &Board) -> f64 {
         let mut hidden = [[0f64; HIDDEN]; 2];
         for persp in [WHITE, BLACK] {
@@ -763,9 +766,13 @@ pub mod tests {
                 let inc = pair.update(net, &b, &child, m);
                 let fresh = AccPair::from_board(net, &child);
                 assert!(inc.acc[0].vals == fresh.acc[0].vals && inc.acc[1].vals == fresh.acc[1].vals, "{fen} {m}");
-                let q = evaluate(net, &inc, &child) as f64;
-                let r = reference_eval(net, &child);
-                assert!((q - r).abs() <= 2.0 + r.abs() * 0.01, "quantised {q} vs reference {r}");
+                let q = evaluate(net, &inc, &child);
+                assert_eq!(q, evaluate(net, &fresh, &child));
+                #[cfg(not(trinity_layers))]
+                {
+                    let (q, r) = (q as f64, reference_eval(net, &child));
+                    assert!((q - r).abs() <= 2.0 + r.abs() * 0.01, "quantised {q} vs reference {r}");
+                }
             }
         }
     }
@@ -805,6 +812,7 @@ pub mod tests {
 
     /// A legacy (256 hidden, single output) network must evaluate exactly
     /// as the old engine did.
+    #[cfg(not(trinity_layers))]
     #[test]
     fn legacy_network_converts_exactly() {
         let bytes = random_bytes(0xbeef, LEGACY_BYTES, INPUTS * LEGACY_HIDDEN + LEGACY_HIDDEN);
@@ -858,8 +866,12 @@ pub mod tests {
         let same = |a: &Accumulator, b: &Accumulator| a.vals == b.vals;
         assert!(net.weights.feature_weights.iter().zip(&copy.weights.feature_weights).all(|(a, b)| same(a, b)));
         assert!(same(&net.weights.feature_bias, &copy.weights.feature_bias));
+        #[cfg(not(trinity_layers))]
         assert!(net.weights.output_weights == copy.weights.output_weights);
+        #[cfg(not(trinity_layers))]
         assert!(net.weights.output_bias == copy.weights.output_bias);
+        #[cfg(trinity_layers)]
+        assert!(net.weights.small == copy.weights.small);
     }
 
     #[test]
