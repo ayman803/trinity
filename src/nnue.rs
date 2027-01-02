@@ -15,7 +15,7 @@
 use crate::board::Board;
 use crate::types::*;
 
-#[cfg(any(trinity_layers, test))]
+#[allow(dead_code)]
 #[path = "layers.rs"]
 pub mod layers;
 
@@ -663,6 +663,17 @@ pub fn evaluate(net: &Network, pair: &AccPair, b: &Board) -> i32 {
     let weights = &net.weights.output_weights[bucket];
     let mut out = screlu_dot(&pair.acc[b.stm].vals, &weights[..HIDDEN])
         + screlu_dot(&pair.acc[b.stm ^ 1].vals, &weights[HIDDEN..]);
+    // SPEED EXPERIMENT ONLY (never for main): work done beside today's
+    // network and thrown away. BALLAST: 1 = today's output step once more,
+    // 2 = the two small layers, with SKIP of 256 groups skipped.
+    if layers::BALLAST == 1 {
+        let (x, y) = std::hint::black_box((&pair.acc[b.stm].vals, &pair.acc[b.stm ^ 1].vals));
+        let w = std::hint::black_box(&net.weights.output_weights[bucket]);
+        std::hint::black_box(screlu_dot(x, &w[..HIDDEN]) + screlu_dot(y, &w[HIDDEN..]));
+    } else if layers::BALLAST == 2 {
+        let (x, y) = std::hint::black_box((&pair.acc[b.stm].vals, &pair.acc[b.stm ^ 1].vals));
+        std::hint::black_box(layers::ballast().score_masked(x, y, bucket, &layers::masks()[b.hash as usize % 256]));
+    }
     out /= QA;
     out += i32::from(net.weights.output_bias[bucket]);
     out * SCALE / (QA * QB)

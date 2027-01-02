@@ -61,6 +61,30 @@ pub struct Layers {
     buckets: [Bucket; OUTPUT_BUCKETS],
 }
 
+pub const BALLAST: u32 = 0;
+pub const SKIP: u32 = 0;
+
+/// Made-up weights for the speed experiment.
+pub fn ballast() -> &'static Layers {
+    static L: std::sync::OnceLock<Box<Layers>> = std::sync::OnceLock::new();
+    L.get_or_init(|| {
+        let mut s = 0x5eedu64;
+        let v: Vec<i16> = (0..FILE_NUMBERS).map(|_| { s ^= s << 13; s ^= s >> 7; s ^= s << 17; ((s >> 20) % 101) as i16 - 50 }).collect();
+        Layers::from_file(v.as_slice().try_into().unwrap())
+    })
+}
+
+/// 256 patterns of live groups with SKIP of 256 groups skipped on average.
+pub fn masks() -> &'static [[u8; GROUPS / 8]; 256] {
+    static M: std::sync::OnceLock<Box<[[u8; GROUPS / 8]; 256]>> = std::sync::OnceLock::new();
+    M.get_or_init(|| {
+        let mut s = 0xfeedu64;
+        let mut m = Box::new([[0u8; GROUPS / 8]; 256]);
+        for g in 0..256 * GROUPS { s ^= s << 13; s ^= s >> 7; s ^= s << 17; if (s >> 20) % 256 >= u64::from(SKIP) { m[g / GROUPS][g % GROUPS / 8] |= 1 << (g % 8); } }
+        m
+    })
+}
+
 #[repr(C, align(64))]
 struct Products([u8; HIDDEN]);
 
@@ -110,12 +134,18 @@ impl Layers {
         l
     }
 
+    #[inline(always)]
+    pub fn score_masked(&self, own: &[i16; HIDDEN], other: &[i16; HIDDEN], bucket: usize, mask: &[u8; GROUPS / 8]) -> i32 {
+        let sum = avx2::sum(&self.buckets[bucket], own, other, Some(mask));
+        (i64::from(sum) * i64::from(SCALE) / ONE_OUT as i64) as i32
+    }
+
     /// The score for the side to move, whose first-layer numbers are `own`.
     #[inline(always)]
     pub fn score(&self, own: &[i16; HIDDEN], other: &[i16; HIDDEN], bucket: usize) -> i32 {
         let b = &self.buckets[bucket];
         #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
-        let sum = avx2::sum(b, own, other);
+        let sum = avx2::sum(b, own, other, None);
         #[cfg(not(all(target_arch = "x86_64", target_feature = "avx2")))]
         let sum = plain_sum(b, own, other);
         (i64::from(sum) * i64::from(SCALE) / ONE_OUT as i64) as i32
@@ -167,7 +197,7 @@ mod avx2 {
     /// the output add at most 32 products of 8064 and a weight that the
     /// trainer keeps under 2 (2048 in 1/1024).
     #[inline(always)]
-    pub fn sum(b: &Bucket, own: &[i16; HIDDEN], other: &[i16; HIDDEN]) -> i32 {
+    pub fn sum(b: &Bucket, own: &[i16; HIDDEN], other: &[i16; HIDDEN], mask: Option<&[u8; GROUPS / 8]>) -> i32 {
         // SAFETY: AVX2 is enabled at compile time (cfg above); every read
         // and write stays inside the array it names, as the loop bounds
         // and the sizes asserted above show; unaligned forms are used
@@ -195,6 +225,7 @@ mod avx2 {
                 }
             }
 
+            if let Some(m) = mask { std::hint::black_box(&live); live = *m; }
             let ones = _mm256_set1_epi16(1);
             let mut s = [
                 _mm256_loadu_si256(b.first_bias.as_ptr() as *const __m256i),
